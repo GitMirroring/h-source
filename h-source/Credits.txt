@@ -1,0 +1,34 @@
+jQuery:
+The jQuery JavaScript Library v1.4.2 have been used through the website (see Public/Js/jquery)
+http://jquery.com/
+Copyright 2010, John Resig
+Dual licensed under the MIT or GPL Version 2 licenses (http://jquery.org/license)
+Includes Sizzle.js (http://sizzlejs.com/)
+Copyright 2010, The Dojo Foundation
+Released under the MIT, BSD, and GPL Licenses.
+
+jQuery UI 1.8.4
+Copyright 2010 (http://jqueryui.com/about)
+Dual licensed under the MIT or GPL Version 2 licenses (http://jquery.org/license)
+http://docs.jquery.com/UI
+
+markitup:
+The markitup jQuery plugin (licensed under MIT/GPL) has been used in order to help the user to insert wiki tags (see Public/Js/jquery/markitup)
+Copyright (C) 2007-2010 Jay Salvat
+Dual licensed under the MIT and GPL licenses.
+http://markitup.jaysalvat.com/
+
+php diff algoritm:
+Paul's Simple Diff Algorithm v 0.1 algorithm (licensed under the zlib free license) has been used in order to highlight the differences between two different revisions of the same hadrware model (<http://www.paulbutler.org/>)
+(C) Paul Butler 2007 <http://www.paulbutler.org/>
+May be used and distributed under the zlib/libpng license.
+
+swiftmailer:
+the swiftmailer program has been used to send mail from h-node.com (see the folder external)
+© 2009 Chris Corbyn
+see http://swiftmailer.org/
+license: GNU LESSER GENERAL PUBLIC LICENSE Version 3, 29 June 2007
+
+Icons:
+The icons used inside h-node.com are taken from the ACUN Simgeleri 0.7 incon theme (http://kde-look.org/content/show.php/ACUN+Simgeleri?content=83018) and from the H2O Icon Theme 0.0.5 (http://kde-look.org/content/show.php/ACUN+Simgeleri?content=83018), both licensed under the GNU GPL license, from the Crystal Projects icons (http://www.everaldo.com/crystal/?action=downloads), licensed under the LGPL, from the glaze icons set (http://www.notmart.org/index.php/Graphics) (LGPL) and from the DarkGlass_Reworked icons theme (http://kde-look.org/content/show.php/Dark-Glass+reviewed?content=67902) (GPL). The flag icons are taken from the FAMFAMFAM (http://www.famfamfam.com/lab/icons/flags/) icons set (Public Domain)
+			

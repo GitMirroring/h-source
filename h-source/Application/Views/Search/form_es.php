@@ -1,0 +1,72 @@
+<?php if (!defined('EG')) die('Direct access not allowed!'); ?>
+
+<?php
+// h-source, a web software to build a community of people that want to share their hardware information.
+// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+// 
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+?>
+
+	<script>
+	
+		$(document).ready(function() {
+			
+			$(".search_form table").append("<tr><td><input id=\"search_action_input\" type=\"submit\" name=\"action\" value=\"search\"></td></tr>");
+			
+			$("#search_action_input").click(function(){
+
+				var s_type = $("#search_type_input").attr("value");
+				var s_model = $("#search_model_input").attr("value");
+				var s_action = $("#search_action_input").attr("value");
+			
+				var s_url = "1/" + s_action + "/" + s_type + "/" + s_model;
+
+				location.href="<?php echo $this->baseUrl."/search/results/$lang/";?>"+s_url;
+				return false;
+			});
+			
+		});
+		
+	</script>
+
+	<div id="left">
+		
+		<div class="position_tree_box">
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; search form
+		</div>
+		
+		<div class="notebook_view_title">
+			Busque un dispositivo en el archivo::
+		</div>
+			
+		<div class="search_form">
+			
+			
+			<form method="GET">
+				<table>
+					<tr>
+						<td>tipo de hardware:</td>
+						<td><?php echo Html_Form::select('type','',MyStrings::getTypes(),"select_entry","search_type_input");?></td>
+					</tr>
+					<tr>
+						<td>el nombre del modelo contiene:</td>
+						<td><?php echo Html_Form::input('model','','input_entry_search',"search_model_input");?></td>
+					</tr>
+				</table>
+			</form>
+			
+			
+		</div>
+	
+	</div>

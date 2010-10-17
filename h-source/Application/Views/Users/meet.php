@@ -1,0 +1,89 @@
+<?php if (!defined('EG')) die('Direct access not allowed!'); ?>
+
+<?php
+// h-source, a web software to build a community of people that want to share their hardware information.
+// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+// 
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+?>
+
+	<div id="left">
+	
+		<div class="position_tree_box">
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; meet <b><?php echo $meet_username;?></b>
+		</div>
+	
+		<div class="meet_contrib_link">
+			<u>Public profile of <?php echo $meet_username;?></u>. See all <a href="<?php echo $this->baseUrl."/users/contributions/$lang/$meet_username";?>"><b><?php echo $meet_username;?></b> contributions</a>
+		</div>
+	
+		<?php foreach ($table as $item) {?>
+		<div class="users_meet_box">
+
+			<div class="meet_item">
+				<div class="meet_item_inner">Username:</div> <?php echo $item['regusers']['username'];?>
+			</div>
+			
+			<?php if (strcmp($item['profile']['website'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">My website:</div> <?php echo vitalizeUrl($item['profile']['website']);?>
+			</div>
+			<?php } ?>
+			
+			<?php if (strcmp($item['profile']['real_name'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">My real name is:</div> <?php echo $item['profile']['real_name'];?>
+			</div>
+			<?php } ?>
+
+			<?php if (strcmp($item['profile']['publish_mail'],'yes') === 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">My e-mail address:</div> <?php echo $item['regusers']['e_mail'];?>
+			</div>
+			<?php } ?>
+			
+			<?php if (strcmp($item['profile']['where_you_are'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">I'm from:</div> <?php echo $item['profile']['where_you_are'];?>
+			</div>
+			<?php } ?>
+			
+			<?php if (strcmp($item['profile']['birth_date'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">Birthdate:</div> <?php echo $item['profile']['birth_date'];?>
+			</div>
+			<?php } ?>
+
+			<?php if (strcmp($item['profile']['fav_distro'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">My favourite distro is:</div> <?php echo $item['profile']['fav_distro'];?>
+			</div>
+			<?php } ?>
+
+			<?php if (strcmp($item['profile']['projects'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">Projects I'm working on:</div> <div><?php echo nl2br($item['profile']['projects']);?></div>
+			</div>
+			<?php } ?>
+			
+			<?php if (strcmp($item['profile']['description'],'') !== 0) { ?>
+			<div class="meet_item">
+				<div class="meet_item_inner">My description:</div> <div><?php echo nl2br($item['profile']['description']);?></div>
+			</div>
+			<?php } ?>
+			
+		</div>
+		<?php } ?>
+	
+	</div>

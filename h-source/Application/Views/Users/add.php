@@ -1,0 +1,70 @@
+<?php if (!defined('EG')) die('Direct access not allowed!'); ?>
+
+<?php
+// h-source, a web software to build a community of people that want to share their hardware information.
+// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+// 
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+?>
+
+	<div id="left">
+		
+		<div class="position_tree_box">
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; create account
+		</div>
+		
+		<div class="new_account_title">
+			Create new account
+		</div>
+		
+		<?php echo $notice;?>
+		
+		<form  class='formClass' action='<?php echo $this->baseUrl."/users/add/$lang";?>' method='POST'>
+		
+			<div class='formEntry'>
+				<span class='entryLabel'>choose the username:</span>
+				<?php echo Html_Form::input('username',$values['username']);?>
+			</div>
+			
+			<div class='formEntry'>
+				<span class='entryLabel'>your e-mail address (necessary to confirm the registration):</span>
+				<?php echo Html_Form::input('e_mail',$values['e_mail']);?>
+			</div>
+			
+			<div class='formEntry'>
+				<span class='entryLabel'>choose the password:</span>
+				<?php echo Html_Form::password('password',$values['password']);?>
+			</div>
+			
+			<div class='formEntry'>
+				<span class='entryLabel'>confirm your password:</span>
+				<?php echo Html_Form::password('confirmation',$values['confirmation']);?>
+			</div>
+			
+			<div class="captcha_box">
+				<img src="<?php echo $this->baseUrl?>/image/captcha">
+			</div>
+			
+			<div class='formEntry'>
+				<span class='entryLabel'>write the code above:</span>
+				<input type="input" name="captcha" value="">
+			</div>
+			
+			<div class='inputEntry'>
+				<input id='insertAction' type='submit' name='insertAction' value='create account'>
+			</div>
+			
+		</form>
+
+	</div>

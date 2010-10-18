@@ -143,7 +143,7 @@ class UsersController extends BaseController
 				"checkAlphanum"		=>	"username",
 				"checkLength|35"	=>	"username",
 				"checkMail"			=>	"e_mail",
-				"+checkLength|35"	=>	"e_mail",
+				"+checkLength|60"	=>	"e_mail",
 				"checkEqual"		=>	"password,confirmation",
 				"checkMatch|/^[a-zA-Z0-9\_\-\!]+$/"	=> "password,confirmation|characters allowed for the password: a-z A-Z 0-9 - _ !"
 			);

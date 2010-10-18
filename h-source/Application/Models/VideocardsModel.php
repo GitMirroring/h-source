@@ -27,21 +27,24 @@ class VideocardsModel extends BaseModel
 	{
    
 		$this->_popupItemNames = array(
-			'vendor'		=>	'vendor',
-			'comm_year'		=>	'comm_year',
-			'interface'		=>	'interface',
+			'vendor'			=>	'vendor',
+			'comm_year'			=>	'comm_year',
+			'video_card_works'	=>	'video_card_works',
+			'interface'			=>	'interface',
 		);
    
 		$this->_popupLabels = array(
-			'vendor'		=>	gtext("vendor"),
-			'comm_year'		=>	gtext("year"),
-			'interface'		=>	gtext("interface"),
+			'vendor'			=>	gtext("vendor"),
+			'comm_year'			=>	gtext("year"),
+			'video_card_works'	=>	gtext("does it work?"),
+			'interface'			=>	gtext("interface"),
 		);
 		
 		$this->_popupWhere = array(
-			'vendor'		=>	'type="videocard" and deleted="no"',
-			'comm_year'		=>	'type="videocard" and deleted="no"',
-			'interface'		=>	'type="videocard" and deleted="no"',
+			'vendor'			=>	'type="videocard" and deleted="no"',
+			'comm_year'			=>	'type="videocard" and deleted="no"',
+			'video_card_works'	=>	'type="videocard" and deleted="no"',
+			'interface'			=>	'type="videocard" and deleted="no"',
 		);
 		
 		$this->diffFields = array(

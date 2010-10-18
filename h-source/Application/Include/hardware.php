@@ -104,13 +104,15 @@ class Videocard extends hardware
 	);
 	
 	public static $videoSelect = array(
-		"works with 3D acceleration" 			=>	"works_with_3D",
+		"works with 3D acceleration" 				=>	"works_with_3D",
 		"works, but without 3D acceleration"		=>	"works_without_3D",
+		"it does not work"							=>	"does_not_work",
 	);
 	
 	public static $videoReverse = array(
 		"works_with_3D"		=>	"works with 3D acceleration",
 		"works_without_3D"	=>	"works, but without 3D acceleration",
+		"does_not_work"		=>	"it does not work",
 	);
 	
 	public static $interface = "not-specified,PCI,AGP,PCI-E,ISA";

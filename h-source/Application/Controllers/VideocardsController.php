@@ -83,6 +83,7 @@ class VideocardsController extends GenericController
 			'history_page:forceNat'			=>	1,
 			'vendor:sanitizeString'			=>	'undef',
 			'comm_year:sanitizeString'		=>	'undef',
+			'video_card_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
 			'sort-by:sanitizeString'		=>	'undef',
 		);
@@ -101,6 +102,7 @@ class VideocardsController extends GenericController
 			'type'			=>	$this->mod->type,
 			'vendor'		=>	$this->viewArgs['vendor'],
 			'comm_year'		=>	$this->viewArgs['comm_year'],
+			'video_card_works'		=>	$this->viewArgs['video_card_works'],
 			'interface'		=>	$this->viewArgs['interface'],
 		);
 		

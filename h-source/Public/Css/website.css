@@ -1420,3 +1420,12 @@ ins
 	margin:8px 0px 0px 0px;
 	font:normal 13px/1 sans-serif,arial,Verdana;
 }
+
+.noscript_dist_alert
+{
+	margin-bottom:5px;
+}
+.noscript_dist_alert span
+{
+	color:#6495ED;
+}

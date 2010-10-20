@@ -146,6 +146,7 @@ class Notebooks extends Hardware
 		"IBM" 					=>	"IBM",
 		"Lenovo"				=>	"Lenovo",
 		"LG"					=>	"LG",
+		"msi"					=>	"msi",
 		"Philco"				=>	"Philco",
 		"Philips"				=>	"Philips",
 		"Panasonic"				=>	"Panasonic",

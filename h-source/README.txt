@@ -120,5 +120,5 @@ Since h-source is an application of the EasyGiant PHP framework you can use the 
 // GNU General Public License for more details.
 // 
 // You should have received a copy of the GNU General Public License
-// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+// along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 

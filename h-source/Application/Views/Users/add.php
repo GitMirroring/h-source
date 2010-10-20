@@ -33,7 +33,7 @@
 		<form  class='formClass' action='<?php echo $this->baseUrl."/users/add/$lang";?>' method='POST'>
 		
 			<div class='formEntry'>
-				<span class='entryLabel'>choose the username:</span>
+				<span class='entryLabel'>choose the username (characters allowed: a-z A-Z 0-9):</span>
 				<?php echo Html_Form::input('username',$values['username']);?>
 			</div>
 			
@@ -43,7 +43,7 @@
 			</div>
 			
 			<div class='formEntry'>
-				<span class='entryLabel'>choose the password:</span>
+				<span class='entryLabel'>choose the password (characters allowed: a-z A-Z 0-9 - _ !):</span>
 				<?php echo Html_Form::password('password',$values['password']);?>
 			</div>
 			

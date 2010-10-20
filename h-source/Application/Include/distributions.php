@@ -36,6 +36,11 @@ class Distributions
 		'venenux_0_8'	=>	'VENENUX 0.8',
 	);
 	
+	public static function getList()
+	{
+		return implode(' , ',array_keys(self::$allowed));
+	}
+	
 	public static function getName($distList = '')
 	{
 		$returnString = null;

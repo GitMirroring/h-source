@@ -66,10 +66,11 @@
 				</div>
 			
 			<?php } else { ?>
-			
-				<div class="talk_message_item_hidden">
+				
+				<?php if ($ismoderator) { ?>
+					<div class="talk_message_item_hidden">
 						this message has been deleted
-						<?php if ($ismoderator) { ?>
+						
 							<a id="<?php echo $message['talk']['id_talk'];?>" class="show_talk hide_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png">make visible</a>
 							
 							<!--view details-->
@@ -91,9 +92,10 @@
 								</div>
 							</div>
 							
-						<?php } ?>
+						
 					</div>
-			
+				<?php } ?>
+				
 			<?php } ?>
 			
 		<?php } ?>

@@ -30,6 +30,7 @@ class IssuesModel extends Model_Tree {
 			'priority'	=>	'issues',
 			'status'	=>	'issues',
 			'topic'		=>	'issues',
+			'-deleted'	=>	'messages',
 		);
 		
 		$this->_popupItemNames = array(

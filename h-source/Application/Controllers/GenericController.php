@@ -361,7 +361,7 @@ class GenericController extends BaseController
 			if (count($data['table']) > 0)
 			{
 				
-				$data['talk_number'] = $this->m['TalkModel']->select('count(*) as numb,id_hard')->where(array('id_hard'=>$clean['id_hard']))->rowNumber();
+				$data['talk_number'] = $this->m['TalkModel']->select('count(*) as numb,id_hard')->where(array('id_hard'=>$clean['id_hard'],'deleted'=>'no'))->rowNumber();
 				
 				$data['ne_name'] = $data['table'][0]['hardware']['model'];
 				$data['name'] =  encodeUrl($data['ne_name']);

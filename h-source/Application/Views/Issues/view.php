@@ -129,33 +129,32 @@
 					
 				<?php } else { ?>
 				
-					<div class="issues_message_item_hidden">
-						<?php echo gtext("this message has been deleted");?>
-						<?php if ($ismoderator) { ?>
-							<a id="<?php echo $row['messages']['id_mes'];?>" class="show_message hide_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png">make visible</a>
+					<?php if ($ismoderator) { ?>
+						<div class="issues_message_item_hidden">
+							<?php echo gtext("this message has been deleted");?>
 							
-							<!--view details-->
-							<div class="show_hidden_box_ext">
-								<div class="md_type">message</div>
+								<a id="<?php echo $row['messages']['id_mes'];?>" class="show_message hide_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png">make visible</a>
 								
-								<a id="<?php echo $row['messages']['id_mes'];?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
-								
-								<div class="details_of_hidden_message">
-									<div class="details_of_hidden_message_inner">
-										<div class="talk_message_item_date">
-											submitted by <?php echo getLinkToUser($u->getUser($row['messages']['created_by']));?>, <?php echo smartDate($row['messages']['creation_date']);?>
+								<!--view details-->
+								<div class="show_hidden_box_ext">
+									<div class="md_type">message</div>
+									
+									<a id="<?php echo $row['messages']['id_mes'];?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
+									
+									<div class="details_of_hidden_message">
+										<div class="details_of_hidden_message_inner">
+											<div class="talk_message_item_date">
+												submitted by <?php echo getLinkToUser($u->getUser($row['messages']['created_by']));?>, <?php echo smartDate($row['messages']['creation_date']);?>
+											</div>
+											<div class="message_view_description_hidden">
+												<?php echo decodeWikiText($row['messages']['message']);?>
+											</div>
 										</div>
-										<div class="message_view_description_hidden">
-											<?php echo decodeWikiText($row['messages']['message']);?>
-										</div>
+										<div class="moderation_details_box"></div>
 									</div>
-									<div class="moderation_details_box"></div>
 								</div>
-							</div>
-							
-						<?php } ?>
-					</div>
-					
+						</div>
+					<?php } ?>
 				<?php } ?>
 				
 			<?php } ?>

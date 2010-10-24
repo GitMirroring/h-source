@@ -352,7 +352,7 @@ class GenericController extends BaseController
 		$data['name'] = null;
 		$data['tree'] = null;
 		$data['isDeleted'] = 'no';
-		
+
 		if ($this->mod->checkType($clean['id_hard']))
 		{
 			$this->mod->setWhereQueryClause(array("id_hard" => $clean['id_hard']));

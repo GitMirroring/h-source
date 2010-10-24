@@ -328,3 +328,16 @@ function gtext($string)
 	}
 	return $string;	
 }
+
+//rewrite the vendor name
+function betterVendor($string)
+{
+	$names = array(
+		"AT-T"	=>	"AT&T",
+		"Franklin-Wireless-Corporation"	=>	"Franklin Wireless Corporation",
+		"Novatel-Wireless"	=>	"Novatel Wireless",
+		"Sierra-Wireless"	=>	"Sierra Wireless",
+	);
+	
+	return (array_key_exists($string,$names)) ? $names[$string] : $string;
+}

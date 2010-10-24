@@ -47,7 +47,7 @@ class SearchController extends BaseController
 		$argKeys = array(
 			'page:forceNat'					=>	1,
 			'action:sanitizeAlphanum'		=>	'search',
-			'type:sanitizeAlphanum'			=>	'notebook',
+			'type:sanitizeString'			=>	'notebook',
 			'model:sanitizeString'			=>	'undef',
 		);
 
@@ -65,6 +65,8 @@ class SearchController extends BaseController
 				'-deleted'	=>	"no",
 			);
 
+// 			echo $this->viewArgs['type'];
+			
 			$recordNumber =  $this->m['HardwareModel']->clear()->where($whereClause)->orderBy("id_hard desc")->rowNumber();
 			
 			$data['recordNumber'] = $recordNumber;

@@ -93,9 +93,14 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<videocard>".$row['hardware']['video_card_type']."</videocard>\n";
 			}
 			
-			if ($type === 'notebook' or $type === 'wifi')
+			if ($type === 'notebook')
 			{
 				$xml .= "\t\t<wifi_works>".$row['hardware']['wifi_works']."</wifi_works>\n";
+			}
+			
+			if ($type === '3G-card' or $type === 'wifi')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['wifi_works']."</it_works>\n";
 			}
 			
 			if ($type === 'notebook' or $type === 'videocard')
@@ -189,6 +194,19 @@ class DownloadController extends BaseController
 		header ("Content-Type:text/xml");
 
 		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'scanner','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
+
+		$data['xml'] = $this->getXml($res);
+		
+		$this->append($data);
+		$this->clean();
+		$this->load('xml');
+	}
+	
+	public function threegcards($lang = 'en')
+	{
+		header ("Content-Type:text/xml");
+
+		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'3G-card','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
 
 		$data['xml'] = $this->getXml($res);
 		

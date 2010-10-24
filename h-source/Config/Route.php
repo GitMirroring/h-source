@@ -90,9 +90,19 @@ class Route
 		'download,videocards',
 		'download,printers',
 		'download,scanners',
+		'download,threegcards',
 		'history,hide',
 		'history,show',
 		'history,viewall',
+		'threegcards,catalogue',
+		'threegcards,view',
+		'threegcards,history',
+		'threegcards,revision',
+		'threegcards,insert',
+		'threegcards,update',
+		'threegcards,differences',
+		'threegcards,climb',
+		'threegcards,talk',
 	);
 	
 	//it can be 'yes' or 'no'

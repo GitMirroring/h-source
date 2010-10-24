@@ -1429,3 +1429,11 @@ ins
 {
 	color:#6495ED;
 }
+
+.isp_notice
+{
+	background:#dff1f8;
+	border:1px solid #6495ED;
+	padding:5px;
+	font:normal 14px/1.5 sans-serif,arial,Verdana;
+}

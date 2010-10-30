@@ -51,6 +51,13 @@
 			</div>
 			<?php } ?>
 			
+			<!--talk messages submitted-->
+			<?php if ($hasTalk) { ?>
+			<div class="user_hardware_pages">
+				<a href="<?php echo $this->baseUrl."/meet/talk/$lang/$meet_username".$this->viewStatus;?>">talk messages submitted by <b><?php echo $meet_username;?></b></a>
+			</div>
+			<?php } ?>
+			
 		</div>
 	
 	</div>

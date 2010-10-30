@@ -34,6 +34,7 @@
 		
 			<?php if (strcmp($message['talk']['deleted'],'no') === 0) { ?>
 			
+				<a name="talk-<?php echo $message['talk']['id_talk'];?>"></a>
 				<div class="talk_message_item">
 				
 					<div class="talk_message_item_title_date">

@@ -46,6 +46,7 @@ class Route
 		'meet,hardware',
 		'meet,issues',
 		'meet,messages',
+		'meet,talk',
 		'wifi,catalogue',
 		'wifi,view',
 		'wifi,history',

@@ -48,7 +48,7 @@ class WifiController extends GenericController
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".Wifi::$commYear	=> 	"comm_year",
 			"+++checkIsStrings|".Wifi::$wifiSelect 	=> 	"wifi_works",
-			"++++checkIsStrings|".Wifi::$interface	=> 	"interface",
+			"++++checkIsStrings|".Wifi::interfaceList()	=> 	"interface",
 		);
 
 		$this->m['HardwareModel']->strongConditions['insert'] = array(
@@ -59,7 +59,7 @@ class WifiController extends GenericController
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".Wifi::$commYear	=> 	"comm_year",
 			"+++checkIsStrings|".Wifi::$wifiSelect 	=> 	"wifi_works",
-			"++++checkIsStrings|".Wifi::$interface	=> 	"interface",
+			"++++checkIsStrings|".Wifi::interfaceList()	=> 	"interface",
 		);
 
 		$this->m['HardwareModel']->softConditions['update'] = array(

@@ -42,6 +42,7 @@ class ThreegcardsModel extends BaseModel
 		
 		$this->_popupFunctions = array(
 			'vendor'		=>	'betterVendor',
+			'interface'		=>	'betterVendor',
 		);
 		
 		$this->_popupWhere = array(

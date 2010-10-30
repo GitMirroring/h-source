@@ -85,13 +85,38 @@ class Wifi extends hardware
 		"TP-LINK"			=>	"TP-LINK",
 	);
 	
-	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card";
+	public static $interface = array(
+		"not-specified"	 	=>	"not-specified",
+		"USB"				=>	"USB",
+		"PCI"				=>	"PCI",
+		"PCI-E"				=>	"PCI-E",
+		"mini-PCI"			=>	"mini-PCI",
+		"mini-PCI-E"		=>	"mini-PCI-E",
+		"ExpressCard"		=>	"ExpressCard",
+		"PCMCIA/PC-Card"	=>	"PC-Card",
+	);
+	
+	public static $interfaceReverse = array(
+		"not-specified"	 	=>	"not-specified",
+		"USB"				=>	"USB",
+		"PCI"				=>	"PCI",
+		"PCI-E"				=>	"PCI-E",
+		"mini-PCI"			=>	"mini-PCI",
+		"mini-PCI-E"		=>	"mini-PCI-E",
+		"ExpressCard"		=>	"ExpressCard",
+		"PC-Card"			=>	"PCMCIA/PC-Card",
+	);
 	
 	public static $wifiSelect = 'yes,no';
 	
 	public static function vendorsList()
 	{
 		return implode(',',array_values(self::$vendors));
+	}
+	
+	public static function interfaceList()
+	{
+		return implode(',',array_values(self::$interface));
 	}
 }
 
@@ -218,7 +243,7 @@ class Notebooks extends Hardware
 	
 }
 
-class ThreeGcards extends hardware
+class ThreeGcards extends Wifi
 {
 	public static $vendors = array(
 		"AT&T"				=>	"AT-T",
@@ -235,8 +260,6 @@ class ThreeGcards extends hardware
 		"ZTE"				=>	"ZTE",
 	);
 
-	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card";
-	
 	public static $select = 'yes,no';
 	
 	public static function vendorsList()

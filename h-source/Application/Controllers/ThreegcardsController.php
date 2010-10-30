@@ -48,7 +48,7 @@ class ThreegcardsController extends GenericController
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".ThreeGcards::$commYear	=> 	"comm_year",
 			"+++checkIsStrings|".ThreeGcards::$select 	=> 	"wifi_works",
-			"++++checkIsStrings|".ThreeGcards::$interface	=> 	"interface",
+			"++++checkIsStrings|".ThreeGcards::interfaceList()	=> 	"interface",
 		);
 
 		$this->m['HardwareModel']->strongConditions['insert'] = array(
@@ -59,7 +59,7 @@ class ThreegcardsController extends GenericController
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".ThreeGcards::$commYear	=> 	"comm_year",
 			"+++checkIsStrings|".ThreeGcards::$select 	=> 	"wifi_works",
-			"++++checkIsStrings|".ThreeGcards::$interface	=> 	"interface",
+			"++++checkIsStrings|".ThreeGcards::interfaceList()	=> 	"interface",
 		);
 
 		$this->m['HardwareModel']->softConditions['update'] = array(

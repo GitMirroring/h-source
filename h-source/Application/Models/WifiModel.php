@@ -40,6 +40,10 @@ class WifiModel extends BaseModel
 			'interface'		=>	gtext("interface"),
 		);
 		
+		$this->_popupFunctions = array(
+			'interface'		=>	'betterVendor',
+		);
+		
 		$this->_popupWhere = array(
 			'vendor'		=>	'type="wifi" and deleted="no"',
 			'comm_year'		=>	'type="wifi" and deleted="no"',

@@ -86,6 +86,22 @@ class UsersModel extends Model_Map
 		}
 	}
 
+	//get the user id from the username
+	public function getUserId($username)
+	{
+		$clean['username'] = ctype_alnum($username) ? sanitizeAll($username) : '';
+		
+		$users = $this->select('id_user')->where(array('username'=>$clean['username'],'has_confirmed'=>0,'deleted'=>'no'))->send();
+		if (count($users) > 0)
+		{
+			return $users[0]['regusers']['id_user'];
+		}
+		else
+		{
+			return 0;
+		}
+	}
+
 	public function insert()
 	{
 		//create the token

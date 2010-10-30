@@ -1437,3 +1437,12 @@ ins
 	padding:5px;
 	font:normal 14px/1.5 sans-serif,arial,Verdana;
 }
+
+.user_hardware_pages
+{
+	margin:10px 5px;
+	padding:10px;
+	background:#F1D8D8;
+/* 	border-bottom:1px solid #D26262; */
+/* 	border-top:1px solid #D26262; */
+}

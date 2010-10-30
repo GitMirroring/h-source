@@ -85,27 +85,6 @@ function getOrderByClause($string)
 }
 
 
-// function isEqual($str1, $str2)
-// {
-// // 	$str1 = str_replace("\n",'',$str1);
-// // 	$str1 = str_replace("\r",null,$str1);
-// // 	$str2 = str_replace("\n",'',$str1);
-// // 	$str2 = str_replace("\r",null,$str1);
-// 	
-// 	return (strcmp($str1,$str2) === 0) ? true : false;
-// }
-// 
-// function getNewKeys($array,$ovalue)
-// {
-// 	$res = array();
-// 	for ($i = 0; $i < count($array); $i++)
-// 	{
-// 		if (isEqual($array[$i],$ovalue)) $res[] = $i;
-// // 		if (strcmp($keys[$i],$ovalue) === 0) $res[] = $i;
-// 	}
-// 	return $res;
-// }
-
 function diff($old, $new){
 		$maxlen = 0;
         foreach($old as $oindex => $ovalue){
@@ -168,7 +147,7 @@ function getLinkToUser($user)
 	}
 	else
 	{
-		return "<a href='http://".DOMAIN_NAME."/users/meet/".Lang::$current."/$user'>$user</a>";
+		return "<a href='http://".DOMAIN_NAME."/meet/user/".Lang::$current."/$user'>$user</a>";
 	}
 }
 

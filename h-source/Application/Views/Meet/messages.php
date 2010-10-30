@@ -21,11 +21,11 @@
 	<div id="left">
 	
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/users/meet/$lang/$meet_username";?>">meet <b><?php echo $meet_username;?></b></a> &raquo; contributions
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/meet/user/$lang/$meet_username";?>">meet <b><?php echo $meet_username;?></b></a> &raquo; <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>">contributions</a> &raquo; messages submitted
 		</div>
 		
 		<div class="contrib_explain_box">
-			contributions of <?php echo $meet_username;?>
+			messages submitted by <?php echo $meet_username;?>
 		</div>
 		
 		<div class="external_users_contrib">
@@ -35,16 +35,20 @@
 				<div class="contribution_item">
 					<?php 
 					
-					$name = $item['hardware']['model'];
-					$type = $item['hardware']['type'];
-					$id_hard = $item['hardware']['id_hard'];
+					$m_date = $item['messages']['creation_date'];
+					$m_id = $item['messages']['id_mes'];
+					$i_id = $item['messages']['id_issue'];
 					
 					?>
-					<?php echo $type;?>	<a href="<?php echo $this->baseUrl."/".MyStrings::$reverse[$type]."/view/$lang/$id_hard/".encodeUrl($name);?>"><?php echo $name;?></a>
+					
+					<?php echo "<a href='".$this->baseUrl."/issues/view/$lang/$i_id#message-$m_id'>".smartDate($m_date)."</a>";?> submitted to the issue <b><?php echo $item['issues']['title'];?></b>
 				</div>
 				
 			</div>
 			<?php } ?>
 		</div>
 	
+		<div class="history_page_list">
+			<?php echo gtext("page list");?>: <?php echo $pageList;?>
+		</div>
 	</div>

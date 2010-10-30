@@ -98,7 +98,8 @@
 			
 				<?php if (strcmp($row['messages']['deleted'],'no') === 0) { ?>
 				
-					<div class="issues_message_item">
+					
+					<a name="message-<?php echo $row['messages']['id_mes'];?>"></a><div class="issues_message_item">
 						<div class="issues_message_item_user">
 							<div class="issues_message_item_user_inner">
 								<?php echo $u->getUser($row['messages']['created_by']);?>:

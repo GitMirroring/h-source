@@ -25,7 +25,30 @@
 		<div class="position_tree_box">
 			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; meet <b><?php echo $meet_username;?></b>
 		</div>
-	
+		
+		<?php if ($ismoderator) { ?>
+		<div class="moderator_box">
+			<?php if ($isBlocked) { ?>
+				This user has been blocked
+				
+				<a id="<?php echo $meet_id_user;?>" class="unblock_user block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/H2O/im-user.png">unblock the user</a>
+				
+			<?php } else {	?>
+			
+				<a id="<?php echo $meet_id_user;?>" class="block_user block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/H2O/im-ban-user.png">block the user</a>
+				
+			<?php } ?>
+			
+			<!--view details-->
+			<div class="show_hidden_box_ext">
+				<div class="md_type">user</div>
+				<a id="<?php echo $meet_id_user;?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
+				<div class="moderation_details_box"></div>
+			</div>
+			
+		</div>
+		<?php } ?>
+		
 		<div class="meet_contrib_link">
 			<u>Public profile of <?php echo $meet_username;?></u>. See all <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>"><b><?php echo $meet_username;?></b> contributions</a>
 		</div>

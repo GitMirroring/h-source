@@ -28,6 +28,7 @@ create table regusers (
 	creation_time INT UNSIGNED NOT NULL,
 	temp_field CHAR(32) NOT NULL,
 	deleted CHAR(4) NOT NULL default 'no',
+	blocked CHAR(4) NOT NULL default 'no',
 	forgot_token CHAR(32) NOT NULL,
 	forgot_time INT UNSIGNED NOT NULL,  
 	unique(username),

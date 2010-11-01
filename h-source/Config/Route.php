@@ -97,6 +97,8 @@ class Route
 		'download,threegcards',
 		'history,hide',
 		'history,show',
+		'history,block',
+		'history,unblock',
 		'history,viewall',
 		'threegcards,catalogue',
 		'threegcards,view',

@@ -1325,7 +1325,7 @@ ins
 	width:500px;
 }
 
-.hide_general
+.hide_general, .block_general
 {
 	float:right;
 	margin-left:10px;
@@ -1337,6 +1337,11 @@ ins
 {
 	margin-right:5px;
 	margin-bottom:-2px;
+}
+.block_general img
+{
+	margin-right:5px;
+	margin-bottom:-5px;
 }
 .language_links_box ul
 {
@@ -1394,7 +1399,7 @@ ins
 {
 	display:none;
 }
-.details_of_hidden_message_inner, .details_of_actions_inner
+.details_of_hidden_message_inner, .details_of_actions_inner, .details_of_actions_inner_user
 {
 	margin:10px 0px;
 	background:#fbfbfb;
@@ -1406,7 +1411,11 @@ ins
 	background:#ecfffe;
 	border:1px solid #7ed0cb;
 }
-
+.details_of_actions_inner_user
+{
+/* 	background:#F6EA99; */
+/* 	border:1px solid #F65637; */
+}
 .md_type
 {
 	display:none;
@@ -1445,4 +1454,14 @@ ins
 	background:#F1D8D8;
 	border-bottom:1px solid #DC143C;
 	border-top:1px solid #DC143C;
+}
+
+.moderator_box
+{
+	overflow:hidden;
+/* 	height:20px; */
+	padding:10px;
+	margin:5px 5px 25px 5px;
+	background:#fbd59a;
+	border:1px solid #f65637;
 }

@@ -26,15 +26,15 @@
 	foreach ($res as $row) {
 	$mess_count++;
 ?>
-<div class="details_of_actions_inner">
-	<div class="talk_message_item_date">this message has been <?php echo $md_action[$row['history']['action']];?> by <?php echo getLinkToUser($u->getUser($row['history']['created_by']));?> at <?php echo smartDate($row['history']['creation_date']);?> with the following motivation:
+<div class="<?php echo $box_class;?>">
+	<div class="talk_message_item_date">this <?php echo $object;?> has been <?php echo $md_action[$row['history']['action']];?> by <?php echo getLinkToUser($u->getUser($row['history']['created_by']));?> at <?php echo smartDate($row['history']['creation_date']);?> with the following motivation:
 	</div>
-	<div class="deleted_message_show"><?php echo$row['history']['message'];?></div>
+	<div class="deleted_message_show"><?php echo $row['history']['message'];?></div>
 </div>
 <?php } ?>
 
 <?php if ($mess_count === 0) { ?>
-	<div class="details_of_actions_inner">
+	<div class="<?php echo $box_class;?>">
 		there are no details..
 	</div>
 <?php } ?>

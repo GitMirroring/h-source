@@ -93,6 +93,7 @@ class DownloadController extends BaseController
 			{
 				$xml .= "\t\t<wifi_card>".$row['hardware']['wifi_type']."</wifi_card>\n";
 				$xml .= "\t\t<videocard>".$row['hardware']['video_card_type']."</videocard>\n";
+				$xml .= "\t\t<webcam>".$row['hardware']['webcam_type']."</webcam>\n";
 			}
 			
 			if ($type === 'notebook')
@@ -109,6 +110,12 @@ class DownloadController extends BaseController
 			{
 				$xml .= "\t\t<videocard_works>".$row['hardware']['video_card_works']."</videocard_works>\n";
 			}
+			
+			if ($type === 'notebook')
+			{
+				$xml .= "\t\t<webcam_works>".$row['hardware']['webcam_works']."</webcam_works>\n";
+			}
+			
 			if ($type === 'printer' or $type === 'scanner')
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";

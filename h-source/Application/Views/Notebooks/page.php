@@ -49,8 +49,13 @@
 				</div>
 				
 				<div class="notebook_vendor">
-					<div class="inner_label"><?php echo gtext("subtype (notebook or netbook)");?></div>
+					<div class="inner_label"><?php echo gtext("subtype (notebook or netbook)");?>:</div>
 					<div class="inner_value"><b><?php echo $item[$tableName]['subtype'];?></b></div>
+				</div>
+				
+				<div class="notebook_vendor">
+					<div class="inner_label"><?php echo gtext("does it have a free bios?");?></div>
+					<div class="inner_value"><b><?php echo $item[$tableName]['bios'];?></b></div>
 				</div>
 				
 				<div class="notebook_vendor">
@@ -81,6 +86,11 @@
 				<div class="notebook_kernel">
 					<div class="inner_label"><?php echo gtext("wifi model");?>:</div>
 					<div class="inner_value"><b><?php echo $item[$tableName]['wifi_type'];?></b> (<?php echo Notebooks::$wifiReverse[$item[$tableName]['wifi_works']];?>)</div>
+				</div>
+				
+				<div class="notebook_kernel">
+					<div class="inner_label"><?php echo gtext("webcam model");?>:</div>
+					<div class="inner_value"><b><?php echo $item[$tableName]['webcam_type'];?></b> (<?php echo Notebooks::$webcamReverse[$item[$tableName]['webcam_works']];?>)</div>
 				</div>
 				
 				<div class="notebook_description">

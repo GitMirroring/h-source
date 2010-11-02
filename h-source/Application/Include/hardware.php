@@ -193,6 +193,8 @@ class Notebooks extends Hardware
 	
 	public static $subtypeSelect = 'notebook,netbook,not-specified';
 	
+	public static $biosSelect = 'not-specified,no,yes';
+	
 	public static $videoSelect = array(
 		"not specified"							=>	'not-specified',
 		"yes, with 3D acceleration" 			=>	"yes_with_3D",
@@ -223,6 +225,20 @@ class Notebooks extends Hardware
 		""				=>	""
 	);
 	
+	public static $webcamSelect = array(
+		'not specified'			=>	'not-specified',
+		'it works'				=>	'yes',
+		'it does not work'		=>	'no',
+		'there is no webcam'	=>	'there-is-no-webcam',
+	);
+	
+	public static $webcamReverse = array(
+		"yes"					=>	"it works",
+		"no"					=>	"it does not work",
+		'not-specified'			=>	"not specified how it works",
+		'there-is-no-webcam'	=>	'there is no webcam',
+	);
+	
 	public static function videoList()
 	{
 		return implode(',',array_values(self::$videoSelect));
@@ -231,6 +247,11 @@ class Notebooks extends Hardware
 	public static function wifiList()
 	{
 		return implode(',',array_values(self::$wifiSelect));
+	}
+	
+	public static function webcamList()
+	{
+		return implode(',',array_values(self::$webcamSelect));
 	}
 	
 	public static function vendorsList()

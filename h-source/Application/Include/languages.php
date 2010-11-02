@@ -98,6 +98,9 @@ class Lang
 				"differences in the entry"		=>	"differenze nel campo",
 				"No 3G cards found"			=>	"Non è stata trovata alcuna scheda 3G",
 				"Please specify in the below description entry the Internet Service Provider (ISP) and the country where the service is provided"	=>	"Per favore specifica nel sottostante campo descrizione l'Internet Service Provider (ISP) e il Paese dove il servizio viene fornito",
+				"webcam model"	=>	"modello di webcam",
+				"does it have a free bios?"	=>	"ha il bios libero?",
+				"does the webcam work?"	=>	"funziona la webcam?",
 			),
 		'es'	=>	array
 			(

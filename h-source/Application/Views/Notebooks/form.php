@@ -56,6 +56,11 @@
 				</div>
 				
 				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("does it have a free bios?");?></div>
+					<?php echo Html_Form::select('bios',$values['bios'],Notebooks::$biosSelect,"select_entry");?>
+				</div>
+				
+				<div class="form_entry">
 					<div class="entry_label"><?php echo gtext("year of commercialization");?>:</div>
 					<?php echo Html_Form::select('comm_year',$values['comm_year'],Notebooks::$commYear,"select_entry");?>
 				</div>
@@ -96,6 +101,16 @@
 				<div class="form_entry">
 					<div class="entry_label"><?php echo gtext("does the wifi card work?");?></div>
 					<?php echo Html_Form::select('wifi_works',$values['wifi_works'],Notebooks::$wifiSelect,"select_entry");?>
+				</div>
+				
+				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("webcam model");?>:</div>
+					<?php echo Html_Form::input('webcam_type',$values['webcam_type'],'input_entry');?>
+				</div>
+				
+				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("does the webcam work?");?></div>
+					<?php echo Html_Form::select('webcam_works',$values['webcam_works'],Notebooks::$webcamSelect,"select_entry");?>
 				</div>
 				
 				<div class="form_entry">

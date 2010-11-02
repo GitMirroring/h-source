@@ -52,6 +52,7 @@ class NotebooksModel extends BaseModel {
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),
 			'subtype' 		=>	gtext('subtype (notebook or netbook)'),
+			'bios'			=>	gtext('does it have a free bios?'),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
 			'compatibility'	=>	gtext('compatibility with free software'),
@@ -60,6 +61,8 @@ class NotebooksModel extends BaseModel {
 			'video_card_works' 	=>	gtext('does the video card work?'),
 			'wifi_type'		=>	gtext('wifi model'),
 			'wifi_works'	=>	gtext('does the wifi card work?'),
+			'webcam_type'	=>	gtext('webcam model'),
+			'webcam_works'	=>	gtext('does the webcam work?'),
 			'description'	=>	gtext('Description'),
 		);
 	

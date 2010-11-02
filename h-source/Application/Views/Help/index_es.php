@@ -40,7 +40,7 @@
 
 	<h3>Lista de las etiquetas wiki de <?php echo Website::$generalName;?></h3>
 
-	<table class="help_wiki_table" width="100%">
+	<table class="help_wiki_table" width="100%" border="1px">
 		<thead>
 			<tr>
 				<th>nombre</th>
@@ -152,6 +152,58 @@
 			<td>enlace a la tarjeta de video con el identificador id (el identificador de cada modelo de dispositivo esta escrito en la página del dispositivo mismo, seguido del nombre del modelo)</td>
 		</tr>
 	</table>
+
+	<h3>Some more examples:</h3>
+	
+	<table width="100%" border="1px">
+		<tr>
+			<td>
+				<b>List</b>
+			</td>
+			<td>
+				<ul>
+					<li>first item</li>
+					<li>second item</li>
+				</ul>
+			</td>
+			<td>
+				<ul style="list-style-type:none;">
+					<li>[list]</li>
+					<li>
+						<ul style="list-style-type:none;">
+							<li>[*]first item[/*]</li>
+							<li>[*]second item[/*]</li>
+						</ul>
+					</li>
+					<li>[/list]</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<b>Numbered list</b>
+			</td>
+			<td>
+				<ol>
+					<li>first item</li>
+					<li>second item</li>
+				</ol>
+			</td>
+			<td>
+				<ul style="list-style-type:none;">
+					<li>[enum]</li>
+					<li>
+						<ul style="list-style-type:none;">
+							<li>[*]first item[/*]</li>
+							<li>[*]second item[/*]</li>
+						</ul>
+					</li>
+					<li>[/enum]</li>
+				</ul>
+			</td>
+		</tr>
+	</table>
+
 
 	<a name="compatibility"><h1>Clases de Compatibilidad</h1></a>
 

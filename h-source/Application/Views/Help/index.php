@@ -40,7 +40,7 @@
 
 	<h3>List of <?php echo Website::$generalName;?> wiki tags</h3>
 
-	<table class="help_wiki_table" width="100%">
+	<table class="help_wiki_table" width="100%" border="1px">
 		<thead>
 			<tr>
 				<th>name</th>
@@ -150,6 +150,57 @@
 			<td>[videocard]id[/videocard]</td>
 			<td>&nbsp</td>
 			<td>link to the videocard with the identifier equal to id (the identifier of each device model is written in the page of the device itself, next to the model name)</td>
+		</tr>
+	</table>
+
+	<h3>Some more examples:</h3>
+	
+	<table width="100%" border="1px">
+		<tr>
+			<td>
+				<b>List</b>
+			</td>
+			<td>
+				<ul>
+					<li>first item</li>
+					<li>second item</li>
+				</ul>
+			</td>
+			<td>
+				<ul style="list-style-type:none;">
+					<li>[list]</li>
+					<li>
+						<ul style="list-style-type:none;">
+							<li>[*]first item[/*]</li>
+							<li>[*]second item[/*]</li>
+						</ul>
+					</li>
+					<li>[/list]</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<b>Numbered list</b>
+			</td>
+			<td>
+				<ol>
+					<li>first item</li>
+					<li>second item</li>
+				</ol>
+			</td>
+			<td>
+				<ul style="list-style-type:none;">
+					<li>[enum]</li>
+					<li>
+						<ul style="list-style-type:none;">
+							<li>[*]first item[/*]</li>
+							<li>[*]second item[/*]</li>
+						</ul>
+					</li>
+					<li>[/enum]</li>
+				</ul>
+			</td>
 		</tr>
 	</table>
 

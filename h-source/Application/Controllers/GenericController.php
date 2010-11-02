@@ -30,6 +30,8 @@ class GenericController extends BaseController
 	public function __construct($model, $controller, $queryString) {
 		parent::__construct($model, $controller, $queryString);
 		
+		$this->model('UsersModel');
+		
 		$popup = new Popup();
 		$popup->name = gtext('sort by');
 		switch ($this->controller)
@@ -66,6 +68,8 @@ class GenericController extends BaseController
 		if ($this->s['registered']->status['status'] === 'logged')
 		{
 			if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
+			
+			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 			
 			if (isset($_POST['insertAction']))
 			{
@@ -126,6 +130,8 @@ class GenericController extends BaseController
 		if ($this->s['registered']->status['status'] === 'logged')
 		{
 			if (!$this->s['registered']->checkCsrf($clean['token'])) die("wrong token");
+			
+			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) die("your account has been blocked");
 			
 			$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
 			$clean['id_hard'] = $this->request->post('id_hard',0,'forceInt');
@@ -189,6 +195,8 @@ class GenericController extends BaseController
 			if ($this->s['registered']->status['status'] === 'logged')
 			{			
 				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
+				
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 				
 				$deleted = $this->m['HardwareModel']->select("hardware.deleted")->where(array("id_hard"=>$clean['id_hard']))->limit(1)->toList('deleted')->send();
 				
@@ -575,6 +583,8 @@ class GenericController extends BaseController
 			{	
 				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
 
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+				
 				if (isset($_POST['confirmAction']))
 				{				
 					if (strcmp($deleted[0],'no') === 0)
@@ -621,6 +631,8 @@ class GenericController extends BaseController
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
 				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
+				
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 				
 				$this->m['TalkModel']->values['created_by'] = $this->s['registered']->status['id_user'];
 				$this->m['TalkModel']->values['id_hard'] = $clean['id_hard'];

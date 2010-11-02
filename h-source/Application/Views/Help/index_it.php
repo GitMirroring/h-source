@@ -40,7 +40,7 @@
 
 	<h3>Lista dei tag della wiki di <?php echo Website::$generalName;?></h3>
 
-	<table class="help_wiki_table" width="100%">
+	<table class="help_wiki_table" width="100%" border="1px">
         <thead>
             <tr>
 
@@ -169,6 +169,58 @@
 
         </tr>
     </table>
+
+	<h3>Alcuni esempi aggiuntivi:</h3>
+	
+	<table width="100%" border="1px">
+		<tr>
+			<td>
+				<b>Lista</b>
+			</td>
+			<td>
+				<ul>
+					<li>primo elemento</li>
+					<li>secondo elemento</li>
+				</ul>
+			</td>
+			<td>
+				<ul style="list-style-type:none;">
+					<li>[list]</li>
+					<li>
+						<ul style="list-style-type:none;">
+							<li>[*]primo elemento[/*]</li>
+							<li>[*]secondo elemento[/*]</li>
+						</ul>
+					</li>
+					<li>[/list]</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<b>Lista numerata</b>
+			</td>
+			<td>
+				<ol>
+					<li>first item</li>
+					<li>second item</li>
+				</ol>
+			</td>
+			<td>
+				<ul style="list-style-type:none;">
+					<li>[enum]</li>
+					<li>
+						<ul style="list-style-type:none;">
+							<li>[*]first item[/*]</li>
+							<li>[*]second item[/*]</li>
+						</ul>
+					</li>
+					<li>[/enum]</li>
+				</ul>
+			</td>
+		</tr>
+	</table>
+
 
 	<a name="compatibility"><h1>Classi di compatibilità</h1></a>
 

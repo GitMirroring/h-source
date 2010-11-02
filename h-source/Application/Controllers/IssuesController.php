@@ -32,6 +32,7 @@ class IssuesController extends BaseController
 		
 		$this->model('IssuesModel');
 		$this->model('MessagesModel');
+		$this->model('UsersModel');
 		
 		$argKeys = array(
 			'page:forceNat'				=>	1,
@@ -57,6 +58,8 @@ class IssuesController extends BaseController
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
 				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index'.$this->lang,2,'wrong token..');
+				
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 				
 				//set the page to 1 in the viewStatus
 				$this->viewArgs['page'] = 1;
@@ -124,6 +127,8 @@ class IssuesController extends BaseController
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
 				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index'.$this->lang,2,'wrong token..');
+				
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 				
 				$this->m['MessagesModel']->values['created_by'] = (int)$this->s['registered']->status['id_user'];
 				$this->m['MessagesModel']->values['id_issue'] = $clean['id_issue'];

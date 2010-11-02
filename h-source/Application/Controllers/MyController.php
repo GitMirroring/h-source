@@ -46,8 +46,11 @@ class MyController extends BaseController
 		$data['title'] = 'my panel - '.Website::$generalName;
 		
 		$this->s['registered']->check();
+		
 		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
 		$data['username'] = $this->m['UsersModel']->getUser($clean['id_user']);
+		
+		$data['isBlocked'] = $this->m['UsersModel']->isBlocked($clean['id_user']);
 		
 		$this->append($data);
 		$this->load('panel');

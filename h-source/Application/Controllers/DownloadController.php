@@ -51,7 +51,7 @@ class DownloadController extends BaseController
 		$xml .= "\t<general_informations>\n";
 		$xml .= "\t\t<credits>h-node project</credits>\n";
 		$xml .= "\t\t<link>www.h-node.com</link>\n";
-		$xml .= "\t\t<date>".date("Y-m-d h:m:s")."</date>\n";
+		$xml .= "\t\t<date>".date("Y-m-d H:m:s")."</date>\n";
 		$xml .= "\t\t<license>The contents of this page are in the Public Domain (see the CC0 page at http://creativecommons.org/publicdomain/zero/1.0/ for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.</license>\n";
 		$xml .= "\t</general_informations>\n";
 		

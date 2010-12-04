@@ -7,7 +7,7 @@ html, body
 
 body
 {
-	font:normal 15px/1.3 sans-serif,Verdana,arial;
+	font:normal 15px/1.3 sans-serif,arial;
 	text-align: center;
 	background:#ffffff;
 }
@@ -57,7 +57,7 @@ div#top_menu_external
 
 div#top_menu
 {
-	font:bold 15px sans-serif,Verdana,arial;
+	font:bold 15px sans-serif,arial;
 	text-align:left;
 	padding:0.4em 0px;
 	background:#015512;
@@ -72,7 +72,7 @@ div#top_menu
 
 div#top_menu a
 {
-	font:bold 16px sans-serif,Verdana,arial;
+	font:bold 16px sans-serif,arial;
 	padding:0.4em 10px;
 	text-decoration:none;
 	font-weight:bold;
@@ -197,7 +197,7 @@ div#right
 	overflow:hidden;
 /* 	background:red; */
 	margin:10px 0px 10px 10px;
-	font:normal 14px/1 sans-serif,Verdana,arial;
+	font:normal 14px/1 sans-serif,arial;
 }
 
 .notebook_insert_link
@@ -273,7 +273,7 @@ div#footer{
 /*div#navigation li{background: url(immagini/tabella1.png) no-repeat left center;}*/
 a.link_menu
 {
-	font: bold 16px/1.75em Verdana,"Times New Roman",sans-serif;
+	font: bold 16px/1.75em sans-serif,arial;
 	text-decoration: none;
 	color:#4169E1;
 	margin-left:10px;
@@ -295,7 +295,7 @@ a.link_menu
 	border-top:2px solid #8080a6;
 	border-bottom:2px solid #8080a6;
 	
-	font: normal 16px/1.3 sans-serif,Verdana,arial;
+	font: normal 16px/1.3 sans-serif,arial;
 }
 
 /*singolo box contentente un portatile in view all*/
@@ -306,7 +306,7 @@ a.link_menu
 	margin:40px 0px;
 	padding:3px;
 /* 	border:2px solid #7dafe7; */
-	font: normal 14px/1.5 sans-serif,Verdana,arial;
+	font: normal 14px/1.5 sans-serif,arial;
 
 }
 .model_viewall
@@ -324,7 +324,7 @@ a.link_menu
 	overflow:hidden;
 	width:100%;
 /* 	margin-bottom:10px; */
-	font:normal 14px/1 sans-serif,arial,Verdana;
+	font:normal 14px/1 sans-serif,arial;
 	border-bottom:1px solid #7e0000;
 }
 .notebook_vendor, .notebook_compatibility, .notebook_kernel, .model_tested_on
@@ -355,7 +355,7 @@ a.link_menu
 	margin:0px 5px;
 	margin-top:1.5em;
 /* 	margin-bottom:10px; */
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 	border-bottom:1px solid #7e0000;
 /* 	border-bottom:1px solid #228B22; */
 }
@@ -378,7 +378,7 @@ a.link_menu
 .alert {
 	clear:left;
 	clear:right;
-	font:bold 12px/1.5 Verdana,arial;
+	font:bold 12px/1.5 sans-serif,arial;
 	padding:2px;
 	margin:5px 5px 15px 5px;
 /* 	background:TOMATO; */
@@ -389,7 +389,7 @@ a.link_menu
 
 /*executed operation string*/
 .executed {
-	font:bold 12px/1.5 Verdana,arial;
+	font:bold 12px/1.5 sans-serif,,arial;
 	padding:5px;
 	margin:5px 5px 15px 5px;
 	background:#E0FFFF;
@@ -427,7 +427,7 @@ a.link_menu
 {
 	padding:2px;
 	width:45px;
-	font:normal 14px/1 sans-serif,Verdana,arial;
+	font:normal 14px/1 sans-serif,arial;
 	cursor:pointer;
 }
 /*div that contains the link to the history page*/
@@ -467,7 +467,7 @@ a.link_menu
 }
 .history_title
 {
-	font:normal 14px/1 sans-serif,Verdana;
+	font:normal 14px/1 sans-serif;
 	margin:10px;
 	padding:3px;
 }
@@ -485,7 +485,7 @@ a.link_menu
 /*page list in history*/
 .history_page_list, .history_page_list_news {
 	text-align:left;
-	font:normal 14px/1 Verdana,arial;
+	font:normal 14px/1 sans-serif,arial;
 	padding:10px;
 	margin-bottom:15px;
 }
@@ -516,7 +516,7 @@ div.history_page_list_news a
 
 .viewall_no_items_found
 {
-	font:normal 14px/1 sans-serif,Verdana,arial;
+	font:normal 14px/1 sans-serif,arial;
 	margin:10px;
 	padding:5px;
 }
@@ -546,7 +546,7 @@ div.history_page_list_news a
 	margin-left:3px;
 	color:#FF4500;
 	font-weight:bold;
-	font: bold 13px/1 sans-serif,arial,Verdana;
+	font: bold 13px/1 sans-serif,arial;
 }
 
 ul#menuBlock {
@@ -557,7 +557,6 @@ ul#menuBlock {
 	list-style:none;
  	height:24px;
 }
-
 ul#menuBlock li {
 	position:relative;
 	display:block;
@@ -573,7 +572,7 @@ ul#menuBlock li {
 
 ul#menuBlock li a {
 	color:#000000;
-	font: normal 12px/1 sans-serif,Verdana,arial;
+	font: normal 12px/1 sans-serif,arial;
 }
 
 ul#menuBlock li ul {
@@ -585,7 +584,10 @@ ul#menuBlock li ul {
 	left:-3px;
 	display:none;
 }
-
+ul#menuBlock:hover li ul
+{
+	display:block;
+}
 ul#menuBlock li ul li {
 	background:#ffef84;
 	border-top:1px solid #ec8459;
@@ -625,7 +627,7 @@ ins
 {
 	margin:5px 5px 25px 5px;
 	padding:5px;
-	font:normal 14px/1 sans-serif,arial,Verdana;
+	font:normal 14px/1 sans-serif,arial;
 	border-top:1px solid #DC143C;
 	border-bottom:1px solid #DC143C;
 }
@@ -681,7 +683,7 @@ ins
 
 .div_h1
 {
-	font:bold 15px/1 sans-serif,arial,Verdana;
+	font:bold 15px/1 sans-serif,arial;
 	border-bottom:1px solid gray;
 	padding:3px 0px;
 	margin:10px 0px;
@@ -689,12 +691,12 @@ ins
 }
 .div_h2
 {
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 	color:gray;
 }
 .div_h3
 {
-	font:bold 13px/1 sans-serif,arial,Verdana;
+	font:bold 13px/1 sans-serif,arial;
 	color:gray;
 }
 
@@ -702,7 +704,7 @@ ins
 {
 	margin:5px 5px;
 	padding:5px;
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 /* 	border:1px solid #4169E1; */
 /* 	color:#4169E1; */
 /* 	background:#9acee3; */
@@ -719,12 +721,12 @@ ins
 }
 .talk_message_item_title
 {
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 	margin-bottom:5px;
 }
 .talk_message_item_date
 {
-	font:normal 12px/1 sans-serif,arial,Verdana;
+	font:normal 12px/1 sans-serif,arial;
 	color:gray;
 }
 .talk_message_item_content
@@ -738,7 +740,7 @@ ins
 
 .model_id
 {
-	font:normal 12px/1 sans-serif,arial,Verdana;
+	font:normal 12px/1 sans-serif,arial;
 /* 	color:gray; */
 	margin:5px 3px;
 	padding:3px;
@@ -782,7 +784,7 @@ ins
 /*form*/
 .entryLabel {
 	display:block;
-	font:bold 12px/1em Verdana,arial;
+	font:bold 12px/1em sans-serif,arial;
 	padding:3px 0px;
 	margin-top:10px;
 /* 	background:#E6E6FA; */
@@ -820,7 +822,7 @@ ins
 	background-color:#C1E3EF;
 	margin:5px 5px 35px 5px;
 	padding:10px;
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 	border-bottom:1px solid #097fbc;
 }
 .panel_top_box a
@@ -836,7 +838,7 @@ ins
 .panelApplicationList li
 {
 	display:block;
-	width:200px;
+	width:250px;
 	height:30px;
 	margin:5px;
 	padding-top:9px;
@@ -845,7 +847,7 @@ ins
 .panelApplicationList li a
 {
 	margin:5px;
-	font: bold 14px/1 sans-serif,Verdana,arial;
+	font: bold 14px/1 sans-serif,arial;
 	color:#097fbc;
 }
 
@@ -853,7 +855,7 @@ ins
 {
 	margin:10px;
 /* 	padding:10px; */
-	font:normal 14px/1.5 sans-serif,arial,Verdana;
+	font:normal 14px/1.5 sans-serif,arial;
 }
 
 .meet_item
@@ -940,7 +942,7 @@ ins
 
 .bottom_licence_notice
 {
-	font:normal 12px/1.2 sans-serif,arial,Verdana;
+	font:normal 12px/1.2 sans-serif,arial;
 	padding:10px;
 	background:#E0FFFF;
 	margin:25px 0px 5px 0px;
@@ -949,7 +951,7 @@ ins
 {
 	clear:left;
 	clear:right;
-	font:normal 12px/1.2 sans-serif,arial,Verdana;
+	font:normal 12px/1.2 sans-serif,arial;
 	padding:10px;
 	background:#E0FFFF;
 	margin:25px 0px 5px 0px;
@@ -959,7 +961,7 @@ ins
 /*.copyright_notice_box
 {
 	text-align:right;
-	font: normal 12px/1 sans-serif,arial,Verdana;
+	font: normal 12px/1 sans-serif,arial;
 	padding:14px;
 }*/
 
@@ -967,7 +969,7 @@ ins
 {
 	width:120px;
 	float:right;
-	font: normal 12px/1 sans-serif,arial,Verdana;
+	font: normal 12px/1 sans-serif,arial;
 	padding:14px;
 	border-left:3px solid #FFF;
 }
@@ -1028,7 +1030,7 @@ ins
 }
 .issues_viewall_table
 {
-	font:normal 14px/1 sans-serif,arial,Verdana;
+	font:normal 14px/1 sans-serif,arial;
 }
 .issues_viewall_table td
 {
@@ -1046,14 +1048,14 @@ ins
 
 .issues_view_title, .issues_view_description_title
 {
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 	padding:5px 0px;
 	border-bottom:1px solid black;
 }
 .issues_view_status_and_priority
 {
 	margin:20px 0px;
-	font:normal 12px/1 sans-serif,arial,Verdana;
+	font:normal 12px/1 sans-serif,arial;
 }
 .issues_view_description
 {
@@ -1209,7 +1211,7 @@ ins
 }
 .news_item_date
 {
-	font: normal 13px/1 sans-serif,arial,Verdana;
+	font: normal 13px/1 sans-serif,arial;
 /* 	color:#e86a17; */
 	color:gray;
 	margin:0px 0px 10px 0px;
@@ -1243,7 +1245,7 @@ ins
 	color:#800000;
 	border-top:1px solid #800000;
 	border-bottom:1px solid #800000;
-	font:normal 20px/1 sans-serif,arial,Verdana;
+	font:normal 20px/1 sans-serif,arial;
 }
 
 .right_box_ext_box
@@ -1298,7 +1300,7 @@ ins
 .message_preview_notice
 {
 	margin:3px 3px;
-	font:bold 14px/1 sans-serif,arial,Verdana;
+	font:bold 14px/1 sans-serif,arial;
 }
 .useful_links_ext div
 {
@@ -1311,7 +1313,7 @@ ins
 {
 	color:#000;
 	text-decoration:none;
-	font:normal 14px/1 sans-serif,arial,Verdana;
+	font:normal 14px/1 sans-serif,arial;
 }
 .issues_message_item_user
 {
@@ -1422,12 +1424,12 @@ ins
 }
 .hidden_message_view_details
 {
-	font:normal 12px/1 sans-serif,Verdana,arial;
+	font:normal 12px/1 sans-serif,arial;
 }
 .deleted_message_show
 {
 	margin:8px 0px 0px 0px;
-	font:normal 13px/1 sans-serif,arial,Verdana;
+	font:normal 13px/1 sans-serif,arial;
 }
 
 .noscript_dist_alert
@@ -1444,7 +1446,7 @@ ins
 	background:#dff1f8;
 	border:1px solid #6495ED;
 	padding:5px;
-	font:normal 14px/1.5 sans-serif,arial,Verdana;
+	font:normal 14px/1.5 sans-serif,arial;
 }
 
 .user_hardware_pages
@@ -1464,4 +1466,51 @@ ins
 	margin:5px 5px 25px 5px;
 	background:#fbd59a;
 	border:1px solid #f65637;
+}
+
+
+.listTable
+{
+	margin:20px 5px;
+}
+
+/*MODERATORS' PAGE*/
+tr.listRow td{
+	font: normal 14px/1 sans-serif,arial;
+	padding:10px 5px;
+}
+
+tr.listHead {
+	font: bold 14px/1 sans-serif,arial;
+}
+
+tr.listHead td {
+	padding:8px;
+	background:#ADD8E6;
+	border-top:1px solid #4169E1;
+	border-bottom:1px solid #4169E1;
+}
+
+.recordsBox {
+	margin:10px 5px;
+}
+
+.recordsBox table {
+	width:100%;
+}
+
+a.linkItem {
+/* 	background:red; */
+	font:bold 12px/1 sans-serif,arial;
+}
+
+td.text_item_date
+{
+	width:25%;
+}
+.moderator_panel_link
+{
+	padding:10px;
+	border:1px solid #ED9F4A;
+	background:#F6EA99;
 }

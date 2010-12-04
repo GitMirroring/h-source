@@ -32,6 +32,12 @@
 		</div>
 		<?php } ?>
 		
+		<?php if ($ismoderator) { ?>
+		<div class="moderator_panel_link">
+			watch all the <a href="<?php echo Url::getRoot('moderators/actions/'.$lang);?>">moderators' actions</a>
+		</div>
+		<?php } ?>
+		
 		<ul class='panelApplicationList'>
 			<li><a href="<?php echo Url::getRoot('meet/user/'.$lang.'/'.$username);?>">Watch your public profile</a></li>
 			<li><a href="<?php echo Url::getRoot('my/profile/'.$lang.'/'.$token);?>">Edit your profile</a></li>

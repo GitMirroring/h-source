@@ -109,6 +109,7 @@ class Route
 		'threegcards,differences',
 		'threegcards,climb',
 		'threegcards,talk',
+		'moderators,actions',
 	);
 	
 	//it can be 'yes' or 'no'

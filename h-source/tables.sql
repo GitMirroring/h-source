@@ -223,7 +223,8 @@ create table history (
 	type char(10) not null,
 	action char(10) not null,
 	id INT UNSIGNED NOT NULL,
-	message text CHARACTER SET utf8 not null
+	message text CHARACTER SET utf8 not null,
+	gr char(15) not null
 );
 
 insert into reggroups (name) values ('moderator');

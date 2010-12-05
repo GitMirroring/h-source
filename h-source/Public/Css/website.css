@@ -1485,7 +1485,7 @@ tr.listHead {
 }
 
 tr.listHead td {
-	padding:8px;
+	padding:8px 4px;
 	background:#ADD8E6;
 	border-top:1px solid #4169E1;
 	border-bottom:1px solid #4169E1;

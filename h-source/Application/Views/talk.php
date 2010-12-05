@@ -71,6 +71,7 @@
 			<?php } else { ?>
 				
 				<?php if ($ismoderator) { ?>
+					<a name="talk-<?php echo $message['talk']['id_talk'];?>"></a>
 					<div class="talk_message_item_hidden">
 						this message has been deleted
 						

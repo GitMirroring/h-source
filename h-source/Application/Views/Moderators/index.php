@@ -43,7 +43,7 @@
 			<?php foreach ($table as $row) { ?>
 			<tr class="listRow">
 				<td class="simpleText">
-					<span class='textItem'><?php echo $row['history']['id_history'];?></span>
+					<span class='textItem'><a href="<?php echo goToModeratedItem($row['history']);?>"><?php echo $row['history']['id_history'];?></a></span>
 				</td>
 				<td class="simpleText">
 					<span class='textItem'><?php echo $u->getUser($row['history']['created_by']);?></span>

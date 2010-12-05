@@ -133,6 +133,7 @@
 				<?php } else { ?>
 				
 					<?php if ($ismoderator) { ?>
+						<a name="message-<?php echo $row['messages']['id_mes'];?>"></a>
 						<div class="issues_message_item_hidden">
 							<?php echo gtext("this message has been deleted");?>
 							

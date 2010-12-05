@@ -41,8 +41,6 @@ class ModeratorsController extends BaseController
 	{
 		$this->shift(1);
 		
-		Params::$nullQueryValue = 'undef';
-		
 		$this->s['registered']->check('moderator');
 		
 		$whereClauseArray = array(

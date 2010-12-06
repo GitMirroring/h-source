@@ -20,7 +20,7 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-<div id="delete_dialog" title="Manage this message">
+<div id="delete_dialog" title="Manage this item">
 	<form>
 		<p>Write below your motivation</p>
 		<textarea name="md_message" id="md_message"></textarea>

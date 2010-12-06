@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class TalkModel extends Model_Tree {
+class TalkModel extends NorepeatModel {
 
 	public function __construct() {
 		$this->_tables = 'talk';
@@ -50,5 +50,5 @@ class TalkModel extends Model_Tree {
 			)
 		),
 	);
-	
+
 }

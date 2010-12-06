@@ -99,35 +99,4 @@ class IssuesModel extends Model_Tree {
 		parent::__construct();
 	}
 
-// 	public $formStruct = array(
-// 		'entries' 	=> 	array(
-// 			'title'	=> 	array(),
-// 			'topic'	=> 	array(
-// 				'type'=>'Select',
-// 				'options'=>array(
-// 					'Add a vendor name'					=>	'add-a-vendor-name',
-// 					'Maybe a bug' 						=>	'maybe-a-bug',
-// 					'Add new categories of hardware'	=>	'new-categories-of-hardware',
-// 					'Other'								=>	'other'
-// 				),
-// 			),
-// 			'deleted'=> array(
-// 				'type'		=>	'Select',
-// 				'options'	=>	'no,yes',
-// 			),
-// 			'priority'	=> 	array('type'=>'Select','options'=>'low,medium,high'),
-// 			'message'	=> 	array('type'=>'Textarea','idName'=>'bb_code'),
-// 			'status'	=>	array(
-// 				'type'		=>	'Select',
-// 				'options'	=>	'opened,closed'
-// 			),
-// 			'notice'		=>	array(
-// 				'type'		=>	'Textarea',
-// 				'idName'	=>	'bb_code_notice',
-// 			),
-// 			'id_issue'		=>	array(
-// 				'type'		=>	'Hidden'	
-// 			)
-// 		),
-// 	);
 }

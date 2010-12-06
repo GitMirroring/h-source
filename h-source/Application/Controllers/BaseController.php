@@ -24,8 +24,9 @@ class BaseController extends Controller
 {
 	
 	protected $lang;
-	protected $ismoderator;
+	protected $ismoderator = false;
 	protected $querySanitized = true;
+	protected $token = 'token';
 	
 	protected $_topMenuClasses = array(
 		"home"			=>	null,
@@ -56,13 +57,13 @@ class BaseController extends Controller
 		$data['islogged'] = 'no';
 		$data['token'] = 'token';
 		$data['ismoderator'] = false;
-		$this->ismoderator = false;
 		
 		if ($this->s['registered']->status['status'] === 'logged')
 		{
 			$data['username'] = $this->s['registered']->status['user'];
 			$data['islogged'] = 'yes';
 			$data['token'] = $this->s['registered']->status['token'];
+			$this->token = $data['token'];
 			$data['ismoderator'] = in_array('moderator',$this->s['registered']->status['groups']) ? true : false;
 			$this->ismoderator = $data['ismoderator'];
 		}

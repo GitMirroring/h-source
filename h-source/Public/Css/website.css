@@ -1510,6 +1510,7 @@ td.text_item_date
 }
 .moderator_panel_link
 {
+	margin:5px;
 	padding:10px;
 	border:1px solid #ED9F4A;
 	background:#F6EA99;

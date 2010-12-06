@@ -36,7 +36,7 @@ class IssuesController extends BaseController
 		
 		$argKeys = array(
 			'page:forceNat'				=>	1,
-			'token:sanitizeAlphanum'	=>	'token'
+			'token:sanitizeAlphanum'	=>	$this->token,
 		);
 
 		$this->setArgKeys($argKeys);
@@ -57,7 +57,7 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index'.$this->lang,2,'wrong token..');
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
 				
 				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 				
@@ -77,7 +77,7 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index'.$this->lang,2,'wrong token..');
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
 				
 				$data['preview_message'] = $this->request->post('message','','sanitizeHtml');
 				$this->m['IssuesModel']->result = false;
@@ -126,7 +126,7 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index'.$this->lang,2,'wrong token..');
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
 				
 				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 				
@@ -141,7 +141,7 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index'.$this->lang,2,'wrong token..');
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
 				
 				$data['preview_message'] = $this->request->post('message','','sanitizeHtml');
 				$this->m['MessagesModel']->result = false;

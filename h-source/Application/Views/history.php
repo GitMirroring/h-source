@@ -26,7 +26,7 @@
 
 				<?php if ($this->viewArgs['history_page'] === 1) { ?>
 				<?php foreach ($rev1 as $rev) { ?>
-				<li class="page_history_current_item"><b>Current revision:</b> <?php echo smartDate($rev['hardware']['update_date']);?> by <?php echo getLinkToUser($u->getUser($rev['hardware']['updated_by']));?> (<a href="<?php echo $this->baseUrl."/".$this->controller."/differences/$lang/$id/0".$this->viewStatus;?>">diff</a>)</li>
+				<li class="page_history_current_item"><b><?php echo gtext("Current revision");?>:</b> <?php echo smartDate($rev['hardware']['update_date']);?> by <?php echo getLinkToUser($u->getUser($rev['hardware']['updated_by']));?> (<a href="<?php echo $this->baseUrl."/".$this->controller."/differences/$lang/$id/0".$this->viewStatus;?>">diff</a>)</li>
 				<?php } ?>
 				<?php } ?>
 				
@@ -51,5 +51,5 @@
 		</div>
 		
 		<div class="history_page_list">
-			page list: <?php echo $pageList;?>
+			<?php echo gtext("page list");?>: <?php echo $pageList;?>
 		</div>

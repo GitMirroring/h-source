@@ -23,7 +23,7 @@
 	<div id="left">
 	
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; meet <b><?php echo $meet_username;?></b>
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("meet");?> <b><?php echo $meet_username;?></b>
 		</div>
 		
 		<?php if ($ismoderator) { ?>
@@ -50,7 +50,7 @@
 		<?php } ?>
 		
 		<div class="meet_contrib_link">
-			<u>Public profile of <?php echo $meet_username;?></u>. See all <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>"><b><?php echo $meet_username;?></b> contributions</a>
+			<u><?php echo gtext("Public profile of");?> <?php echo $meet_username;?></u>. <?php echo gtext("See all the contributions of");?> <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>"> <b><?php echo $meet_username;?></b></a>
 		</div>
 	
 		<?php foreach ($table as $item) {?>
@@ -62,49 +62,49 @@
 			
 			<?php if (strcmp($item['profile']['website'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">My website:</div> <?php echo vitalizeUrl($item['profile']['website']);?>
+				<div class="meet_item_inner"><?php echo gtext("My website");?>:</div> <?php echo vitalizeUrl($item['profile']['website']);?>
 			</div>
 			<?php } ?>
 			
 			<?php if (strcmp($item['profile']['real_name'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">My real name is:</div> <?php echo $item['profile']['real_name'];?>
+				<div class="meet_item_inner"><?php echo gtext("My real name");?>:</div> <?php echo $item['profile']['real_name'];?>
 			</div>
 			<?php } ?>
 
 			<?php if (strcmp($item['profile']['publish_mail'],'yes') === 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">My e-mail address:</div> <?php echo $item['regusers']['e_mail'];?>
+				<div class="meet_item_inner"><?php echo gtext("My e-mail address");?>:</div> <?php echo $item['regusers']['e_mail'];?>
 			</div>
 			<?php } ?>
 			
 			<?php if (strcmp($item['profile']['where_you_are'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">I'm from:</div> <?php echo $item['profile']['where_you_are'];?>
+				<div class="meet_item_inner"><?php echo gtext("I'm from");?>:</div> <?php echo $item['profile']['where_you_are'];?>
 			</div>
 			<?php } ?>
 			
 			<?php if (strcmp($item['profile']['birth_date'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">Birthdate:</div> <?php echo $item['profile']['birth_date'];?>
+				<div class="meet_item_inner"><?php echo gtext("Birthdate");?>:</div> <?php echo $item['profile']['birth_date'];?>
 			</div>
 			<?php } ?>
 
 			<?php if (strcmp($item['profile']['fav_distro'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">My favourite distro is:</div> <?php echo $item['profile']['fav_distro'];?>
+				<div class="meet_item_inner"><?php echo gtext("My favourite distribution");?>:</div> <?php echo $item['profile']['fav_distro'];?>
 			</div>
 			<?php } ?>
 
 			<?php if (strcmp($item['profile']['projects'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">Projects I'm working on:</div> <div><?php echo nl2br($item['profile']['projects']);?></div>
+				<div class="meet_item_inner"><?php echo gtext("Free software projects I'm working on");?>:</div> <div><?php echo nl2br($item['profile']['projects']);?></div>
 			</div>
 			<?php } ?>
 			
 			<?php if (strcmp($item['profile']['description'],'') !== 0) { ?>
 			<div class="meet_item">
-				<div class="meet_item_inner">My description:</div> <div><?php echo nl2br($item['profile']['description']);?></div>
+				<div class="meet_item_inner"><?php echo gtext("My description");?>:</div> <div><?php echo nl2br($item['profile']['description']);?></div>
 			</div>
 			<?php } ?>
 			

@@ -23,7 +23,7 @@
 	<div id="left">
 		
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; panel
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("control panel");?>
 		</div>
 		
 		<?php if ($isBlocked) { ?>
@@ -34,7 +34,7 @@
 		
 		<?php if ($ismoderator) { ?>
 		<div class="moderator_panel_link">
-			watch all the <a href="<?php echo Url::getRoot('moderators/actions/'.$lang);?>">moderators' actions</a>
+			<?php echo gtext("watch all the");?> <a href="<?php echo Url::getRoot('moderators/actions/'.$lang);?>"><?php echo gtext("actions carried out by moderators");?></a>
 		</div>
 		<?php } ?>
 		

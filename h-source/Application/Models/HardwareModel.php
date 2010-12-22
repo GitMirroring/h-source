@@ -60,13 +60,13 @@ class HardwareModel extends Model_Map {
 			'-deleted'=>'DELETED?',
 		);
 		
-		$this->databaseConditions['insert'] = array(
-			'checkUnique'		=>	'model',
-		);
-		
-		$this->databaseConditions['update'] = array(
-			'checkUniqueCompl'	=>	'model',
-		);
+// 		$this->databaseConditions['insert'] = array(
+// 			'checkUnique'		=>	'model',
+// 		);
+// 		
+// 		$this->databaseConditions['update'] = array(
+// 			'checkUniqueCompl'	=>	'model',
+// 		);
 		
 		parent::__construct();
 	}

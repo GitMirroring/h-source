@@ -83,6 +83,7 @@ class Wifi extends hardware
 		"NEC"				=>	"NEC",
 		"Netgear"			=>	"Netgear",
 		"Ralink"			=>	"Ralink",
+		"Realtek"			=>	"Realtek",
 		"TOSHIBA"			=>	"TOSHIBA",
 		"TP-LINK"			=>	"TP-LINK",
 	);

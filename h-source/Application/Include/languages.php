@@ -139,6 +139,7 @@ class Lang
 				"My description"	=>	"La mia descrizione",
 				"contributions"	=>	"contributi",
 				"contributions of"	=>	"contributi di",
+				"No sound cards found"	=>	"Non è stata trovata alcuna scheda audio",
 			),
 		'es'	=>	array
 			(
@@ -318,6 +319,10 @@ class MyStrings
 			'threegcards' => array(
 				'element' => '3G-card',
 			),
+			
+			'soundcards' => array(
+				'element' => 'sound card',
+			),
 		),
 		
 		'fr' =>	array(
@@ -344,6 +349,10 @@ class MyStrings
 			
 			'threegcards' => array(
 				'element' => '3G-card',
+			),
+			
+			'soundcards' => array(
+				'element' => 'sound card',
 			),
 		),
 		
@@ -372,6 +381,10 @@ class MyStrings
 			'threegcards' => array(
 				'element' => '3G-card',
 			),
+			
+			'soundcards' => array(
+				'element' => 'sound card',
+			),
 		),
 		
 		'es' =>	array(
@@ -399,6 +412,10 @@ class MyStrings
 			'threegcards' => array(
 				'element' => '3G-card',
 			),
+			
+			'soundcards' => array(
+				'element' => 'sound card',
+			),
 		),
 	);
 	
@@ -409,7 +426,8 @@ class MyStrings
 		'videocard'	=>	'videocards',
 		'printer'	=>	'printers',
 		'scanner'	=>	'scanners',
-		'3G-card'	=>	'threegcards'
+		'3G-card'	=>	'threegcards',
+		'soundcard'	=>	'soundcards',
 	);
 	
 	public static function getTypes()

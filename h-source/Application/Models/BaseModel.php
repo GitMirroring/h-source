@@ -24,6 +24,7 @@ class BaseModel extends Model_Tree {
 
 	public $type = ''; //device type
 	public $diffFields = array();
+	public $fieldsWithBreaks = array();
 	
 	public function __construct() {
 		$this->_tables = 'hardware';

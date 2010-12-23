@@ -110,6 +110,15 @@ class Route
 		'threegcards,climb',
 		'threegcards,talk',
 		'moderators,actions',
+		'soundcards,catalogue',
+		'soundcards,view',
+		'soundcards,history',
+		'soundcards,revision',
+		'soundcards,insert',
+		'soundcards,update',
+		'soundcards,differences',
+		'soundcards,climb',
+		'soundcards,talk',
 	);
 	
 	//it can be 'yes' or 'no'

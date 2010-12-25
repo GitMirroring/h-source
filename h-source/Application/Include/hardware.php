@@ -314,6 +314,7 @@ class Soundcards extends Hardware
 		"National Semiconductor Corporation"	=>	"National-Semiconductor-Corporation",
 		"Neomagic Corp"	=>	"Neomagic-Corp",
 		"nVidia Corporation"	=>	"nVidia-Corporation",
+		"Realtek"	=>	"Realtek",
 		"RME"	=>	"RME",
 		"S3 Inc"	=>	"S3-Inc",
 		"Silicon Integrated Systems (SiS)"	=>	"Silicon-Integrated-Systems",

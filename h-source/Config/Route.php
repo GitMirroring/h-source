@@ -95,6 +95,7 @@ class Route
 		'download,printers',
 		'download,scanners',
 		'download,threegcards',
+		'download,soundcards',
 		'history,hide',
 		'history,show',
 		'history,block',

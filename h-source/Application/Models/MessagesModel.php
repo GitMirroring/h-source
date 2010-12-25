@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class MessagesModel extends NorepeatModel {
+class MessagesModel extends Model_Tree {
 
 	public function __construct() {
 		$this->_tables = 'messages';

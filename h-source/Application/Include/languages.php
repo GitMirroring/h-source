@@ -140,6 +140,7 @@ class Lang
 				"contributions"	=>	"contributi",
 				"contributions of"	=>	"contributi di",
 				"No sound cards found"	=>	"Non è stata trovata alcuna scheda audio",
+				"LAST UPDATE"	=>	"ULTIMA MODIFICA",
 			),
 		'es'	=>	array
 			(

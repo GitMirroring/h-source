@@ -55,6 +55,8 @@ class Printer extends hardware
 	
 	public static $interface = "not-specified,USB,Serial,Parallel,Firewire,SCSI,Ethernet";
 	
+	public static $subtype = "not-specified,laser,inkjet,other";
+	
 	public static function vendorsList()
 	{
 		return implode(',',array_values(self::$vendors));

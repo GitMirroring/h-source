@@ -52,6 +52,7 @@ class PrintersModel extends BaseModel
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),
+			'subtype' 		=>	gtext('subtype')." (laser, inkjet, ..)",
 			'pci_id'		=>	gtext("VendorID:ProductID code of the device"),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'interface'		=>	gtext("interface"),

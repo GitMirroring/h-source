@@ -49,6 +49,11 @@
 			</div>
 			
 			<div class="notebook_vendor">
+				<div class="inner_label"><?php echo gtext("subtype");?> (laser, inkjet, ..):</div>
+				<div class="inner_value"><b><?php echo $item[$tableName]['subtype'];?></b></div>
+			</div>
+			
+			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("VendorID:ProductID code of the device");?>:</div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['pci_id'];?></b></div>
 			</div>

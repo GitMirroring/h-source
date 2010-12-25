@@ -33,6 +33,7 @@ class Distributions
 		'musix_2_0'		=>	'Musix GNU+Linux 2.0 R0',
 		'trisquel_3_5' 	=>	'Trisquel 3.5 Awen',
 		'trisquel_4_0' 	=>	'Trisquel 4.0 Taranis',
+		'trisquel_4_5' 	=>	'Trisquel 4.5 Slaine',
 		'ututo_xs_2009'	=>	'UTUTO XS 2009',
 		'ututo_xs_2010'	=>	'UTUTO XS 2010',
 		'venenux_0_8'	=>	'VENENUX 0.8',

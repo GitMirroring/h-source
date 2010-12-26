@@ -44,6 +44,10 @@ class GenericController extends BaseController
 				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc');
 				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc');
 				break;
+			case 'soundcards':
+				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc');
+				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc');
+				break;
 			default:
 				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc','compatibility');
 				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc','compatibility');

@@ -309,6 +309,7 @@ class Soundcards extends Hardware
 		"Cirrus Logic"	=>	"Cirrus-Logic",
 		"Creative Labs"	=>	"Creative-Labs",
 		"Ensoniq"	=>	"Ensoniq",
+		"ESI"	=>	"ESI",
 		"ESS Technology"	=>	"ESS-Technology",
 		"ForteMedia Inc"	=>	"ForteMedia-Inc",
 		"Intel Corporation"	=>	"Intel-Corporation",

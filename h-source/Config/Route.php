@@ -100,6 +100,8 @@ class Route
 		'history,show',
 		'history,block',
 		'history,unblock',
+		'history,open',
+		'history,close',
 		'history,viewall',
 		'threegcards,catalogue',
 		'threegcards,view',

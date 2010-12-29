@@ -38,7 +38,32 @@
 
 		<div class="issues_external_box">
 			<?php foreach ($table as $row) { ?>
-		
+			
+			<?php if ($ismoderator) { ?>
+			<!--open/close an issue-->
+			<div class="moderator_box">
+				<?php if (strcmp($row['issues']['status'],'opened') == 0) { ?>
+					This issue is opened
+					
+					<a id="<?php echo $row['issues']['id_issue'];;?>" class="close_issue block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/H2O/im-user.png">close the issue</a>
+					
+				<?php } else {	?>
+					This issue is closed
+					
+					<a id="<?php echo $row['issues']['id_issue'];;?>" class="open_issue block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/H2O/im-ban-user.png">open the issue again</a>
+					
+				<?php } ?>
+				
+				<!--view details-->
+				<div class="show_hidden_box_ext">
+					<div class="md_type">issue</div>
+					<a id="<?php echo $row['issues']['id_issue'];?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
+					<div class="moderation_details_box"></div>
+				</div>
+				
+			</div>
+			<?php } ?>
+			
 			<div class="issues_view_title">
 				<?php echo $row['issues']['title'];?>
 			</div>
@@ -46,7 +71,7 @@
 			<div class="talk_message_item_date">
 				submitted by <?php echo getLinkToUser($u->getUser($row['issues']['created_by']));?>, <?php echo smartDate($row['issues']['creation_date']);?>
 			</div>
-			
+		
 			<div class="issues_view_status_and_priority">
 				<table>
 					<tr>

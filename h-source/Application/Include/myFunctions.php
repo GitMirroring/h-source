@@ -386,6 +386,9 @@ function goToModeratedItem( $row = array() )
 		case 'user':
 			$url = 'meet/user/'.Lang::$current.'/'.getUserName($row['id']);
 			break;
+		case 'issue':
+			$url = 'issues/view/'.Lang::$current.'/'.$row['id'];
+			break;
 	}
 	return 'http://'.DOMAIN_NAME.'/'.$url;
 }

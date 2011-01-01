@@ -174,6 +174,7 @@ class Notebooks extends Hardware
 		"Gateway"				=>	"Gateway",
 		"Hewlett Packard" 		=>	"Hewlett-Packard",
 		"IBM" 					=>	"IBM",
+		"Lemote"				=>	"Lemote",
 		"Lenovo"				=>	"Lenovo",
 		"LG"					=>	"LG",
 		"msi"					=>	"msi",

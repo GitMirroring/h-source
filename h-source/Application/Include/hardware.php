@@ -74,6 +74,7 @@ class Wifi extends hardware
 	public static $vendors = array(
 		"A-LINK"			=>	"A-LINK",
 		"Airlink101"			=>	"Airlink101",
+		"Atheros"			=>	"Atheros",
 		"Belkin" 			=>	"Belkin",
 		"Broadcom"			=>	"Broadcom",
 		"CANYON"			=>	"CANYON",

@@ -159,7 +159,8 @@ create table profile (
 	projects  text CHARACTER SET utf8 not null ,
 	publish_mail char(4) not null default 'no',
 	description text CHARACTER SET utf8 not null,
-	website varchar(100)  CHARACTER SET utf8 not null
+	website varchar(100)  CHARACTER SET utf8 not null,
+	send_notification char(4) not null default 'yes'
 )engine=innodb;
 
 create table issues (

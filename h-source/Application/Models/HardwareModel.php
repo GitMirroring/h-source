@@ -39,8 +39,9 @@ class HardwareModel extends Model_Map {
 		$this->_tables='hardware,regusers,hardware_users';
 		$this->_idFields='id_hard,id_user';
 		$this->_where=array(
-			'type'		=>	'hardware',
-			'username'	=>	'regusers',
+			'type'				=>	'hardware',
+			'username'			=>	'regusers',
+			'id_user'			=>	'regusers',
 			'has_confirmed'		=>	'regusers',
 			'deleted'			=>	'regusers',
 			'-deleted'			=>	'hardware'

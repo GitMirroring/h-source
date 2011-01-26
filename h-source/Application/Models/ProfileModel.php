@@ -35,7 +35,8 @@ class ProfileModel extends Model_Tree {
 		$this->softConditions['update'] = array(
 			"checkLength|90"	=>	"real_name,where_you_are,fav_distro,birth_date,website|the fields 'real name', 'where_you_are', 'favorite distro', 'website' and 'birthdate' don't have to have more than 90 characters",
 			"checkLength|1000"	=>	"projects,description|the fields 'projects' and 'description' don't have to have more than 1000 characters",
-			"checkIsStrings|no,yes"	=>	"publish_mail"
+			"checkIsStrings|no,yes"	=>	"publish_mail",
+			"+checkIsStrings|no,yes"	=>	"send_notification"
 		);
 		
 		parent::__construct();
@@ -57,6 +58,11 @@ class ProfileModel extends Model_Tree {
 				'type'		=>	'Select',
 				'options'	=>	'no,yes',
 				'labelString'=>	'Would you like to publish your e-mail address?'
+			),
+			'send_notification'		=>	array(
+				'type'		=>	'Select',
+				'options'	=>	'yes,no',
+				'labelString'=>	'Would you like to receive mail notifications?'
 			),
 			'description'	=>	array(
 				'type'		=>	'Textarea',

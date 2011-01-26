@@ -35,6 +35,9 @@ class Lang
 	public static $i18n = array(
 		'it'	=>	array
 			(
+				"Search one device in the archive"	=>	"Cerca un dispositivo nell'archivio",
+				"hardware type"		=>	"tipo di hardware",
+				"the model name contains"	=>	"il nome del modello contiene",
 				"List of issues"	=>	"Lista di questioni",
 				"TITLE"				=>	"TITOLO",
 				"TOPIC"				=>	"ARGOMENTO",
@@ -141,9 +144,13 @@ class Lang
 				"contributions of"	=>	"contributi di",
 				"No sound cards found"	=>	"Non è stata trovata alcuna scheda audio",
 				"LAST UPDATE"	=>	"ULTIMA MODIFICA",
+				"search by"	=>	"cerca per",
 			),
 		'es'	=>	array
 			(
+				"Search one device in the archive"	=>	"Busque un dispositivo en el archivo",
+				"hardware type"		=>	"tipo de hardware",
+				"the model name contains"	=>	"el nombre del modelo contiene",
 				"List of issues"	=>	"Lista de incidencias",
 				"TITLE"				=>	"TITULO",
 				"TOPIC"				=>	"ARGUMENTO",
@@ -253,6 +260,9 @@ class Lang
 			),
 		'fr'	=>	array
 			(
+				"Search one device in the archive"	=>	"Shercher un appareil dans les archives",
+				"hardware type"		=>	"type de matériel",
+				"the model name contains"	=>	"le nom du modèle contient",
 				"List of issues"	=>	"Liste de problème",
 				"TITLE"				=>	"TITRE",
 				"TOPIC"				=>	"SUJET",

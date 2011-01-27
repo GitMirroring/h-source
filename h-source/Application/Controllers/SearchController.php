@@ -67,8 +67,6 @@ class SearchController extends BaseController
 				'-deleted'	=>	"no",
 			);
 
-// 			echo $this->viewArgs['type'];
-			
 			$recordNumber =  $this->m['HardwareModel']->clear()->where($whereClause)->orderBy("id_hard desc")->rowNumber();
 			
 			$data['recordNumber'] = $recordNumber;
@@ -91,4 +89,31 @@ class SearchController extends BaseController
 		
 	}
 
+	public function pciid($lang = 'en')
+	{
+		if (isset($_POST['pciid']))
+		{
+			$clean['pciid'] = $this->request->post('pciid','','sanitizePciid');
+			$data['table'] = $this->m['HardwareModel']->clear()->select()->where(array('pci_id'=>$clean['pciid']))->send();
+			$data['recordNumber'] = 0;
+			
+			$this->append($data);
+			$this->cleverLoad('results');
+			$this->right();
+		}
+	}
+
+	public function lspci($lang = 'en')
+	{
+		if (isset($_POST['lspci']))
+		{
+// 			$clean['pciid'] = $this->request->post('lspci','','sanitizePciid');
+// 			$data['table'] = $this->m['HardwareModel']->clear()->select()->where(array('pci_id'=>$clean['pciid']))->send();
+// 			$data['recordNumber'] = 0;
+// 
+// 			$this->append($data);
+// 			$this->cleverLoad('results');
+// 			$this->right();
+		}
+	}
 }

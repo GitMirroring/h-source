@@ -85,6 +85,8 @@ class Route
 		'scanners,talk',
 		'search,form',
 		'search,results',
+		'search,pciid',
+		'search,lspci',
 		'generic,del',
 		'news,index',
 		'download,index',

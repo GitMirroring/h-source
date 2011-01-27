@@ -60,6 +60,11 @@ function sanitizeAlphanum($string)
 	return $string;
 }
 
+function sanitizePciid($string)
+{
+	$string = preg_match('/^[a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}$/',$string) ? sanitizeAll($string) : '0';
+	return $string;
+}
 
 function getOrderByClause($string)
 {

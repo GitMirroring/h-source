@@ -145,6 +145,8 @@ class Lang
 				"No sound cards found"	=>	"Non è stata trovata alcuna scheda audio",
 				"LAST UPDATE"	=>	"ULTIMA MODIFICA",
 				"search by"	=>	"cerca per",
+				"analyze the output of the lspci command"	=>	"analizza l'output del comando lscpi",
+				"paste the output of the lspci command"	=>	"incolla l'output del comand lspci",
 			),
 		'es'	=>	array
 			(

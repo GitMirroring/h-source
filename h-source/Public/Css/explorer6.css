@@ -69,7 +69,8 @@ ul#menuBlock li ul {
 }
 .viewall_popup_menu_status_item
 {
-	padding-left:10px;
+	padding-left:2px;
+/* 	background:red; */
 }
 .copyright_notice_box
 {
@@ -95,4 +96,8 @@ ul#menuBlock li ul {
 .talk_numb_ext a
 {
 	margin-bottom:0px;
+}
+.language_links_box a.current_lang
+{
+	background:#6495ED;
 }

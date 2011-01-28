@@ -22,7 +22,7 @@
 
 	<div id="right">
 	
-		<?php if (strcmp($this->action,'update') !== 0) { ?>
+		<?php if (strcmp($this->action,'update') !== 0 and strcmp($this->action,'pciid') !== 0 and strcmp($this->action,'lspci') !== 0) { ?>
 		<div class="language_links_box">
 			<?php echo $language_links;?>
 		</div>

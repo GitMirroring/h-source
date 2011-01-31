@@ -147,6 +147,10 @@ class Lang
 				"search by"	=>	"cerca per",
 				"analyze the output of the lspci command"	=>	"analizza l'output del comando lscpi",
 				"paste the output of the lspci command"	=>	"incolla l'output del comand lspci",
+				"works, but without 3D acceleration"	=>	"funziona, ma senza accelerazione 3D",
+				"the text submitted by you does not seem the lspci -vmmnn output. Please check the text and try again"	=>	"il testo che hai inviato non sembra l'output del comando lspci -vmmnn. Per favore ricontrolla il testo e riprova",
+				"Search form"	=>	"Form della ricerca",
+				"write here the output of lspci -vmmnn"	=>	"scrivi qui l'output del comando lspci -vmmnn",
 			),
 		'es'	=>	array
 			(

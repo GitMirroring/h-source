@@ -1565,3 +1565,19 @@ td.text_item_date
 	font-weight:bold;
 /* 	border: 1px solid #CECECE; */
 }
+
+.lspci_item_found
+{
+	margin:10px 5px;
+	background: #C7DAEF;
+	padding:8px;
+}
+.lspci_item_found_compat
+{
+	padding-left:37px;
+}
+
+.search_result_model_name
+{
+	padding-left:10px;
+}

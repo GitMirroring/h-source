@@ -23,10 +23,11 @@ if (!defined('EG')) die('Direct access not allowed!');
 function encodeUrl($url)
 {
 	$url = str_replace(' ','-',$url);
-	$url = str_replace('[',null,$url);
-	$url = str_replace(']',null,$url);
-	$url = str_replace('(',null,$url);
-	$url = str_replace(')',null,$url);
+	$url = str_replace('[','-',$url);
+	$url = str_replace(']','-',$url);
+	$url = str_replace('(','-',$url);
+	$url = str_replace(')','-',$url);
+	$url = str_replace('/','-',$url);
 	$url = str_replace('@','-at-',$url);
 	$url = urlencode($url);
 // 	$url = html_entity_decode($url, ENT_QUOTES);

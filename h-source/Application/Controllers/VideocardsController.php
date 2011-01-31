@@ -45,7 +45,7 @@ class VideocardsController extends GenericController
 		$this->m['HardwareModel']->strongConditions['update'] = array(
 			"checkIsStrings|".Videocard::vendorsList() 	=> 	"vendor",
 			"checkNotEmpty"								=>	"model|you have to fill the <i>model name</i> entry",
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
+			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)\[\]\/]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
 			"checkLength|99"	=>						"model",
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".Notebooks::$commYear	=> 	"comm_year",
@@ -56,7 +56,7 @@ class VideocardsController extends GenericController
 		$this->m['HardwareModel']->strongConditions['insert'] = array(
 			"checkIsStrings|".Videocard::vendorsList() 	=> 	"vendor",
 			"checkNotEmpty"								=>	"model|you have to fill the <i>model name</i> entry",
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
+			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)\[\]\/]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
 			"checkLength|99"	=>						"model",
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".Notebooks::$commYear	=> 	"comm_year",

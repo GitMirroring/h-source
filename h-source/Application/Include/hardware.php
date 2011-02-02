@@ -26,6 +26,7 @@ class Hardware
 	
 	public static $controllers = array('notebooks','wifi','videocards','printers','scanners','threegcards','soundcards'); //used by UsersController::login()
 
+	//classId => controller
 	public static $deviceClasses = array(
 		'0403'	=>	'soundcards',
 		'0280'	=>	'wifi',

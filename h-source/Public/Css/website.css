@@ -1581,3 +1581,8 @@ td.text_item_date
 {
 	padding-left:10px;
 }
+
+.search_item_found
+{
+	margin:5px;
+}

@@ -151,6 +151,9 @@ class Lang
 				"the text submitted by you does not seem the lspci -vmmnn output. Please check the text and try again"	=>	"il testo che hai inviato non sembra l'output del comando lspci -vmmnn. Per favore ricontrolla il testo e riprova",
 				"Search form"	=>	"Form della ricerca",
 				"write here the output of lspci -vmmnn"	=>	"scrivi qui l'output del comando lspci -vmmnn",
+				"The following devices has been found in the database"	=>	"I seguenti device sono stati trovati nel database",
+				"yes"	=>	"sì",
+				"The following devices has not been found in the database"	=>	"I seguenti device non sono stati trovati nel database",
 			),
 		'es'	=>	array
 			(

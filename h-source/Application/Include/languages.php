@@ -488,25 +488,6 @@ class MyStrings
 		'soundcard'	=>	'soundcards',
 	);
 
-	public static $images = array(
-		'notebook'	=>	'H2O/computer-laptop_22.png',
-		'wifi'		=>	'H2O/network-wireless_22.png',
-		'videocard'	=>	'Crystal/1282042976_hardware.png',
-		'printer'	=>	'H2O/printer_22.png',
-		'scanner'	=>	'H2O/scanner_22.png',
-		'3G-card'	=>	'Crystal/usb_22.png',
-		'soundcard'	=>	'H2O/audio-card_22.png',
-	);
-
-	public static function getHardIcon($type)
-	{
-		if (array_key_exists($type,self::$images))
-		{
-			return "http://".DOMAIN_NAME."/Public/Img/".self::$images[$type];
-		}
-		return null;
-	}
-	
 	public static function getTypes()
 	{
 		return implode(',',array_keys(self::$reverse));

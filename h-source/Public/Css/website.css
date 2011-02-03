@@ -1566,7 +1566,7 @@ td.text_item_date
 /* 	border: 1px solid #CECECE; */
 }
 
-.lspci_item_found
+.lspci_item_found, .lspci_item_not_found
 {
 	margin:10px 5px;
 	background: #C7DAEF;
@@ -1585,4 +1585,9 @@ td.text_item_date
 .search_item_found
 {
 	margin:5px;
+}
+
+.lspci_item_not_found
+{
+	background: orange;
 }

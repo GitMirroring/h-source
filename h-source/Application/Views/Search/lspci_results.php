@@ -48,7 +48,7 @@
 			<?php foreach ($table as $row) { ?>
 			<div class="lspci_item_found">
 				<div class="lspci_item_found_model">
-					<img align="top" class="catalogue_item_icon" src="<?php echo MyStrings::getHardIcon($row['hardware']['type']);?>"> <span class="search_result_model_name"><?php echo "<b>".$row['hardware']['type']."</b> - <a href='".$this->baseUrl."/".MyStrings::$reverse[$row['hardware']['type']]."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model'])."'>".$row['hardware']['model']."</a>";?></span>
+					<img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($row['hardware']['type']);?>"> <span class="search_result_model_name"><?php echo "<b>".$row['hardware']['type']."</b> - <a href='".$this->baseUrl."/".Hardware::getControllerFromType($row['hardware']['type'])."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model'])."'>".$row['hardware']['model']."</a>";?></span>
 				</div>
 				<div class="lspci_item_found_compat">
 				<?php
@@ -76,7 +76,17 @@
 			<?php }?>
 			
 			<?php foreach ($notFoundDevices as $device) { ?>
-
+			<div class="lspci_item_not_found">
+				<div class="lspci_item_found_model">
+					<img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromClass($device['classId']);?>"> <span class="search_result_model_name"><?php echo "<b>".Hardware::getTypeFromClass($device['classId'])."</b> - ".$device['deviceName'];?></span>
+					<div class="lspci_item_found_compat">
+						<ul>
+							<li><b>vendor name:</b><?php echo $device['vendorName'];?></li>
+							<li><b>vendorid:productid</b> code: <?php echo $device['vendorId'].":".$device['deviceId'];?></li>
+						</ul>
+					</div>
+				</div>
+			</div>
 			<?php } ?>
 			
 		</div>

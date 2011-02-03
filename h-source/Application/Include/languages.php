@@ -154,6 +154,7 @@ class Lang
 				"The following devices has been found in the database"	=>	"I seguenti device sono stati trovati nel database",
 				"yes"	=>	"sì",
 				"The following devices has not been found in the database"	=>	"I seguenti device non sono stati trovati nel database",
+				"can you please insert them?"	=>	"puoi gentilmente inserirli?",
 			),
 		'es'	=>	array
 			(
@@ -346,6 +347,16 @@ class Lang
 	{
 		return (in_array($lang,self::$allowed)) ? sanitizeAll($lang) : 'en';
 	}
+}
+
+class Go
+{
+
+	public static function toHardwareType($type)
+	{
+		return "http://".DOMAIN_NAME."/".Hardware::getControllerFromType($type)."/catalogue/".Lang::$current;
+	}
+	
 }
 
 class MyStrings

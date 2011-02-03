@@ -221,6 +221,7 @@ class SearchController extends BaseController
 			$data['flag'] = $flag;
 			
 			$data['table'] = array();
+			$data['notFoundDevices'] = array();
 			
 			if ($flag)
 			{

@@ -79,7 +79,7 @@ class UsersController extends BaseController
 
 				switch($choice) {
 					case 'logged':
-						$this->redirect('home/index',3,'You are already logged...');
+						$this->redirect('home/index/'.Lang::$current,3,'You are already logged...');
 						break;
 					case 'accepted':
 						if (isset($type))
@@ -90,7 +90,7 @@ class UsersController extends BaseController
 						}
 						else
 						{
-							$this->redirect('home/index',0);
+							$this->redirect('home/index/'.Lang::$current,0);
 						}
 						break;
 					case 'login-error':
@@ -117,7 +117,7 @@ class UsersController extends BaseController
 		}
 		else if ($res === 'was-logged')
 		{
-			$this->redirect('home',0);
+			$this->redirect('home/index/'.Lang::$current,0);
 		}
 		else if ($res === 'error')
 		{

@@ -156,6 +156,7 @@ class Lang
 				"no"	=>	"no",
 				"The following devices has not been found in the database"	=>	"I seguenti device non sono stati trovati nel database",
 				"can you please insert them?"	=>	"puoi gentilmente inserirli?",
+				"No webcams found"	=>	"Non è stata trovata alcuna webcam",
 			),
 		'es'	=>	array
 			(
@@ -397,6 +398,10 @@ class MyStrings
 			'soundcards' => array(
 				'element' => 'sound card',
 			),
+
+			'webcams' => array(
+				'element' => 'webcam',
+			),
 		),
 		
 		'fr' =>	array(
@@ -427,6 +432,10 @@ class MyStrings
 			
 			'soundcards' => array(
 				'element' => 'sound card',
+			),
+
+			'webcams' => array(
+				'element' => 'webcam',
 			),
 		),
 		
@@ -459,6 +468,10 @@ class MyStrings
 			'soundcards' => array(
 				'element' => 'sound card',
 			),
+
+			'webcams' => array(
+				'element' => 'webcam',
+			),
 		),
 		
 		'es' =>	array(
@@ -490,6 +503,10 @@ class MyStrings
 			'soundcards' => array(
 				'element' => 'sound card',
 			),
+
+			'webcams' => array(
+				'element' => 'webcam',
+			),
 		),
 	);
 	
@@ -502,6 +519,7 @@ class MyStrings
 		'scanner'	=>	'scanners',
 		'3G-card'	=>	'threegcards',
 		'soundcard'	=>	'soundcards',
+		'webcam'	=>	'webcams',
 	);
 
 	public static function getTypes()

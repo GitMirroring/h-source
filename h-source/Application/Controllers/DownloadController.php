@@ -63,9 +63,12 @@ class DownloadController extends BaseController
 			$xml .= "\t\t<id>".$row['hardware']['id_hard']."</id>\n";
 			$xml .= "\t\t<type>".$row['hardware']['type']."</type>\n";
 			
-			if ($type === 'notebook')
+			if ($type === 'notebook' or $type === 'printer')
 			{
 				$xml .= "\t\t<subtype>".$row['hardware']['subtype']."</subtype>\n";
+			}
+			if ($type === 'notebook')
+			{
 				$xml .= "\t\t<free_bios>".$row['hardware']['bios']."</free_bios>\n";
 			}
 			

@@ -124,6 +124,15 @@ class Route
 		'soundcards,differences',
 		'soundcards,climb',
 		'soundcards,talk',
+		'webcams,catalogue',
+		'webcams,view',
+		'webcams,history',
+		'webcams,revision',
+		'webcams,insert',
+		'webcams,update',
+		'webcams,differences',
+		'webcams,climb',
+		'webcams,talk',
 	);
 	
 	//it can be 'yes' or 'no'

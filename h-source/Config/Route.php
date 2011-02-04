@@ -98,6 +98,7 @@ class Route
 		'download,scanners',
 		'download,threegcards',
 		'download,soundcards',
+		'download,webcams',
 		'history,hide',
 		'history,show',
 		'history,block',

@@ -29,45 +29,49 @@
 		<div class="credits_external_box">
 			
 			<div class="credits_item_title">
-				Download the h-node hardware database in xml format:
+				<?php echo gtext("Download the h-node hardware database in xml format");?>:
 			</div>
 			
 			<div class="credits_item_description">
-				You can download all the h-node database in one unique xml file in order to parse its contents by means of some proper script (for example a Python or Perl or PHP script)
+				<?php echo gtext("You can download all the h-node database in one unique xml file in order to parse its contents by means of some proper script (for example a Python or Perl or PHP script)");?>
 			
 				<div class="download_table">
 					<table width="95%">
 						<tr>
-							<td>Download the xml file of all the database</td>
+							<td><?php echo gtext("Download the xml file of all the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/all/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>notebooks</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>notebooks</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/notebooks/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>wifi cards</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>wifi cards</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/wifi/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>video cards</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>video cards</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/videocards/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>printers</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>printers</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/printers/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>scanners</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>scanners</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/scanners/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>3G cards</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>3G cards</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/threegcards/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td>Download the xml file of all the <b>soundcards</b> in the database</td>
+							<td><?php echo gtext("Download the xml file of all the <b>sound cards</b> in the database");?></td>
 							<td><a href="<?php echo $this->baseUrl."/download/soundcards/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
+						</tr>
+						<tr>
+							<td><?php echo gtext("Download the xml file of all the <b>webcams</b> in the database");?></td>
+							<td><a href="<?php echo $this->baseUrl."/download/webcams/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 					</table>
 				</div>

@@ -274,6 +274,7 @@ class Notebooks extends Hardware
 		"SAMSUNG"				=>	"SAMSUNG",
 		"Thomson"				=>	"Thomson",
 		"TOSHIBA"				=>	"TOSHIBA",
+		"ZaReason, Inc"			=>	"ZaReason-Inc",
 	);
 
 	public static $compatibility = array(
@@ -440,6 +441,7 @@ class Webcams extends Hardware
 		"Divio"	=>	"Divio",
 		"Dynex"	=>	"Dynex",
 		"eMPIA Technology, Inc"	=>	"eMPIA-Technology-Inc",
+		"Gembird"	=>	"Gembird",
 		"Genesys Logic, Inc"	=>	"Genesys-Logic-Inc",
 		"Hama Trading Co"	=>	"Hama-Trading-Co",
 		"Hewlett Packard" 		=>	"Hewlett-Packard",

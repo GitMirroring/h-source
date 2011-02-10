@@ -493,7 +493,7 @@ class Webcams extends Hardware
 		"LOREX Technology Inc"	=>	"LOREX-Technology-Inc",
 		"Linksys"	=>	"Linksys",
 		"Mediacom"	=>	"Mediacom",
-		"Microdia-Ltd"	=>	"Microdia-Ltd",
+		"Microdia Ltd"	=>	"Microdia-Ltd",
 		"Micron"	=>	"Micron",
 		"Microsoft"	=>	"Microsoft",
 		"Omega Technology Corp"	=>	"Omega-Technology-Corp",

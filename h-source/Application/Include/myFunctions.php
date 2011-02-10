@@ -402,6 +402,7 @@ function betterVendor($string)
 		"Astak-Inc"	=>	"Astak Inc",
 		"iMicro-Electronics"	=>	"iMicro Electronics",
 		"Active-Pixel" =>	"Active Pixel",
+		"Microdia-Ltd"	=>	"Microdia Ltd",
 	);
 	
 	return (array_key_exists($string,$names)) ? $names[$string] : $string;

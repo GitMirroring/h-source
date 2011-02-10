@@ -36,21 +36,21 @@ class GenericController extends BaseController
 		$popup->name = gtext('sort by');
 		switch ($this->controller)
 		{
-			case 'wifi':
-				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc');
-				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc');
-				break;
-			case 'videocards':
-				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc');
-				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc');
-				break;
-			case 'soundcards':
-				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc');
-				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc');
-				break;
-			default:
+			case 'printers':
 				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc','compatibility');
 				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc','compatibility');
+				break;
+			case 'notebooks':
+				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc','compatibility');
+				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc','compatibility');
+				break;
+			case 'scanners':
+				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc','compatibility');
+				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc','compatibility');
+				break;
+			default:
+				$popup->itemsName = array('last inserted','alphabetically','alphabetically desc');
+				$popup->itemsValue = array('last-inserted','alphabetically','alphabetically-desc');
 				break;
 		}
 		

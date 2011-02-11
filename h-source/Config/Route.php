@@ -134,6 +134,7 @@ class Route
 		'webcams,differences',
 		'webcams,climb',
 		'webcams,talk',
+		'last,modifications',
 	);
 	
 	//it can be 'yes' or 'no'

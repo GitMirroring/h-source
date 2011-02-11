@@ -167,6 +167,12 @@ class Lang
 				"Download the xml file of all the <b>webcams</b> in the database"	=>	"Scarica il file xml di tutte le <b>webcams</b> presenti nel database",
 				"You can download all the h-node database in one unique xml file in order to parse its contents by means of some proper script (for example a Python or Perl or PHP script)"	=>	"Puoi scaricare l'intero database di h-node in un unico file xml per analizzarne i contenuti utilizzando uno script appropriato (ad esempio uno script Python o Perl o PHP)",
 				"Download the h-node hardware database in xml format"	=>	"Scarica il database dell'hardware di h-node in formato xml",
+				"Database modifications"	=>	"Modifiche al database",
+				"List of the database modifications carried out by users"	=>	"Lista delle modifiche apportate al database dagli utenti",
+				"the model"	=>	"il modello",
+				"has been inserted by" =>	"è stato inserito da",
+				"has been updated by" =>	"è stato modificato da",
+				"at"	=>	"alle ore",
 			),
 		'es'	=>	array
 			(
@@ -459,6 +465,14 @@ class Go
 	public static function toHardwareInsert($type)
 	{
 		return "http://".DOMAIN_NAME."/".Hardware::getControllerFromType($type)."/insert/".Lang::$current;
+	}
+
+	//go to the page of one device from the id of that device
+	public static function toHardwarePage($idHard = 0)
+	{
+		$clean['idHard'] = (int)$idHard;
+		$urls = getUrlsFromIdHard($clean['idHard']);
+		return $urls['urlView'];
 	}
 }
 

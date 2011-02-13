@@ -249,6 +249,7 @@ class Videocard extends Hardware
 		"ATI" 			=>	"ATI",
 		"NVIDIA"		=>	"NVIDIA",
 		"Intel"			=>	"Intel",
+		"SiS"			=>	"SiS",
 	);
 	
 	public static $videoSelect = array(
@@ -496,6 +497,7 @@ class Webcams extends Hardware
 		"Microdia Ltd"	=>	"Microdia-Ltd",
 		"Micron"	=>	"Micron",
 		"Microsoft"	=>	"Microsoft",
+		"mijuki"	=>	"mijuki",
 		"Omega Technology Corp"	=>	"Omega-Technology-Corp",
 		"OmniVision Technologies, Inc"	=>	"OmniVision-Technologies-Inc",
 		"Panasonic"	=>	"Panasonic",

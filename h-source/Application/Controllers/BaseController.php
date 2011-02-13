@@ -46,6 +46,7 @@ class BaseController extends Controller
 		header("Cache-Control: no-cache");
 		
 		$this->model('BoxesModel');
+		$this->model('HistoryModel');
 				
 		$this->load('header');
 		$this->load('footer','last');
@@ -116,7 +117,12 @@ class BaseController extends Controller
 		
 		$data['language_links'] = $this->buildLanguageLinks($this->lang);
 		
-// 		print_r($this->_queryString);
+		$data['lastModif'] = $this->m['HistoryModel']
+								->select()
+								->where(array('type'=>'wiki','gr'=>'registered'))
+								->orderBy('id_history desc')
+								->limit(5)
+								->send();
 		
 		$this->append($data);
 		$this->load('right');

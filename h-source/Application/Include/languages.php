@@ -173,6 +173,8 @@ class Lang
 				"has been inserted by" =>	"è stato inserito da",
 				"has been updated by" =>	"è stato modificato da",
 				"at"	=>	"alle ore",
+				"last modifications"	=>	"ultime modifiche",
+				"watch all modifications"	=>	"guarda tutte le modifiche",
 			),
 		'es'	=>	array
 			(
@@ -474,6 +476,7 @@ class Go
 		$urls = getUrlsFromIdHard($clean['idHard']);
 		return $urls['urlView'];
 	}
+	
 }
 
 class MyStrings

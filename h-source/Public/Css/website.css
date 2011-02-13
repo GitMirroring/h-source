@@ -1615,3 +1615,47 @@ td.text_item_date
 	text-decoration:none;
 	font:normal 16px/1 sans-serif;
 }
+
+.last_modifications
+{
+	margin:5px;
+	width:190px;
+/* 	background:red; */
+	margin-bottom:2em;
+	background: url(../Img/back_last.png) no-repeat top left;
+}
+.last_modifications ul
+{
+	padding:8px;
+	padding-top:0px;
+}
+.last_modifications li
+{
+	list-style-type:none;
+	margin:10px 5px;
+}
+.last_modifications_title
+{
+	padding-top:10px;
+	padding-left:14px;
+	font:bold 15px/1 sans-serif;
+}
+.last_modifications a
+{
+	
+}
+.last_modifications_model
+{
+	color:#3e3e3e;
+	text-decoration:none;
+}
+.last_modifications_all
+{
+	background: url(../Img/back_last.png) no-repeat bottom left;
+	padding-bottom:10px;
+}
+.last_modifications_all span
+{
+	margin-left:10px;
+	font:normal 14px/1 sans-serif;
+}

@@ -81,13 +81,29 @@
 			<?php } ?>
 			
 		</div>
-		
+
 		<div class="discover_hardware">
 			<a href="<?php echo $this->baseUrl."/help/index/$lang#discover-hardware";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/discover.png"></a>
 		</div>
 		
 		<div class="download_database">
 			<a href="<?php echo $this->baseUrl."/download/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/download.png"></a>
+		</div>
+
+		<div class="last_modifications">
+			<div class="last_modifications_title">
+				<?php echo gtext('last modifications');?>
+			</div>
+			<ul>
+				<?php foreach ($lastModif as $row) { ?>
+					<li><a class="last_modifications_model" href="<?php echo Go::toHardwarePage($row['history']['id']);?>"><?php echo $hw->getTheModelName($row['history']['id']);?></a> <?php echo gtext('by');?> <?php echo getLinkToUser($u->getUser($row['history']['created_by']))?></li>
+				<?php } ?>
+			</ul>
+			<div class="last_modifications_all">
+				<span>
+					<a href="<?php echo $this->baseUrl."/last/modifications/$lang";?>"><?php echo gtext('watch all modifications');?></a>
+				</span>
+			</div>
 		</div>
 		
 		<div class="statistics_ext_box">

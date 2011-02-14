@@ -226,7 +226,7 @@ class HardwareModel extends Model_Map {
 			$history = new HistoryModel();
 			$history->values = array(
 				'created_by' 	=>	$this->id_user,
-				'type'			=>	'wiki',
+				'type'			=>	'hardware',
 				'action'		=>	$action,
 				'id'			=>	$this->lastId,
 				'message'		=>	'The device having id='.$this->lastId.' has been '.$translations[$action].' by the user ' . $clean['user'] . ' (id_user='.$this->id_user.') ',

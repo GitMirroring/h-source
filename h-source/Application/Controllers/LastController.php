@@ -41,7 +41,7 @@ class LastController extends BaseController
 		
 		$whereClauseArray = array(
 			'gr'	=>	'registered',
-			'type'	=>	'wiki',
+			'type'	=>	'hardware',
 		);
 		
 		$this->helper('Pages','last/modifications/'.$this->lang,'page');

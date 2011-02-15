@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class WebcamsModel extends BaseModel
+class WebcamsModel extends GenericModel
 {
 
 	public $type = 'webcam'; //device type

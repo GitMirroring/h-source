@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class ThreegcardsModel extends BaseModel
+class ThreegcardsModel extends GenericModel
 {
 
 	public $type = '3G-card'; //device type

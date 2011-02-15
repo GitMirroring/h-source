@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class PrintersModel extends BaseModel
+class PrintersModel extends GenericModel
 {
 
 	public $type = 'printer'; //device type

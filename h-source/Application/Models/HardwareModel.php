@@ -157,7 +157,7 @@ class HardwareModel extends Model_Map {
 			{
 				//get the values of the revision
 				$revisions->setWhereQueryClause(array('id_rev'=>$clean['id_rev']));
-				$newStruct = $revisions->getFields($this->fields.',created_by,updated_by,update_date,type,id_hard');
+				$newStruct = $revisions->getFields($this->fields.',created_by,updated_by,update_date,type');
 				
 				if (count($newStruct > 0))
 				{

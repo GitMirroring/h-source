@@ -1,0 +1,102 @@
+<?php if (!defined('EG')) die('Direct access not allowed!'); ?>
+
+<?php
+// h-source, a web software to build a community of people that want to share their hardware information.
+// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+//
+// This file is part of h-source
+//
+// h-source is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// h-source is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with h-source.  If not, see <http://www.gnu.org/licenses/>.
+?>
+
+	<div id="left">
+
+		<?php $tableName = strcmp($this->action,'page') === 0 ? 'wiki' : 'wiki_revisions'; ?>
+
+		<?php if ( strcmp($this->action,'page') === 0 ) { ?>
+		
+		<div class="position_tree_box">
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/wiki/page/$lang";?>">Wiki</a> &raquo; <?php echo $tree_name;?>
+		</div>
+			
+		<div class="notebook_insert_link">
+			<div class="view_page_history_button">
+				<a title="talk page" href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_wiki";?>"><img class="top_left_note_image" src="<?php echo $this->baseUrl;?>/Public/Img/talk-60.png"></a>
+			</div>
+
+			<div class="view_page_history_button">
+				<a title="history page" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/$id_wiki";?>"><img class="top_left_note_image" src="<?php echo $this->baseUrl;?>/Public/Img/history-60.png"></a>
+			</div>
+
+			<?php if (strcmp($isDeleted,'no') === 0) { ?>
+			<div class="view_page_update_button">
+				<form action="<?php echo $this->baseUrl."/".$this->controller."/update/$lang";?>" method="POST">
+					<input title="edit page" class="update_submit_class" type="image" src="<?php echo $this->baseUrl;?>/Public/Img/edit-60.png" value="xedit">
+					<input type="hidden" name="id_wiki" value="<?php echo $id_wiki;?>">
+				</form>
+			</div>
+			<?php } ?>
+		</div>
+
+		<div class="talk_numb_ext">
+			<a href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_wiki";?>">talk messages: <?php echo $talk_number;?></a>
+		</div>
+
+		<?php } else if ( strcmp($this->action,'revision') === 0 ) { ?>
+
+		<div class="position_tree_box">
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo $tree; ?>
+		</div>
+
+		<div class="notebook_view_title">
+			Revision of the wiki page <b><?php echo $tree_name;?></b>
+		</div>
+			
+		<div class="notebook_insert_link">
+			<a title="Back to the history of the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/".$id_wiki.$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+		</div>
+
+		<?php } ?>
+
+		<div class="wiki_external_box">
+
+			<?php if ( strcmp($isDeleted,'yes') === 0 ) { ?>
+
+				<div class="revision_alert">
+					<?php echo gtext('This wiki page has been hidden'); ?>
+				</div>
+
+			<?php } ?>
+			
+			<?php if ( strcmp($isDeleted,'no') === 0 or $ismoderator) { ?>
+			
+				<!--if revision-->
+				<?php if (strcmp($this->action,'revision') === 0) { ?>
+				<div class="revision_alert">
+					This is an old revision of this page, as edited by <b><?php echo getLinkToUser($u->getUser($created_by));?></b> at <b><?php echo smartDate($update_date); ?></b>. It may differ significantly from the <a href="<?php echo $this->baseUrl."/wiki/page/$lang/".encodeUrl($tree_name);?>">current revision</a>.
+				</div>
+				<?php } ?>
+
+				<?php foreach ($table as $page) { ?>
+				<div class="wiki_page_title">
+					<?php echo $page[$tableName]['title']?>
+				</div>
+				<div class="wiki_page_content">
+					<?php echo decodeWikiText($page[$tableName]['page'])?>
+				</div>
+				<?php } ?>
+
+			<? } ?>
+
+		</div>

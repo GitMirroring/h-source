@@ -117,7 +117,7 @@ class GenericController extends BaseController
 		}
 		else
 		{
-			$this->redirect('users/login/'.$this->lang.'/'.$this->controller.'/catalogue',0);
+			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
 		}
 	}
 	
@@ -252,7 +252,7 @@ class GenericController extends BaseController
 			}
 			else
 			{
-				$this->redirect('users/login/'.$this->lang.'/'.$this->controller.'/view/'.$clean['id_hard'],0);
+				$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/view/".$this->lang."/".$clean['id_hard'],0);
 			}
 		}
 		else
@@ -468,6 +468,7 @@ class GenericController extends BaseController
 		$data['ne_name'] = null;
 		$data['tree'] = null;
 		$data['isDeleted'] = 'no';
+		$data['title'] = 'revision - '.Website::$generalName;
 		
 		if (count($data['table']) > 0)
 		{
@@ -475,8 +476,6 @@ class GenericController extends BaseController
 			$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($data['id_hard']);
 			$data['name'] = encodeUrl($data['ne_name']);
 			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($data['id_hard']) . " &raquo; <span class='last_tree_element'>revision</span>";
-			
-			$data['title'] = 'revision - '.Website::$generalName;
 			
 			$data['updated_by'] = $data['table'][0]['revisions']['updated_by'];
 			$data['update_date'] = $data['table'][0]['revisions']['update_date'];
@@ -611,7 +610,7 @@ class GenericController extends BaseController
 			}
 			else
 			{
-				$this->redirect('users/login/'.$this->lang.'/'.$this->controller.'/view/'.$clean['id_hard'],0);
+				$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/view/".$this->lang."/".$clean['id_hard'],0);
 			}
 		}
 	}
@@ -673,6 +672,18 @@ class GenericController extends BaseController
 	protected function getSpecHardLink()
 	{
 		return "<a href='".$this->baseUrl.'/'.$this->controller.'/catalogue/'.$this->lang.$this->viewStatus."'>".$this->controller."</a>";
+	}
+
+	protected function goToLoginForm()
+	{
+		if ($this->querySanitized)
+		{
+			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/".$this->action.Url::createUrl($this->_queryString));
+		}
+		else
+		{
+			$this->redirect("users/login/".$this->lang."?redirect=home/index".Url::createUrl($this->_queryString));
+		}
 	}
 
 }

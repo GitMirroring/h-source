@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class NotebooksModel extends BaseModel {
+class NotebooksModel extends GenericModel {
 
 	public $type = 'notebook'; //device type
 	

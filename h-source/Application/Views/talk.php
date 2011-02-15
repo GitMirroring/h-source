@@ -45,7 +45,7 @@
 						<?php } ?>
 						
 						<div class="talk_message_item_title">
-							<?php echo eg_strtoupper($message['talk']['title']);?>
+							<?php echo $message['talk']['title'];?>
 						</div>
 									
 						<div class="talk_message_item_date">
@@ -140,7 +140,7 @@
 	<?php } else { ?>
 	
 		<div class="talk_login_notice">
-			<a name="form"><?php echo gtext("You have to");?> <a href="<?php echo $this->baseUrl."/users/login/$lang/".$this->controller."/view/$id_hard";?>">login</a> <?php echo gtext("in order to add a message");?></a>
+			<a name="form"><?php echo gtext("You have to");?> <a href="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$this->controller."/".$this->action.$queryString;?>">login</a> <?php echo gtext("in order to add a message");?></a>
 		</div>
 		
 	<?php } ?>

@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class SoundcardsModel extends BaseModel
+class SoundcardsModel extends GenericModel
 {
 
 	public $type = 'soundcard'; //device type

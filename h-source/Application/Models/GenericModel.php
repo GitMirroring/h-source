@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class BaseModel extends Model_Tree {
+class GenericModel extends Model_Tree {
 
 	public $type = ''; //device type
 	public $diffFields = array();
@@ -54,16 +54,6 @@ class BaseModel extends Model_Tree {
 	
 	public function getDiffArray($oldArray, $newArray)
 	{
-		$diffArray = array();
-		foreach ($this->diffFields as $field => $label)
-		{
-			if (array_key_exists($field,$oldArray) and array_key_exists($field,$newArray))
-			{
-// 				echo htmlDiff($oldArray[$field], $newArray[$field]);
-// 				echo $oldArray[$field].$newArray[$field];
-				$diffArray[$label] = htmlDiff($oldArray[$field], $newArray[$field]);
-			}
-		}
-		return $diffArray;
+		return getDiffArray($this->diffFields, $oldArray, $newArray);
 	}
 }

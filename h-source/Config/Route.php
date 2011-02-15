@@ -135,6 +135,14 @@ class Route
 		'webcams,climb',
 		'webcams,talk',
 		'last,modifications',
+		'wiki,insert',
+		'wiki,update',
+		'wiki,page',
+		'wiki,history',
+		'wiki,revision',
+		'wiki,differences',
+		'wiki,climb',
+		'wiki,talk',
 	);
 	
 	//it can be 'yes' or 'no'

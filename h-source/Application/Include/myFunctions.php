@@ -29,11 +29,38 @@ function encodeUrl($url)
 	$url = str_replace(')','-',$url);
 	$url = str_replace('/','-',$url);
 	$url = str_replace('@','-at-',$url);
-	$url = urlencode($url);
-// 	$url = html_entity_decode($url, ENT_QUOTES);
-// 	$url = xml_encode($url);
-	return $url;
+	
+	$temp = null;
+	for ($i=0;$i<strlen($url); $i++)
+	{
+		if (strcmp($url[$i],' ') === 0)
+		{
+			$temp .= '-';
+		}
+		else
+		{
+			if (preg_match('/^[a-zA-Z0-9\-]$/',$url[$i])) $temp .= $url[$i];
+		}
+	}
+
+	$temp = urlencode($temp);
+	return $temp;
 }
+
+// function encodeUrl($url)
+// {
+// 	$url = str_replace(' ','-',$url);
+// 	$url = str_replace('[','-',$url);
+// 	$url = str_replace(']','-',$url);
+// 	$url = str_replace('(','-',$url);
+// 	$url = str_replace(')','-',$url);
+// 	$url = str_replace('/','-',$url);
+// 	$url = str_replace('@','-at-',$url);
+// 	$url = urlencode($url);
+// // 	$url = html_entity_decode($url, ENT_QUOTES);
+// // 	$url = xml_encode($url);
+// 	return $url;
+// }
 
 
 function smartDate($uglyDate = null, $lang = 'en')
@@ -472,4 +499,17 @@ function getUrlsFromIdHard($id_hard)
 	
 	return array('urlView'=>$urlView,'urlTalk'=>$urlTalk,'modelName'=>$deviceName);
 	
+}
+
+function getDiffArray($associativeArray, $oldArray, $newArray)
+{
+	$diffArray = array();
+	foreach ($associativeArray as $field => $label)
+	{
+		if (array_key_exists($field,$oldArray) and array_key_exists($field,$newArray))
+		{
+			$diffArray[$label] = htmlDiff($oldArray[$field], $newArray[$field]);
+		}
+	}
+	return $diffArray;
 }

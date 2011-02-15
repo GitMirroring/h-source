@@ -27,7 +27,7 @@ class BaseController extends Controller
 	protected $ismoderator = false;
 	protected $querySanitized = true;
 	protected $token = 'token';
-	
+
 	protected $_topMenuClasses = array(
 		"home"			=>	null,
 		"hardware"		=>	null,
@@ -82,9 +82,11 @@ class BaseController extends Controller
 		
 		$data['tm'] = $this->_topMenuClasses;
 		
-// 		print_r($this->_queryString);
 		$this->_queryString = $this->sanitizeQueryString($this->_queryString);
-		
+
+		$data['querySanitized']	= $this->querySanitized;
+		$data['queryString'] = Url::createUrl($this->_queryString);
+
 		$this->append($data);
 		
 	}

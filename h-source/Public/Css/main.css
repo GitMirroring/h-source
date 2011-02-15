@@ -1659,3 +1659,21 @@ td.text_item_date
 	margin-left:10px;
 	font:normal 14px/1 sans-serif;
 }
+
+.wiki_external_box
+{
+	margin:4em 10px;
+	clear:both;
+	clear:right;
+}
+.wiki_page_title
+{
+	font:bold 16px/1 sans-serif,arial;
+	margin:20px 0px;
+	padding-bottom:4px;
+	border-bottom:1px solid #000;
+}
+.wiki_page_content
+{
+	margin:2em 0px;
+}

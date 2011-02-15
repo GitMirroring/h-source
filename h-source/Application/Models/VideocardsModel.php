@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class VideocardsModel extends BaseModel
+class VideocardsModel extends GenericModel
 {
 
 	public $type = 'videocard'; //device type

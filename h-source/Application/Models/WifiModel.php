@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class WifiModel extends BaseModel
+class WifiModel extends GenericModel
 {
 
 	public $type = 'wifi'; //device type

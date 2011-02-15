@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class ScannersModel extends BaseModel
+class ScannersModel extends GenericModel
 {
 
 	public $type = 'scanner'; //device type

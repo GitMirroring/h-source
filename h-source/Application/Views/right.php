@@ -30,8 +30,6 @@
 	
 		<div class="login_table_box">
 		
-			<?php $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index'; ?>
-			
 			<?php if ($islogged === 'yes') { ?>
 				<div class="login_box_logged">
 					<div class="who_you_are_and_logout">

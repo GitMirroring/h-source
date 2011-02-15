@@ -107,15 +107,7 @@ class UsersController extends BaseController
 		}
 		else if ($res === 'was-logged')
 		{
-			$redirect = $this->request->get('redirect','','sanitizeAll');
-			if (strcmp($redirect,'') !== 0)
-			{
-				$this->redirect($redirect,0);
-			}
-			else
-			{
-				$this->redirect('home/index/'.Lang::$current,0);
-			}
+			$this->redirect('home/index/'.Lang::$current,0);
 		}
 		else if ($res === 'error')
 		{

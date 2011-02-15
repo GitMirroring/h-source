@@ -27,7 +27,7 @@ class WikitalkModel extends Model_Tree
 		$this->_tables = 'wiki_talk';
 		$this->_idFields = 'id_talk';
 		
-		$this->orderBy = 'talk.id_talk';
+		$this->orderBy = 'wiki_talk.id_talk';
 		
 		$this->strongConditions['insert'] = array(
 			"checkLength|99"	=>	'title',

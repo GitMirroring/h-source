@@ -24,6 +24,7 @@
 $u = new UsersModel();
 $hw = new HardwareModel();
 $translations = array('insert'=>'inserted','update'=>'updated');
+$currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 ?>
 <head>
 

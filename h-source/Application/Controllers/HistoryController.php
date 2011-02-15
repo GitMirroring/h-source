@@ -132,6 +132,17 @@ class HistoryController extends BaseController
 			'group'			=>	'moderator',
 		
 		),
+
+		'wiki_talk'	=>	array(
+
+			'clean_type'	=>	'wiki_talk',
+			'model_name'	=>	'WikitalkModel',
+			'id_name'		=>	'id_talk',
+			'field_name'	=>	'deleted',
+			'actions'		=>	array('hide','show'),
+			'group'			=>	'moderator',
+
+		),
 		
 	);
 		

@@ -192,7 +192,12 @@ class Lang
 				"Make this revision the current revision of the page"	=>	"Rendi questa revisione la revisione corrente della pagina",
 				"This wiki page has been hidden"	=>	"Questa pagina della wiki è stata nascosta",
 				"Talk"	=>	"Discussione",
-				"Talk page of the wiki page"	=>	"Pagina di discussione della pagina della wiki"
+				"Talk page of the wiki page"	=>	"Pagina di discussione della pagina della wiki",
+				"a page with the same title already exists"	=>	"esiste già una pagina con questo titolo",
+				"title is too length"	=>	"il titolo è troppo lungo",
+				"the page text is too length"	=>	"il testo della pagina è troppo lungo",
+				"History of the wiki page"	=>	"History della pagina della wiki",
+				"Would you like to insert it?"	=>	"Vuoi inserirla?",
 			),
 		'es'	=>	array
 			(

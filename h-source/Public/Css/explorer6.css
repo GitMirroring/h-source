@@ -93,9 +93,13 @@ ul#menuBlock li ul {
 {
 	margin-top:-30px;
 }
-.talk_numb_ext a
+.talk_numb_ext a, .talk_numb_ext_wiki a
 {
 	margin-bottom:0px;
+}
+.talk_numb_ext_wiki
+{
+	width:130px;
 }
 .language_links_box a.current_lang
 {

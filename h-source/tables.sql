@@ -275,3 +275,6 @@ create table wiki_talk (
 	id_wiki INT UNSIGNED NOT NULL,
 	deleted char(4) not null default 'no'
 )engine=innodb;
+
+insert into wiki (title,title_clean,is_main) values ('Main Page','Main-Page','yes');
+update wiki set update_date=creation_date where title='Main Page';

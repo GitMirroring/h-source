@@ -88,6 +88,24 @@ class UsersModel extends Model_Map
 		}
 	}
 
+	public function getLinkToUser($user)
+	{
+		if (strstr($user,'__'))
+		{
+			return str_replace('__',null,$user);
+		}
+		else
+		{
+			return "<a href='http://".DOMAIN_NAME."/meet/user/".Lang::$current."/$user'>$user</a>";
+		}
+	}
+
+	public function getLinkToUserFromId($id_user = 0)
+	{
+		$clean['id_user'] = (int)$id_user;
+		return $this->getLinkToUser($this->getUser($clean['id_user']));
+	}
+
 	//get the user id from the username
 	public function getUserId($username = '')
 	{

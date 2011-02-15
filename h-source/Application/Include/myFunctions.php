@@ -195,6 +195,8 @@ function decodeWikiText($string)
 	
 	$string = preg_replace('/(\[hr\])/', '<hr />',$string);
 
+	$string = preg_replace_callback('/(\[\[)(.*?)(\]\])/', 'linkToInternalPage' ,$string);
+	
 	$string = preg_replace_callback('/(\[a\])(.*?)(\[\/a\])/', 'linkTo',$string);
 
 	$string = preg_replace_callback('/(\[a\])(.*?)\|(.*?)(\[\/a\])/', 'linkToWithText',$string);
@@ -267,6 +269,11 @@ function linkTo($match)
 	{
 		return $match[0];
 	}
+}
+
+function linkToInternalPage($match)
+{
+	return "<a title = '".$match[2]."' href='http://".DOMAIN_NAME."/wiki/page/".Lang::$current."/".encodeUrl($match[2])."'>".$match[2]."</a>";
 }
 
 function linkToWithText($match)

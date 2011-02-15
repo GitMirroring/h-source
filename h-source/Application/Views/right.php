@@ -90,6 +90,7 @@
 			<a href="<?php echo $this->baseUrl."/download/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/download.png"></a>
 		</div>
 
+		<?php if ( strcmp($this->controller,'wiki') !== 0 ) { ?>
 		<div class="last_modifications">
 			<div class="last_modifications_title">
 				<?php echo gtext('last modifications');?>
@@ -105,6 +106,7 @@
 				</span>
 			</div>
 		</div>
+		<?php } ?>
 		
 		<div class="statistics_ext_box">
 			<div class="statistics_int_title">

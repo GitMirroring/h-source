@@ -29,7 +29,7 @@ class LastController extends BaseController
 		
 		$this->model('HistoryModel');
 
-		$data['title'] = 'last - '.Website::$generalName;
+		$data['title'] = gtext('last modifications').' - '.Website::$generalName;
 		$this->append($data);
 		
 		$this->setArgKeys(array('page:forceNat'=>1));

@@ -224,7 +224,7 @@ create table history (
 	created_by int not null,
 	creation_date timestamp default CURRENT_TIMESTAMP,
 	type char(10) not null,
-	action char(10) not null,
+	action char(15) not null,
 	id INT UNSIGNED NOT NULL,
 	message text CHARACTER SET utf8 not null,
 	gr char(15) not null
@@ -232,6 +232,8 @@ create table history (
 
 insert into reggroups (name) values ('moderator');
 
+
+insert into reggroups (name) values ('admin');
 
 create table wiki (
 	id_wiki INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -242,6 +244,7 @@ create table wiki (
 	title_clean varchar(100) CHARACTER SET utf8 not null,
 	page text CHARACTER SET utf8 not null,
 	deleted char(3) not null default 'no',
+	blocked CHAR(3) NOT NULL default 'no',
 	is_main char(3) not null default 'no'
 )engine=innodb;
 

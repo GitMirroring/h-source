@@ -105,6 +105,8 @@ class Route
 		'history,unblock',
 		'history,open',
 		'history,close',
+		'history,pageblock',
+		'history,pageunblock',
 		'history,viewall',
 		'threegcards,catalogue',
 		'threegcards,view',
@@ -143,6 +145,8 @@ class Route
 		'wiki,differences',
 		'wiki,climb',
 		'wiki,talk',
+		'wiki,modifications',
+		'wiki,pages',
 	);
 	
 	//it can be 'yes' or 'no'

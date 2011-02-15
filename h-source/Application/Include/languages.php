@@ -175,8 +175,8 @@ class Lang
 				"at"	=>	"alle ore",
 				"last modifications"	=>	"ultime modifiche",
 				"watch all modifications"	=>	"guarda tutte le modifiche",
-				"title"	=>	"titolo",
-				"text of the wiki page"	=>	"testo della pagina",
+				"the title"	=>	"il titolo",
+				"the text of the wiki page"	=>	"il testo della pagina",
 				"the wiki page has not been found"	=>	"la pagina della wiki non è stata trovata",
 				"Page not-found"	=>	"Pagina non trovata",
 				"Insert"	=>	"Inserisci",
@@ -198,6 +198,13 @@ class Lang
 				"the page text is too length"	=>	"il testo della pagina è troppo lungo",
 				"History of the wiki page"	=>	"History della pagina della wiki",
 				"Would you like to insert it?"	=>	"Vuoi inserirla?",
+				"Wiki modifications"	=>	"Modifiche alla Wiki",
+				"List of the wiki modifications carried out by users"	=>	"Lista delle modifiche apportate alla Wiki dagli utenti",
+				"list of pages"	=>	"lista delle pagine",
+				"List of wiki pages"	=>	"Lista delle pagine della wiki",
+				"This wiki page has been blocked"	=>	"Questa pagina della wiki è stata bloccata",
+				"unblock the wiki page"	=>	"sblocca la pagina",
+				"block the wiki page"	=>	"blocca la pagina",
 			),
 		'es'	=>	array
 			(
@@ -499,7 +506,7 @@ class Go
 		$urls = getUrlsFromIdHard($clean['idHard']);
 		return $urls['urlView'];
 	}
-	
+
 }
 
 class MyStrings

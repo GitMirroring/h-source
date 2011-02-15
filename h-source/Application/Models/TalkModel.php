@@ -43,6 +43,11 @@ class TalkModel extends Model_Tree {
 		parent::__construct();
 	}
 
+	public function pUpdate($id)
+	{
+		return parent::update($id);
+	}
+	
 	public function insert()
 	{
 		if (parent::insert())

@@ -59,6 +59,11 @@ class UsersModel extends Model_Map
 		$this->deleteNotRegistered();
 	}
 
+	public function pUpdate($id)
+	{
+		return parent::update($id);
+	}
+	
 	public function deleteNotRegistered()
 	{
 		$limit = time() - Account::$confirmTime; 

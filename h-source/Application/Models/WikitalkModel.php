@@ -37,6 +37,11 @@ class WikitalkModel extends Model_Tree
 		parent::__construct();
 	}
 
+	public function pUpdate($id)
+	{
+		return parent::update($id);
+	}
+	
 	public $formStruct = array(
 		'entries' 	=> 	array(
 			'title'	=> 	array(),

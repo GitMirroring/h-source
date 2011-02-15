@@ -1685,3 +1685,9 @@ td.text_item_date
 	text-align:left;
 	margin-left:10px;
 }
+.blocked_notice
+{
+	float:right;
+	font:normal 12px/1 sans-serif;
+	color:#000;
+}

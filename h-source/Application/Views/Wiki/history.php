@@ -53,7 +53,7 @@
 					(<a href="<?php echo $this->baseUrl."/".$this->controller."/differences/$lang/$id/".$rev['wiki_revisions']['id_rev'].$this->viewStatus;?>">diff</a>)
 					<?php } ?>
 					
-					<?php if ($islogged === 'yes') { ?>
+					<?php if ($islogged === 'yes' and !$isBlocked) { ?>
 					(<a href="<?php echo $this->baseUrl.'/'.$this->controller.'/climb/'.$lang.'/'.$rev['wiki_revisions']['id_rev'].$this->viewStatus;?>"><?php echo gtext('Make current'); ?></a>)
 					<?php } ?>
 				

@@ -45,6 +45,11 @@ class MessagesModel extends Model_Tree {
 		parent::__construct();
 	}
 
+	public function pUpdate($id)
+	{
+		return parent::update($id);
+	}
+	
 	public $formStruct = array(
 		'entries' 	=> 	array(
 			'deleted'	=> 	array('type'=>'Select','options'=>'no,yes'),

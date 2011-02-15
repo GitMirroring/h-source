@@ -23,6 +23,7 @@
 <?php
 $u = new UsersModel();
 $hw = new HardwareModel();
+$wiki = new WikiModel();
 $translations = array('insert'=>'inserted','update'=>'updated');
 $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 ?>

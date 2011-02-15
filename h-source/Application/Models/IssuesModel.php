@@ -99,4 +99,8 @@ class IssuesModel extends Model_Tree {
 		parent::__construct();
 	}
 
+	public function pUpdate($id)
+	{
+		return parent::update($id);
+	}
 }

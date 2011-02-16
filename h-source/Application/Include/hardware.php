@@ -249,7 +249,8 @@ class Videocard extends Hardware
 		"ATI" 			=>	"ATI",
 		"NVIDIA"		=>	"NVIDIA",
 		"Intel"			=>	"Intel",
-		"SiS"			=>	"SiS",
+		"Silicon Integrated Systems Corp"	=>	"Silicon-Integrated-Systems-Corp",
+		"VIA Technologies, Inc"	=>	"VIA-Technologies-Inc",
 	);
 	
 	public static $videoSelect = array(

@@ -21,30 +21,32 @@
 ?>
 	<div id="left">
 
-		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo $tree;?>
-		</div>
-
-		<div class="notebook_view_title">
-			<?php echo gtext('Make this revision the current revision of the page'); ?> <b><?php echo $tree_name;?></b>
-		</div>
-			
-		<div class="notebook_insert_link">
-			<a title="Back to the history of the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/".$id_wiki.$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
-		</div>
+		<?php if (!$isDeleted) { ?>
 		
-		<div class="wiki_external_box">
-
-			<?php echo $notice;?>
-
-			<div class="climb_form_ext_box">
-
-				<?php if (strcmp($isDeleted,'no') === 0 ) { ?>
-				<form action="<?php echo $this->currPage."/$lang/$id_rev"; ?>" method="POST">
-					<?php echo gtext('I want to make this revision the current revision');?>: <input type="submit" name="confirmAction" value="<?php echo gtext('Confirm');?>">
-				</form>
-				<?php } ?>
-
+			<div class="position_tree_box">
+				<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo $tree;?>
 			</div>
 
-		</div>
+			<div class="notebook_view_title">
+				<?php echo gtext('Make this revision the current revision of the page'); ?> <b><?php echo $tree_name;?></b>
+			</div>
+
+			<div class="notebook_insert_link">
+				<a title="Back to the history of the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/".$id_wiki.$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+			</div>
+
+			<div class="wiki_external_box">
+
+				<?php echo $notice;?>
+
+				<div class="climb_form_ext_box">
+
+					<form action="<?php echo $this->currPage."/$lang/$id_rev"; ?>" method="POST">
+						<?php echo gtext('I want to make this revision the current revision');?>: <input type="submit" name="confirmAction" value="<?php echo gtext('Confirm');?>">
+					</form>
+
+				</div>
+
+			</div>
+			
+		<?php } ?>

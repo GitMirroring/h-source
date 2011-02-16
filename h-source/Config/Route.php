@@ -108,6 +108,8 @@ class Route
 		'history,pageblock',
 		'history,pageunblock',
 		'history,viewall',
+		'history,pagehide',
+		'history,pageshow',
 		'threegcards,catalogue',
 		'threegcards,view',
 		'threegcards,history',

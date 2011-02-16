@@ -444,6 +444,7 @@ function betterVendor($string)
 		"iMicro-Electronics"	=>	"iMicro Electronics",
 		"Active-Pixel" =>	"Active Pixel",
 		"Microdia-Ltd"	=>	"Microdia Ltd",
+		"Silicon-Integrated-Systems-Corp"	=>	"Silicon Integrated Systems Corp",
 	);
 	
 	return (array_key_exists($string,$names)) ? $names[$string] : $string;

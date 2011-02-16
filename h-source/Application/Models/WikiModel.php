@@ -267,9 +267,9 @@ class WikiModel extends Model_Map {
 		$res = $this->select('wiki.deleted')->where(array('id_wiki'=>$clean['id']))->send();
 		if ( count($res) > 0 )
 		{
-			return $res[0]['wiki']['deleted'];
+			return strcmp($res[0]['wiki']['deleted'],'no') === 0 ? false : true;
 		}
-		return 'no';
+		return false;
 	}
 
 	public function isBlocked($id)

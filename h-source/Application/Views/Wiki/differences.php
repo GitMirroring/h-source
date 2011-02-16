@@ -21,41 +21,44 @@
 ?>
 
 	<div id="left">
-	
-		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo $tree;?>
-		</div>
 
-		<?php if ($showDiff === true) { ?>
-		<div class="notebook_view_title">
-			Differences between the revision of <b><?php echo smartDate($update_new);?></b>, created by <b><?php echo getLinkToUser($u->getUser($created_by));?></b>, and the revision of <b><?php echo smartDate($update_old);?></b>
-		</div>
-		<?php } ?>
-			
-		<div class="notebook_insert_link">
-			<a title="Back to the history of the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/".$id_wiki.$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
-		</div>
+		<?php if (!$isDeleted) { ?>
 		
-		<div class="wiki_external_box">
-
-			<div class="diff_color_notice">
-				<b>Notice</b>: the text in <del>red</del> has been deleted from the previous revision, the text in <ins>green</ins> has been added in this revision and the text in <span class="gray_text_notice">gray</span> has not been changed.
+			<div class="position_tree_box">
+				<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo $tree;?>
 			</div>
 
-			<?php foreach ($diffArray as $label => $text) { ?>
-
-			<div class="diff_ext_box">
-
-				<div class="diff_item_label">
-					<?php echo gtext("differences in the entry");?>: <b><?php echo $label;?></b>
-				</div>
-
-				<div class="diff_item_text">
-					<?php echo in_array($label,$fieldsWithBreaks) ? nl2br($text) : $text;?>
-				</div>
-
+			<?php if ($showDiff === true) { ?>
+			<div class="notebook_view_title">
+				Differences between the revision of <b><?php echo smartDate($update_new);?></b>, created by <b><?php echo getLinkToUser($u->getUser($created_by));?></b>, and the revision of <b><?php echo smartDate($update_old);?></b>
 			</div>
-
 			<?php } ?>
 
-		</div>
+			<div class="notebook_insert_link">
+				<a title="Back to the history of the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/".$id_wiki.$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+			</div>
+
+			<div class="wiki_external_box">
+
+				<div class="diff_color_notice">
+					<b>Notice</b>: the text in <del>red</del> has been deleted from the previous revision, the text in <ins>green</ins> has been added in this revision and the text in <span class="gray_text_notice">gray</span> has not been changed.
+				</div>
+
+				<?php foreach ($diffArray as $label => $text) { ?>
+
+				<div class="diff_ext_box">
+
+					<div class="diff_item_label">
+						<?php echo gtext("differences in the entry");?>: <b><?php echo $label;?></b>
+					</div>
+
+					<div class="diff_item_text">
+						<?php echo in_array($label,$fieldsWithBreaks) ? nl2br($text) : $text;?>
+					</div>
+
+				</div>
+
+				<?php } ?>
+
+			</div>
+		<?php } ?>

@@ -190,7 +190,7 @@ class Lang
 				"I want to make this revision the current revision"	=>	"Voglio che questa revisione diventi quella corrente",
 				"Confirm"	=>	"Conferma",
 				"Make this revision the current revision of the page"	=>	"Rendi questa revisione la revisione corrente della pagina",
-				"This wiki page has been hidden"	=>	"Questa pagina della wiki è stata nascosta",
+				"This wiki page has been deleted"	=>	"Questa pagina della wiki è stata cancellata",
 				"Talk"	=>	"Discussione",
 				"Talk page of the wiki page"	=>	"Pagina di discussione della pagina della wiki",
 				"a page with the same title already exists"	=>	"esiste già una pagina con questo titolo",

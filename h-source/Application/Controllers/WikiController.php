@@ -205,7 +205,7 @@ class WikiController extends BaseController
 			$this->redirect('wiki/page/'.$this->lang.'/Main-Page');
 		}
 
-		$data['md_javascript'] = "moderator_dialog(\"pageblock\",\"page\");moderator_dialog(\"pageunblock\",\"page\");";
+		$data['md_javascript'] = "moderator_dialog(\"pageblock\",\"page\");moderator_dialog(\"pageunblock\",\"page\");moderator_dialog(\"pagehide\",\"page_del\");moderator_dialog(\"pageshow\",\"page_del\");";
 		
 		$this->append($data);
 

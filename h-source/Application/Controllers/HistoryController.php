@@ -201,7 +201,7 @@ class HistoryController extends BaseController
 			'clean_type'	=>	'page_del',
 			'model_name'	=>	'WikiModel',
 			'id_name'		=>	'id_wiki',
-			'field_name'	=>	'deleted',
+			'field_name'	=>	'-deleted',
 			'actions'		=>	array('pagehide','pageshow'),
 			'group'			=>	'admin',
 
@@ -312,6 +312,9 @@ class HistoryController extends BaseController
 						{
 							if (eg_strlen($message) < 500)
 							{
+								//drop the - char if present
+								$clean['field_name'] = str_replace('-',null,$clean['field_name']);
+								
 								//hide the message
 								$model->values = array($clean['field_name'] => $this->strings[$action]['to_status']);
 								$model->pUpdate($clean['id']);

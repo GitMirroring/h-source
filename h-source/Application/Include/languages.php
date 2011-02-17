@@ -205,6 +205,8 @@ class Lang
 				"This wiki page has been blocked"	=>	"Questa pagina della wiki è stata bloccata",
 				"unblock the wiki page"	=>	"sblocca la pagina",
 				"block the wiki page"	=>	"blocca la pagina",
+				"show the wiki page"	=>	"mostra la pagina della wiki",
+				"hide the wiki page"	=>	"nascondi la pagina della wiki",
 			),
 		'es'	=>	array
 			(

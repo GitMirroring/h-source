@@ -207,6 +207,9 @@ class Lang
 				"block the wiki page"	=>	"blocca la pagina",
 				"show the wiki page"	=>	"mostra la pagina della wiki",
 				"hide the wiki page"	=>	"nascondi la pagina della wiki",
+				"list of deleted pages"	=>	"lista delle pagine cancellate",
+				"restore the wiki page"	=>	"ripristina la pagina",
+				"delete the wiki page"	=>	"cancella la pagina",
 			),
 		'es'	=>	array
 			(

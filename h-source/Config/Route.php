@@ -149,6 +149,7 @@ class Route
 		'wiki,talk',
 		'wiki,modifications',
 		'wiki,pages',
+		'wiki,deleted',
 	);
 	
 	//it can be 'yes' or 'no'

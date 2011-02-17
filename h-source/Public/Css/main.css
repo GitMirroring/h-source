@@ -1474,16 +1474,19 @@ ins
 	border-top:1px solid #DC143C;
 }
 
-.moderator_box
+.moderator_box, .moderator_box_deleted
 {
 	overflow:hidden;
-/* 	height:20px; */
 	padding:10px;
 	margin:5px 5px 25px 5px;
 	background:#fbd59a;
 	border:1px solid #f65637;
 }
-
+.moderator_box_deleted
+{
+	background:#F0FFFF;
+	border:1px solid #ADD8E6;
+}
 
 .listTable
 {

@@ -119,6 +119,8 @@ class HardwareModel extends Model_Map {
 				
 				$revisions = new RevisionsModel();
 				$revisions->values = $oldValues;
+				$revisions->sanitize();
+				
 				if ($revisions->insert())
 				{
 					parent::update($clean['id']);
@@ -162,11 +164,14 @@ class HardwareModel extends Model_Map {
 				if (count($newStruct > 0))
 				{
 					$revisions->values = $oldStruct[0]['hardware'];
-				
+					$revisions->sanitize();
+					
 					$this->values = $newStruct[0]['revisions'];
 					$this->values['updated_by'] = (int)$this->id_user;
 					$this->values['update_date'] = date('Y-m-d H:i:s');
-				
+
+					$this->sanitize();
+					
 					if ($revisions->insert())
 					{
 						if (parent::update($clean['id_hard']))

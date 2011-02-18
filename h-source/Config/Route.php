@@ -47,6 +47,7 @@ class Route
 		'meet,issues',
 		'meet,messages',
 		'meet,talk',
+		'meet,wiki',
 		'wifi,catalogue',
 		'wifi,view',
 		'wifi,history',
@@ -150,6 +151,7 @@ class Route
 		'wiki,modifications',
 		'wiki,pages',
 		'wiki,deleted',
+		'wiki,blocked',
 	);
 	
 	//it can be 'yes' or 'no'

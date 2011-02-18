@@ -59,6 +59,13 @@
 				<a href="<?php echo $this->baseUrl."/meet/messages/$lang/$meet_username".$this->viewStatus;?>">messages submitted by <b><?php echo $meet_username;?></b></a>
 			</div>
 			<?php } ?>
+
+			<!--messages submitted-->
+			<?php if ($hasWiki) { ?>
+			<div class="user_hardware_pages">
+				<a href="<?php echo $this->baseUrl."/meet/wiki/$lang/$meet_username".$this->viewStatus;?>">wiki pages inserted/updated by <b><?php echo $meet_username;?></b></a>
+			</div>
+			<?php } ?>
 			
 		</div>
 	

@@ -210,6 +210,8 @@ class Lang
 				"list of deleted pages"	=>	"lista delle pagine cancellate",
 				"restore the wiki page"	=>	"ripristina la pagina",
 				"delete the wiki page"	=>	"cancella la pagina",
+				"list of blocked pages"	=>	"lista delle pagine bloccate",
+				"special pages"	=>	"pagine speciali",
 			),
 		'es'	=>	array
 			(

@@ -30,8 +30,7 @@ function encodeUrl($url)
 	$url = str_replace(')','-',$url);
 	$url = str_replace('/','-',$url);
 	$url = str_replace('@','-at-',$url);
-	$url = str_replace('#','-at-',$url);
-	$url = str_replace('?','-at-',$url);
+	$url = str_replace('?','-',$url);
 	
 // 	$temp = null;
 // 	for ($i=0;$i<strlen($url); $i++)
@@ -49,6 +48,11 @@ function encodeUrl($url)
 // 	$url = urlencode($url);
 // 	$url = urlencode($url);
 	return $url;
+}
+
+function titleForRedirect($title)
+{
+	return html_entity_decode(encodeUrl($title),ENT_QUOTES,DEFAULT_CHARSET);
 }
 
 // function encodeUrl($url)

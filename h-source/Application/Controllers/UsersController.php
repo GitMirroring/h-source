@@ -76,7 +76,8 @@ class UsersController extends BaseController
 					case 'accepted':
 						if (strcmp($redirect,'') !== 0)
 						{
-							$this->redirect($redirect,0);
+							$redirect = html_entity_decode($redirect,ENT_QUOTES,DEFAULT_CHARSET);
+							header('Location: http://'.DOMAIN_NAME."/".$redirect);
 						}
 						else
 						{

@@ -75,7 +75,7 @@
 			
 			<div class="notebook_kernel">
 				<div class="inner_label"><?php echo gtext("does it work with free software?");?></div>
-				<div class="inner_value"><b><?php echo $item[$tableName]['sound_card_works'];?></b></div>
+				<div class="inner_value"><b><?php echo $item[$tableName]['webcam_works'];?></b></div>
 			</div>
 			
 			<div class="notebook_kernel">

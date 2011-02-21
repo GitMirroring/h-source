@@ -45,8 +45,8 @@ class WikiModel extends Model_Map {
 		$this->printAssError = "no";
 
 		$this->diffFields = array(
-			'title' 		=>	gtext("title"),
-			'page'		 	=>	gtext('wiki page'),
+			'title' 		=>	gtext("the title"),
+			'page'		 	=>	gtext('the text of the wiki page'),
 		);
 
 		$this->fieldsWithBreaks = array(gtext('wiki page'));

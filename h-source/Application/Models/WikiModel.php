@@ -52,15 +52,17 @@ class WikiModel extends Model_Map {
 		$this->fieldsWithBreaks = array(gtext('wiki page'));
 
 		$this->strongConditions['insert'] = array(
-			"checkLength|99"	=>	'title|'.gtext('title is too length'),
+			"checkNotEmpty"		=>	'title',
+			"checkLength|99"	=>	'title|'.gtext('title is too long'),
 			"+checkNotEmpty"	=>	'page',
-			"+checkLength|9000"	=>	'page|'.gtext('the page text is too length'),
+			"+checkLength|9000"	=>	'page|'.gtext('the page text is too long'),
 		);
 
 		$this->strongConditions['update'] = array(
-			"checkLength|99"	=>	'title|'.gtext('title is too length'),
+			"checkNotEmpty"		=>	'title',
+			"checkLength|99"	=>	'title|'.gtext('title is too long'),
 			"+checkNotEmpty"	=>	'page',
-			"+checkLength|9000"	=>	'page|'.gtext('the page text is too length'),
+			"+checkLength|9000"	=>	'page|'.gtext('the page text is too long'),
 		);
 
 		$this->databaseConditions['insert'] = array(

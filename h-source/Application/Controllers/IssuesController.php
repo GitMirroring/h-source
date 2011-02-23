@@ -85,7 +85,7 @@ class IssuesController extends BaseController
 		}
 		
 		$data['notice'] = $this->m['IssuesModel']->notice;
-		
+
 		$this->m['IssuesModel']->setForm('issues/viewall/'.$this->lang.$this->viewStatus."#form",array('previewAction'=>'preview','insertAction'=>'submit'));
 		
 		$values = $this->m['IssuesModel']->getFormValues('insert','sanitizeHtml');
@@ -156,7 +156,10 @@ class IssuesController extends BaseController
 		}
 		
 		$data['notice'] = $this->m['MessagesModel']->notice;
-		
+
+		$this->viewArgs['token'] = $this->token;
+		$this->buildStatus();
+
 		//create the form
 		$this->m['MessagesModel']->setForm('issues/view/'.$this->lang."/".$clean['id_issue'].$this->viewStatus."#form",array('previewAction'=>'preview','insertAction'=>'submit'));
 		

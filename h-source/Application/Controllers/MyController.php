@@ -50,7 +50,7 @@ class MyController extends BaseController
 		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
 		$data['username'] = $this->m['UsersModel']->getUser($clean['id_user']);
 		
-		$data['isBlocked'] = $this->m['UsersModel']->isBlocked($clean['id_user']);
+		$data['userBlocked'] = $this->m['UsersModel']->isBlocked($clean['id_user']);
 		
 		$this->append($data);
 		$this->load('panel');

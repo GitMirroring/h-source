@@ -850,7 +850,7 @@ ins
 .panelApplicationList li
 {
 	display:block;
-	width:250px;
+	width:450px;
 	height:30px;
 	margin:5px;
 	padding-top:9px;
@@ -1538,14 +1538,18 @@ td.text_item_date
 {
 	width:25%;
 }
-.moderator_panel_link
+.moderator_panel_link, .admin_panel_link
 {
 	margin:5px;
 	padding:10px;
-	border:1px solid #ED9F4A;
-	background:#F6EA99;
+/* 	border:1px solid #ED9F4A; */
+/* 	background:#F6EA99; */
 }
-
+.admin_panel_link
+{
+/* 	border:1px solid #DA70D6; */
+/* 	background:#F6EA99; */
+}
 .noscript_notice
 {
 	margin:10px 5px;

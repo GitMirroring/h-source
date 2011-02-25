@@ -127,8 +127,7 @@ class Lang
 				"confirm the password"	=>	"conferma la password",
 				"write the code above"	=>	"scrivi il codice mostrato sopra",
 				"write your username"	=>	"scrivi il tuo username",
-				"watch all the"	=>	"guarda tutte le",
-				"actions carried out by moderators"	=>	"azioni compiute dai moderatori",
+				"Watch all the actions carried out by moderators"	=>	"Guarda tutte le azioni compiute dai moderatori",
 				"meet"	=>	"conosci",
 				"Public profile of"	=>	"Profilo pubblico di",
 				"See all the contributions of"	=>	"Guarda tutti i contributi di ",
@@ -212,6 +211,7 @@ class Lang
 				"delete the wiki page"	=>	"cancella la pagina",
 				"list of blocked pages"	=>	"lista delle pagine bloccate",
 				"special pages"	=>	"pagine speciali",
+				"Watch all the actions carried out by administrators"	=>	"Guarda tutte le azioni compiute dagli amministratori"
 			),
 		'es'	=>	array
 			(
@@ -307,8 +307,7 @@ class Lang
 				"confirm the password"	=>	"confirme la contraseña",
 				"write the code above"	=>	"escriba el código mostrado superior",
 				"write your username"	=>	"escriba su nombre de usuario",
-				"watch all the"	=>	"ver todas las",
-				"actions carried out by moderators"	=>	"acciones efectuadas por los moderadores",
+				"Watch all the actions carried out by moderators"	=>	"Ver todas las acciones efectuadas por los moderadores",
 				"meet"	=>	"conoce",
 				"Public profile of"	=>	"Perfil público de",
 				"See all the contributions of"	=>	"Ver todas las contribuciones de",
@@ -489,8 +488,7 @@ class Lang
 				"confirm the password"	=>	"confirmez le mot de passe",
 				"write the code above"	=>	"écrivez le code si-dessous",
 				"write your username"	=>	"écrivez votre nom d'utilisateur",
-				"watch all the"	=>	"regardez toutes les",
-				"actions carried out by moderators"	=>	"actions prises par les modérateurs",
+				"Watch all the actions carried out by moderators"	=>	"Regardez toutes les actions prises par les modérateurs",
 				"meet"	=>	"rencontrer",
 				"Public profile of"	=>	"Profil public de",
 				"See all the contributions of"	=>	"Voir toute les distributions de",

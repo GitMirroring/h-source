@@ -27,13 +27,13 @@
 		</div>
 		
 		<div class="contrib_explain_box">
-			List of actions carried out by moderators
+			<?php echo $viewTitle; ?>
 		</div>
 		
 		<table class="listTable">
 			<tr class="listHead">
 				<td class="simpleText">ACTION ID</td>
-				<td class="simpleText">MODERATOR</td>
+				<td class="simpleText"><?php echo $user_status;?></td>
 				<td class="simpleText">ACTION</td>
 				<td class="simpleText">TYPE</td>
 				<td class="simpleText">OBJECT ID</td>
@@ -49,10 +49,10 @@
 					<span class='textItem'><?php echo $u->getUser($row['history']['created_by']);?></span>
 				</td>
 				<td class="simpleText">
-					<span class='textItem'><?php echo $row['history']['action'];?></span>
+					<span class='textItem'><?php echo HistoryController::$actionTable[$row['history']['action']];?></span>
 				</td>
 				<td class="simpleText">
-					<span class='textItem'><?php echo $row['history']['type'];?></span>
+					<span class='textItem'><?php echo HistoryController::$typeTable[$row['history']['type']];?></span>
 				</td>
 				<td class="simpleText">
 					<span class='textItem'><?php echo $row['history']['id'];?></span>

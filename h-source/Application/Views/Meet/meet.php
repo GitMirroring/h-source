@@ -26,7 +26,7 @@
 			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("meet");?> <b><?php echo $meet_username;?></b>
 		</div>
 		
-		<?php if ($ismoderator) { ?>
+		<?php if ($isadmin) { ?>
 		<div class="moderator_box">
 			<?php if ($isBlocked) { ?>
 				This user has been blocked

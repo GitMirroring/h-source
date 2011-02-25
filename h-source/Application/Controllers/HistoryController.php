@@ -23,6 +23,29 @@ if (!defined('EG')) die('Direct access not allowed!');
 class HistoryController extends BaseController
 {
 
+	public static $typeTable = array(
+		'message'	=>	'message',
+		'talk'		=>	'talk',
+		'user'		=>	'user',
+		'issue'		=>	'issue',
+		'wiki_talk'	=>	'wiki talk',
+		'page'		=>	'wiki page',
+		'page_del'	=>	'wiki page',
+	);
+
+	public static $actionTable = array(
+		'hide'		=>	'hide',
+		'show'		=>	'show',
+		'block'		=>	'block',
+		'unblock'	=>	'unblock',
+		'open'		=>	'open',
+		'close'		=>	'close',
+		'pageblock'	=>	'block',
+		'pageunblock'	=>	'unblock',
+		'pagehide'	=>	'hide',
+		'pageshow'	=>	'show',
+	);
+
 	protected $strings = array(
 		
 		'hide'	=>	array(
@@ -157,7 +180,7 @@ class HistoryController extends BaseController
 			'id_name'		=>	'id_user',
 			'field_name'	=>	'blocked',
 			'actions'		=>	array('block','unblock'),
-			'group'			=>	'moderator',
+			'group'			=>	'admin',
 		
 		),
 		

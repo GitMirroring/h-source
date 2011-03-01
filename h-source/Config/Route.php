@@ -153,6 +153,15 @@ class Route
 		'wiki,pages',
 		'wiki,deleted',
 		'wiki,blocked',
+		'bluetooth,catalogue',
+		'bluetooth,view',
+		'bluetooth,history',
+		'bluetooth,revision',
+		'bluetooth,insert',
+		'bluetooth,update',
+		'bluetooth,differences',
+		'bluetooth,climb',
+		'bluetooth,talk',
 	);
 	
 	//it can be 'yes' or 'no'

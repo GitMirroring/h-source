@@ -123,7 +123,7 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<it_works>".$row['hardware']['video_card_works']."</it_works>\n";
 			}
 			
-			if ($type === 'printer' or $type === 'scanner' or $type === 'soundcard')
+			if ($type === 'printer' or $type === 'scanner' or $type === 'soundcard' or $type === 'webcam')
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";
 			}

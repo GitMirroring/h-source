@@ -18,6 +18,7 @@ class Autoload
 		'myFunctions.php',
 		'hardware.php',
 		'languages.php',
+		'vendors.php',
 	);
 
 }

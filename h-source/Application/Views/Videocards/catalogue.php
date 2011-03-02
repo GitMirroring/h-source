@@ -25,7 +25,7 @@
 				<?php echo $popup;?>
 			</div>
 			<div class="viewall_popup_menu_status">
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['vendor']?></div>
+				<div class="viewall_popup_menu_status_item"><?php echo betterVendor($this->viewArgs['vendor']);?></div>
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['comm_year']?></div>
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['video_card_works']?></div>
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['interface']?></div>

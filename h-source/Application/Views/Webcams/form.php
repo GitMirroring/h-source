@@ -38,12 +38,6 @@
 		<form action="<?php echo $this->baseUrl."/".$this->controller."/".$this->action."/$lang/$token".$this->viewStatus;?>" method="POST">
 		
 			<div class="edit_form">
-			
-				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("vendor");?>:</div>
-					<?php echo Html_Form::select('vendor',$values['vendor'],Webcams::$vendors,"select_entry");?>
-					<a href="<?php echo $this->baseUrl."/issues/viewall/$lang/1/$token";?>">Vendor not present?</a>
-				</div>
 				
 				<div class="form_entry">
 					<div class="entry_label"><?php echo gtext("model name");?>: <b>*</b></div>

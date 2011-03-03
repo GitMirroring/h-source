@@ -1806,6 +1806,7 @@ class Vendors
 		'feda'	=>	'Broadcom',
 		'fede'	=>	'Fedetec-Inc.',
 		'fffd'	=>	'XenSource-Inc.',
+		'1039'	=>	'Silicon-Integrated-Systems',
 	);
 
 	public static $usbId = array(

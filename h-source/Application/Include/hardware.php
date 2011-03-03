@@ -492,7 +492,7 @@ class Bluetooth extends Hardware
 
 	public static $select = 'yes,no';
 
-	public static $interface = "not-specified,USB";
+	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card";
 
 	public static function vendorsList()
 	{

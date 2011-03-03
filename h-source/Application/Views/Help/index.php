@@ -304,8 +304,8 @@
 	<pre>
 		lspci | grep "VGA"
 	</pre>
-	
-	<h3>How to discover the VendorID and the ProductID of your device (VendorID:ProductID code)</h3>
+
+	<a name="vendoridproductid"><h3>How to discover the VendorID and the ProductID of your device (VendorID:ProductID code)</h3>
 
 	<div>
 		(Thanks <a href="http://trisquel.info/en/forum/h-nodecom-new-website-hardware-database#comment-5839">Michał Masłowski</a> and <a href="http://trisquel.info/en/forum/h-nodecom-new-website-hardware-database#comment-5837">Julius22</a>)

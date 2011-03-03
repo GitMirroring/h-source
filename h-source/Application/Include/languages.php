@@ -213,6 +213,7 @@ class Lang
 				"special pages"	=>	"pagine speciali",
 				"Watch all the actions carried out by administrators"	=>	"Guarda tutte le azioni compiute dagli amministratori",
 				"No bluetooth devices found"	=>	"Non è stato trovato alcun dispositivo bluetooth",
+				"learn how to find it" =>	"scopri come individuarlo",
 			),
 		'es'	=>	array
 			(

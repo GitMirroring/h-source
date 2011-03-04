@@ -49,7 +49,7 @@ class WikiModel extends Model_Map {
 			'page'		 	=>	gtext('the text of the wiki page'),
 		);
 
-		$this->fieldsWithBreaks = array(gtext('wiki page'));
+		$this->fieldsWithBreaks = array(gtext('the text of the wiki page'));
 
 		$this->strongConditions['insert'] = array(
 			"checkNotEmpty"		=>	'title',

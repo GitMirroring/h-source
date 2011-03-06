@@ -100,6 +100,7 @@ class Route
 		'download,threegcards',
 		'download,soundcards',
 		'download,webcams',
+		'download,bluetooth',
 		'history,hide',
 		'history,show',
 		'history,block',

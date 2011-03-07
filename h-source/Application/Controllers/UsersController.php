@@ -49,8 +49,7 @@ class UsersController extends BaseController
 		if ( strcmp($this->_updating,'no') === 0 )
 		{
 			$data['flag'] = isset($type) ? 'setted' : null;
-			$html['lang'] = Lang::sanitize($lang);
-			
+
 			$data['title'] = 'Login - '.Website::$generalName;
 
 			$redirect = $this->request->get('redirect','','sanitizeAll');

@@ -386,6 +386,24 @@ function gtext($string)
 	return $string;
 }
 
+function singular($string)
+{
+	if (isset(Lang::$singular[Lang::$current][$string]))
+	{
+		return Lang::$singular[Lang::$current][$string];
+	}
+	return $string;
+}
+
+function plural($string)
+{
+	if (isset(Lang::$plural[Lang::$current][$string]))
+	{
+		return Lang::$plural[Lang::$current][$string];
+	}
+	return $string;
+}
+
 //rewrite the vendor name
 function betterVendor($string)
 {

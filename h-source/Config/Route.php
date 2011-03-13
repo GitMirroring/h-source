@@ -41,6 +41,7 @@ class Route
 		'users,change',
 		'users,forgot',
 		'users,notice',
+		'users,info',
 		'meet,user',
 		'meet,contributions',
 		'meet,hardware',

@@ -173,6 +173,9 @@ function htmlDiff($old, $new)
 	$old = str_replace("\r\n"," \r\n ",$old);
 	$new = str_replace("\r\n"," \r\n ",$new);
 
+	$old = str_replace("\n"," \n ",$old);
+	$new = str_replace("\n"," \n ",$new);
+	
 	$ret = null;
 	$diff = diff(removeEmptyStrings(explode(' ', $old)),removeEmptyStrings(explode(' ', $new)));
 	foreach($diff as $k)

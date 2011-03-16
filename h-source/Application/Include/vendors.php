@@ -1909,6 +1909,7 @@ class Vendors
 		'0453'	=>	'CMD-Technology',
 		'0454'	=>	'Vobis-Microcomputer-AG',
 		'0456'	=>	'Analog-Devices-Inc.',
+		'0457'	=>	'Silicon-Integrated-Systems',
 		'0459'	=>	'Adobe-Systems-Inc.',
 		'045a'	=>	'SONICblue-Inc.',
 		'045b'	=>	'Hitachi-Ltd',

@@ -19,6 +19,7 @@ class Autoload
 		'hardware.php',
 		'languages.php',
 		'vendors.php',
+		'license.php',
 	);
 
 }

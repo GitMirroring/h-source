@@ -21,6 +21,6 @@
 ?>
 
 	<div class="top_licence_notice">
-		<div><b>License Informations:</b></div>
-		Any text submitted by you will be put in the Public Domain (see the <a href="http://creativecommons.org/publicdomain/zero/1.0/">CC0 page</a> for detailed information).
+		<div><b><?php echo gtext("License information");?>:</b></div>
+		<?php echo License::getSubmissionNotice();?>
 	</div>

@@ -215,6 +215,7 @@ class Lang
 				"No bluetooth devices found"	=>	"Non è stato trovato alcun dispositivo bluetooth",
 				"learn how to find it" =>	"scopri come individuarlo",
 				"Download the xml file of all the <b>bluetooth devices</b> in the database" => "Scarica il file xml di tutti i <b>dispositivi bluetooth</b> presenti nel database",
+				"License information"	=>	"Informazioni sulla licenza",
 			),
 		'es'	=>	array
 			(

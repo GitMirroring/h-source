@@ -41,7 +41,6 @@ class Route
 		'users,change',
 		'users,forgot',
 		'users,notice',
-		'users,info',
 		'meet,user',
 		'meet,contributions',
 		'meet,hardware',
@@ -164,6 +163,8 @@ class Route
 		'bluetooth,differences',
 		'bluetooth,climb',
 		'bluetooth,talk',
+		'client,licenseinfo',
+		'client,userinfo',
 	);
 	
 	//it can be 'yes' or 'no'

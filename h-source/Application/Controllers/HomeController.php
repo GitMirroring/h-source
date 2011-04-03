@@ -56,5 +56,5 @@ class HomeController extends BaseController
 		$this->cleverLoad('left');
 		$this->right($lang);
 	}
-	
+
 }

@@ -22,7 +22,7 @@
 
 	<?php if (strcmp($this->action,'talk') !== 0) { ?>
 	<div class="bottom_licence_notice">
-		The contents of this page are in the Public Domain. (see the <a href="http://creativecommons.org/publicdomain/zero/1.0/">CC0 page</a> for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.
+		<?php echo License::getBottom();?>
 	</div>
 	<?php } ?>
 	

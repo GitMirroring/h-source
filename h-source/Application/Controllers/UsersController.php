@@ -118,16 +118,16 @@ class UsersController extends BaseController
 		$this->load('logout');
 	}
 
-	public function info($lang = 'en')
-	{
-		$this->s['registered']->checkStatus();
-
-		$data['user_status'] = strcmp($this->islogged,'yes') === 0 ? 'logged' : 'not-logged';
-
-		$this->append($data);
-		$this->clean();
-		$this->load('info');
-	}
+// 	public function info($lang = 'en')
+// 	{
+// 		$this->s['registered']->checkStatus();
+// 
+// 		$data['user_status'] = strcmp($this->islogged,'yes') === 0 ? 'logged' : 'not-logged';
+// 
+// 		$this->append($data);
+// 		$this->clean();
+// 		$this->load('info');
+// 	}
 	
 	public function add($lang = 'en')
 	{

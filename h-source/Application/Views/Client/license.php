@@ -1,8 +1,8 @@
 <?php if (!defined('EG')) die('Direct access not allowed!'); ?>
-<?php echo "<?xml version='1.0' encoding='UTF-8'?>\n";?>
-<license_info>
-	<?php echo License::getSubmissionNotice();?>
-</license_info>
+<?php echo $xml; ?>
+<xml>
+	<license_info><![CDATA[<?php echo License::getClientNotice();?>]]></license_info>
+</xml>
 
 <?php
 // h-source, a web software to build a community of people that want to share their hardware information.

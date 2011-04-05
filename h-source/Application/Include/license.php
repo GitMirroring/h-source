@@ -26,13 +26,13 @@ class License
 	//license notice that does appear at the bottom of each hardware and wiki page
 	public static $bottom = array(
 		'en'	=>	"The contents of this page are in the Public Domain. (see the <a href='http://creativecommons.org/publicdomain/zero/1.0/'>CC0 page</a> for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.",
-		'it'	=>	"Il contenuti di questa pagina sono di Pubblico Dominio. (leggi la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.it'>pagina CC0</a> per informazioni dettagliate). Chiunque è libero di copiare, modificare, pubblicare, usare, vendere, o distribuire tale contenuto per qualsiasi fine, commerciale o non commerciale, e con ogni mezzo.",
+		'it'	=>	"I contenuti di questa pagina sono di Pubblico Dominio. (leggi la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.it'>pagina CC0</a> per informazioni dettagliate). Chiunque è libero di copiare, modificare, pubblicare, usare, vendere, o distribuire tale contenuto per qualsiasi fine, commerciale o non commerciale, e con ogni mezzo.",
 	);
 
 	//license notice that does appear inside the xml download page
 	public static $insideXml = array(
 		'en'	=>	"The contents of this page are in the Public Domain. (see the CC0 page at http://creativecommons.org/publicdomain/zero/1.0/ for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.",
-		'it'	=>	"Il contenuti di questa pagina sono di Pubblico Dominio. (leggi la pagina CC0 all'indirizzo 'http://creativecommons.org/publicdomain/zero/1.0/deed.it' per informazioni dettagliate). Chiunque è libero di copiare, modificare, pubblicare, usare, vendere, o distribuire tale contenuto per qualsiasi fine, commerciale o non commerciale, e con ogni mezzo.",
+		'it'	=>	"I contenuti di questa pagina sono di Pubblico Dominio. (leggi la pagina CC0 all'indirizzo http://creativecommons.org/publicdomain/zero/1.0/deed.it per informazioni dettagliate). Chiunque è libero di copiare, modificare, pubblicare, usare, vendere, o distribuire tale contenuto per qualsiasi fine, commerciale o non commerciale, e con ogni mezzo.",
 	);
 
 	//license notice that does appear before the submission of each hardware and wiki page
@@ -41,43 +41,45 @@ class License
 		'it'	=>	"Ogni testo da te inviato diventerà di Pubblico Dominio. (leggi la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.it'>pagina CC0</a> per informazioni dettagliate).",
 	);
 
-	//get the bottom notice
-	public static function getBottom()
+	//license notice that does appear before the submission of each hardware page from the h-node client (h-client)
+	public static $submissionNoticeClient = array(
+		'en'	=>	"Any text submitted by you will be put in the Public Domain (see the CC0 page at \nhttp://creativecommons.org/publicdomain/zero/1.0/ for detailed information).",
+		'it'	=>	"Ogni testo da te inviato diventerà di Pubblico Dominio. (leggi la pagina CC0 all'indirizzo http://creativecommons.org/publicdomain/zero/1.0/deed.it per informazioni dettagliate).",
+	);
+
+	public static function getNotice($noticeArray)
 	{
-		if (array_key_exists(Lang::$current,self::$bottom))
+		if (array_key_exists(Lang::$current,$noticeArray))
 		{
-			return self::$bottom[Lang::$current];
+			return $noticeArray[Lang::$current];
 		}
 		else
 		{
-			return self::$bottom['en'];
+			return $noticeArray['en'];
 		}
+	}
+	
+	//get the bottom notice
+	public static function getBottom()
+	{
+		return self::getNotice(self::$bottom);
 	}
 
 	//get the submission notice
 	public static function getSubmissionNotice()
 	{
-		if (array_key_exists(Lang::$current,self::$submissionNotice))
-		{
-			return self::$submissionNotice[Lang::$current];
-		}
-		else
-		{
-			return self::$submissionNotice['en'];
-		}
+		return self::getNotice(self::$submissionNotice);
 	}
 
 	//get the license notice insidethe xml download page
 	public static function getInsideXml()
 	{
-		if (array_key_exists(Lang::$current,self::$insideXml))
-		{
-			return self::$insideXml[Lang::$current];
-		}
-		else
-		{
-			return self::$insideXml['en'];
-		}
+		return self::getNotice(self::$insideXml);
 	}
-	
+
+	//get the notice for the client
+	public static function getClientNotice()
+	{
+		return self::getNotice(self::$submissionNoticeClient);
+	}
 }

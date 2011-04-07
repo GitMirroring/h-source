@@ -65,6 +65,8 @@ class GenericController extends BaseController
 		$clean['token'] = sanitizeAlphanum($token);
 		
 		$data['notice'] = null;
+		$data['submission_response'] = 'error';
+		
 		$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . " <span class='last_tree_element'>insert</span>";
 		
 		$this->s['registered']->checkStatus();
@@ -103,7 +105,12 @@ class GenericController extends BaseController
 							}
 						}
 
+						if ($this->m['HardwareModel']->queryResult)
+						{
+							$data['submission_response'] = 'executed';
+						}
 						$this->viewRedirect($this->m['HardwareModel']->lastId);
+
 					}
 				}
 			}
@@ -115,12 +122,21 @@ class GenericController extends BaseController
 			
 			$data['values'] = $this->m['HardwareModel']->getFormValues('insert','sanitizeHtml');
 			$this->append($data);
-			
-			$this->load('top_left');
-			$this->load('license_notice');
-			$this->load('form');
-			$this->load('bottom_left');
-			$this->right();
+
+			if (!isset($_POST['from_client']))
+			{
+				$this->load('top_left');
+				$this->load('license_notice');
+				$this->load('form');
+				$this->load('bottom_left');
+				$this->right();
+			}
+			else
+			{
+				header ("Content-Type:text/xml");
+				$this->clean();
+				$this->load('xml_response');
+			}
 		}
 		else
 		{
@@ -196,6 +212,8 @@ class GenericController extends BaseController
 		$clean['token'] = sanitizeAlphanum($token);
 		
 		$data['notice'] = null;
+		$data['submission_response'] = 'error';
+		
 		$this->s['registered']->checkStatus();
 		
 		if (isset($_POST['id_hard']))
@@ -238,6 +256,10 @@ class GenericController extends BaseController
 								//carry out the update database action
 								$this->m['HardwareModel']->updateTable('update');
 
+								if ($this->m['HardwareModel']->queryResult)
+								{
+									$data['submission_response'] = 'executed';
+								}
 								$this->viewRedirect($this->m['HardwareModel']->lastId);
 							}
 						}
@@ -252,12 +274,21 @@ class GenericController extends BaseController
 					$data['hiddenInput'] = "<input type='hidden' name='id_hard' value='".$clean['id_hard']."'>\n";
 					
 					$this->append($data);
-					
-					$this->load('top_left');
-					$this->load('license_notice');
-					$this->load('form');
-					$this->load('bottom_left');
-					$this->right();
+
+					if (!isset($_POST['from_client']))
+					{
+						$this->load('top_left');
+						$this->load('license_notice');
+						$this->load('form');
+						$this->load('bottom_left');
+						$this->right();
+					}
+					else
+					{
+						header ("Content-Type:text/xml");
+						$this->clean();
+						$this->load('xml_response');
+					}
 				}
 				else
 				{
@@ -344,11 +375,14 @@ class GenericController extends BaseController
 	protected function viewRedirect($id)
 	{
 		$clean['id'] = (int)$id;
-		
+
 		if ($this->m['HardwareModel']->queryResult)
 		{
-			$name = encodeUrl($this->m['HardwareModel']->getTheModelName($clean['id']));
-			$this->redirect($this->controller.'/view/'.$this->lang.'/'.$clean['id'].'/'.$name.$this->viewStatus);
+			if (!isset($_POST['from_client']))
+			{
+				$name = encodeUrl($this->m['HardwareModel']->getTheModelName($clean['id']));
+				$this->redirect($this->controller.'/view/'.$this->lang.'/'.$clean['id'].'/'.$name.$this->viewStatus);
+			}
 		}
 	}
 	

@@ -127,8 +127,9 @@ class DownloadController extends BaseController
 			{
 				$xml .= "\t\t<it_works>".$row['hardware']['video_card_works']."</it_works>\n";
 			}
-			
-			if ($type === 'printer' or $type === 'scanner' or $type === 'soundcard' or $type === 'webcam' or $type === 'bluetooth')
+
+			$devicesWithDriverEntry = array('printer','scanner','soundcard','webcam','bluetooth','wifi','videocard');
+			if (in_array($type,$devicesWithDriverEntry))
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";
 			}
@@ -146,133 +147,67 @@ class DownloadController extends BaseController
 		return $xml;
 	}
 
-	public function all($lang = 'en')
+	protected function printXml($lang = 'en', $whereArray)
 	{
 		header ("Content-Type:text/xml");
-		
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
+
+		$res = $this->m['HardwareModel']->clear()->select()->where($whereArray)->orderBy("type,hardware.id_hard")->send();
 
 		$data['xml'] = $this->getXml($res);
-		
+
 		$this->append($data);
 		$this->clean();
 		$this->load('xml');
+	}
+
+	public function all($lang = 'en')
+	{
+		$this->printXml($lang, array('-deleted'=>'no'));
 	}
 
 	public function notebooks($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'notebook','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'notebook','-deleted'=>'no'));
 	}
 	
 	public function wifi($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'wifi','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'wifi','-deleted'=>'no'));
 	}
 	
 	public function videocards($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'videocard','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'videocard','-deleted'=>'no'));
 	}
 
 	public function printers($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'printer','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'printer','-deleted'=>'no'));
 	}
 	
 	public function scanners($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'scanner','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'scanner','-deleted'=>'no'));
 	}
 	
 	public function threegcards($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'3G-card','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'3G-card','-deleted'=>'no'));
 	}
 	
 	public function soundcards($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'soundcard','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-		
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'soundcard','-deleted'=>'no'));
 	}
 
 	public function webcams($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'webcam','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'webcam','-deleted'=>'no'));
 	}
 
 	public function bluetooth($lang = 'en')
 	{
-		header ("Content-Type:text/xml");
-
-		$res = $this->m['HardwareModel']->clear()->select()->where(array('type'=>'bluetooth','-deleted'=>'no'))->orderBy("type,hardware.id_hard")->send();
-
-		$data['xml'] = $this->getXml($res);
-
-		$this->append($data);
-		$this->clean();
-		$this->load('xml');
+		$this->printXml($lang, array('type'=>'bluetooth','-deleted'=>'no'));
 	}
+	
 }

@@ -77,6 +77,11 @@
 				<div class="inner_label"><?php echo gtext("does it work with free software?");?></div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['wifi_works'];?></b></div>
 			</div>
+
+			<div class="notebook_kernel">
+				<div class="inner_label"><?php echo gtext("free driver used");?>:</div>
+				<div class="inner_value"><b><?php echo $item[$tableName]['driver'];?></b></div>
+			</div>
 			
 			<div class="notebook_description">
 				<div class="notebook_description_label"><?php echo gtext("Description");?>:</div>

@@ -58,6 +58,7 @@ class VideocardsModel extends GenericModel
 			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
 			'kernel'		=>	gtext('tested with the following kernel libre'),
 			'video_card_works'	=>	gtext("how does it work with free software?"),
+			'driver'		=>	gtext("free driver used"),
 			'description'	=>	gtext('Description'),
 		);
 		

@@ -65,7 +65,7 @@
 				<table>
 					<tr>
 						<td><?php echo gtext("hardware type");?>:</td>
-						<td><?php echo Html_Form::select('type','',MyStrings::getTypes(),"select_entry","search_type_input");?></td>
+						<td><?php echo Html_Form::select('type','',Hardware::getTypes(),"select_entry","search_type_input");?></td>
 					</tr>
 					<tr>
 						<td><?php echo gtext("the model name contains");?>:</td>

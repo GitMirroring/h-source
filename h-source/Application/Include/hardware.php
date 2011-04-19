@@ -44,7 +44,7 @@ class Hardware
 		'webcam'				=>	'H2O/camera-web_22.png',
 		'bluetooth'				=>	'H2O/preferences-system-bluetooth-22.png',
 		'acquisition-card'		=>	'Crystal/cam_mount-22.png',
-		'fingerprint-reader'	=>	'Crystal/cam_mount-22.png',
+		'fingerprint-reader'	=>	'fingerprint_icon-22.png',
 	);
 
 	public static $typeToController = array(

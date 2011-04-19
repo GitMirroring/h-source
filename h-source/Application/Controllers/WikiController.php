@@ -61,6 +61,7 @@ class WikiController extends BaseController
 				if ($this->m['WikiModel']->queryResult)
 				{
 					header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
+					die();
 				}
 			}
 			
@@ -120,6 +121,7 @@ class WikiController extends BaseController
 					if ($this->m['WikiModel']->queryResult)
 					{
 						header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
+						die();
 					}
 				}
 
@@ -140,6 +142,7 @@ class WikiController extends BaseController
 			else
 			{
 				header('Location: http://'.DOMAIN_NAME."/users/login/".$this->lang."?redirect=".$this->controller."/page/".$this->lang."/".titleForRedirect($title));
+				die();
 			}
 		}
 		else
@@ -200,6 +203,7 @@ class WikiController extends BaseController
 					$newTitle = $this->m['WikiModel']->getTheModelName($clean['idWiki']);
 					$n = titleForRedirect($newTitle);
 					header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$n);
+					die();
 				}
 				else
 				{
@@ -425,6 +429,7 @@ class WikiController extends BaseController
 					if ($this->m['WikiModel']->queryResult)
 					{
 						header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
+						die();
 					}
 
 					$data['notice'] = $this->m['WikiModel']->notice;
@@ -476,7 +481,7 @@ class WikiController extends BaseController
 				if ($this->m['WikitalkModel']->queryResult)
 				{
 					header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
-					exit;
+					die();
 				}
 			}
 		}

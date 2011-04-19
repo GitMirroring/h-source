@@ -101,6 +101,8 @@ class Route
 		'download,soundcards',
 		'download,webcams',
 		'download,bluetooth',
+		'download,acquisitioncards',
+		'download,fingerprintreaders',
 		'history,hide',
 		'history,show',
 		'history,block',

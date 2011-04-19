@@ -92,7 +92,7 @@ class DownloadController extends BaseController
 			{
 				$xml .= "\t\t<compatibility>".$row['hardware']['compatibility']."</compatibility>\n";
 			}
-			
+
 			if ($type === 'notebook')
 			{
 				$xml .= "\t\t<wifi_card>".$row['hardware']['wifi_type']."</wifi_card>\n";
@@ -128,7 +128,17 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<it_works>".$row['hardware']['video_card_works']."</it_works>\n";
 			}
 
-			$devicesWithDriverEntry = array('printer','scanner','soundcard','webcam','bluetooth','wifi','videocard');
+			if ($type === 'acquisition-card')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['compatibility']."</it_works>\n";
+			}
+
+			if ($type === 'fingerprint-reader')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['fingerprint_works']."</it_works>\n";
+			}
+			
+			$devicesWithDriverEntry = array('printer','scanner','soundcard','webcam','bluetooth','wifi','videocard','acquisition-card','fingerprint-reader');
 			if (in_array($type,$devicesWithDriverEntry))
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";
@@ -209,5 +219,14 @@ class DownloadController extends BaseController
 	{
 		$this->printXml($lang, array('type'=>'bluetooth','-deleted'=>'no'));
 	}
-	
+
+	public function acquisitioncards($lang = 'en')
+	{
+		$this->printXml($lang, array('type'=>'acquisition-card','-deleted'=>'no'));
+	}
+
+	public function fingerprintreaders($lang = 'en')
+	{
+		$this->printXml($lang, array('type'=>'fingerprint-reader','-deleted'=>'no'));
+	}
 }

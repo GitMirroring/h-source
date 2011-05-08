@@ -52,6 +52,7 @@ class NotebooksModel extends GenericModel {
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),
 			'subtype' 		=>	gtext('subtype (notebook or netbook)'),
+			'architecture' 	=>	gtext('architecture'),
 			'bios'			=>	gtext('does it have a free bios?'),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),

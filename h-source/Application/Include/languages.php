@@ -220,6 +220,7 @@ class Lang
 				"No fingerprint readers found"	=>	"Non è stato trovato alcun lettore di impronte digitali",
 				"Download the xml file of all the <b>acquisition cards</b> in the database"	=>	"Scarica il file xml di tutte le <b>schede di acquisizione</b> presenti nel database",
 				"Download the xml file of all the <b>fingerprint readers</b> in the database"	=>	"Scarica il file xml di tutti i <b>lettori di impronte digitali</b> presenti nel database",
+				"architecture"	=>	"architettura",
 			),
 		'es'	=>	array
 			(

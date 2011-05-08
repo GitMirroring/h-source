@@ -388,9 +388,17 @@
 		dpkg-query -W -f '${Version}\n' cups
 	</pre>
 	
-	
+	<h3>How to discover the architecture of your notebook</h3>
+
+	<p>Open a terminal and type the following command:</p>
+
+	<pre>
+		dpkg --print-architecture
+	</pre>
+
+
 	<a name="fully-free"><h1>List of fully free GNU/Linux distributions</h1></a>
-	
+
 	<p>They are listed in alphabetical order</p>
 	
 	<ul>

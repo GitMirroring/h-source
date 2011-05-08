@@ -405,7 +405,14 @@ o compilando dai sorgenti e prova degli screensaver (per esempio <b>Skyrocket</b
     <pre>
         dpkg-query -W -f '${Version}\n' cups
     </pre>
+
+	<h3>Come scoprire l'architettura del tuo notebook</h3>
 	
+	<p>Apri un terminale e digita il seguente comando:</p>
+
+	<pre>
+		dpkg --print-architecture
+	</pre>
 	
 	<a name="fully-free"><h1>Lista di distribuzioni GNU/Linux  completamente libere</h1></a>
    

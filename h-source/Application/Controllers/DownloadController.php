@@ -69,6 +69,7 @@ class DownloadController extends BaseController
 			}
 			if ($type === 'notebook')
 			{
+				$xml .= "\t\t<architecture>".$row['hardware']['architecture']."</architecture>\n";
 				$xml .= "\t\t<free_bios>".$row['hardware']['bios']."</free_bios>\n";
 			}
 			
@@ -138,7 +139,7 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<it_works>".$row['hardware']['fingerprint_works']."</it_works>\n";
 			}
 			
-			$devicesWithDriverEntry = array('printer','scanner','soundcard','webcam','bluetooth','wifi','videocard','acquisition-card','fingerprint-reader');
+			$devicesWithDriverEntry = array('printer','scanner','soundcard','webcam','bluetooth','wifi','videocard','acquisition-card','fingerprint-reader','3G-card');
 			if (in_array($type,$devicesWithDriverEntry))
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";

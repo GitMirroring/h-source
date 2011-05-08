@@ -241,6 +241,8 @@ class Notebooks extends Hardware
 	);
 	
 	public static $subtypeSelect = 'notebook,netbook,not-specified';
+
+	public static $architectureSelect = 'not-specified,i386,amd64,MIPS,ARM';
 	
 	public static $biosSelect = 'not-specified,no,yes';
 	

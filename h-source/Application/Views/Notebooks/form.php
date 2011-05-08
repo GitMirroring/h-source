@@ -54,6 +54,11 @@
 					<div class="entry_label"><?php echo gtext("subtype (notebook or netbook)");?>:</div>
 					<?php echo Html_Form::select('subtype',$values['subtype'],Notebooks::$subtypeSelect,"select_entry");?>
 				</div>
+
+				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("architecture");?>:</div>
+					<?php echo Html_Form::select('architecture',$values['architecture'],Notebooks::$architectureSelect,"select_entry");?>
+				</div>
 				
 				<div class="form_entry">
 					<div class="entry_label"><?php echo gtext("does it have a free bios?");?></div>

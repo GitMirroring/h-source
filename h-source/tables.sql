@@ -97,7 +97,8 @@ create table hardware (
 	webcam_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	sound_card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	bluetooth_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
-	fingerprint_works varchar(30) CHARACTER SET utf8 not null default 'not-specified'
+	fingerprint_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
+	architecture char(15) not null default 'not-specified'
 )engine=innodb;
 
 create table revisions (
@@ -128,6 +129,7 @@ create table revisions (
 	sound_card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	bluetooth_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	fingerprint_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
+	architecture char(15) not null default 'not-specified',
 	id_hard INT UNSIGNED NOT NULL
 )engine=innodb;
 

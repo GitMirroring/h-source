@@ -31,14 +31,16 @@ class Form_Password extends Form_Entry
 
 	public function render($value = null)
 	{
-		$wrap = $this->getWrapElements();
-		$returnString = "<div class='".$this->getEntryClass()."'>\n\t";
-		$returnString .= $wrap[0];
-		$returnString .= $this->getLabelTag();
+		$wrap = $this->getWrapElements($value);
+		$returnString = $wrap[0];
+		$returnString .= "<div class='".$this->getEntryClass()."'>\n\t";
 		$returnString .= $wrap[1];
-		$returnString .= Html_Form::password($this->entryName, null, $this->className);
+		$returnString .= $this->getLabelTag();
 		$returnString .= $wrap[2];
+		$returnString .= Html_Form::password($this->entryName, null, $this->className);
+		$returnString .= $wrap[3];
 		$returnString .="</div>\n";
+		$returnString .= $wrap[4];
 		return $returnString;
 	}
 

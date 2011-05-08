@@ -95,20 +95,55 @@ class Db_Mysql {
 		return mysql_errno($this->dblink);
 	}
 
-	public function createSelectQuery($table,$fields='*',$where=null,$group_by=null,$order_by=null,$limit=null,$on=null,$using=null)
+	public function getJoinString($string)
 	{
+		if (strstr($string,':'))
+		{
+			$tArray = explode(':',$string);
+			switch($tArray[0])
+			{
+				case 'i':
+					$jString = ' INNER JOIN ' . $tArray[1];
+					break;
+				case 'l':
+					$jString = ' LEFT JOIN ' . $tArray[1];
+					break;
+				case 'r':
+					$jString = ' RIGHT JOIN ' . $tArray[1];
+					break;
+				default:
+					$jString = ' INNER JOIN ' . $tArray[1];
+					break;
+			}
+			return $jString;
+		}
+		else
+		{
+			return ' INNER JOIN '.$string;
+		}
+	}
+	
+	public function createSelectQuery($table,$fields='*',$where=null,$group_by=null,$order_by=null,$limit=null,$on=array(),$using=array(),$join=array())
+	{
+		$maxValue = max(count($on),count($using),count($join));
+
+		$joinString = null;
+		for ($i=0; $i < $maxValue; $i++)
+		{
+			$joinString .= isset($join[$i]) ? $this->getJoinString($join[$i]) : null;
+			if (isset($using[$i]))
+			{
+				$joinString .= ' USING ('.$using[$i].')';
+			}
+			else if (isset($on[$i]))
+			{
+				$joinString .= ' ON '.$on[$i];
+			}
+		}
+
 		if (isset($where))
 		{
 			$where='WHERE '.$where;
-		}
-		if (isset($using))
-		{
-			$using ='USING ('.$using.')';
-			$on = null;
-		}
-		if (isset($on) and !isset($using))
-		{
-			$on='ON '.$on;
 		}
 		if (isset($order_by)) {
 			$order_by='ORDER BY '.$order_by;
@@ -120,13 +155,13 @@ class Db_Mysql {
 			$limit='LIMIT '.$limit;
 		}
 
-		$query="SELECT $fields FROM $table $on $using $where $group_by $order_by $limit;";
+		$query="SELECT $fields FROM $table $joinString $where $group_by $order_by $limit;";
 		return $query;
 	}
 	
-	public function get_num_rows($table,$where=null,$group_by=null,$on=null,$using=null) {
+	public function get_num_rows($table,$where=null,$group_by=null,$on=array(),$using=array(),$join=array()) {
 
-		$query = $this->createSelectQuery($table,'*',$where,$group_by,null,null,$on,$using);
+		$query = $this->createSelectQuery($table,'*',$where,$group_by,null,null,$on,$using,$join);
 		
 		$this->query=$query;
 		
@@ -140,9 +175,9 @@ class Db_Mysql {
 	}
 
 	//get the maximum value of the field $field of the table $table having the $where conditions
-	public function getMath($func,$table,$field,$where=null,$group_by = null, $on=null,$using=null)
+	public function getMath($func,$table,$field,$where=null,$group_by = null, $on=array(),$using=array(),$join=array())
 	{
-		$query = $this->createSelectQuery($table,"$func($field) AS m",$where,$group_by,null,null,$on,$using);
+		$query = $this->createSelectQuery($table,"$func($field) AS m",$where,$group_by,null,null,$on,$using,$join);
 		
 		$this->query = $query;
 		$result = mysql_query($query);
@@ -158,32 +193,32 @@ class Db_Mysql {
 	}
 
 	//get the maximum value of the field $field of the table $table having the $where conditions
-	public function getMax($table,$field,$where=null,$group_by = null,$on=null,$using=null)
+	public function getMax($table,$field,$where=null,$group_by = null,$on=array(),$using=array(),$join=array())
 	{
-		return $this->getMath('MAX',$table,$field,$where,$group_by,$on,$using);
+		return $this->getMath('MAX',$table,$field,$where,$group_by,$on,$using,$join);
 	}
 
 	//get the minimum value of the field $field of the table $table having the $where conditions
-	public function getMin($table,$field,$where=null,$group_by = null,$on=null,$using=null)
+	public function getMin($table,$field,$where=null,$group_by = null,$on=array(),$using=array(),$join=array())
 	{
-		return $this->getMath('MIN',$table,$field,$where,$group_by,$on,$using);
+		return $this->getMath('MIN',$table,$field,$where,$group_by,$on,$using,$join);
 	}
 
 	//get the sum of the fields
-	public function getSum($table,$field,$where=null,$group_by = null,$on=null,$using=null)
+	public function getSum($table,$field,$where=null,$group_by = null,$on=array(),$using=array(),$join=array())
 	{
-		return $this->getMath('SUM',$table,$field,$where,$group_by,$on,$using);
+		return $this->getMath('SUM',$table,$field,$where,$group_by,$on,$using,$join);
 	}
 
 	//get the average of the fields
-	public function getAvg($table,$field,$where=null,$group_by = null,$on=null,$using=null)
+	public function getAvg($table,$field,$where=null,$group_by = null,$on=array(),$using=array(),$join=array())
 	{
-		return $this->getMath('AVG',$table,$field,$where,$group_by,$on,$using);
+		return $this->getMath('AVG',$table,$field,$where,$group_by,$on,$using,$join);
 	}
 	
-	public function select($table,$fields='*',$where=null,$group_by=null,$order_by=null,$limit=null,$on=null,$using=null)
+	public function select($table,$fields='*',$where=null,$group_by=null,$order_by=null,$limit=null,$on=array(),$using=array(),$join=array())
 	{
-		$query = $this->createSelectQuery($table,$fields,$where,$group_by,$order_by,$limit,$on,$using);
+		$query = $this->createSelectQuery($table,$fields,$where,$group_by,$order_by,$limit,$on,$using,$join);
 
 		$this->query = $query;
 		$result = mysql_query($query);
@@ -364,7 +399,7 @@ class Db_Mysql {
 	}
 
 	// 	function to check if exist the record having the field $id_name=$id_value
-	public function recordExists($table,$fieldName,$fieldValue,$where = null,$groupBy=null,$on=null,$using=null)
+	public function recordExists($table,$fieldName,$fieldValue,$where = null,$groupBy=null,$on=array(),$using=array(),$join=array())
 	{
 		if (isset($where))
 		{
@@ -373,7 +408,7 @@ class Db_Mysql {
 
 		$fieldValue = '"'.$fieldValue.'"';
 
-		$num=$this->get_num_rows($table,$fieldName.'='.$fieldValue.$where,$groupBy,$on,$using);
+		$num=$this->get_num_rows($table,$fieldName.'='.$fieldValue.$where,$groupBy,$on,$using,$join);
 		$res=($num>0) ? true : false;
 		return $res;
 

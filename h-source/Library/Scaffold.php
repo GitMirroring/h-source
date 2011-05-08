@@ -135,13 +135,13 @@ class Scaffold
 	//initialize the form
 	//$queryType = insert/update
 	//$action: the action of the form (controller/action/queryString)
-	public function loadForm($queryType,$action)
+	public function loadForm($queryType,$action,$method = 'POST',$enctype = null)
 	{
 		$this->queryType = $queryType;
 		$submitName = $this->model->getSubmitName($queryType);
 		$value = $this->params['postSubmitValue'];
 		$viewStatus = Url::createUrl(array_values($this->viewArgs));
-		$this->model->setForm($action.$viewStatus,array($submitName => $value),'POST');
+		$this->model->setForm($action.$viewStatus,array($submitName => $value),$method,$enctype);
 		$this->form = $this->model->form;
 	}
 

@@ -31,12 +31,14 @@ class Form_Form {
 	public $id = null;
 	public $submit = array(); //the submit entries array('name'=>'value')
 	public $method = 'POST'; //the transmission method: POST/GET
+	public $enctype = null; //enctype attribute of the form
 
-	public function __construct($action,$submit = array('generalAction'=>'save'),$method = 'POST')
+	public function __construct($action,$submit = array('generalAction'=>'save'),$method = 'POST',$enctype = null)
 	{
 		$this->action = $action; //action of the form: controller/action
 		$this->submit = $submit;
 		$this->method = $method;
+		$this->enctype = $enctype;
 	}
 
 	//method to manage the $this->entry associative array
@@ -76,7 +78,7 @@ class Form_Form {
 			$labelClass = array_key_exists('labelClass',$entry) ? $entry['labelClass'] : null;
 			$defaultValue = array_key_exists('defaultValue',$entry) ? $entry['defaultValue'] : null;
 			$wrap = array_key_exists('wrap',$entry) ? $entry['wrap'] : array();
-			
+
 			$this->entry[$name]->entryClass = $entryClass;
 			$this->entry[$name]->labelString = $labelString;
 			$this->entry[$name]->idName = $idName;
@@ -105,7 +107,8 @@ class Form_Form {
 		$fid = isset($this->id) ? "id='".$this->id."'" : null;
 		$fname = isset($this->name) ? "name='".$this->name."'" : null;
 		$fclass = isset($this->className) ? "class='".$this->className."'" : null;
-		$htmlForm = "<form $fname $fclass $fid action='".Url::getRoot($this->action)."' method='".$this->method."'>\n";
+		$fenctype = isset($this->enctype) ? " enctype=".$this->enctype." " : null;
+		$htmlForm = "<form $fname $fclass $fid action='".Url::getRoot($this->action)."' method='".$this->method."' $fenctype>\n";
 
 		$subset = (isset($subset)) ? explode(',',$subset) : array_keys($values);
 		

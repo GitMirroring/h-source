@@ -55,14 +55,14 @@ class WikiModel extends Model_Map {
 			"checkNotEmpty"		=>	'title',
 			"checkLength|99"	=>	'title|'.gtext('title is too long'),
 			"+checkNotEmpty"	=>	'page',
-			"+checkLength|9000"	=>	'page|'.gtext('the page text is too long'),
+			"+checkLength|29900"	=>	'page|'.gtext('the page text is too long'),
 		);
 
 		$this->strongConditions['update'] = array(
 			"checkNotEmpty"		=>	'title',
 			"checkLength|99"	=>	'title|'.gtext('title is too long'),
 			"+checkNotEmpty"	=>	'page',
-			"+checkLength|9000"	=>	'page|'.gtext('the page text is too long'),
+			"+checkLength|29900"	=>	'page|'.gtext('the page text is too long'),
 		);
 
 		$this->databaseConditions['insert'] = array(

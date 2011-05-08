@@ -63,6 +63,7 @@ class ThreegcardsModel extends GenericModel
 			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
 			'kernel'		=>	gtext('tested with the following kernel libre'),
 			'wifi_works'	=>	gtext("does it work with free software?"),
+			'driver'		=>	gtext("free driver used"),
 			'description'	=>	gtext('Description'),
 		);
 	

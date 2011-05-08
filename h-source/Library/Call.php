@@ -72,10 +72,10 @@ function callHook()
 	}
 	
 	//rewrite the URL
-// 	if (Route::$rewrite === 'yes')
-// 	{
-// 		$url = rewrite($url);
-// 	}
+	if (Route::$rewrite === 'yes')
+	{
+		$url = rewrite($url);
+	}
 
 // 	echo $url;
 	
@@ -212,18 +212,18 @@ function callHook()
 }
 
 
-// //rewrite the URL
-// function rewrite($url)
-// {
-// 	foreach (Route::$map as $key => $address)
-// 	{
-// 		if (preg_match('/^'.$key.'/',$url))
-// 		{
-// 			return preg_replace('/^'.$key.'/',$address,$url);
-// 		}
-// 	}
-// 	return ERROR_CONTROLLER.'/'.ERROR_ACTION;
-// }
+//rewrite the URL
+function rewrite($url)
+{
+	foreach (Route::$map as $key => $address)
+	{
+		if (preg_match('/^'.$key.'/',$url))
+		{
+			return preg_replace('/^'.$key.'/',$address,$url);
+		}
+	}
+	return $url;
+}
 
 function getQueryString()
 {

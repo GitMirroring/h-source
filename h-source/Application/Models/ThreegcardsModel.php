@@ -57,6 +57,7 @@ class ThreegcardsModel extends GenericModel
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),
+			'other_names' 		=>	gtext('possible other names of the device'),
 			'pci_id'		=>	gtext("VendorID:ProductID code of the device"),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'interface'		=>	gtext("interface"),
@@ -67,7 +68,7 @@ class ThreegcardsModel extends GenericModel
 			'description'	=>	gtext('Description'),
 		);
 	
-		$this->fieldsWithBreaks = array(gtext('Description'));
+		$this->fieldsWithBreaks = array(gtext('Description'),gtext('possible other names of the device'));
 		
 		parent::__construct();
 	}

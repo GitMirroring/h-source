@@ -77,6 +77,7 @@ class DownloadController extends BaseController
 			
 			if ($type !== 'notebook')
 			{
+				$xml .= "\t\t<other_names><![CDATA[".$row['hardware']['other_names']."]]></other_names>\n";
 				$xml .= "\t\t<vendorid_productid>".$row['hardware']['pci_id']."</vendorid_productid>\n";
 			}
 			

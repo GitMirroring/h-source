@@ -40,8 +40,13 @@
 			<div class="edit_form">
 
 				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("model name");?>: <b>*</b></div>
+					<div class="entry_label"><?php echo gtext("model name");?>: <b>*</b><br /><span class="entry_label_small"><?php echo gtext("Write here the model name obtained by the lspci or lsusb command.");?></span> <span class="entry_label_small"><?php echo gtext("This is the name of the chipset of your device.");?></span></div>
 					<?php echo Html_Form::input('model',$values['model'],'input_entry');?>
+				</div>
+
+				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("possible other names of the device");?>:<br /><span class="entry_label_small"><?php echo gtext("Add here the device name as written on the device itself or on the device box. Add it only if it is different from the <i>model name</i> already inserted inside the above entry. Add the new name in such a way that there is one name per row.");?></span></div>
+					<?php echo Html_Form::textarea('other_names',$values['other_names'],'device_textarea_entry');?>
 				</div>
 				
 				<div class="form_entry">

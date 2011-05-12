@@ -226,12 +226,17 @@ div#right
 	padding:2px;
 	border:1px solid #6495ED;
 }
-.textarea_entry, .talk_textarea_entry
+.textarea_entry, .talk_textarea_entry, .device_textarea_entry
 {
 	width:630px;
 	height:300px;
 	padding:2px;
 	border:1px solid #6495ED;
+}
+.device_textarea_entry
+{
+	width:400px;
+	height:50px;
 }
 /*.talk_input_entry
 {
@@ -1715,4 +1720,9 @@ td.text_item_date
 	float:right;
 	font:normal 12px/1 sans-serif;
 	color:#000;
+}
+span.entry_label_small
+{
+	font-weight:normal;
+	font-size:12px;
 }

@@ -97,6 +97,10 @@ class ThreegcardsController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = '3G card';
+		
+		$data['intefaceOptions'] = Wifi::$interface;
+		$data['worksOptions'] = Wifi::$wifiSelect;
+		$data['worksField'] = 'wifi_works';
 		$this->append($data);
 	}
 	

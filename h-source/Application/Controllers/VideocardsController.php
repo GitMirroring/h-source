@@ -97,6 +97,10 @@ class VideocardsController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'Videocards';
+		
+		$data['intefaceOptions'] = Videocard::$interface;
+		$data['worksOptions'] = Videocard::$videoSelect;
+		$data['worksField'] = 'video_card_works';
 		$this->append($data);
 	}
 	

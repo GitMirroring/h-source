@@ -38,9 +38,9 @@
 		<form action="<?php echo $this->baseUrl."/".$this->controller."/".$this->action."/$lang/$token".$this->viewStatus;?>" method="POST">
 		
 			<div class="edit_form">
-				
+			
 				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("model name");?>: <b>*</b><br /><span class="entry_label_small"><?php echo gtext("Write here the model name obtained by the lspci or lsusb command.");?></span> <span class="entry_label_small"><?php echo gtext("This is the name of the chipset of your device.");?></span></div>
+					<div class="entry_label"><?php echo gtext("model name");?>: <b>*</b><br /><span class="entry_label_small"><?php echo gtext("Write here the model name obtained by the lspci or lsusb command.");?></span></div>
 					<?php echo Html_Form::input('model',$values['model'],'input_entry');?>
 				</div>
 
@@ -58,10 +58,11 @@
 					<div class="entry_label"><?php echo gtext("year of commercialization");?></div>
 					<?php echo Html_Form::select('comm_year',$values['comm_year'],Notebooks::$commYear,"select_entry");?>
 				</div>
+
 				
 				<div class="form_entry">
 					<div class="entry_label"><?php echo gtext("interface");?> (<?php echo gtext("set not-specified if not sure");?>)</div>
-					<?php echo Html_Form::select('interface',$values['interface'],ThreeGcards::$interface,"select_entry");?>
+					<?php echo Html_Form::select('interface',$values['interface'],$intefaceOptions,"select_entry");?>
 				</div>
 				
 				<div class="form_entry td_with_distribution_checkboxes">
@@ -78,7 +79,7 @@
 				
 				<div class="form_entry">
 					<div class="entry_label hidden_x_explorer"><?php echo gtext("does it work with free software?");?></div>
-					<?php echo Html_Form::select('wifi_works',$values['wifi_works'],ThreeGcards::$select,"select_entry hidden_x_explorer");?>
+					<?php echo Html_Form::select($worksField,$values[$worksField],$worksOptions,"select_entry hidden_x_explorer");?>
 				</div>
 
 				<div class="form_entry">
@@ -88,7 +89,10 @@
 				
 				<div class="form_entry">
 					<div class="entry_label"><?php echo gtext("Description: (write here all the useful information)");?><br /><a href="<?php echo $this->baseUrl."/help/index/$lang#wiki-syntax";?>"><?php echo gtext("discover all the wiki tags");?></a></div>
+					<?php if (strcmp($this->controller,'threegcards') === 0 ) { ?>
+					<!--if it is a 3G-card-->
 					<div class="isp_notice"><?php echo gtext("Please specify in the below description entry the Internet Service Provider (ISP) and the country where the service is provided");?></div>
+					<?php } ?>
 					<?php echo Html_Form::textarea('description',$values['description'],'textarea_entry','bb_code');?>
 				</div>
 				

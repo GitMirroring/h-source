@@ -97,6 +97,10 @@ class WifiController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'Wifi';
+
+		$data['intefaceOptions'] = Wifi::$interface;
+		$data['worksOptions'] = Wifi::$wifiSelect;
+		$data['worksField'] = 'wifi_works';
 		$this->append($data);
 	}
 	

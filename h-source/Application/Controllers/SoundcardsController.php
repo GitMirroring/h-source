@@ -97,6 +97,10 @@ class SoundcardsController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'Soundcard';
+
+		$data['intefaceOptions'] = Soundcards::$interface;
+		$data['worksOptions'] = Soundcards::$audioSelect;
+		$data['worksField'] = 'sound_card_works';
 		$this->append($data);
 	}
 	

@@ -99,6 +99,10 @@ class PrintersController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'printers';
+
+		$data['intefaceOptions'] = Printer::$interface;
+		$data['worksOptions'] = Printer::$compatibility;
+		$data['worksField'] = 'compatibility';
 		$this->append($data);
 	}
 	

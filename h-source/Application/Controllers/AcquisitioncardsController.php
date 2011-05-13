@@ -97,6 +97,10 @@ class AcquisitioncardsController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'Acquisition cards';
+
+		$data['intefaceOptions'] = Acquisitioncards::$interface;
+		$data['worksOptions'] = Acquisitioncards::$select;
+		$data['worksField'] = 'compatibility';
 		$this->append($data);
 	}
 	

@@ -97,6 +97,10 @@ class BluetoothController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'Bluetooth';
+
+		$data['intefaceOptions'] = Bluetooth::$interface;
+		$data['worksOptions'] = Bluetooth::$select;
+		$data['worksField'] = 'bluetooth_works';
 		$this->append($data);
 	}
 	

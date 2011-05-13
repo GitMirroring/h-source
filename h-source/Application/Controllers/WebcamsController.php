@@ -97,6 +97,10 @@ class WebcamsController extends GenericController
 		$this->setArgKeys($argKeys);
 		
 		$data['title'] = 'Webcam';
+
+		$data['intefaceOptions'] = Webcams::$interface;
+		$data['worksOptions'] = Webcams::$select;
+		$data['worksField'] = 'webcam_works';
 		$this->append($data);
 	}
 	

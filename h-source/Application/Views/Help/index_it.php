@@ -287,7 +287,108 @@
     <h3>Come scoprire il nome del modello del portatile</h3>
    
     <p>Guarda sotto al tuo notebook o al tuo netbook</p>
-   
+
+	<a name="model-name"><h3>Come scoprire il nome del modello del tuo hardware (se non è un portatile)</h3></a>
+
+	<h4>Se il dispositivo è integrato (ad esempio: una scheda video)</h4>
+
+	<p>Apri un terminale e digita il seguente comando:</p>
+
+	<pre>
+		lspci -vmm
+	</pre>
+
+	<p>Otterrai la lista di tutti i tuoi dispositivi PCI, simile a quella scritta sotto</p>
+
+	<pre>
+		Slot:	03:00.0
+		Class:	Network controller
+		Vendor:	Broadcom Corporation
+		Device:	<b>BCM4311 802.11b/g WLAN</b>
+		SVendor:	Hewlett-Packard Company
+		SDevice:	Device 1375
+		Rev:	02
+
+		Slot:	07:05.0
+		Class:	FireWire (IEEE 1394)
+		Vendor:	Ricoh Co Ltd
+		Device:	<b>R5C832 IEEE 1394 Controller</b>
+		SVendor:	Hewlett-Packard Company
+		SDevice:	Device 30cf
+		Rev:	05
+		ProgIf:	10
+	</pre>
+
+	<p>Il nome di ogni device è scritto alla riga "Device", dopo i due punti (guarda il testo in grassetto nella lista superiore)</p>
+
+	<p>Puoi anche scrivere l'output del comandi lspci su un file digitando:</p>
+
+	<pre>
+		lspci -vmm > filename
+	</pre>
+
+	<p>dove "filename" è il nome del file</p>
+
+
+	<h4>Se è un dispositivo USB (ad esempio: una stampante USB)</h4>
+
+	<p>Apri un terminale e digita il seguente comando:</p>
+
+	<pre>
+		lsusb -v
+	</pre>
+
+	<p>Otterrai la lista di tutti i dispositivi USB, simile a quella sxcritta sotto</p>
+
+	<pre>
+		Bus 001 Device 002: ID 0846:4260 NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
+		Device Descriptor:
+			bLength                18
+			bDescriptorType         1
+			bcdUSB               2.00
+			bDeviceClass            0 (Defined at Interface level)
+			bDeviceSubClass         0
+			bDeviceProtocol         0
+			bMaxPacketSize0        64
+			idVendor           0x0846 NetGear, Inc.
+			idProduct          0x4260 <b>WG111v3 54 Mbps Wireless [realtek RTL8187B]</b>
+			bcdDevice            2.00
+			iManufacturer           1
+			iProduct                2
+			iSerial                 3
+			...
+			...
+
+		Bus 002 Device 003: ID 08ff:2580 AuthenTec, Inc. AES2501 Fingerprint Sensor
+		Device Descriptor:
+			bLength                18
+			bDescriptorType         1
+			bcdUSB               1.10
+			bDeviceClass          255 Vendor Specific Class
+			bDeviceSubClass       255 Vendor Specific Subclass
+			bDeviceProtocol       255 Vendor Specific Protocol
+			bMaxPacketSize0         8
+			idVendor           0x08ff AuthenTec, Inc.
+			idProduct          0x2580 <b>AES2501 Fingerprint Sensor</b>
+			bcdDevice            6.23
+			iManufacturer           0
+			iProduct                1 Fingerprint Sensor
+			iSerial                 0
+			bNumConfigurations      1
+			...
+			...
+	</pre>
+
+	<p>Il nome di ogni dispositivo è scritto alla riga che inizia con la stringa "idProduct" (guarda il testo in grassetto nella lista superiore)</p>
+
+	<p>Puoi anche scrivere l'output del comandi lsusb su un file digitando:</p>
+
+	<pre>
+		lsusb -v > filename
+	</pre>
+
+	<p>dove "filename" è il nome del file</p>
+	
     <h3>Come scoprire che versione del kernel libre stai usando</h3>
 
     <p>Apri un terminale e digita questo comando:</p>

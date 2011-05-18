@@ -22,7 +22,7 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class Lang
 {
-	public static $allowed = array('en','es','fr','it');
+	public static $allowed = array('en','es','fr','it','de');
 	public static $current = 'en';
 	
 	public static $complete = array(
@@ -30,6 +30,7 @@ class Lang
 		'es'	=>	'es.png,Español',
 		'fr'	=>	'fr.png,Français',
 		'it'	=>	'it.png,Italiano',
+		'de'	=>	'de.png,Deutsch',
 	);
 
 	public static $i18n = array(
@@ -541,6 +542,10 @@ class Lang
 				"You can download all the h-node database in one unique xml file in order to parse its contents by means of some proper script (for example a Python or Perl or PHP script)"	=>	"Vous pouvez téléchargez toute la base de donnée de h-node en un seul fichier XML pour pouvoir ensuite l'exploiter avec des scripts (Par exemple un script Python , Perl ou PHP)",
 				"Download the h-node hardware database in xml format"	=>	"Téléchargez la base de données matérielle de h-node au format XML",
 			),
+		'de'	=>	array
+			(
+
+			)
 	);
 
 	public static $singular = array(

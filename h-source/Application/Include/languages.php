@@ -226,6 +226,8 @@ class Lang
 				"Write here the model name obtained by the lspci or lsusb command."	=>	"Scrivi qui il nome del modello ottenuto dal comando lspci o dal comando lsusb.",
 				"This is the name of the chipset of your device."	=>	"Questo è il nome del chipset del tuo dispositivo.",
 				"possible other names of the device"	=>	"eventuali altri nomi del dispositivo",
+				"Description entry preview"	=>	"Anteprima del campo descrizione",
+				"Page preview"	=>	"Anteprima della pagina",
 			),
 		'es'	=>	array
 			(

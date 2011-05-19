@@ -63,6 +63,8 @@ class GenericController extends BaseController
 		$this->shift(2);
 		
 		$clean['token'] = sanitizeAlphanum($token);
+
+		$data['descriptionPreview'] = null; //contains the HTML of the preview of the description entry
 		
 		$data['notice'] = null;
 		$data['submission_response'] = 'error';
@@ -114,7 +116,9 @@ class GenericController extends BaseController
 					}
 				}
 			}
-			
+
+			$data['descriptionPreview'] = $this->getPreview();
+
 			$data['notice'] = $this->m['HardwareModel']->notice;
 			
 			$data['submitName'] = "insertAction";
@@ -143,7 +147,7 @@ class GenericController extends BaseController
 			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
 		}
 	}
-	
+
 	public function del($lang = 'en', $token = '')
 	{
 		header('Content-type: text/html; charset=UTF-8');
@@ -210,6 +214,8 @@ class GenericController extends BaseController
 		$this->shift(2);
 		
 		$clean['token'] = sanitizeAlphanum($token);
+
+		$data['descriptionPreview'] = null; //contains the HTML of the preview of the description entry
 		
 		$data['notice'] = null;
 		$data['submission_response'] = 'error';
@@ -264,6 +270,8 @@ class GenericController extends BaseController
 							}
 						}
 					}
+
+					$data['descriptionPreview'] = $this->getPreview();
 					
 					$data['notice'] = $this->m['HardwareModel']->notice;
 					
@@ -306,6 +314,17 @@ class GenericController extends BaseController
 		}
 	}
 
+	//get the preview of the description entry
+	protected function getPreview()
+	{
+		if (isset($_POST['previewAction']))
+		{
+			$this->m['HardwareModel']->result = false;
+			return $this->request->post('description','','sanitizeHtml');
+		}
+		return null;
+	}
+	
 	protected function checkVendorId($interface)
 	{
 		if (strcmp($this->m['HardwareModel']->type,'notebook') === 0) return true;

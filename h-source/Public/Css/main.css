@@ -394,7 +394,7 @@ a.link_menu
 
 /*executed operation string*/
 .executed {
-	font:bold 12px/1.5 sans-serif,,arial;
+	font:bold 12px/1.5 sans-serif,arial;
 	padding:5px;
 	margin:5px 5px 15px 5px;
 	background:#E0FFFF;
@@ -1145,7 +1145,21 @@ ins
 	border-top:1px solid #CECECE;
 	padding:5px 0px;
 }
+.search_result_item .first_level
+{
+	overflow:hidden;
+}
 
+.search_result_item_left
+{
+	width:300px;
+	float:left;
+}
+.search_result_item_right
+{
+	width:400px;
+	float:left;
+}
 .diff_color_notice
 {
 	background:#f1d8d8;

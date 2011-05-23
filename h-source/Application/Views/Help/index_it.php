@@ -530,6 +530,8 @@ o compilando dai sorgenti e prova degli screensaver (per esempio <b>Skyrocket</b
 
 		<li><a href="http://www.musix.org.ar/">Musix GNU+Linux</a></li>
 
+		<li><a href="https://parabolagnulinux.org/">Parabola GNU/Linux</a></li>
+
 		<li><a href="http://trisquel.info/en/">Trisquel</a></li>
 
 		<li><a href="http://www.ututo.org/www/">Ututo</a></li>

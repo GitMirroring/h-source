@@ -7,3 +7,8 @@ Luis Alberto Guzman Garcia:
 
 Henri:
 	French translator
+
+Joerg Kohne:
+	designer of the layout of the help pages
+	German translator
+	

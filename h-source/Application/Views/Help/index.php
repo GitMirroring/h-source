@@ -268,16 +268,16 @@
 	Class:Network controller
 	Vendor:Broadcom Corporation
 	Device:<b>BCM4311 802.11b/g WLAN</b>
-		SVendor:Hewlett-Packard Company
-		SDevice:Device 1375
+	SVendor:Hewlett-Packard Company
+	SDevice:Device 1375
 	Rev:02
 	
 	Slot:07:05.0
 	Class:FireWire (IEEE 1394)
 	Vendor:Ricoh Co Ltd
 	Device:<b>R5C832 IEEE 1394 Controller</b>
-		SVendor:Hewlett-Packard Company
-		SDevice:Device 30cf
+	SVendor:Hewlett-Packard Company
+	SDevice:Device 30cf
 	Rev:05
 	ProgIf:10</pre>
 			</dd>
@@ -294,38 +294,37 @@
 			<dd>You will obtain the list of your USB devices, similar to the one written below</dd>
 			<dd><pre class="terminal">Bus 001 Device 002: ID 0846:4260 NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
 		Device Descriptor:
-		bLength								18
-		bDescriptorType				 1
-		bcdUSB							 2.00
-		bDeviceClass						0 (Defined at Interface level)
-		bDeviceSubClass				 0
-		bDeviceProtocol				 0
+		bLength						18
+		bDescriptorType				1
+		bcdUSB						2.00
+		bDeviceClass				0 (Defined at Interface level)
+		bDeviceSubClass				0
+		bDeviceProtocol				0
 		bMaxPacketSize0				64
-		idVendor					 0x0846 NetGear, Inc.
+		idVendor					0x0846 NetGear, Inc.
 		idProduct					0x4260 <b>WG111v3 54 Mbps Wireless [realtek RTL8187B]</b>
-	
-		bcdDevice						2.00
-		iManufacturer					 1
-		iProduct								2
-		iSerial								 3
+		bcdDevice					2.00
+		iManufacturer				1
+		iProduct					2
+		iSerial						3
 		...
 		...
 	
 	Bus 002 Device 003: ID 08ff:2580 AuthenTec, Inc. AES2501 Fingerprint Sensor
 	Device Descriptor:
-		bLength								18
-		bDescriptorType				 1
-		bcdUSB							 1.10
-		bDeviceClass					255 Vendor Specific Class
-		bDeviceSubClass			 255 Vendor Specific Subclass
-		bDeviceProtocol			 255 Vendor Specific Protocol
-		bMaxPacketSize0				 8
-		idVendor					 0x08ff AuthenTec, Inc.
+		bLength						18
+		bDescriptorType				1
+		bcdUSB						1.10
+		bDeviceClass				255 Vendor Specific Class
+		bDeviceSubClass			 	255 Vendor Specific Subclass
+		bDeviceProtocol			 	255 Vendor Specific Protocol
+		bMaxPacketSize0				8
+		idVendor					0x08ff AuthenTec, Inc.
 		idProduct					0x2580 <b>AES2501 Fingerprint Sensor</b>
-		bcdDevice						6.23
-		iManufacturer					 0
-		iProduct								1 Fingerprint Sensor
-		iSerial								 0
+		bcdDevice					6.23
+		iManufacturer				0
+		iProduct					1 Fingerprint Sensor
+		iSerial						0
 		bNumConfigurations			1
 		...
 		...</pre>
@@ -415,10 +414,7 @@
 				</dd>
 		</dl>
 	<p> </p>
-		<h2 name="fully-free">List of fully free GNU/Linux distributions</h2>
-	<p class="attention"><strong>h-node</strong> is not responsible for the content of other web sites, or how
-	up-to-date their content is.</p>
-	
+
 	<p>Following are the <a href="/gnu/linux-and-gnu.html">GNU/Linux</a> distributions we know of which have a firm policy
 	commitment to only include and only propose free software. They reject non-free applications, non-free programming
 	platforms, non-free drivers, or non-free firmware “blobs”. If by mistake they do include any, they remove it. To

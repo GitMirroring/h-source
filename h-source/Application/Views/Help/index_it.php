@@ -204,7 +204,7 @@
 	
 	<h2 name="compatibility">Classi di compatibilità</h2>
 	
-	<h3 name="notebook-compatibility">Notebooks</h3>
+	<a name="notebook-compatibility"></a><h3>Notebooks</h3>
 	<dl>
 		<dt>Classe A (Platino)</dt>
 			<dd>Tutti i dispositivi del portatile funzionano ad alte prestazioni. </dd>
@@ -221,7 +221,7 @@
 			<dd>Il portatile non funziona con software libero.</dd>
 	</dl>
 	
-	<h3 name="printer-compatibility">Stampanti</h3>
+	<a name="printer-compatibility"></a><h3>Stampanti</h3>
 	<dl>
 		<dt>Classe A (Piena)</dt>
 			<dd>Sono supportate tutte le funzioni e le caratteristiche della stampante.</dd>
@@ -232,7 +232,7 @@
 			<dd>La stampante non funziona con software libero.</dd>
 	</dl>
 	
-	<h3 name="scanner-compatibility">Scanner</h3>
+	<a name="scanner-compatibility"></a><h3>Scanner</h3>
 	<dl>
 		<dt>Classe A (Piena)</dt>
 			<dd>Sono supportate tutte le funzioni e le caratteristiche dello scanner.</dd>

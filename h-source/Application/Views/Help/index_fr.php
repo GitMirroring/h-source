@@ -204,7 +204,7 @@
 	
 	<h2><a name="compatibility">Niveau de compatibilitée</a> </h2>
 	
-	<h3><a name="notebook-compatibility2" id="notebook-compatibility2">Notebooks</a> </h3>
+	<a name="notebook-compatibility"></a><h3>Notebooks</h3>
 	<dl>
 		<dt>Classe A (Platinium)</dt>
 			<dd>Tout le matériel du notebook fonctionne avec du logiciel libre. </dd>
@@ -221,7 +221,7 @@
 			<dd>Aucun matériel ne fonctionne avec du logiciel libre</dd>
 	</dl>
 	
-	<h3><a name="printer-compatibility">Imprimantes</a> </h3>
+	<a name="printer-compatibility"></a><h3>Imprimantes</h3>
 	<dl>
 		<dt>Classe A (Complet)</dt>
 			<dd>Toutes les fonctionnalitées de l'imprimante fonctionne avec du logiciel libre</dd>
@@ -232,7 +232,7 @@
 			<dd>L'imprimante ne fonctionne pas avec du logiciel libre</dd>
 	</dl>
 	
-	<h3><a name="scanner-compatibility">Scanners</a> </h3>
+	<a name="scanner-compatibility"></a><h3>Scanners</h3>
 	<dl>
 		<dt>Classe A (Complet)</dt>
 			<dd>Toutes les fonctionnalitées du scanner sont supportées</dd>

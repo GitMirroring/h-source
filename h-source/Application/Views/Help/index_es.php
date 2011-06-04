@@ -206,7 +206,7 @@
 	
 	<h2 name="compatibility">Clases de Compatibilidad</h2>
 	
-	<h3 name="notebook-compatibility">Laptops</h3>
+	<a name="notebook-compatibility"></a><h3>Laptops</h3>
 	<dl>
 		<dt>Clase A (Platino)</dt>
 			<dd>Todos los dispositivos funcionan con un buen desempeño. </dd>
@@ -224,7 +224,7 @@
 			<dd>El equipo no funciona con software libre</dd>
 	</dl>
 	
-	<h3 name="printer-compatibility">Impresoras</h3>
+	<a name="printer-compatibility"></a><h3>Impresoras</h3>
 	<dl>
 		<dt>Clase A (Completo)</dt>
 			<dd>Todos los dispositivos funcionan y las características soportadas</dd>
@@ -235,7 +235,7 @@
 			<dd>La impresora no funciona con software libre</dd>
 	</dl>
 	
-	<h3 name="scanner-compatibility">Scanners</h3>
+	<a name="scanner-compatibility"></a><h3>Scanners</h3>
 	<dl>
 		<dt>Class A (Full)</dt>
 			<dd>All device functions and features are supported</dd>

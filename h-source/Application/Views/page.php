@@ -49,16 +49,18 @@
 				<div class="inner_value"><?php echo nl2br($item[$tableName]['other_names']);?></div>
 			</div>
 			<?php } ?>
-			
+
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("vendor");?>:</div>
 				<div class="inner_value"><b><?php echo betterVendor($item[$tableName]['vendor']);?></b></div>
 			</div>
-			
+
+			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("subtype");?> (laser, inkjet, ..):</div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['subtype'];?></b></div>
 			</div>
+			<?php } ?>
 			
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("VendorID:ProductID code of the device");?>:</div>
@@ -69,7 +71,7 @@
 				<div class="inner_label"><?php echo gtext("year of commercialization");?>:</div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['comm_year'];?></b></div>
 			</div>
-			
+
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("interface");?>:</div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['interface'];?></b></div>
@@ -80,14 +82,35 @@
 				<div class="inner_value"><b><?php echo Distributions::getName($item[$tableName]['distribution']);?></b></div>
 			</div>
 			
-			<div class="notebook_compatibility">
-				<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
-				<div class="inner_value"><b><?php echo $item[$tableName]['compatibility'];?></b> <a class="open_help_window" target="blank" title="compatibility help page" href="<?php echo $this->baseUrl."/help/index/$lang#printer-compatibility";?>"><img class="top_left_images_help" src="<?php echo $this->baseUrl;?>/Public/Img/Acun/help_hint.png"></a></div>
-			</div>
-			
 			<div class="notebook_kernel">
 				<div class="inner_label"><?php echo gtext("tested with the following kernel libre");?>:</div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['kernel'];?></b></div>
+			</div>
+			
+			<div class="notebook_kernel">
+			
+				<?php if (strcmp($this->controller,'videocards') === 0 ) { ?>
+				
+					<div class="inner_label"><?php echo gtext("how does it work with free software?");?></div>
+					<div class="inner_value"><b><?php echo Videocard::$videoReverse[$item[$tableName][$worksField]];?></b></div>
+					
+				<?php } else if (strcmp($this->controller,'printers') === 0 ) { ?>
+				
+					<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
+					<div class="inner_value"><b><?php echo $item[$tableName]['compatibility'];?></b> <a class="open_help_window" target="blank" title="compatibility help page" href="<?php echo $this->baseUrl."/help/index/$lang#printer-compatibility";?>"><img class="top_left_images_help" src="<?php echo $this->baseUrl;?>/Public/Img/Acun/help_hint.png"></a></div>
+					
+				<?php } else if (strcmp($this->controller,'scanners') === 0 ) { ?>
+				
+					<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
+					<div class="inner_value"><b><?php echo $item[$tableName]['compatibility'];?></b> <a class="open_help_window" target="blank" title="compatibility help page" href="<?php echo $this->baseUrl."/help/index/$lang#scanner-compatibility";?>"><img class="top_left_images_help" src="<?php echo $this->baseUrl;?>/Public/Img/Acun/help_hint.png"></a></div>
+					
+				<?php } else { ?>
+				
+					<div class="inner_label"><?php echo gtext("does it work with free software?");?></div>
+					<div class="inner_value"><b><?php echo $item[$tableName][$worksField];?></b></div>
+					
+				<?php } ?>
+				
 			</div>
 			
 			<div class="notebook_kernel">

@@ -37,7 +37,7 @@
 		</ul>
 	</div>
 	
-	<h2 name="wiki-syntax">Wiki-Syntax</h2>
+	<a name="wiki-syntax"></a><h2>Wiki-Syntax</h2>
 	
 	<h3><?php echo Website::$generalName;?>
 	Wiki-Elemente</h3>
@@ -204,7 +204,7 @@
 	
 	<p> </p>
 	
-	<h2 name="compatibility">Kompatibilitätsklassen</h2>
+	<a name="compatibility"></a><h2>Kompatibilitätsklassen</h2>
 	
 	<a name="notebook-compatibility"></a><h3>Notebooks</h3>
 	<dl title="Notebook-Kompatibilität">
@@ -250,7 +250,7 @@
 	
 	<p> </p>
 	
-	<h2 name="discover-hardware">Entdecken Sie Ihre Hardware</h2>
+	<a name="discover-hardware"></a><h2>Entdecken Sie Ihre Hardware</h2>
 	<cite>(Vielen Dank <a href="<?php echo $this->baseUrl;?>/issues/view/en/3/1/token">lluvia</a>)</cite> 
 	
 	<p>Um mehr Details über Ihre Hardware zu erfahren, beachten Sie bitte folgende Punkte:</p>
@@ -416,7 +416,7 @@
 	
 	<p> </p>
 	
-	<h2 name="fully-free">Freie GNU/Linux-Distributionen</h2>
+	<a name="fully-free"></a><h2>Freie GNU/Linux-Distributionen</h2>
 
 	<p>Dies sind <a href="http://www.gnu.org/gnu/linux-and-gnu.de.html">GNU/Linux</a>-Distributionen, von denen wir von einer
 	festgelegten Richtlinie wissen, ausschließlich Freie Software zu verwenden und anzubieten. Unfreie Anwendungen,

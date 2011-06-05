@@ -37,7 +37,7 @@
 		</ul>
 	</div>
 	
-	<h2 name="wiki-syntax">Sintassi della Wiki</h2>
+	<a name="wiki-syntax"></a><h2>Sintassi della Wiki</h2>
 	
 	<h3 name="wiki-tag">Lista dei tag della wiki di <?php echo Website::$generalName;?>
 	</h3>
@@ -202,7 +202,7 @@
 	
 	<p>&nbsp;</p>
 	
-	<h2 name="compatibility">Classi di compatibilità</h2>
+	<a name="compatibility"></a><h2>Classi di compatibilità</h2>
 	
 	<a name="notebook-compatibility"></a><h3>Notebooks</h3>
 	<dl>
@@ -245,7 +245,7 @@
 	
 	<p></p>
 	
-	<h2 name="discover-hardware">Scopri il tuo hardware</h2>
+	<a name="discover-hardware"></a><h2>Scopri il tuo hardware</h2>
 	<cite>(Grazie <a href="<?php echo $this->baseUrl;?>/issues/view/en/3/1/token">lluvia</a>)</cite> 
 	
 	<p>Per sapere le caratteristiche e i dettagli del tuo hardware puoi seguire queste istruzioni:</p>
@@ -409,7 +409,7 @@
 	
 	<p> </p>
 	
-	<h2 name="fully-free">Lista di distribuzioni GNU/Linux completamente libere</h2>
+	<a name="fully-free"></a><h2>Lista di distribuzioni GNU/Linux completamente libere</h2>
 	
 	<!-- p class="attention"><span class="highlight">La <strong>h-node</strong> non è responsabile del contenuto di altri siti
 	web, né di quanto il contenuto di tali siti sia aggiornato.</span></p -->

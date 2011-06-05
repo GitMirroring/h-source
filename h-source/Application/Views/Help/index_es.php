@@ -37,7 +37,7 @@
 		</ul>
 	</div>
 	
-	<h2 name="wiki-syntax">Sintaxis del Wiki</h2>
+	<a name="wiki-syntax"></a><h2>Sintaxis del Wiki</h2>
 	
 	<h3>Lista de las etiquetas wiki de <?php echo Website::$generalName;?>
 	</h3>
@@ -204,7 +204,7 @@
 	
 	<p></p>
 	
-	<h2 name="compatibility">Clases de Compatibilidad</h2>
+	<a name="compatibility"></a><h2>Clases de Compatibilidad</h2>
 	
 	<a name="notebook-compatibility"></a><h3>Laptops</h3>
 	<dl>
@@ -247,7 +247,7 @@
 	
 	<p> </p>
 	
-	<h2 name="discover-hardware">Descubra su hardware</h2>
+	<a name="discover-hardware"></a><h2>Descubra su hardware</h2>
 	<cite>(Gracias <a href="<?php echo $this->baseUrl;?>/issues/view/en/3/1/token">lluvia</a>)</cite> 
 	
 	<p>En orden de conocer los detalles de su hardware puede seguir las siguientes acciones:</p>
@@ -418,7 +418,7 @@
 	
 	<p> </p>
 	
-	<h2 name="fully-free">Lista de las distribuciones GNU/Linux completamente libres</h2>
+	<a name="fully-free"></a><h2>Lista de las distribuciones GNU/Linux completamente libres</h2>
 
 	<p>Following are the <a href="/gnu/linux-and-gnu.html">GNU/Linux</a> distributions we know of which have a firm policy
 	commitment to only include and only propose free software. They reject non-free applications, non-free programming

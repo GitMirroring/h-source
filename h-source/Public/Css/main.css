@@ -959,6 +959,8 @@ ins
 
 .bottom_licence_notice
 {
+	clear:left;
+	clear:right;
 	font:normal 12px/1.2 sans-serif,arial;
 	padding:10px;
 	background:#E0FFFF;

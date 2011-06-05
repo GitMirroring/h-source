@@ -20,7 +20,7 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-		<?php if (strcmp($isDeleted,'no') === 0) { ?>
+		<?php if (!$isDeleted) { ?>
 		
 			<?php
 			$tableName = (strcmp($this->action,'view') === 0) ? 'hardware' : 'revisions';

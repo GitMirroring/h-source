@@ -26,7 +26,7 @@
 
 		<div class="climb_form_ext_box">
 			
-			<?php if (strcmp($isDeleted,'no') === 0 ) { ?>
+			<?php if (!$isDeleted) { ?>
 			<form action="<?php echo $this->currPage."/$lang/$id_rev/$token".$this->viewStatus;?>" method="POST">
 				I want to make this revision the current revision: <input type="submit" name="confirmAction" value="confirm">
 			</form>

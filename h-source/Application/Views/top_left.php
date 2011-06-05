@@ -36,7 +36,8 @@
 				<div class="view_page_back_button">
 					<a title="Back to the list of <?php echo plural($this->controller);?>" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
 				</div>
-				
+
+				<?php if (!$isDeleted) { ?>
 				<div class="view_page_history_button">
 					<a title="talk page" href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_hard/$token".$this->viewStatus;?>"><img class="top_left_note_image" src="<?php echo $this->baseUrl;?>/Public/Img/talk-60.png"></a>
 				</div>
@@ -44,8 +45,7 @@
 				<div class="view_page_history_button">
 					<a title="history page" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/$id_hard".$this->viewStatus;?>"><img class="top_left_note_image" src="<?php echo $this->baseUrl;?>/Public/Img/history-60.png"></a>
 				</div>
-				
-				<?php if (strcmp($isDeleted,'no') === 0) { ?>
+
 				<div class="view_page_update_button">
 					<form action="<?php echo $this->baseUrl."/".$this->controller."/update/$lang/$token".$this->viewStatus;?>" method="POST">
 						<input title="edit page" class="update_submit_class" type="image" src="<?php echo $this->baseUrl;?>/Public/Img/edit-60.png" value="xedit">
@@ -58,6 +58,8 @@
 			<div class="talk_numb_ext">
 				<a href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_hard/$token".$this->viewStatus;?>">talk messages: <?php echo $talk_number;?></a>
 			</div>
+
+
 		
 		<?php } else if (strcmp($this->action,'catalogue') === 0) { ?>
 		

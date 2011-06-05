@@ -129,6 +129,8 @@ class Route
 		'history,viewall',
 		'history,pagehide',
 		'history,pageshow',
+		'history,devicehide',
+		'history,deviceshow',
 		'threegcards,catalogue',
 		'threegcards,view',
 		'threegcards,history',

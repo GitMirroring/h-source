@@ -20,7 +20,7 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-		<?php if (strcmp($isDeleted,'yes') === 0) { ?>
+		<?php if ($isDeleted) { ?>
 		
 		<div class="notebooks_viewall">
 			<div class="revision_alert">

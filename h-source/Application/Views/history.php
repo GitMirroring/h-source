@@ -20,6 +20,8 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
+	<?php if (!$isDeleted) { ?>
+	
 		<div class="notebooks_viewall">
 			
 			<ul class="page_history">
@@ -53,3 +55,9 @@
 		<div class="history_page_list">
 			<?php echo gtext("page list");?>: <?php echo $pageList;?>
 		</div>
+
+	<?php } else { ?>
+
+	<div style="clear:both;"></div>
+	
+	<?php } ?>

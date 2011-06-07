@@ -1758,6 +1758,11 @@ span.entry_label_small
 	font-size:12px;
 }
 
+.clear_right
+{
+	clear:right;
+}
+
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

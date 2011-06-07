@@ -228,6 +228,9 @@ class Lang
 				/*0190*/"possible other names of the device"	=>	"eventuali altri nomi del dispositivo",
 				/*0191*/"Description entry preview"	=>	"Anteprima del campo descrizione",
 				/*0192*/"Page preview"	=>	"Anteprima della pagina",
+				/*0193*/"This device page has been hidden"	=>	"La pagina di questo dispositivo è stata nascosta",
+				/*0194*/"restore the device page"	=>	"ripristina la pagina",
+				/*0195*/"hide the device page"	=>	"nascondi la pagina",
 			),
 		'es'	=>	array
 			(

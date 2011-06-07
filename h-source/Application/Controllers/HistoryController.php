@@ -261,7 +261,7 @@ class HistoryController extends BaseController
 			'id_name'		=>	'id_hard',
 			'field_name'	=>	'-deleted',
 			'actions'		=>	array('devicehide','deviceshow'),
-			'group'			=>	'moderator',
+			'group'			=>	'admin',
 
 		),
 	);

@@ -503,12 +503,12 @@ class GenericController extends BaseController
 			session_start();
 			if ( isset($_SESSION['notebook_inserted']) and strcmp($this->controller,'notebooks') === 0 )
 			{
-				$viewFilesList = 'suggest_dialog,dialog,page,if_page_deleted';
+				$viewFilesList = 'suggest_dialog,dialog,page,if_page_deleted,moderator_dialog';
 				unset($_SESSION['notebook_inserted']);
 			}
 			else
 			{
-				$viewFilesList = 'dialog,page,if_page_deleted';
+				$viewFilesList = 'dialog,page,if_page_deleted,moderator_dialog';
 			}
 			
 			$this->loadViewAll($viewFilesList);

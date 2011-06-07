@@ -4622,6 +4622,24 @@ function getHardwareInfoFromTalkId($id = 0)
 	return count($res) > 0 ? $res[0]['hardware'] : null;
 }
 
+//get hardware info from id
+function getHardwareInfoFromId($id = 0)
+{
+	$clean['id'] = (int)$id;
+	$hw = new HardwareModel();
+	$res = $hw->select()->where(array('id_hard'=>$clean['id']))->send();
+	$controller = 'home/index/en';
+	$model = '';
+	if (count($res) > 0)
+	{
+		$controller = Hardware::getControllerFromType($res[0]['hardware']['type']);
+		$controller = strcmp($controller,'') !== 0 ? $controller : 'home/index/en';
+		$model = $res[0]['hardware']['model'];
+	}
+	
+	return array('controller'=>$controller,'model'=>$model);
+}
+
 //get the wiki page info from the talk id
 function getWikiPageInfoFromTalkId($id = 0)
 {
@@ -4685,6 +4703,10 @@ function goToModeratedItem( $row = array() )
 			break;
 		case 'page_del':
 			$url = 'wiki/page/'.Lang::$current.'/'.encodeUrl(getWikiNameFromId($row['id']));
+			break;
+		case 'device':
+			$hardInfo = getHardwareInfoFromId($row['id']);
+			$url = $hardInfo['controller'].'/view/'.Lang::$current.'/'.$row['id'].'/'.encodeUrl($hardInfo['model']);
 			break;
 	}
 	return 'http://'.DOMAIN_NAME.'/'.$url;

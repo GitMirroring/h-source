@@ -31,14 +31,26 @@
 			Your account has been blocked by a moderator of the website. You can neither insert/modify devices nor submit new issues or messages until some other moderator un-block your account.
 		</div>
 		<?php } ?>
+
+		<?php if ($isadmin) { ?>
+		<div id="admin_box">
+			<div class="admin_box_title"><?php echo gtext("Special pages for administrators");?></div>
+			<ul>
+				<li><a href="<?php echo Url::getRoot('last/adminactions/'.$lang);?>"><?php echo gtext("Actions carried out by administrators");?></a></li>
+			</ul>
+		</div>
+		<?php } ?>
+
+		<?php if ($ismoderator) { ?>
+		<div id="moderator_box">
+			<div class="moderator_box_title"><?php echo gtext("Special pages for moderators");?></div>
+			<ul>
+				<li><a href="<?php echo Url::getRoot('last/modactions/'.$lang);?>"><?php echo gtext("Actions carried out by moderators");?></a></li>
+			</ul>
+		</div>
+		<?php } ?>
 		
 		<ul class='panelApplicationList'>
-			<?php if ($isadmin) { ?>
-				<li><a href="<?php echo Url::getRoot('last/adminactions/'.$lang);?>"><?php echo gtext("Watch all the actions carried out by administrators");?></a></li>
-			<?php } ?>
-			<?php if ($ismoderator) { ?>
-				<li><a href="<?php echo Url::getRoot('last/modactions/'.$lang);?>"><?php echo gtext("Watch all the actions carried out by moderators");?></a></li>
-			<?php } ?>
 			<li><a href="<?php echo Url::getRoot('meet/user/'.$lang.'/'.$username);?>"><?php echo gtext("Watch your public profile");?></a></li>
 			<li><a href="<?php echo Url::getRoot('my/profile/'.$lang.'/'.$token);?>"><?php echo gtext("Edit your profile");?></a></li>
 			<li><a href="<?php echo Url::getRoot('my/email/'.$lang.'/'.$token);?>"><?php echo gtext("Change your e-mail address");?></a></li>

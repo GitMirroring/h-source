@@ -1762,7 +1762,44 @@ span.entry_label_small
 {
 	clear:right;
 }
-
+#admin_box, #moderator_box
+{
+	margin:20px 10px;
+	border-bottom:1px solid #ADD8E6;
+	border-left:10px solid #ADD8E6;
+	background-color:#F0FFFF;
+	padding:10px;
+}
+#moderator_box
+{
+	background-color:#fffc8e;
+	border-bottom:1px solid #FFA500;
+	border-left:10px solid #FFA500;
+}
+.admin_box_title, .moderator_box_title
+{
+	margin-bottom:10px;
+	font-size:12px;
+/* 	color:#FFF; */
+}
+#admin_box ul, #moderator_box ul
+{
+	margin:0px;
+	padding:0px;
+}
+#admin_box ul li, #moderator_box ul li
+{
+	list-style-type:none;
+}
+#admin_box ul li a, #moderator_box ul li a
+{
+	color:#097FBC;
+	font-weight:bold;
+}
+#moderator_box ul li a
+{
+	color:#FF4500;
+}
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

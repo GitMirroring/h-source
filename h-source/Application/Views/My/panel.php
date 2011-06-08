@@ -36,7 +36,7 @@
 		<div id="admin_box">
 			<div class="admin_box_title"><?php echo gtext("Special pages for administrators");?></div>
 			<ul>
-				<li><a href="<?php echo Url::getRoot('last/adminactions/'.$lang);?>"><?php echo gtext("Actions carried out by administrators");?></a></li>
+				<li><a href="<?php echo Url::getRoot('special/adminactions/'.$lang);?>"><?php echo gtext("Actions carried out by administrators");?></a></li>
 			</ul>
 		</div>
 		<?php } ?>
@@ -45,7 +45,7 @@
 		<div id="moderator_box">
 			<div class="moderator_box_title"><?php echo gtext("Special pages for moderators");?></div>
 			<ul>
-				<li><a href="<?php echo Url::getRoot('last/modactions/'.$lang);?>"><?php echo gtext("Actions carried out by moderators");?></a></li>
+				<li><a href="<?php echo Url::getRoot('special/modactions/'.$lang);?>"><?php echo gtext("Actions carried out by moderators");?></a></li>
 			</ul>
 		</div>
 		<?php } ?>

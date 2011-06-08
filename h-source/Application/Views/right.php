@@ -118,7 +118,7 @@
 			</ul>
 			<div class="last_modifications_all">
 				<span>
-					<a href="<?php echo $this->baseUrl."/last/modifications/$lang";?>"><?php echo gtext('watch all modifications');?></a>
+					<a href="<?php echo $this->baseUrl."/special/modifications/$lang";?>"><?php echo gtext('watch all modifications');?></a>
 				</span>
 			</div>
 		</div>

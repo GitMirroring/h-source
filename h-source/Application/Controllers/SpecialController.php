@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class LastController extends BaseController
+class SpecialController extends BaseController
 {
 
 	public function __construct($model, $controller, $queryString)

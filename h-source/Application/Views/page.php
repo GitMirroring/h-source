@@ -20,14 +20,15 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<?php if (!$isDeleted) { ?>
+	<?php if (!$isDeleted or $isadmin) { ?>
 	
 		<?php
 		$tableName = (strcmp($this->action,'view') === 0) ? 'hardware' : 'revisions';
+		$displayClass = ($isDeleted) ? 'display_none' : null;
 		?>
 		
 		<?php foreach ($table as $item) { ?>
-		<div class="notebooks_viewall">
+		<div class="notebooks_viewall <?php echo $displayClass;?>">
 		
 			<!--if revision-->
 			<?php if (strcmp($this->action,'revision') === 0) { ?>

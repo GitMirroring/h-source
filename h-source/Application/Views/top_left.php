@@ -45,6 +45,9 @@
 				<!--view details-->
 				<div class="show_hidden_box_ext">
 					<div class="md_type">device</div>
+					<?php if ($isDeleted) { ?>
+					<a class="hidden_message_view_page" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><?php echo gtext("see the page");?></a> |
+					<?php } ?>
 					<a id="<?php echo $id_hard;?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
 					<div class="details_of_hidden_message">
 						<div class="moderation_details_box"></div>

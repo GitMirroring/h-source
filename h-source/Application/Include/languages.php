@@ -234,6 +234,7 @@ class Lang
 				/*0196*/"Download the xml file of all the <b>scanners</b> in the database" =>	"Scarica il file xml di tutte le <b>scanner</b> presenti nel database",
 				/*0197*/"Special pages for administrators"	=>	"Pagine speciali per gli amministratori",
 				/*0198*/"Special pages for moderators"	=>	"Pagine speciali per i moderatori",
+				/*0199*/"see the page"	=>	"guarda la pagina",
 			),
 		'es'	=>	array
 			(

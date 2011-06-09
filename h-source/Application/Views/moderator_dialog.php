@@ -38,6 +38,11 @@
 	$(document).ready(function() {
 		
 		<?php echo $md_javascript;?>
+
+		$(".hidden_message_view_page").click(function(){
+			$(".display_none").css("display","block");
+			return false;
+		});
 		
 		$(".hidden_message_view_details").click(function(){
 			

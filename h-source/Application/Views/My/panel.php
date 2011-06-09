@@ -28,7 +28,7 @@
 		
 		<?php if ($userBlocked) { ?>
 		<div class="moderator_box">
-			Your account has been blocked by a moderator of the website. You can neither insert/modify devices nor submit new issues or messages until some other moderator un-block your account.
+			Your account has been blocked by an administrator of the website. You can neither insert/modify devices nor submit new issues or messages until some other moderator un-block your account.
 		</div>
 		<?php } ?>
 

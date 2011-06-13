@@ -161,6 +161,7 @@ class Route
 		'special,modifications',
 		'special,modactions',
 		'special,adminactions',
+		'special,deleted',
 		'wiki,insert',
 		'wiki,update',
 		'wiki,page',

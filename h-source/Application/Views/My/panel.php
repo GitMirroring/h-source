@@ -37,6 +37,7 @@
 			<div class="admin_box_title"><?php echo gtext("Special pages for administrators");?></div>
 			<ul>
 				<li><a href="<?php echo Url::getRoot('special/adminactions/'.$lang);?>"><?php echo gtext("Actions carried out by administrators");?></a></li>
+				<li><a href="<?php echo Url::getRoot('special/deleted/'.$lang);?>"><?php echo gtext("List of hidden device pages");?></a></li>
 			</ul>
 		</div>
 		<?php } ?>

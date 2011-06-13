@@ -235,6 +235,9 @@ class Lang
 				/*0197*/"Special pages for administrators"	=>	"Pagine speciali per gli amministratori",
 				/*0198*/"Special pages for moderators"	=>	"Pagine speciali per i moderatori",
 				/*0199*/"see the page"	=>	"guarda la pagina",
+				/*0200*/"hidden device pages"	=>	"pagine nascoste di dispositivi",
+				/*0201*/"panel"	=>	"pannello",
+				/*0202*/"List of hidden device pages"	=>	"Lista di pagine nascoste di dispositivi"
 			),
 		'es'	=>	array
 			(

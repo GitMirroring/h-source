@@ -28,7 +28,8 @@ class SpecialController extends BaseController
 		parent::__construct($model, $controller, $queryString);
 		
 		$this->model('HistoryModel');
-
+		$this->model('HardwareModel');
+		
 		$data['title'] = gtext('last modifications').' - '.Website::$generalName;
 		$this->append($data);
 		
@@ -76,7 +77,7 @@ class SpecialController extends BaseController
 				break;
 		}
 
-		$this->helper('Pages','last/'.$this->action.'/'.$this->lang,'page');
+		$this->helper('Pages','special/'.$this->action.'/'.$this->lang,'page');
 
 		$this->m['HistoryModel']->clear()->select()->where($whereClauseArray)->orderBy('id_history desc');
 
@@ -117,6 +118,30 @@ class SpecialController extends BaseController
 		$this->s['registered']->check('admin');
 
 		$this->last($lang = 'en','adminactions');
+	}
+
+	public function deleted($lang = 'en')
+	{
+		$this->shift(1);
+
+		$this->s['registered']->check('admin');
+
+		$this->helper('Pages','special/'.$this->action.'/'.$this->lang,'page');
+
+		$this->m['HardwareModel']->clear()->select()->where(array('-deleted'=>'yes'))->orderBy('id_hard desc');
+
+		$recordNumber = $this->m['HardwareModel']->rowNumber();
+		$page = $this->viewArgs['page'];
+
+		$this->m['HardwareModel']->limit = $this->h['Pages']->getLimit($page,$recordNumber,30);
+
+		$data['table'] = $this->m['HardwareModel']->send();
+
+		$data['pageList'] = $this->h['Pages']->render($page-5,11);
+
+		$this->append($data);
+		$this->load('pages_deleted');
+		$this->right();
 	}
 
 }

@@ -73,11 +73,11 @@ class GenericController extends BaseController
 		
 		$this->s['registered']->checkStatus();
 		
-		if ($this->s['registered']->status['status'] === 'logged')
-		{
-			if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
+// 		if ($this->s['registered']->status['status'] === 'logged')
+// 		{
+// 			if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
 			
-			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+// 			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 			
 			if (isset($_POST['insertAction']))
 			{
@@ -141,11 +141,11 @@ class GenericController extends BaseController
 				$this->clean();
 				$this->load('xml_response');
 			}
-		}
-		else
-		{
-			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
-		}
+// 		}
+// 		else
+// 		{
+// 			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
+// 		}
 	}
 
 	public function del($lang = 'en', $token = '')

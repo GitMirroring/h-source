@@ -88,7 +88,7 @@ class UsersModel extends Model_Map
 			}
 			else
 			{
-				return "__";
+				return "<i>__anonymous__</i>";
 			}
 		}
 	}
@@ -97,7 +97,8 @@ class UsersModel extends Model_Map
 	{
 		if (strstr($user,'__'))
 		{
-			return str_replace('__',null,$user);
+			return $user;
+// 			return str_replace('__',null,$user);
 		}
 		else
 		{

@@ -82,13 +82,19 @@ class HardwareModel extends Model_Map {
 		$this->values['created_by'] = (int)$this->id_user;
 		$this->values['updated_by'] = (int)$this->id_user;
 		$this->values['update_date'] = date('Y-m-d H:i:s');
+
+		if ($this->values['created_by'] === 0)
+		{
+			$this->values['deleted'] = 'yes';
+			$this->values['approved'] = 'no';
+		}
 		
 		//random ID
 		$randomId = md5(uniqid(mt_rand(),true));
 		$this->values["type"] = $randomId;
 
 		parent::insert();
-		
+// 		echo $this->getQuery();
 		//associate the user to the record
 		if ($this->queryResult)
 		{
@@ -99,8 +105,11 @@ class HardwareModel extends Model_Map {
 
 			//update the history table
 			$this->updateHistory('insert');
-			
-			$this->associate($clean['id']);
+
+			if ($this->values['created_by'] !== 0)
+			{
+				$this->associate($clean['id']);
+			}
 		}
 		 
 	}

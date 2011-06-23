@@ -74,6 +74,13 @@ class HardwareModel extends Model_Map {
 
 	public function pUpdate($id)
 	{
+		if (isset($this->values['approved']))
+		{
+			if (strcmp($this->values['approved'],'yes') === 0)
+			{
+				$this->values['deleted'] = 'no';
+			}
+		}
 		return parent::update($id);
 	}
 	

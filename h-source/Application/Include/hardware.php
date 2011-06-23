@@ -215,6 +215,7 @@ class Notebooks extends Hardware
 		"Dell"					=>	"Dell",
 		"emachines"				=>	"emachines",
 		"FUJITSU"				=>	"FUJITSU",
+		"Garlach44"				=>	"Garlach44",
 		"Gateway"				=>	"Gateway",
 		"Hewlett Packard" 		=>	"Hewlett-Packard",
 		"IBM" 					=>	"IBM",

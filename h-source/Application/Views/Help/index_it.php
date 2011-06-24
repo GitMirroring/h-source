@@ -255,31 +255,20 @@
 		<dt name="model-name">Come scoprire il nome del modello del tuo hardware (se non è un portatile)</dt>
 			<dd class="opt">Se il dispositivo è integrato (ad esempio: una scheda video)</dd>
 			<dd>Apri un terminale e digita il seguente comando:</dd>
-			<dd><pre class="terminal">lspci -vmm</pre>
+			<dd><pre class="terminal">lspci</pre>
 			</dd>
 			<dd>o</dd>
-			<dd><pre class="terminal">lspci -vmm &gt; FILENAME          # Puoi anche scrivere l'output del comandi lspci su un file digitando<!-- l'output del comandi un file digitando :)--></pre>
+			<dd><pre class="terminal">lspci &gt; FILENAME          # Puoi anche scrivere l'output del comandi lspci su un file digitando<!-- l'output del comandi un file digitando :)--></pre>
 			</dd>
 		<!-- dd>dove "filename" è il nome del file</dd -->
 			<dd>Otterrai la lista di tutti i tuoi dispositivi PCI, simile a quella scritta sotto</dd>
-			<dd><pre class="terminal">Slot:03:00.0
-	Class:Network controller
-	Vendor:Broadcom Corporation
-	Device:<b>BCM4311 802.11b/g WLAN</b>
-	SVendor:Hewlett-Packard Company
-	SDevice:Device 1375
-	Rev:02
-	
-	Slot:07:05.0
-	Class:FireWire (IEEE 1394)
-	Vendor:Ricoh Co Ltd
-	Device:<b>R5C832 IEEE 1394 Controller</b>
-	SVendor:Hewlett-Packard Company
-	SDevice:Device 30cf
-	Rev:05
-	ProgIf:10</pre>
+			<dd><pre class="terminal">
+00:18.3 Host bridge: <b>Advanced Micro Devices [AMD] K8 [Athlon64/Opteron] Miscellaneous Control</b>
+03:00.0 Network controller: <b>Broadcom Corporation BCM4311 802.11b/g WLAN (rev 02)</b>
+05:00.0 VGA compatible controller: <b>nVidia Corporation G86 [GeForce 8400M GS] (rev a1)</b>
+			</pre>
 			</dd>
-			<dd>Il nome di ogni device è scritto alla riga "Device", dopo i due punti (guarda il testo in grassetto nella
+			<dd>Il nome di ogni dispositivo è scritto dopo i due punti (guarda il testo in grassetto nella
 				lista superiore)</dd>
 			<dd class="opt">Se è un dispositivo USB (ad esempio: una stampante USB)</dd>
 			<dd>Apri un terminale e digita il seguente comando:</dd>
@@ -290,42 +279,44 @@
 			</dd>
 			<!-- dd>dove "filename" è il nome del file</dd -->
 			<dd>Otterrai la lista di tutti i dispositivi USB, simile a quella sxcritta sotto</dd>
-			<dd><pre class="terminal">Bus 001 Device 002: ID 0846:4260 NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
-		Device Descriptor:
-		bLength 18
-		bDescriptorType 1
-		bcdUSB 2.00
-		bDeviceClass 0 (Defined at Interface level)
-		bDeviceSubClass 0
-		bDeviceProtocol 0
-		bMaxPacketSize0 64
-		idVendor 0x0846 NetGear, Inc.
-		idProduct 0x4260 <b>WG111v3 54 Mbps Wireless [realtek RTL8187B]</b>
-		bcdDevice 2.00
-		iManufacturer 1
-		iProduct 2
-		iSerial 3
-		...
-		...
-	
-		Bus 002 Device 003: ID 08ff:2580 AuthenTec, Inc. AES2501 Fingerprint Sensor
-		Device Descriptor:
-		bLength 18
-		bDescriptorType 1
-		bcdUSB 1.10
-		bDeviceClass 255 Vendor Specific Class
-		bDeviceSubClass 255 Vendor Specific Subclass
-		bDeviceProtocol 255 Vendor Specific Protocol
-		bMaxPacketSize0 8
-		idVendor 0x08ff AuthenTec, Inc.
-		idProduct 0x2580 <b>AES2501 Fingerprint Sensor</b>
-		bcdDevice 6.23
-		iManufacturer 0
-		iProduct 1 Fingerprint Sensor
-		iSerial 0
-		bNumConfigurations 1
-		...
-		...</pre>
+			<dd><pre class="terminal">
+Bus 001 Device 002: ID 0846:4260 NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
+Device Descriptor:
+	bLength 18
+	bDescriptorType 1
+	bcdUSB 2.00
+	bDeviceClass 0 (Defined at Interface level)
+	bDeviceSubClass 0
+	bDeviceProtocol 0
+	bMaxPacketSize0 64
+	idVendor 0x0846 NetGear, Inc.
+	idProduct 0x4260 <b>WG111v3 54 Mbps Wireless [realtek RTL8187B]</b>
+	bcdDevice 2.00
+	iManufacturer 1
+	iProduct 2
+	iSerial 3
+	...
+	...
+
+Bus 002 Device 003: ID 08ff:2580 AuthenTec, Inc. AES2501 Fingerprint Sensor
+Device Descriptor:
+	bLength 18
+	bDescriptorType 1
+	bcdUSB 1.10
+	bDeviceClass 255 Vendor Specific Class
+	bDeviceSubClass 255 Vendor Specific Subclass
+	bDeviceProtocol 255 Vendor Specific Protocol
+	bMaxPacketSize0 8
+	idVendor 0x08ff AuthenTec, Inc.
+	idProduct 0x2580 <b>AES2501 Fingerprint Sensor</b>
+	bcdDevice 6.23
+	iManufacturer 0
+	iProduct 1 Fingerprint Sensor
+	iSerial 0
+	bNumConfigurations 1
+	...
+	...
+			</pre>
 			</dd>
 			<dd>Il nome di ogni dispositivo è scritto alla riga che inizia con la stringa "idProduct" (guarda il testo in
 				grassetto nella lista superiore)</dd>
@@ -355,12 +346,12 @@
 			<dd><pre class="terminal">sudo lspci -nnk</pre>
 			</dd>
 			<dd>Dovresti ottenere una lista di hardware simile a quella scritta qui sotto</dd>
-			<dd><pre class="terminal"> 03:00.0 Network controller [0280]: Broadcom Corporation BCM4311 802.11b/g WLAN [<b>14e4:4311</b>] (rev 02)
-		Kernel driver in use: b43-pci-bridge
-		Kernel modules: ssb
-		05:00.0 VGA compatible controller [0300]: nVidia Corporation G86 [GeForce 8400M GS] [<b>10de:0427</b>] (rev a1)
-		Kernel modules: nouveau, nvidiafb</pre>
-			</dd>
+			<dd><pre class="terminal">
+03:00.0 Network controller [0280]: Broadcom Corporation BCM4311 802.11b/g WLAN [<b>14e4:4311</b>] (rev 02)
+	Kernel driver in use: b43-pci-bridge
+	Kernel modules: ssb
+05:00.0 VGA compatible controller [0300]: nVidia Corporation G86 [GeForce 8400M GS] [<b>10de:0427</b>] (rev a1)
+	Kernel modules: nouveau, nvidiafb</pre>
 			<dd class="note"><span class="note">Note:</span> Le stringhe in <b>grassetto</b> e tra parentesi quadre (nella
 				lista qui sopra) sono il codice che stai cercando. Il primo gruppo di cifre (prima dei due punti) è il
 				<b>VendorID</b>, il secondo gruppo è il <b>ProductID</b>. Nell'esempio qui sopra: il codice VendorID:ProductID
@@ -371,9 +362,10 @@
 			<dd><pre class="terminal">sudo lsusb</pre>
 			</dd>
 			<dd>Dovresti ottenere una lista di hardware simile a quella scritta qui sotto</dd>
-			<dd><pre class="terminal"> Bus 001 Device 002: ID <b>0846:4260</b> NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
-		Bus 001 Device 001: ID <b>1d6b:0002</b> Linux Foundation 2.0 root hub
-		Bus 002 Device 003: ID <b>08ff:2580</b> AuthenTec, Inc. AES2501 Fingerprint Sensor</pre>
+			<dd><pre class="terminal">
+Bus 001 Device 002: ID <b>0846:4260</b> NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
+Bus 001 Device 001: ID <b>1d6b:0002</b> Linux Foundation 2.0 root hub
+Bus 002 Device 003: ID <b>08ff:2580</b> AuthenTec, Inc. AES2501 Fingerprint Sensor</pre>
 			</dd>
 			<dd class="note"><span class="note">Note:</span> Le stringhe in <b>grassetto</b> (nella lista qui sopra) sono il
 				codice che stai cercando. Il primo gruppo di cifre (prima dei due punti) è il <b>VendorID</b>, il secondo gruppo

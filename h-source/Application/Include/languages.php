@@ -439,6 +439,14 @@ class Lang
 				/*0194*/"restore the device page"	=>	"restaure la página del dispositivo",
 				/*0195*/"hide the device page"	=>	"esconda la página del dispositivo",
 				/*0196*/"Download the xml file of all the <b>scanners</b> in the database" =>	"Descargue el archivo xml de todos los <b>escáneres</b> presentes en la base de datos",
+				/*0197*/"Special pages for administrators"	=>	"Páginas especiales para administradores",
+				/*0198*/"Special pages for moderators"	=>	"Páginas especiales para moderadores",
+				/*0199*/"see the page"	=>	"ver la página",
+				/*0200*/"hidden device pages"	=>	"página escondida del dispositivo",
+				/*0201*/"panel"	=>	"panel",
+				/*0202*/"List of hidden device pages"	=>	"Lista de páginas de dispositivos escondidos",
+				/*0203*/"approve the device page"	=>	"apruebe la página del dispositivo",
+				/*0204*/"This device page has not been approved yet"	=>	"La página del dispositivo aun no ha sido aprobada",
 			),
 		'fr'	=>	array
 			(
@@ -634,6 +642,12 @@ class Lang
 				/*0190*/"possible other names of the device"	=>	"autres noms possibles de l'appareil",
 				/*0191*/"Description entry preview"	=>	"Description de la prévisualisation de l'entrée",
 				/*0192*/"Page preview"	=>	"Prévisualisation de la page",
+				/*0193*/"This device page has been hidden"	=>	"La page de ce périhérique a été cachée",
+				/*0194*/"restore the device page"	=>	"restaurer la page de ce périphérique",
+				/*0195*/"hide the device page"	=>	"cacher la page de ce périphérique",
+				/*0196*/"Download the xml file of all the <b>scanners</b> in the database" =>	"Téléchargez le fichier xml de tout les <b>scanner</b> dans la base de données",
+				/*0197*/"Special pages for administrators"	=>	"Page spéciale pour les administrateurs",
+				/*0198*/"Special pages for moderators"	=>	"Page spéciale pour les modérateurs",
 			),
 		'de'	=>	array
 			(

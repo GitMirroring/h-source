@@ -1780,6 +1780,7 @@ span.entry_label_small
 {
 	margin-bottom:10px;
 	font-size:12px;
+	font-weight:bold;
 /* 	color:#FFF; */
 }
 #admin_box ul, #moderator_box ul
@@ -1790,13 +1791,13 @@ span.entry_label_small
 }
 #admin_box ul li, #moderator_box ul li
 {
-/* 	list-style-type:none; */
+	list-style-type:none;
 	padding:5px 0px;
 }
 #admin_box ul li a, #moderator_box ul li a
 {
 	color:#097FBC;
-	font-weight:bold;
+/* 	font-weight:bold; */
 }
 #moderator_box ul li a
 {

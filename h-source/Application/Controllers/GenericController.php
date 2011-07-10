@@ -501,7 +501,7 @@ class GenericController extends BaseController
 			
 			$this->append($data);
 			
-			session_start();
+			@session_start();
 			if ( isset($_SESSION['notebook_inserted']) and strcmp($this->controller,'notebooks') === 0 )
 			{
 				$viewFilesList = 'suggest_dialog,dialog,page,if_page_deleted,moderator_dialog';

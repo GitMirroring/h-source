@@ -240,6 +240,8 @@ class Lang
 				/*0202*/"List of hidden device pages"	=>	"Lista di pagine nascoste di dispositivi",
 				/*0203*/"approve the device page"	=>	"approva la pagina del dispositivo",
 				/*0204*/"This device page has not been approved yet"	=>	"La pagina del dispositivo non è ancora stata approvata",
+				/*0205*/"Device pages that have to be approved"	=>	"Pagine di dispositivi da approvare",
+				/*0206*/"The device page has to be approved by an administrator of the website"	=>	"La pagina del dispositivo deve essere approvata da un amministratore del sito"
 			),
 		'es'	=>	array
 			(

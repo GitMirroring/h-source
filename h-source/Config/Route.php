@@ -163,6 +163,7 @@ class Route
 		'special,modactions',
 		'special,adminactions',
 		'special,deleted',
+		'special,notapproved',
 		'wiki,insert',
 		'wiki,update',
 		'wiki,page',

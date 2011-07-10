@@ -39,7 +39,7 @@
 				<?php } else if ($isDeleted and !$isApproved) {	?>
 					<?php echo gtext("This device page has not been approved yet");?>
 					
-					<a id="<?php echo $id_hard;?>" class="deviceapprove_device_approved block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('approve the device page'); ?></a>
+					<a id="<?php echo $id_hard;?>" class="deviceapprove_device_app block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('approve the device page'); ?></a>
 					
 				<?php } else {	?>
 
@@ -89,10 +89,11 @@
 				<?php } ?>
 			</div>
 
+			<?php if (!$isDeleted) { ?>
 			<div class="talk_numb_ext">
 				<a href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_hard/$token".$this->viewStatus;?>">talk messages: <?php echo $talk_number;?></a>
 			</div>
-
+			<?php } ?>
 		
 		<?php } else if (strcmp($this->action,'catalogue') === 0) { ?>
 		

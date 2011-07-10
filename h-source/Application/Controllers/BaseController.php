@@ -136,7 +136,9 @@ class BaseController extends Controller
 		
 		$data['lastModif'] = $this->m['HistoryModel']
 								->select()
-								->where(array('type'=>'hardware','gr'=>'registered'))
+								->inner('hardware')
+								->on('hardware.id_hard=history.id')
+								->where(array('type'=>'hardware','gr'=>'registered','approved'=>'yes'))
 								->orderBy('id_history desc')
 								->limit(5)
 								->send();

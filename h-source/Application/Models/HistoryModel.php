@@ -25,7 +25,10 @@ class HistoryModel extends Model_Tree {
 	public function __construct() {
 		$this->_tables = 'history';
 		$this->_idFields = 'id_history';
-		
+
+		$this->_where=array(
+			'approved'	=>	'hardware',
+		);
 		$this->orderBy = 'history.id_history';
 		
 		$this->_popupFunctions = array(

@@ -87,13 +87,13 @@ class GenericController extends BaseController
 				{
 					$pci_id = $this->request->post('pci_id','','sanitizeAll');
 					$interface = $this->request->post('interface','not-defined','sanitizeAll');
-						
+
 					if ($this->checkVendorId($interface))
 					{
 						if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
 						{
 							$this->m['HardwareModel']->values['vendor'] = sanitizeAll(Vendors::getName($pci_id,$interface));
-							
+
 							$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database';
 						}
 
@@ -104,15 +104,17 @@ class GenericController extends BaseController
 						{
 							if (strcmp($this->controller,'notebooks') === 0)
 							{
-								session_start();
+								@session_start();
 								$_SESSION['notebook_inserted'] = 'yes';
 							}
-						}
 
-						if ($this->m['HardwareModel']->queryResult)
-						{
 							$data['submission_response'] = 'executed';
 						}
+
+// 						if ($this->m['HardwareModel']->queryResult)
+// 						{
+// 							$data['submission_response'] = 'executed';
+// 						}
 						$this->viewRedirect($this->m['HardwareModel']->lastId);
 
 					}

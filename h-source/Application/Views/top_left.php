@@ -31,22 +31,30 @@
 			<!--delete the page-->
 			<?php if ($isadmin) { ?>
 			<div class="moderator_box_deleted clear_right">
-				<?php if ($isDeleted and $isApproved) { ?>
-					<?php echo gtext('This device page has been hidden'); ?>
-
-					<a id="<?php echo $id_hard;?>" class="deviceshow_device block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('restore the device page'); ?></a>
-
-				<?php } else if ($isDeleted and !$isApproved) {	?>
-					<?php echo gtext("This device page has not been approved yet");?>
+				<?php if ($isDeleted) { ?>
+				
+					<?php if ($isApproved) { ?>
 					
-					<a id="<?php echo $id_hard;?>" class="deviceapprove_device_app block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('approve the device page'); ?></a>
+						<?php echo gtext('This device page has been hidden'); ?>
+
+						<a id="<?php echo $id_hard;?>" class="deviceshow_device block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('restore the device page'); ?></a>
+						
+					<?php } else { ?>
 					
+						<?php echo gtext("This device page has not been approved yet");?>
+
+						<a id="<?php echo $id_hard;?>" class="deviceapprove_device_app block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('approve the device page'); ?></a>
+						
+					<?php } ?>
+
 				<?php } else {	?>
 
 					<a id="<?php echo $id_hard;?>" class="devicehide_device block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_cancel.png"><?php echo gtext('hide the device page'); ?></a>
 
 				<?php } ?>
 
+				<a id="<?php echo $id_hard;?>" class="deviceclear_device_cl block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/clear.png"><?php echo gtext('permanently delete the device page'); ?></a>
+				
 				<!--view details-->
 				<div class="show_hidden_box_ext">
 					<div class="md_type">device</div>

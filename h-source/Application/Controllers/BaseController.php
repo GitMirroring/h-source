@@ -135,14 +135,14 @@ class BaseController extends Controller
 		$data['language_links'] = $this->buildLanguageLinks($this->lang);
 		
 		$data['lastModif'] = $this->m['HistoryModel']
-								->select()
+								->clear()->select()
 								->inner('hardware')
 								->on('hardware.id_hard=history.id')
-								->where(array('type'=>'hardware','gr'=>'registered','approved'=>'yes'))
+								->where(array('type'=>'hardware','gr'=>'registered','deleted'=>'no'))
 								->orderBy('id_history desc')
 								->limit(5)
 								->send();
-		
+
 		$this->append($data);
 		$this->load('right');
 	}

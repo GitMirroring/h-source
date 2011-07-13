@@ -72,6 +72,11 @@ class HardwareModel extends Model_Map {
 		parent::__construct();
 	}
 
+	public function oupdate($id)
+	{
+		return $this->pUpdate($id);
+	}
+
 	public function pUpdate($id)
 	{
 		if (isset($this->values['approved']))

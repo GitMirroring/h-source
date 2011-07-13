@@ -104,7 +104,7 @@ class SpecialController extends BaseController
 		$whereClauseArray = array(
 			'gr'	=>	'registered',
 			'type'	=>	'hardware',
-			'approved'	=>	'yes',
+			'deleted'	=>	'no',
 		);
 
 		$this->helper('Pages','special/'.$this->action.'/'.$this->lang,'page');

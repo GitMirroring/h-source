@@ -90,6 +90,7 @@ create table hardware (
 	ask_for_del char(4) not null default 'no',
 	deleted char(4) not null default 'no',
 	approved char(4) not null default 'yes',
+	cleared char(3) not null default 'no',
 	pci_id char(10) not null,
 	driver varchar(50) not null,
 	interface char(15) not null default 'not-specified',
@@ -134,6 +135,7 @@ create table revisions (
 	architecture char(15) not null default 'not-specified',
 	other_names text CHARACTER SET utf8 not null,
 	approved char(4) not null default 'yes',
+	cleared char(3) not null default 'no',
 	id_hard INT UNSIGNED NOT NULL
 )engine=innodb;
 

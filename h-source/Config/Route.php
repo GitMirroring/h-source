@@ -132,6 +132,7 @@ class Route
 		'history,devicehide',
 		'history,deviceshow',
 		'history,deviceapprove',
+		'history,deviceclear',
 		'threegcards,catalogue',
 		'threegcards,view',
 		'threegcards,history',

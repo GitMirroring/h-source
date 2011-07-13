@@ -1392,11 +1392,14 @@ ins
 
 .hide_general, .block_general
 {
+	clear:right;
 	float:right;
 	margin-left:10px;
-	font-weight:normal;
+	font-weight:bold;
 	text-decoration:none;
-	color:black;
+	color:#000;
+	font-size:13px;
+	padding-bottom:4px;
 }
 .hide_general img
 {
@@ -1807,6 +1810,12 @@ span.entry_label_small
 .display_none
 {
 	display:none;
+}
+
+.moderation_details_box
+{
+	clear:right;
+	margin-top:5px;
 }
 
 /*

@@ -487,7 +487,7 @@ class GenericController extends BaseController
 		$data['tree'] = null;
 		$data['isDeleted'] = false;
 
-		$data['md_javascript'] = "moderator_dialog(\"devicehide\",\"device\");moderator_dialog(\"deviceshow\",\"device\");moderator_dialog(\"deviceapprove\",\"device_app\");";
+		$data['md_javascript'] = "moderator_dialog(\"devicehide\",\"device\");moderator_dialog(\"deviceshow\",\"device\");moderator_dialog(\"deviceapprove\",\"device_app\");moderator_dialog(\"deviceclear\",\"device_cl\");";
 		
 		if ($this->mod->checkType($clean['id_hard']))
 		{

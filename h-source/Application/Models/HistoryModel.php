@@ -28,6 +28,7 @@ class HistoryModel extends Model_Tree {
 
 		$this->_where=array(
 			'approved'	=>	'hardware',
+			'deleted'	=>	'hardware',
 		);
 		$this->orderBy = 'history.id_history';
 		

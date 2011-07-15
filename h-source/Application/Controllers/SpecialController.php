@@ -105,6 +105,7 @@ class SpecialController extends BaseController
 			'gr'	=>	'registered',
 			'type'	=>	'hardware',
 			'deleted'	=>	'no',
+			'cleared'	=>	'no',
 		);
 
 		$this->helper('Pages','special/'.$this->action.'/'.$this->lang,'page');

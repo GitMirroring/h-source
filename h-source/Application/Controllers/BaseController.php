@@ -138,7 +138,7 @@ class BaseController extends Controller
 								->clear()->select()
 								->inner('hardware')
 								->on('hardware.id_hard=history.id')
-								->where(array('type'=>'hardware','gr'=>'registered','deleted'=>'no'))
+								->where(array('type'=>'hardware','gr'=>'registered','deleted'=>'no','cleared'=>'no',))
 								->orderBy('id_history desc')
 								->limit(5)
 								->send();

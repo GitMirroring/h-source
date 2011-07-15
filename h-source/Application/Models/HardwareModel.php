@@ -74,11 +74,16 @@ class HardwareModel extends Model_Map {
 
 	public function permanentlyDelete($id)
 	{
+		$clean['id'] = (int)$id;
+		
+		$record = $this->selectId($clean['id']);
+		
 		$this->values['deleted'] = 'no';
 		$this->values['approved'] = 'yes';
 		$this->values['pci_id'] = '';
+		$this->values['model'] = '[permanently deleted] '.$record['model'];
 		
-		return parent::update($id);
+		return parent::update($clean['id']);
 	}
 
 	public function pUpdate($id)

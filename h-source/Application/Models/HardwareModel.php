@@ -72,9 +72,13 @@ class HardwareModel extends Model_Map {
 		parent::__construct();
 	}
 
-	public function oupdate($id)
+	public function permanentlyDelete($id)
 	{
-		return $this->pUpdate($id);
+		$this->values['deleted'] = 'no';
+		$this->values['approved'] = 'yes';
+		$this->values['pci_id'] = '';
+		
+		return parent::update($id);
 	}
 
 	public function pUpdate($id)
@@ -281,6 +285,17 @@ class HardwareModel extends Model_Map {
 		if ( count($res) > 0 )
 		{
 			return strcmp($res[0]['hardware']['deleted'],'no') === 0 ? false : true;
+		}
+		return false;
+	}
+
+	public function isCleared($id)
+	{
+		$clean['id'] = (int)$id;
+		$res = $this->select('hardware.cleared')->where(array('id_hard'=>$clean['id']))->send();
+		if ( count($res) > 0 )
+		{
+			return strcmp($res[0]['hardware']['cleared'],'no') === 0 ? false : true;
 		}
 		return false;
 	}

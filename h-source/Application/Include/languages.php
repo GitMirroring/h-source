@@ -243,6 +243,7 @@ class Lang
 				/*0205*/"Device pages that have to be approved"	=>	"Pagine di dispositivi da approvare",
 				/*0206*/"The device page has to be approved by an administrator of the website"	=>	"La pagina del dispositivo deve essere approvata da un amministratore del sito",
 				/*0207*/"permanently delete the device page"	=>	"cancella definitivamente la pagina",
+				/*0208*/"This page has been permanently deleted by an administrator of the website"	=>	"Questa pagina è stata definitivamente cancellata da un amministratore del sito",
 			),
 		'es'	=>	array
 			(

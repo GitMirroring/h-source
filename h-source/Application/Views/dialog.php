@@ -26,7 +26,7 @@
 		
 		$("#dialog-form").css("display","block");
 		
-		$('#notice_dialog').dialog({
+		$('#n_dialog').dialog({
 			autoOpen: false,
 			width: 500
 		});
@@ -51,8 +51,8 @@
 						cache:false,
 						dataType: "html",
 						success: function(html){
-							$(".notice_dialog_inner").text(html);
-							$('#notice_dialog').dialog('open');
+							$(".n_dialog_inner").text(html);
+							$('#n_dialog').dialog('open');
 						}
 					});
 					
@@ -95,8 +95,8 @@
 	</form>
 </div>
 
-<div id="notice_dialog" title="Notice:">
-	<div class="notice_dialog_inner">
+<div id="n_dialog" title="Notice:">
+	<div class="n_dialog_inner">
 
 	</div>
 </div>

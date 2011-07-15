@@ -104,6 +104,7 @@ class Route
 		'search,pciid',
 		'search,lspci',
 		'generic,del',
+		'generic,cleared',
 		'news,index',
 		'download,index',
 		'download,all',

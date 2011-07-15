@@ -195,7 +195,7 @@ class HistoryController extends BaseController
 			'to_status'		=>	'yes',
 			'exec_string'	=>	'The device page has been permanently deleted. Just reload the page',
 			'error_string'	=>	'Error: the device page has already been permanently deleted',
-// 			'method'		=>	'oupdate',
+			'method'		=>	'permanentlyDelete',
 
 		),
 	);

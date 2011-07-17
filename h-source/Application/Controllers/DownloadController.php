@@ -163,7 +163,7 @@ class DownloadController extends BaseController
 	{
 		header ("Content-Type:text/xml");
 
-		$res = $this->m['HardwareModel']->clear()->select()->where($whereArray)->orderBy("type,hardware.id_hard")->send();
+		$res = $this->m['HardwareModel']->clear()->select()->where($whereArray)->aWhere(array("cleared"=>"no"))->orderBy("type,hardware.id_hard")->send();
 
 		$data['xml'] = $this->getXml($res);
 

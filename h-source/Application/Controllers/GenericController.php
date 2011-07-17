@@ -432,7 +432,7 @@ class GenericController extends BaseController
 		
 		$data['tree'] = $this->controller;
 		
-		$this->mod->aWhere(array("deleted"=>"no"));
+		$this->mod->aWhere(array("deleted"=>"no","cleared"=>"no"));
 		
 		$this->mod->popupBuild();
 		$popup = $this->mod->popupArray;

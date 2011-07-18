@@ -45,13 +45,8 @@ class AcquisitioncardsModel extends GenericModel
 		$this->_popupFunctions = array(
 			'vendor'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="acquisition-card" and deleted="no"',
-			'comm_year'		=>	'type="acquisition-card" and deleted="no"',
-			'compatibility'	=>	'type="acquisition-card" and deleted="no"',
-			'interface'		=>	'type="acquisition-card" and deleted="no"',
-		);
+
+		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

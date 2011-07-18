@@ -45,13 +45,8 @@ class FingerprintreadersModel extends GenericModel
 		$this->_popupFunctions = array(
 			'vendor'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="fingerprint-reader" and deleted="no"',
-			'comm_year'		=>	'type="fingerprint-reader" and deleted="no"',
-			'fingerprint_works'	=>	'type="fingerprint-reader" and deleted="no"',
-			'interface'		=>	'type="fingerprint-reader" and deleted="no"',
-		);
+
+		$this->createPopupWhere('vendor,fingerprint_works,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

@@ -45,13 +45,8 @@ class SoundcardsModel extends GenericModel
 		$this->_popupFunctions = array(
 			'vendor'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="soundcard" and deleted="no"',
-			'comm_year'		=>	'type="soundcard" and deleted="no"',
-			'sound_card_works'	=>	'type="soundcard" and deleted="no"',
-			'interface'		=>	'type="soundcard" and deleted="no"',
-		);
+
+		$this->createPopupWhere('vendor,sound_card_works,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

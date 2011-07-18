@@ -46,13 +46,8 @@ class ThreegcardsModel extends GenericModel
 			'vendor'		=>	'betterVendor',
 			'interface'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="3G-card" and deleted="no"',
-			'comm_year'		=>	'type="3G-card" and deleted="no"',
-			'wifi_works'	=>	'type="3G-card" and deleted="no"',
-			'interface'		=>	'type="3G-card" and deleted="no"',
-		);
+
+		$this->createPopupWhere('vendor,wifi_works,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

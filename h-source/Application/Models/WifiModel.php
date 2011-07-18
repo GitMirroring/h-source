@@ -45,14 +45,9 @@ class WifiModel extends GenericModel
 		$this->_popupFunctions = array(
 			'interface'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="wifi" and deleted="no"',
-			'comm_year'		=>	'type="wifi" and deleted="no"',
-			'wifi_works'	=>	'type="wifi" and deleted="no"',
-			'interface'		=>	'type="wifi" and deleted="no"',
-		);
-		
+
+		$this->createPopupWhere('vendor,wifi_works,comm_year,interface');
+
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),

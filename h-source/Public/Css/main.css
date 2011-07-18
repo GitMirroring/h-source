@@ -560,7 +560,12 @@ ul#menuBlock {
 	margin:0px;
 	padding:0px;
 	list-style:none;
- 	height:24px;
+ 	height:25px;
+}
+ul#menuBlock li.innerItem
+{
+	height:22px;
+	padding-top:3px;
 }
 ul#menuBlock li {
 	position:relative;
@@ -568,11 +573,10 @@ ul#menuBlock li {
 	float:left;
 	margin-left:3px;
 	width:139px;
-	height:22px;
+/* 	height:22px; */
 	text-align:center;
 	background: url('../Img/popup_back.png') no-repeat top left;
 /* 	background:#FFA500; */
-	padding-top:3px;
 }
 
 ul#menuBlock li a {
@@ -596,6 +600,7 @@ ul#menuBlock:hover li ul
 ul#menuBlock li ul li {
 	background:#ffef84;
 	border-top:1px solid #ec8459;
+	padding:3px 0;
 }
 
 

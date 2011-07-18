@@ -72,6 +72,7 @@ class SearchController extends BaseController
 // 				'model'			=>	"like '%".$this->viewArgs['model']."%'",
 // 				'other_names'	=>	"like '%".$this->viewArgs['model']."%'",
 				'-deleted'		=>	"no",
+				'cleared'		=>	"no",
 			);
 
 			$recordNumber =  $this->m['HardwareModel']->clear()->where($whereClause)->orderBy("id_hard desc")->rowNumber();

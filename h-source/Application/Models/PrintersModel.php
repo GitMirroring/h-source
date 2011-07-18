@@ -42,12 +42,7 @@ class PrintersModel extends GenericModel
 			'interface'		=>	gtext("interface"),
 		);
 		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="printer" and deleted="no"',
-			'compatibility'	=>	'type="printer" and deleted="no"',
-			'comm_year'		=>	'type="printer" and deleted="no"',
-			'interface'		=>	'type="printer" and deleted="no"',
-		);
+		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

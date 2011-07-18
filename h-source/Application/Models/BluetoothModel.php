@@ -45,13 +45,8 @@ class BluetoothModel extends GenericModel
 		$this->_popupFunctions = array(
 			'vendor'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="bluetooth" and deleted="no"',
-			'comm_year'		=>	'type="bluetooth" and deleted="no"',
-			'bluetooth_works'	=>	'type="bluetooth" and deleted="no"',
-			'interface'		=>	'type="bluetooth" and deleted="no"',
-		);
+
+		$this->createPopupWhere('vendor,bluetooth_works,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

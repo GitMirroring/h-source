@@ -41,14 +41,9 @@ class ScannersModel extends GenericModel
 			'comm_year'		=>	gtext("year"),
 			'interface'		=>	gtext("interface"),
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="scanner" and deleted="no"',
-			'compatibility'	=>	'type="scanner" and deleted="no"',
-			'comm_year'		=>	'type="scanner" and deleted="no"',
-			'interface'		=>	'type="scanner" and deleted="no"',
-		);
-		
+
+		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
+
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),

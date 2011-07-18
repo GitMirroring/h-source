@@ -45,13 +45,8 @@ class WebcamsModel extends GenericModel
 		$this->_popupFunctions = array(
 			'vendor'		=>	'betterVendor',
 		);
-		
-		$this->_popupWhere = array(
-			'vendor'		=>	'type="webcam" and deleted="no"',
-			'comm_year'		=>	'type="webcam" and deleted="no"',
-			'webcam_works'	=>	'type="webcam" and deleted="no"',
-			'interface'		=>	'type="webcam" and deleted="no"',
-		);
+
+		$this->createPopupWhere('vendor,webcam_works,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

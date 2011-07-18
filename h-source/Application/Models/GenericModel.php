@@ -56,4 +56,14 @@ class GenericModel extends Model_Tree {
 	{
 		return getDiffArray($this->diffFields, $oldArray, $newArray);
 	}
+
+	//create the $_popupWhere property
+	public function createPopupWhere($list)
+	{
+		$listArray = explode(',',$list);
+		foreach ($listArray as $field)
+		{
+			$this->_popupWhere[$field] = 'type="'.$this->type.'" and deleted="no" and cleared="no"';
+		}
+	}
 }

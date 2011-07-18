@@ -42,12 +42,7 @@ class VideocardsModel extends GenericModel
 			'interface'			=>	gtext("interface"),
 		);
 		
-		$this->_popupWhere = array(
-			'vendor'			=>	'type="videocard" and deleted="no"',
-			'comm_year'			=>	'type="videocard" and deleted="no"',
-			'video_card_works'	=>	'type="videocard" and deleted="no"',
-			'interface'			=>	'type="videocard" and deleted="no"',
-		);
+		$this->createPopupWhere('vendor,video_card_works,comm_year,interface');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

@@ -450,7 +450,11 @@ class Lang
 				/*0201*/"panel"	=>	"panel",
 				/*0202*/"List of hidden device pages"	=>	"Lista de páginas de dispositivos escondidos",
 				/*0203*/"approve the device page"	=>	"apruebe la página del dispositivo",
-				/*0204*/"This device page has not been approved yet"	=>	"La página del dispositivo aun no ha sido aprobada",
+				/*0204*/"This device page has not been approved yet"	=>	"Esta página del dispositivo aun no ha sido aprobada",
+				/*0205*/"Device pages that have to be approved"	=>	"Páginas de dispositivos para ser aprobadas",
+				/*0206*/"The device page has to be approved by an administrator of the website"	=>	"La página del dispositivo tiene que ser aprobada por un administrador del sito",
+				/*0207*/"permanently delete the device page"	=>	"eliminar la página del dispositivo permanentemente",
+				/*0208*/"This page has been permanently deleted by an administrator of the website"	=>	"Esta página ha sido permanentemente eliminada por un administrador del sitio",
 			),
 		'fr'	=>	array
 			(

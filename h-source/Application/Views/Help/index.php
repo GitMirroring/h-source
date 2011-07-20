@@ -410,7 +410,7 @@ Bus 002 Device 003: ID <b>08ff:2580</b> AuthenTec, Inc. AES2501 Fingerprint Sens
 
 	<a name="fully-free"></a><h2>Fully free GNU/Linux Distributions</h2>
 	
-	<p>Following are the <a href="/gnu/linux-and-gnu.html">GNU/Linux</a> distributions we know of which have a firm policy
+	<p>Following are the <a href="http://www.gnu.org/gnu/linux-and-gnu.html">GNU/Linux</a> distributions we know of which have a firm policy
 	commitment to only include and only propose free software. They reject non-free applications, non-free programming
 	platforms, non-free drivers, or non-free firmware “blobs”. If by mistake they do include any, they remove it. To
 	learn more about what makes for a <a href="http://www.gnu.org/distros/free-distros.html">free GNU/Linux

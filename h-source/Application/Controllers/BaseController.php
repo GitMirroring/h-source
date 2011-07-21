@@ -110,7 +110,7 @@ class BaseController extends Controller
 	{
 		$hard = new HardwareModel();
 		
-		$data['stat'] = $hard->clear()->select('type,count(*) AS numb')->where(array('-deleted'=>'no'))->groupBy('type')->toList('type','aggregate.numb')->send();
+		$data['stat'] = $hard->clear()->select('type,count(*) AS numb')->where(array('-deleted'=>'no','cleared'=>'no'))->groupBy('type')->toList('type','aggregate.numb')->send();
 		
 		$logged = $this->s['registered']->getUsersLogged();
 		

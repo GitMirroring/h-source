@@ -32,6 +32,16 @@
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['sort-by']?></div>
 			</div>
 		</div>
+
+		<div class="viewall_popup_menu_box_external more_filters">
+			<div class="viewall_popup_menu_box">
+				<?php echo $popupMore;?>
+			</div>
+			<div class="viewall_popup_menu_status">
+				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['bios']?></div>
+				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['architecture']?></div>
+			</div>
+		</div>
 		
 		<!--if no notebooks found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>

@@ -245,6 +245,7 @@ class Lang
 				/*0207*/"permanently delete the device page"	=>	"cancella definitivamente la pagina",
 				/*0208*/"This page has been permanently deleted by an administrator of the website"	=>	"Questa pagina è stata definitivamente cancellata da un amministratore del sito",
 				/*0209*/"No ethernet devices found"	=>	"Non è stata trovata alcuna scheda ethernet",
+				/*0210*/"free bios"	=>	"bios libero?",
 			),
 		'es'	=>	array
 			(

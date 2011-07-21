@@ -534,6 +534,13 @@ div.history_page_list_news a
 	margin-bottom:0px;
 	margin-top:10px;
 	margin-left:0px;
+	position:relative;
+	z-index:4;
+}
+.more_filters
+{
+	position:relative;
+	z-index:3;
 }
 
 .viewall_popup_menu_status

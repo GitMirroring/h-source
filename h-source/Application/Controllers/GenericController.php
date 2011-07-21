@@ -441,6 +441,15 @@ class GenericController extends BaseController
 		$this->helper('Popup',$this->controller.'/catalogue/'.$this->lang,$popup,'inclusive','page');
 		//create the HTML of the popup
 		$data['popup'] = $this->h['Popup']->render();
+
+		if (strcmp($this->controller,'notebooks') === 0)
+		{
+			$this->mod->popupArray = array();
+			$this->mod->morePopups();
+			$this->mod->popupBuild();
+			$this->h['Popup']->popupArray = $this->mod->popupArray;
+			$data['popupMore'] = $this->h['Popup']->render();
+		}
 		
 		$this->mod->orderBy = getOrderByClause($this->viewArgs['sort-by']);
 		$recordNumber = $this->mod->rowNumber();

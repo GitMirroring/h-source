@@ -67,4 +67,19 @@ class NotebooksModel extends GenericModel {
 		parent::__construct();
 	}
 
+	public function morePopups()
+	{
+		$this->_popupItemNames = array(
+			'bios'			=>	'bios',
+			'architecture'	=>	'architecture',
+		);
+
+		$this->_popupLabels = array(
+			'bios'			=>	gtext("free bios"),
+			'architecture'	=>	gtext("architecture"),
+		);
+
+		$this->createPopupWhere('bios,architecture');
+	}
+
 }

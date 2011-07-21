@@ -103,7 +103,9 @@ class NotebooksController extends GenericController
 			'compatibility:sanitizeString'	=>	'undef',
 			'comm_year:sanitizeString'		=>	'undef',
 			'subtype:sanitizeString'		=>	'undef',
-			'sort-by:sanitizeString'		=>	'undef'
+			'sort-by:sanitizeString'		=>	'undef',
+			'bios:sanitizeString'			=>	'undef',
+			'architecture:sanitizeString'	=>	'undef',
 		);
 
 		$this->setArgKeys($argKeys);
@@ -121,7 +123,9 @@ class NotebooksController extends GenericController
 			'vendor'		=>	$this->viewArgs['vendor'],
 			'comm_year'		=>	$this->viewArgs['comm_year'],
 			'subtype'		=>	$this->viewArgs['subtype'],
-			'compatibility'	=>	$this->viewArgs['compatibility']
+			'compatibility'	=>	$this->viewArgs['compatibility'],
+			'bios'			=>	$this->viewArgs['bios'],
+			'architecture'	=>	$this->viewArgs['architecture'],
 		);
 		
 		$this->mod->setWhereQueryClause($whereArray);

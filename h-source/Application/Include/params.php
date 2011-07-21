@@ -31,6 +31,8 @@ class Website
 	static public $mailServer = "";
 	
 	static public $mailPassword = "";
+
+	static public $allowAnonymousSubmission = "yes";
 }
 
 class Account

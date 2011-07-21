@@ -231,4 +231,9 @@ class DownloadController extends BaseController
 	{
 		$this->printXml($lang, array('type'=>'fingerprint-reader','-deleted'=>'no'));
 	}
+
+	public function ethernetcards($lang = 'en')
+	{
+		$this->printXml($lang, array('type'=>'ethernet-card','-deleted'=>'no'));
+	}
 }

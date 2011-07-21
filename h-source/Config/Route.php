@@ -119,6 +119,7 @@ class Route
 		'download,bluetooth',
 		'download,acquisitioncards',
 		'download,fingerprintreaders',
+		'download,ethernetcards',
 		'history,hide',
 		'history,show',
 		'history,block',
@@ -207,6 +208,15 @@ class Route
 		'fingerprintreaders,differences',
 		'fingerprintreaders,climb',
 		'fingerprintreaders,talk',
+		'ethernetcards,catalogue',
+		'ethernetcards,view',
+		'ethernetcards,history',
+		'ethernetcards,revision',
+		'ethernetcards,insert',
+		'ethernetcards,update',
+		'ethernetcards,differences',
+		'ethernetcards,climb',
+		'ethernetcards,talk',
 	);
 	
 	//it can be 'yes' or 'no'

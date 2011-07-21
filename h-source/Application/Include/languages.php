@@ -244,6 +244,7 @@ class Lang
 				/*0206*/"The device page has to be approved by an administrator of the website"	=>	"La pagina del dispositivo deve essere approvata da un amministratore del sito",
 				/*0207*/"permanently delete the device page"	=>	"cancella definitivamente la pagina",
 				/*0208*/"This page has been permanently deleted by an administrator of the website"	=>	"Questa pagina è stata definitivamente cancellata da un amministratore del sito",
+				/*0209*/"No ethernet devices found"	=>	"Non è stata trovata alcuna scheda ethernet",
 			),
 		'es'	=>	array
 			(
@@ -1011,6 +1012,7 @@ class MyStrings
 		'bluetooth'			=>	'bluetooth',
 		'acquisition-card'	=>	'acquisitioncards',
 		'fingerprint-reader'	=>	'fingerprintreaders',
+		'ethernet-card'		=>	'ethernetcards',
 	);
 
 	public static function getTypes()

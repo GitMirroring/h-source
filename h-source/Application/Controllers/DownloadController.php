@@ -139,9 +139,13 @@ class DownloadController extends BaseController
 			{
 				$xml .= "\t\t<it_works>".$row['hardware']['fingerprint_works']."</it_works>\n";
 			}
-			
-			$devicesWithDriverEntry = array('printer','scanner','soundcard','webcam','bluetooth','wifi','videocard','acquisition-card','fingerprint-reader','3G-card');
-			if (in_array($type,$devicesWithDriverEntry))
+
+			if ($type === 'ethernet-card')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['ethernet_card_works']."</it_works>\n";
+			}
+
+			if ($type !== "notebook")
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";
 			}

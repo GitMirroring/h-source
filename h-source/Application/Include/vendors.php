@@ -1594,6 +1594,7 @@ class Vendors
 		'1958'	=>	'Faster-Technology-LLC.',
 		'1959'	=>	'PA-Semi-Inc',
 		'1966'	=>	'Orad-Hi-Tec-Systems',
+		'1969'	=>	'Atheros',
 		'196a'	=>	'Sensory-Networks-Inc.',
 		'196d'	=>	'Club-3D-BV',
 		'1971'	=>	'AGEIA-Technologies-Inc.',

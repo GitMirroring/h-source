@@ -1830,6 +1830,12 @@ span.entry_label_small
 	margin-top:5px;
 }
 
+.not_logged_license
+{
+	padding:10px;
+	background-color:#F1D8D8;
+	font-size:12px;
+}
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

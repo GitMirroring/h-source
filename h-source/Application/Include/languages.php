@@ -246,6 +246,7 @@ class Lang
 				/*0208*/"This page has been permanently deleted by an administrator of the website"	=>	"Questa pagina è stata definitivamente cancellata da un amministratore del sito",
 				/*0209*/"No ethernet devices found"	=>	"Non è stata trovata alcuna scheda ethernet",
 				/*0210*/"free bios"	=>	"bios libero?",
+				/*0211*/"You are not a registered user or you have not logged in. Your contribution won't be published until an administrator approves it. If you want your contributions to be automatically published please log in or create an account."	=>	"Noi sei un utente registrato oppure non hai eseguito il login. Il tuo contributo non verrà pubblicato finché un amministratore non l'avrà approvato. Se desideri che il tuo contributo sia automaticamente pubblicato per favore esegui il login oppure crea un account.",
 			),
 		'es'	=>	array
 			(

@@ -24,3 +24,8 @@
 		<div><b><?php echo gtext("License information");?>:</b></div>
 		<?php echo License::getSubmissionNotice();?>
 	</div>
+	<?php if ($islogged === 'no') { ?>
+	<div class="not_logged_license">
+		<?php echo gtext("You are not a registered user or you have not logged in. Your contribution won't be published until an administrator approves it. If you want your contributions to be automatically published please log in or create an account.");?>
+	</div>
+	<?php } ?>

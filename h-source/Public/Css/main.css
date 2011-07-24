@@ -1836,6 +1836,27 @@ span.entry_label_small
 	background-color:#F1D8D8;
 	font-size:12px;
 }
+.rss_right_box
+{
+	margin-bottom:25px;
+	padding:5px;
+	overflow:hidden;
+	height:32px;
+	background-color:#000;
+	color:#FFF;
+/* 	border:1px solid #E0FFFF; */
+}
+.rss_right_box img
+{
+	float:left;
+}
+.rss_right_box_text
+{
+	float:left;
+	margin:5px;
+	font-weight:bold;
+}
+
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

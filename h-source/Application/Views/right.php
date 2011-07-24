@@ -21,13 +21,13 @@
 ?>
 
 	<div id="right">
-	
+
 		<?php if (strcmp($this->action,'update') !== 0 and strcmp($this->action,'pciid') !== 0 and strcmp($this->action,'lspci') !== 0) { ?>
 		<div class="language_links_box">
 			<?php echo $language_links;?>
 		</div>
 		<?php } ?>
-	
+
 		<div class="login_table_box">
 		
 			<?php if ($islogged === 'yes') { ?>
@@ -123,7 +123,7 @@
 			</div>
 		</div>
 		<?php } ?>
-		
+
 		<div class="statistics_ext_box">
 			<div class="statistics_int_title">
 				<?php echo gtext("website statistics");?>:
@@ -145,6 +145,10 @@
 			<div class="statistics_hard_title">
 				<?php echo gtext("users logged");?>: <span class="user_logged"><?php echo $numbLogged;?></span>
 			</div>
+		</div>
+
+		<div class="rss_right_box">
+			<img src="<?php echo $this->baseUrl."/Public/Img/Crystal/rss.png";?>"> <div class="rss_right_box_text">RSS feeds</div>
 		</div>
 		
 		<div class="right_box_ext_box">

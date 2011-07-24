@@ -162,6 +162,7 @@ class Route
 		'webcams,differences',
 		'webcams,climb',
 		'webcams,talk',
+		'rss,modifications',
 		'special,modifications',
 		'special,modactions',
 		'special,adminactions',

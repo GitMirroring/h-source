@@ -207,7 +207,18 @@ function wrap($string,$tag_class) {#wrap the string with the tag and its class
 	if (is_array($tag_class)) {
 		foreach ($tag_class as $tag => $class) {
 				$tag = str_replace('+','',$tag);
-				$str_class=isset($class) ? " class=\"".$class."\"" : null;
+				if (!is_array($class))
+				{
+					$str_class=isset($class) ? " class=\"".$class."\"" : null;
+				}
+				else
+				{
+					$str_class = null;
+					foreach ($class as $attr => $val)
+					{
+						$str_class .= " ".$attr."='".$val."' ";
+					}
+				}
 				$str_front.="<".$tag.$str_class.">\n";
 				$str_rear.="</".$tag.">\n";
 		}

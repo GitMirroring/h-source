@@ -1,7 +1,22 @@
 <?php
 
-// All EasyGiant code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-// See COPYRIGHT.txt and LICENSE.txt.
+// EasyGiant, a web software to build a community of people that want to share their hardware information.
+// Copyright (C) 2009 - 2010  Antonio Gallo (h-source-copyright.txt)
+//
+// This file is part of EasyGiant
+//
+// EasyGiant is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// EasyGiant is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
 if (!defined('EG')) die('Direct access not allowed!');
 
@@ -14,6 +29,7 @@ class Lang_It_UploadStrings extends Lang_ResultStrings {
 		"not-dir" => "<div class='alert'>La cartella selezionata non &egrave una directory</div>\n",
 		"not-empty" => "<div class='alert'>La cartella selezionata non &egrave vuota</div>\n",
 		"no-folder-specified" => "<div class='alert'>Non &egrave stata specificata alcuna cartella</div>\n",
+		"no-file-specified" => "<div class='alert'>Non &egrave stato specificato alcun file</div>\n",
 		"not-writable" => "<div class='alert'>La cartella non &egrave scrivibile</div>\n",
 		"not-writable-file" => "<div class='alert'>Il file non &egrave scrivibile</div>\n",
 		"dir-exists" => "<div class='alert'>Esiste gi&agrave una directory con lo stesso nome</div>\n",

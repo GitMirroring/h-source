@@ -31,13 +31,13 @@ class Array_Validate_Base
 	protected $_resultString; //reference to the class arraycheckStrings containing all the result strings
 
 
-	public function __construct($lang = 'Eng')
+	public function __construct($lang = 'En')
 	{
 		$this->_lang = $lang;
 		$stringClass = 'Lang_'.$this->_lang.'_ValCondStrings';
 		if (!class_exists($stringClass))
 		{
-			$stringClass = 'Lang_Eng_ValCondStrings';
+			$stringClass = 'Lang_En_ValCondStrings';
 		}
 		$this->_resultString = new $stringClass();
 	}

@@ -1,11 +1,26 @@
 <?php
 
-// All EasyGiant code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-// See COPYRIGHT.txt and LICENSE.txt.
+// EasyGiant, a web software to build a community of people that want to share their hardware information.
+// Copyright (C) 2009 - 2010  Antonio Gallo (h-source-copyright.txt)
+//
+// This file is part of EasyGiant
+//
+// EasyGiant is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// EasyGiant is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class Lang_It_ValCondStrings extends Lang_Eng_ValCondStrings {
+class Lang_It_ValCondStrings extends Lang_En_ValCondStrings {
 	
 	//if the element is not defined
 	public function getNotDefinedResultString($element)
@@ -65,5 +80,11 @@ class Lang_It_ValCondStrings extends Lang_Eng_ValCondStrings {
 	public function getIsNotStringResultString($element,$stringList)
 	{
 		return "<div class='alert'>".$element." deve assumere uno dei seguenti valori: $stringList</div>\n";
+	}
+
+	//if the element is not one of the strings indicated by $stringList (a comma-separated list of strings)
+	public function getDoesntMatchResultString($element,$regExp)
+	{
+		return "<div class='alert'>".$element." deve soddisfare la seguente espressione regolare: $regExp</div>\n";
 	}
 }

@@ -38,6 +38,13 @@ class Form_File extends Form_Entry
 		$returnString .= $this->getLabelTag();
 		$returnString .= $wrap[2];
 		$returnString .= Html_Form::fileUpload($this->entryName, $value, $this->className, $this->idName);
+		if (is_array($this->deleteButton))
+		{
+			$sname = isset($this->deleteButton[0]) ? $this->deleteButton[0] : 'delete_'.$this->entryName;
+			$svalue = isset($this->deleteButton[1]) ? $this->deleteButton[1] : 'delete';
+			$sclass = isset($this->deleteButton[2]) ? "class='".$this->deleteButton[2]."'" : null;
+			$returnString .= "<input $sclass type='submit' name='$sname' value='$svalue'>\n";
+		}
 		$returnString .= $wrap[3];
 		$returnString .="</div>\n";
 		$returnString .= $wrap[4];

@@ -55,10 +55,6 @@ class ArrayExt {
 				}
 			}
 		}
-		else
-		{
-			$tempArray = $associativeArray;
-		}
 		return call_user_func($func.'Deep',$tempArray); //clean the array values
 	}
 

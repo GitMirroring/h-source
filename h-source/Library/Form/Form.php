@@ -78,6 +78,7 @@ class Form_Form {
 			$labelClass = array_key_exists('labelClass',$entry) ? $entry['labelClass'] : null;
 			$defaultValue = array_key_exists('defaultValue',$entry) ? $entry['defaultValue'] : null;
 			$wrap = array_key_exists('wrap',$entry) ? $entry['wrap'] : array();
+			$deleteButton = array_key_exists('deleteButton',$entry) ? $entry['deleteButton'] : null;
 
 			$this->entry[$name]->entryClass = $entryClass;
 			$this->entry[$name]->labelString = $labelString;
@@ -86,6 +87,7 @@ class Form_Form {
 			$this->entry[$name]->labelClass = $labelClass;
 			$this->entry[$name]->defaultValue = $defaultValue;
 			$this->entry[$name]->wrap = $wrap;
+			$this->entry[$name]->deleteButton = $deleteButton;
 		}
 	}
 

@@ -17,6 +17,7 @@ $translations = array('insert'=>'inserted','update'=>'updated');
 	<title><?php echo $row['hardware']['model'];?></title>
 	<description><![CDATA[<?php echo gtext('the model')." ".$row['hardware']['model']." ".gtext('has been '.$translations[$row['history']['action']].' by')." ".$u->getUser($row['history']['created_by']);?>]]></description>
 	<link><?php echo $this->baseUrl."/".Hardware::$typeToController[$row['hardware']['type']]."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model']);?></link>
+	<pubDate><?php echo pubDateFormat($row['history']['creation_date']);?></pubDate>
 </item>
 
 <?php } ?>

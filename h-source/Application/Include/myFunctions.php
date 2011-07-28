@@ -84,6 +84,11 @@ function smartDate($uglyDate = null, $lang = 'en')
 	return $smDate;
 }
 
+function pubDateFormat($uglyDate = null)
+{
+	return date('r',strtotime($uglyDate));
+}
+
 function sanitizeString($string)
 {
 	$string = preg_match('/^[a-zA-Z0-9\-\_\.\+\s]+$/',$string) ? sanitizeAll($string) : 'undef';

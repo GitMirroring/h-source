@@ -148,7 +148,7 @@
 		</div>
 
 		<div class="rss_right_box">
-			<img src="<?php echo $this->baseUrl."/Public/Img/Crystal/rss.png";?>"> <div class="rss_right_box_text">RSS feeds</div>
+			<img src="<?php echo $this->baseUrl."/Public/Img/Crystal/rss.png";?>"> <div class="rss_right_box_text"><a href="<?php echo $this->baseUrl."/rss/modifications/$lang";?>">RSS feeds</a></div>
 		</div>
 		
 		<div class="right_box_ext_box">

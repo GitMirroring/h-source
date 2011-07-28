@@ -1815,6 +1815,11 @@ span.entry_label_small
 	color:#DC143C;
 	font-weight:bold;
 }
+#admin_box ul li a.not_bold
+{
+	color:#000;
+	font-weight:normal;
+}
 #moderator_box ul li a
 {
 	color:#FF4500;
@@ -1842,10 +1847,11 @@ span.entry_label_small
 	padding:5px;
 	overflow:hidden;
 	height:32px;
-	background-color:#000;
+	background-color:#C7DAEF;
 	color:#FFF;
 /* 	border:1px solid #E0FFFF; */
 }
+
 .rss_right_box img
 {
 	float:left;
@@ -1853,10 +1859,15 @@ span.entry_label_small
 .rss_right_box_text
 {
 	float:left;
-	margin:5px;
+	margin:5px 10px;
 	font-weight:bold;
 }
-
+.rss_right_box_text a
+{
+	color:#000;
+/* 	text-decoration:none; */
+	font-weight:normal;
+}
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

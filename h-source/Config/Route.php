@@ -163,6 +163,7 @@ class Route
 		'webcams,climb',
 		'webcams,talk',
 		'rss,modifications',
+		'rss,notapproved',
 		'special,modifications',
 		'special,modactions',
 		'special,adminactions',

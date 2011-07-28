@@ -38,4 +38,13 @@ class RssController extends SpecialController
 		$this->load('modifications');
 	}
 
+	public function notapproved($lang = 'en')
+	{
+		$this->shift(1);
+		
+		$this->pagelist($lang,'notapproved');
+		$this->clean();
+		$this->load('notapproved');
+	}
+	
 }

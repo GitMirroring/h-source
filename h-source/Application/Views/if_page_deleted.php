@@ -27,7 +27,7 @@
 				<div>
 					This page has been deleted as requested by:
 					<?php foreach ($deletionUsers as $user) { ?>
-						<?php echo getLinkToUser($u->getUser($user));?>
+						<?php echo $u->getLinkToUserFromId($user);?>
 					<?php } ?>
 				</div>
 			</div>
@@ -38,7 +38,7 @@
 				<?php foreach ($deletion as $row) { ?>
 				<div class="deletion_motivations_iternal">
 					<div class="deletion_motivations_iternal_title">
-						motivation of <?php echo getLinkToUser($u->getUser($row['deletion']['created_by']));?>: <?php echo getMotivation($row,$this->controller);?>
+						motivation of <?php echo $u->getLinkToUserFromId($row['deletion']['created_by']);?>: <?php echo getMotivation($row,$this->controller);?>
 					</div>
 					<div class="deletion_motivations_iternal_message">
 						message: <i><?php echo $row['deletion']['message'];?></i>

@@ -35,6 +35,7 @@ class Autoload
 		'languages.php',
 		'vendors.php',
 		'license.php',
+		'vendorTranslations.php',
 	);
 
 }

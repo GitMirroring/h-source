@@ -29,6 +29,7 @@ class BaseController extends Controller
 	protected $isadmin = false;
 	protected $querySanitized = true;
 	protected $token = 'token';
+	protected $_updating;
 
 	protected $_topMenuClasses = array(
 		"home"			=>	null,
@@ -50,6 +51,7 @@ class BaseController extends Controller
 		
 		$this->model('BoxesModel');
 		$this->model('HistoryModel');
+		$this->model('ParamsModel');
 				
 		$this->load('header');
 		$this->load('footer','last');
@@ -102,6 +104,11 @@ class BaseController extends Controller
 		$data['querySanitized']	= $this->querySanitized;
 		$data['queryString'] = Url::createUrl($this->_queryString);
 
+		//check it they are updating the website
+		$updating = $this->m['ParamsModel']->select('updating')->where(array('id_par'=>1))->toList('updating')->send();
+		$data['updating_flag'] = $updating[0];
+		$this->_updating = $data['updating_flag'];
+		
 		$this->append($data);
 		
 	}

@@ -23,8 +23,6 @@ if (!defined('EG')) die('Direct access not allowed!');
 class UsersController extends BaseController
 {
 
-	private $_updating;
-	
 	public function __construct($model, $controller, $queryString)
 	{
 		parent::__construct($model, $controller, $queryString);
@@ -32,12 +30,7 @@ class UsersController extends BaseController
 		$this->model('UsersModel');
 		$this->model('ProfileModel');
 		$this->model('HardwareModel');
-		$this->model('ParamsModel');
-		
-		$updating = $this->m['ParamsModel']->select('updating')->where(array('id_par'=>1))->toList('updating')->send();
-		$data['updating_flag'] = $updating[0];
-		$this->_updating = $data['updating_flag'];
-		
+
 		$data['title'] = 'Login';
 		$this->append($data);
 	}

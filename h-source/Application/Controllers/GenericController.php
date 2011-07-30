@@ -63,7 +63,9 @@ class GenericController extends BaseController
 	protected function insert($lang = 'en', $token = '')
 	{
 		$this->shift(2);
-		
+
+		if ( strcmp($this->_updating,'no') !== 0 ) $this->redirect('users/login/'.$this->lang,0);
+
 		$clean['token'] = sanitizeAlphanum($token);
 
 		$data['descriptionPreview'] = null; //contains the HTML of the preview of the description entry

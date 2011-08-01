@@ -254,7 +254,7 @@
 	<dl>
 		<dt>How to discover the model name of your notebook</dt>
 			<dd>See below your notebook or netbook<dd>
-		<dt name="model-name">How to discover the model name of your device (if it is not a notebook)</dt>
+		<a name="model-name"></a><dt>How to discover the model name of your device (if it is not a notebook)</dt>
 			<dd class="opt"><strong>If the device is integrated (example: a video card)</strong></dd>
 			<dd>Open a terminal and type the following command:</dd>
 			<dd><pre class="terminal">lspci</pre>
@@ -342,7 +342,7 @@ Device Descriptor:
 				<dd>or</dd>
 				<dd><pre class="terminal">lspci | grep "VGA"</pre>
 				</dd>
-			<dt name="vendoridproductid">How to discover the VendorID and the ProductID of your device (VendorID:ProductID
+			<a name="vendoridproductid"></a><dt>How to discover the VendorID and the ProductID of your device (VendorID:ProductID
 			code)</dt>
 				<dd><cite>(Thanks <a
 					href="http://trisquel.info/en/forum/h-nodecom-new-website-hardware-database#comment-5839">Michał

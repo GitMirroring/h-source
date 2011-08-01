@@ -257,7 +257,7 @@
 	<dl>
 		<dt>Wie man die Modellbezeichnung des Notebooks herausfindet</dt>
 			<dd>Siehe das Typenschild unterhalb Ihres tragbaren Klapprechners.</dd>
-		<dt name="model-name">Wie man den Modellnamen der Geräte herausfindet (wenn kein tragbarer Klapprechner)</dt>
+		<a name="model-name"></a><dt>Wie man den Modellnamen der Geräte herausfindet (wenn kein tragbarer Klapprechner)</dt>
 			<dd class="opt">Wenn das Gerät eingebaut ist (z. B. eine Grafikkarte)</dd>
 			<dd>Öffnen Sie ein Terminal („Eingabeaufforderung“) und geben Sie folgenden Befehl ein:</dd>
 			<dd><pre class="terminal">lspci</pre>
@@ -344,7 +344,7 @@ Device Descriptor:
 			<dd>oder</dd>
 			<dd><pre class="terminal">lspci | grep "VGA"</pre>
 			</dd>
-		<dt name="vp-id">Wie man Anbieter- und Produkt-ID des Geräts herausfindet (VendorID:ProductID)</dt>
+		<a name="vendoridproductid"></a><dt>Wie man Anbieter- und Produkt-ID des Geräts herausfindet (VendorID:ProductID)</dt>
 			<dd><cite>(Vielen Dank an <a
 				href="http://trisquel.info/de/forum/h-nodecom-new-website-hardware-database#comment-5839">Michał Masłowski</a>
 				und <a href="http://trisquel.info/de/forum/h-nodecom-new-website-hardware-database#comment-5837">Julius22</a>)

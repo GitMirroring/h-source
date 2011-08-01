@@ -252,7 +252,7 @@
 	<dl>
 		<dt>Come scoprire il nome del modello del portatile</dt>
 			<dd>Guarda sotto al tuo notebook o al tuo netbook</dd>
-		<dt name="model-name">Come scoprire il nome del modello del tuo hardware (se non è un portatile)</dt>
+		<a name="model-name"></a><dt>Come scoprire il nome del modello del tuo hardware (se non è un portatile)</dt>
 			<dd class="opt">Se il dispositivo è integrato (ad esempio: una scheda video)</dd>
 			<dd>Apri un terminale e digita il seguente comando:</dd>
 			<dd><pre class="terminal">lspci</pre>
@@ -335,7 +335,7 @@ Device Descriptor:
 			<dd>o</dd>
 			<dd><pre class="terminal">lspci | grep "VGA"</pre>
 			</dd>
-		<dt name="vendoridproductid">Come scoprire il VendorID e il ProductID del tuo dispositivo (VendorID:ProductID
+		<a name="vendoridproductid"></a><dt>Come scoprire il VendorID e il ProductID del tuo dispositivo (VendorID:ProductID
 		code)</dt>
 			<dd><cite>(Grazie <a
 				href="http://trisquel.info/en/forum/h-nodecom-new-website-hardware-database#comment-5839">Michał Masłowski</a>

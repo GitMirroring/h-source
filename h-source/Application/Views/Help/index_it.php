@@ -278,7 +278,7 @@
 			<dd><pre class="terminal">lsusb -v &gt; FILENAME          # l'output del comandi un file digitando</pre>
 			</dd>
 			<!-- dd>dove "filename" è il nome del file</dd -->
-			<dd>Otterrai la lista di tutti i dispositivi USB, simile a quella sxcritta sotto</dd>
+			<dd>Otterrai la lista di tutti i dispositivi USB, simile a quella scritta sotto</dd>
 			<dd><pre class="terminal">
 Bus 001 Device 002: ID 0846:4260 NetGear, Inc. WG111v3 54 Mbps Wireless [realtek RTL8187B]
 Device Descriptor:

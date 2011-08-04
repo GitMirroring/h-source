@@ -33,6 +33,16 @@ class Lang
 		'de'	=>	'de.png,Deutsch',
 	);
 
+	public static function getLabel($langCode)
+	{
+		if (array_key_exists($langCode,self::$complete))
+		{
+			$all = explode(',',self::$complete[$langCode]);
+			return $all[1];
+		}
+		return $langCode;
+	}
+
 	public static $i18n = array(
 		'it'	=>	array
 			(

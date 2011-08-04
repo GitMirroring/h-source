@@ -52,15 +52,23 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 	<!--  markItUp! toolbar skin -->
 	<link rel="stylesheet" type="text/css" href="<?php echo $this->baseUrl;?>/Public/Js/markitup/sets/bbcode/style.css" />
 
-	<!-- 	jQuery ui dialog -->
-	<link rel="stylesheet" href="<?php echo $this->baseUrl;?>/Public/Js/jquery/dialog/css/excite-bike/jquery-ui-1.8.4.custom.css" rel="stylesheet" />
-	<script type="text/javascript" src="<?php echo $this->baseUrl;?>/Public/Js/jquery/dialog/js/jquery-ui-1.8.4.custom.min.js"></script>
+	<!-- 	jQuery ui -->
+	<link rel="stylesheet" href="<?php echo $this->baseUrl;?>/Public/Js/jquery/ui/css/excite-bike/jquery-ui-1.8.14.custom.css" rel="stylesheet" />
+	<script type="text/javascript" src="<?php echo $this->baseUrl;?>/Public/Js/jquery/ui/js/jquery-ui-1.8.14.custom.min.js"></script>
 	
 	<script type="text/javascript">
 	
 		var base_url = "<?php echo $this->baseUrl;?>";
 		var curr_lang = "<?php echo $lang;?>";
 		var csrf_token = "<?php echo $token;?>";
+
+		$(document).ready(function() {
+
+// 			$(function() {
+				$( "#description_tabs" ).tabs();
+// 			});
+
+		});
 		
 	</script>
 	

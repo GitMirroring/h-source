@@ -302,6 +302,7 @@ class Vendors
 		'10e8'	=>	'Applied-Micro-Circuits-Corp.',
 		'10e9'	=>	'Alps-Electric-Co.-Ltd.',
 		'10ea'	=>	'Integraphics',
+		'10ec'	=>	'Realtek',
 		'10eb'	=>	'Artists-Graphics',
 		'10ed'	=>	'Ascii-Corporation',
 		'10ee'	=>	'Xilinx-Corporation',

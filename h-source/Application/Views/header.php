@@ -65,7 +65,7 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 		$(document).ready(function() {
 
 // 			$(function() {
-				$( "#description_tabs" ).tabs();
+// 				$( "#description_tabs" ).tabs();
 // 			});
 
 		});

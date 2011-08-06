@@ -1,7 +1,9 @@
 <?php 
 
-// EasyGiant, a web software to build a community of people that want to share their hardware information.
-// Copyright (C) 2009 - 2010  Antonio Gallo (h-source-copyright.txt)
+// EasyGiant is a PHP framework for creating and managing dynamic content
+//
+// Copyright (C) 2009 - 2011  Antonio Gallo
+// See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
 //

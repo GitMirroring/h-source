@@ -137,4 +137,47 @@ function moderator_dialog(md_action,md_type)
 	});
 }
 
+function animateTabs(defaultTag)
+{
+	$(".description_tabs").each(function(){
+		
+		var that = $(this);
+		showTab(that,defaultTag);
+		$(this).find("li.desc_tabs a").click(function(){
+
+			var t_ref = $(this).attr("href").replace(/\#/, "");
+			showTab(that,t_ref);
+			return false;
+		});
+	});
+
+}
+
+//show a single tab
+function showTab(descObject,tagLabel)
+{
+	$(".separation_line").css("display","none");
+	descObject.find(".description_tabs_page").css("display","none");
+	descObject.find(".desc_tabs").removeClass("current_tab");
+	if (descObject.find("#description_tabs_content").find("#"+tagLabel).length > 0)
+	{
+		descObject.find("#description_tabs_content").find("#"+tagLabel).css("display","block");
+		descObject.find(".desc_menu").find("."+tagLabel).addClass("current_tab");
+	}
+	else
+	{
+		if (descObject.find("#description_tabs_content").find("#en").length > 0)
+		{
+			descObject.find("#description_tabs_content").find("#en").css("display","block");
+			descObject.find(".desc_menu").find(".en").addClass("current_tab");
+		}
+		else
+		{
+			descObject.find("#description_tabs_content").find(".description_tabs_page").first().css("display","block");
+			descObject.find(".desc_menu li").first().addClass("current_tab");
+		}
+	}
+// 	$("#description_tabs_content").find("#"+tagLabel).css("display","block");
+}
+
 //-->

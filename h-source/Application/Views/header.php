@@ -64,9 +64,7 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 
 		$(document).ready(function() {
 
-// 			$(function() {
-// 				$( "#description_tabs" ).tabs();
-// 			});
+			animateTabs(curr_lang);
 
 		});
 		

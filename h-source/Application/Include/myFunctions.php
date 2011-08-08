@@ -278,8 +278,8 @@ function decodeWikiText($string)
 function createTabs($match)
 {
 	$label = Lang::getLabel($match[3]);
-	Tabs::$tabList[] = "<li class='desc_tabs'><a href='#".$label."'>".$label."</a></li>\n";
-	Tabs::$htmlList[] = "<div class='description_tabs_page' id='".$label."'>".$match[5]."</div>\n";
+	Tabs::$tabList[] = "<li class='desc_tabs ".$match[3]."'><a href='#".$match[3]."'>".$label."</a></li>\n";
+	Tabs::$htmlList[] = "<div class='separation_line'>$label</div>\n<div class='description_tabs_page' id='".$match[3]."'>".$match[5]."</div>\n";
 	return null;
 }
 
@@ -294,7 +294,8 @@ class Tabs
 		$html = null;
 		if (count(self::$tabList) > 0)
 		{
-			$html .= "<div id='description_tabs'>\n";
+			$html .= "<div class='description_tabs'>\n";
+			$html .= "<noscript><div class='noscript_notice'>".gtext("you need javascript enabled in order to correctly use the language's tabs (see below)")."</div></noscript>\n";
 			$html .= "<ul class='desc_menu'>\n";
 			foreach (self::$tabList as $label)
 			{
@@ -307,6 +308,8 @@ class Tabs
 			}
 			$html .= "</div>\n</div>\n";
 		}
+		self::$tabList = array();
+		self::$htmlList = array();
 		return $html;
 	}
 

@@ -393,10 +393,14 @@ Bus 002 Device 003: ID <b>08ff:2580</b> AuthenTec, Inc. AES2501 Fingerprint Sens
 			<dd>Apri un terminale e digita il seguente comando:</dd>
 			<dd><pre class="terminal">dpkg-query -W -f '${Version}\n' cups</pre>
 			</dd>
-		<dt>How to discover the architecture of your notebook</dt>
-			<dd>Open a terminal and type the following command:</dd>
-			<dd><pre class="terminal">dpkg --print-architecture</pre>
+		<dt>Come scoprire l'architettura del tuo portatile:</dt>
+			<dd>Apri un terminale e digita il seguente comando:</dd>
+			<dd><pre class="terminal">cat /proc/cpuinfo | grep "lm"</pre>
 			</dd>
+			<dd>Se ottieni un messaggio come il seguente:</dd>
+			<dd><pre class="terminal">flags		: fpu vme de pse tsc msr pae mce cx8 apic mtrr pge mca cmov pat pse36 clflush dts<br/>acpi mmx fxsr sse sse2 ss ht tm pbe nx lm constant_tsc arch_perfmon pebs bts aperfmperf pni dtes64<br/>monitor ds_cpl est tm2 ssse3 cx16 xtpr pdcm lahf_lm</pre>
+			</dd>
+			<dd>allora il tuo portatile è x86-64/amd64 e puoi usare una distribuzione x86-64/amd64</dd>
 	</dl>
 	
 	<p> </p>

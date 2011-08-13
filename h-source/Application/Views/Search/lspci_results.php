@@ -67,6 +67,9 @@
 						case 'ethernet-card':
 							echo gtext("does it work with free software?"). " <b>".gtext($row['hardware']['ethernet_card_works'])."</b>";
 							break;
+						case 'acquisition-card':
+							echo gtext("does it work with free software?"). " <b>".gtext($row['hardware']['compatibility'])."</b>";
+							break;
 					}
 					?>
 					</div>

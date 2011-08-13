@@ -260,6 +260,10 @@ class Lang
 				/*0212*/"has been inserted by an anonymous user, it has to be approved by an administrator in order to be published"	=>	"è stato inserito da un utente anonimo, deve essere approvato da un amministratore per essere pubblicato",
 				/*0213*/"you can also subscribe to the feed in order to receive the new modifications that need a moderation"	=>	"puoi anche iscriverti al feed per ricevere le nuove modifiche che richiedono una moderazione",
 				/*0214*/"you need javascript enabled in order to correctly use the language's tabs (see below)"	=>	"deve abilitare Javascript per usare correttamente le schede della lingua (vedi sotto)",
+				/*0215*/"yes"	=>	"sì",
+				/*0216*/"works with 3D acceleration"	=>	"funziona con accelerazione 3D",
+				/*0217*/"works, but without 3D acceleration"	=>	"funziona, ma senza accelerazione 3D",
+				/*0218*/"it does not work"	=>	"non funziona",
 			),
 		'es'	=>	array
 			(

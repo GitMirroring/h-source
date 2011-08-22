@@ -432,7 +432,7 @@ class GenericController extends BaseController
 		
 		Params::$nullQueryValue = 'undef';
 		
-		$data['tree'] = $this->controller;
+		$data['tree'] = plural($this->controller);
 		
 		$this->mod->aWhere(array("deleted"=>"no","cleared"=>"no"));
 		
@@ -834,7 +834,7 @@ class GenericController extends BaseController
 
 	protected function getSpecHardLink()
 	{
-		return "<a href='".$this->baseUrl.'/'.$this->controller.'/catalogue/'.$this->lang.$this->viewStatus."'>".$this->controller."</a>";
+		return "<a href='".$this->baseUrl.'/'.$this->controller.'/catalogue/'.$this->lang.$this->viewStatus."'>".plural($this->controller)."</a>";
 	}
 
 	protected function goToLoginForm()

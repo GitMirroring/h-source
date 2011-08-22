@@ -71,7 +71,7 @@
 			<?php } ?>
 			
 			<div class="notebook_view_title">
-				Specifications of the <?php echo singular($this->controller);?> <b><?php echo $ne_name;?></b>
+				<?php echo singular($this->controller);?> <b><?php echo $ne_name;?></b>
 			</div>
 			
 			<div class="notebook_insert_link">
@@ -106,7 +106,7 @@
 		<?php } else if (strcmp($this->action,'catalogue') === 0) { ?>
 		
 			<div class="notebook_view_title">
-				List of <b><?php echo plural($this->controller);?></b> in the archive
+				<?php echo gtext("List of");?> <b><?php echo plural($this->controller);?></b>
 			</div>
 		
 			<div class="notebook_insert_link">

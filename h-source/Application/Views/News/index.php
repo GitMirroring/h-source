@@ -23,7 +23,7 @@
 	<div id="left">
 
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; news
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("News");?>
 		</div>
 
 		<div class="news_external_box">

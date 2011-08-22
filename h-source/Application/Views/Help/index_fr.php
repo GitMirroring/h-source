@@ -24,7 +24,7 @@
 <div class="help_external_box">
 
 	<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; help
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("Help");?>
 	</div>
 
 	<div class="help_tables_of_contents">

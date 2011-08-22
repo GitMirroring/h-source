@@ -23,7 +23,7 @@
 	<div id="left">
 
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; download
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("Download");?>
 		</div>
 		
 		<div class="credits_external_box">

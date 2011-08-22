@@ -48,12 +48,12 @@ class DownloadController extends BaseController
 		$xml = null;
 		$xml = "<?xml version='1.0' encoding='UTF-8'?>\n";
 		$xml .= "<hardware>\n";
-		$xml .= "\t<general_informations>\n";
+		$xml .= "\t<general_information>\n";
 		$xml .= "\t\t<credits>h-node project</credits>\n";
 		$xml .= "\t\t<link>www.h-node.com</link>\n";
 		$xml .= "\t\t<date>".date("Y-m-d H:i:s")."</date>\n";
 		$xml .= "\t\t<license>".License::getInsideXml()."</license>\n";
-		$xml .= "\t</general_informations>\n";
+		$xml .= "\t</general_information>\n";
 		
 		foreach ($res as $row)
 		{			

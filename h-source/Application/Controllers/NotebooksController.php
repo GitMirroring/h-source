@@ -55,7 +55,7 @@ class NotebooksController extends GenericController
 			"+++++checkIsStrings|".Notebooks::videoList() 	=> 	"video_card_works",
 			"++++++checkIsStrings|".Notebooks::$biosSelect 	=> 	"bios",
 			"+++++++checkIsStrings|".Notebooks::webcamList() 	=> 	"webcam_works",
-			"++++++++checkIsStrings|".Notebooks::$architectureSelect 	=> 	"architecture",
+			"++++++++checkIsStrings|".Notebooks::architectureList() 	=> 	"architecture",
 		);
 
 		$this->m['HardwareModel']->strongConditions['insert'] = array(
@@ -71,7 +71,7 @@ class NotebooksController extends GenericController
 			"+++++checkIsStrings|".Notebooks::videoList() 	=> 	"video_card_works",
 			"++++++checkIsStrings|".Notebooks::$biosSelect 	=> 	"bios",
 			"+++++++checkIsStrings|".Notebooks::webcamList() 	=> 	"webcam_works",
-			"++++++++checkIsStrings|".Notebooks::$architectureSelect 	=> 	"architecture",
+			"++++++++checkIsStrings|".Notebooks::architectureList() 	=> 	"architecture",
 		);
 
 		$this->m['HardwareModel']->softConditions['update'] = array(

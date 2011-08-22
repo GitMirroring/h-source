@@ -249,7 +249,13 @@ class Notebooks extends Hardware
 	
 	public static $subtypeSelect = 'notebook,netbook,not-specified';
 
-	public static $architectureSelect = 'not-specified,x86,amd64,MIPS,ARM';
+	public static $architectureSelect = array(
+		"not specified"			=>	'not-specified',
+		"x86"					=>	'x86',
+		"x86-64/amd64"			=>	'amd64',
+		"MIPS"					=>	'MIPS',
+		"ARM"					=>	'ARM',
+	);
 	
 	public static $biosSelect = 'not-specified,no,yes';
 	
@@ -321,7 +327,11 @@ class Notebooks extends Hardware
 	{
 		return implode(',',array_values(self::$compatibility));
 	}
-	
+
+	public static function architectureList()
+	{
+		return implode(',',array_values(self::$architectureSelect));
+	}
 }
 
 class ThreeGcards extends Wifi

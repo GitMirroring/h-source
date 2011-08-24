@@ -50,7 +50,7 @@
 				</div>
 				
 				<div class="notebook_vendor">
-					<div class="inner_label"><?php echo gtext("subtype (notebook or netbook)");?>:</div>
+					<div class="inner_label"><?php echo gtext("subtype (notebook, netbook, tablet)");?>:</div>
 					<div class="inner_value"><b><?php echo $item[$tableName]['subtype'];?></b></div>
 				</div>
 

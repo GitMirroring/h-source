@@ -51,7 +51,7 @@
 				</div>
 				
 				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("subtype (notebook or netbook)");?>:</div>
+					<div class="entry_label"><?php echo gtext("subtype (notebook, netbook, tablet)");?>:</div>
 					<?php echo Html_Form::select('subtype',$values['subtype'],Notebooks::$subtypeSelect,"select_entry");?>
 				</div>
 

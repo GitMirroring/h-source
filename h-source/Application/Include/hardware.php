@@ -247,7 +247,7 @@ class Notebooks extends Hardware
 		"E Garbage"				=>	"E-garbage"
 	);
 	
-	public static $subtypeSelect = 'notebook,netbook,not-specified';
+	public static $subtypeSelect = 'notebook,netbook,tablet,not-specified';
 
 	public static $architectureSelect = array(
 		"not specified"			=>	'not-specified',

@@ -317,6 +317,7 @@ a.link_menu
 .model_viewall
 {
 	margin:40px 10px;
+	margin-left:0px;
 /* 	background-color:#F7F7F7; */
 /* 	border:1px solid #CECECE; */
 /* 	padding:10px; */
@@ -376,6 +377,7 @@ a.link_menu
 .notebook_view_link
 {
 	margin-top:10px;
+	margin-left:5px;
 }
 
 
@@ -1932,6 +1934,7 @@ div#description_tabs_content
 	padding:6px 8px;
 	margin:20px 0;
 }
+
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

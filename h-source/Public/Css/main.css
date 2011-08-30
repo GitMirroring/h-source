@@ -825,6 +825,12 @@ ins
 	margin:20px 0px;
 }
 
+.formEntry input, .formEntry textarea {
+	width:450px;
+	padding:3px;
+	border: 1px solid #CECECE;
+}
+
 .form_input_text input,.form_textarea textarea {
 	width:450px;
 	padding:3px;

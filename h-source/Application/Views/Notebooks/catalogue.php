@@ -39,7 +39,7 @@
 			</div>
 			<div class="viewall_popup_menu_status">
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['bios']?></div>
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['architecture']?></div>
+				<div class="viewall_popup_menu_status_item"><?php echo Hardware::translate($this->viewArgs['architecture']);?></div>
 			</div>
 		</div>
 		

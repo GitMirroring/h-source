@@ -21,8 +21,26 @@
 if (!defined('EG')) die('Direct access not allowed!');
 
 
+function translate($string)
+{
+	return Hardware::translate($string);
+}
+
 class Hardware
 {
+
+	public static $translations = array(
+		"amd64"			=>	'x86-64/amd64',
+	);
+
+	public static function translate($string)
+	{
+		if (array_key_exists($string,self::$translations))
+		{
+			return self::$translations[$string];
+		}
+		return $string;
+	}
 	
 	public static $controllers = array('notebooks','wifi','videocards','printers','scanners','threegcards','soundcards','webcams','bluetooth','acquisitioncards','fingerprintreaders','ethernetcards'); //used by UsersController::login()
 

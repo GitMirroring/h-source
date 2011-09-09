@@ -4220,7 +4220,7 @@ function betterVendor($string)
 		'eMPIA-Technology-Inc.'	=>	'eMPIA Technology, Inc.',
 		'KWorld'	=>	'KWorld',
 		'Hewlett-Packard'	=>	'Hewlett Packard',
-		
+		'Sunplus-Innovation-Technology-Inc'	=>	'Sunplus Innovation Technology Inc',
 	);
 	
 	return (array_key_exists($string,$names)) ? $names[$string] : $string;

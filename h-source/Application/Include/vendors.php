@@ -3987,6 +3987,7 @@ class Vendors
 		'1bbb'	=>	'T---A-Mobile-Phones',
 		'1bc4'	=>	'Ford-Motor-Co.',
 		'1bc5'	=>	'AVIXE-Technology-China-Ltd.',
+		'1bcf'	=>	'Sunplus-Innovation-Technology-Inc',
 		'1bde'	=>	'P-TWO-INDUSTRIES-INC.',
 		'1bf0'	=>	'RealVision-Inc.',
 		'1bf5'	=>	'Extranet-Systems-Inc.',

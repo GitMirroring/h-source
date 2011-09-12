@@ -30,6 +30,7 @@ class Distributions
 		'dragora_1_1'	=>	'Dragora 1.1',
 		'dragora_2_0'	=>	'Dragora 2.0 Ardi',
 		'dynebolic_2_5_2'	=>	'Dynebolic 2.5.2 DHORUBA',
+		'dynebolic_3_0_0'	=>	'Dynebolic 3.0.0 MUNIR',
 		'gnewsense_2_3'	=>	'gNewSense 2.3 Deltah',
 		'gnewsense_3_0'	=>	'gNewSense 3.0 Metad',
 		'musix_2_0'		=>	'Musix GNU+Linux 2.0 R0',

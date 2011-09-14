@@ -27,6 +27,10 @@ class EthernetcardsController extends GenericController
 	{
 		
 		$this->_topMenuClasses['hardware'] = " class='currentitem'";
+
+		$worksOptions = Ethernetcards::$select;
+		$worksField = 'ethernet_card_works';
+		$interfaceOptions = Ethernetcards::$interface;
 		
 		parent::__construct($model, $controller, $queryString);
 		
@@ -41,46 +45,7 @@ class EthernetcardsController extends GenericController
 		$this->m['HardwareModel']->id_user = $this->s['registered']->status['id_user'];
 		$this->m['HardwareModel']->type = 'ethernet-card';
 
-		//hardware conditions
-		$this->m['HardwareModel']->strongConditions['update'] = array(
-			"checkNotEmpty"								=>	"model|you have to fill the <i>model name</i> entry",
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)\@\[\]\/]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
-			"+checkMatch|/^[a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}$/"		=>	"pci_id|<i>VendorID:ProductID</i> has to have the following format: [a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}",
-			"checkLength|99"	=>						"model",
-			"+checkLength|299"							=>	"distribution",
-			"++checkIsStrings|".Wifi::$commYear	=> 	"comm_year",
-			"+++checkIsStrings|".Ethernetcards::$select 	=> 	"ethernet_card_works",
-			"++++checkIsStrings|".Ethernetcards::$interface	=> 	"interface",
-		);
-
-		$this->m['HardwareModel']->strongConditions['insert'] = array(
-			"checkNotEmpty"								=>	"model|you have to fill the <i>model name</i> entry",
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)\@\[\]\/]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
-			"+checkMatch|/^[a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}$/"		=>	"pci_id|<i>VendorID:ProductID</i> has to have the following format: [a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}",
-			"checkLength|99"	=>						"model",
-			"+checkLength|299"							=>	"distribution",
-			"++checkIsStrings|".Wifi::$commYear	=> 	"comm_year",
-			"+++checkIsStrings|".Ethernetcards::$select 	=> 	"ethernet_card_works",
-			"++++checkIsStrings|".Ethernetcards::$interface	=> 	"interface",
-		);
-
-		$this->m['HardwareModel']->softConditions['update'] = array(
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s]+$/"			=>	"kernel|characters not allowed in the <i>kernel</i> entry",
-			"checkLength|20000"							=>	"description",
-			"+checkLength|49"							=>	"kernel",
-			"++checkLength|49"							=>	"driver",
-			"++checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\/\,\:\;\(\)\[\]]+$/"	=>	"driver|only the following characters are allowed for the <i>driver</i> entry: a-z A-Z 0-9 - _ . + s / , : ; ( ) [ ]",
-			"+++checkLength|1000"							=>	"other_names|the <i>other names</i> entry exceeds the value of 1000 characters",
-		);
-		
-		$this->m['HardwareModel']->softConditions['insert'] = array(
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s]+$/"		=>	"kernel|characters not allowed in the <i>kernel</i> entry",
-			"checkLength|20000"							=>	"description",
-			"+checkLength|49"							=>	"kernel",
-			"++checkLength|49"							=>	"driver",
-			"++checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\/\,\:\;\(\)\[\]]+$/"	=>	"driver|only the following characters are allowed for the <i>driver</i> entry: a-z A-Z 0-9 - _ . + s / , : ; ( ) [ ]",
-			"+++checkLength|1000"							=>	"other_names|the <i>other names</i> entry exceeds the value of 1000 characters",
-		);
+		$this->m['HardwareModel']->setConditions($worksOptions,$worksField,$interfaceOptions);
 		
 		$this->m['HardwareModel']->setFields('model,kernel,description,distribution,comm_year,ethernet_card_works,pci_id,interface,driver,other_names','sanitizeAll');
 		
@@ -98,9 +63,9 @@ class EthernetcardsController extends GenericController
 		
 		$data['title'] = 'Ethernet cards';
 
-		$data['intefaceOptions'] = Ethernetcards::$interface;
-		$data['worksOptions'] = Ethernetcards::$select;
-		$data['worksField'] = 'ethernet_card_works';
+		$data['intefaceOptions'] = $interfaceOptions;
+		$data['worksOptions'] = $worksOptions;
+		$data['worksField'] = $worksField;
 		$this->append($data);
 	}
 	

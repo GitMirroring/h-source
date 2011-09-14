@@ -26,7 +26,7 @@ class GenericController extends BaseController
 	protected $_controllerName = null; //as in the URL
 	
 	public $orderPopup;
-	
+
 	public function __construct($model, $controller, $queryString) {
 		parent::__construct($model, $controller, $queryString);
 		

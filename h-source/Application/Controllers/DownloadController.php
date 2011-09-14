@@ -69,7 +69,7 @@ class DownloadController extends BaseController
 			}
 			if ($type === 'notebook')
 			{
-				$xml .= "\t\t<architecture>".$row['hardware']['architecture']."</architecture>\n";
+				$xml .= "\t\t<architecture>".translate($row['hardware']['architecture'])."</architecture>\n";
 				$xml .= "\t\t<free_bios>".$row['hardware']['bios']."</free_bios>\n";
 			}
 			

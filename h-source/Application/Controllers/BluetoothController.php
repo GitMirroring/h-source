@@ -28,7 +28,7 @@ class BluetoothController extends GenericController
 		
 		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
-		$worksOptions = Bluetooth::$select;;
+		$worksOptions = Bluetooth::$select;
 		$worksField = 'bluetooth_works';
 		$interfaceOptions = Bluetooth::$interface;
 		

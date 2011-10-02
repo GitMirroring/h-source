@@ -122,6 +122,7 @@ class Route
 		'download,acquisitioncards',
 		'download,fingerprintreaders',
 		'download,ethernetcards',
+		'download,sdcardreaders',
 		'history,hide',
 		'history,show',
 		'history,block',
@@ -221,6 +222,15 @@ class Route
 		'ethernetcards,differences',
 		'ethernetcards,climb',
 		'ethernetcards,talk',
+		'sdcardreaders,catalogue',
+		'sdcardreaders,view',
+		'sdcardreaders,history',
+		'sdcardreaders,revision',
+		'sdcardreaders,insert',
+		'sdcardreaders,update',
+		'sdcardreaders,differences',
+		'sdcardreaders,climb',
+		'sdcardreaders,talk',
 	);
 	
 	//it can be 'yes' or 'no'

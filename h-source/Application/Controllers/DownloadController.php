@@ -145,6 +145,11 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<it_works>".$row['hardware']['ethernet_card_works']."</it_works>\n";
 			}
 
+			if ($type === 'sd-card-reader')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['sd_card_works']."</it_works>\n";
+			}
+
 			if ($type !== "notebook")
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";
@@ -239,5 +244,10 @@ class DownloadController extends BaseController
 	public function ethernetcards($lang = 'en')
 	{
 		$this->printXml($lang, array('type'=>'ethernet-card','-deleted'=>'no'));
+	}
+
+	public function sdcardreaders($lang = 'en')
+	{
+		$this->printXml($lang, array('type'=>'sd-card-reader','-deleted'=>'no'));
 	}
 }

@@ -70,6 +70,9 @@
 						case 'acquisition-card':
 							echo gtext("does it work with free software?"). " <b>".gtext($row['hardware']['compatibility'])."</b>";
 							break;
+						case 'sd-card-reader':
+							echo gtext("does it work with free software?"). " <b>".gtext($row['hardware']['sd_card_works'])."</b>";
+							break;
 					}
 					?>
 					</div>

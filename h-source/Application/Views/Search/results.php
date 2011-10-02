@@ -64,7 +64,7 @@
 						<div class="lspci_item_not_found_inner"><?php echo gtext("Would you like to add it to the database?");?></div>
 						<ul class="insert_suggestion_list">
 							<?php foreach ($stat as $type => $number) { ?>
-								<li><img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($type);?>"> <a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($type)."/insert/$lang/$token";?>"><?php echo $type;?></a></li>
+								<li><img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($type);?>"> <a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($type)."/insert/$lang/$token";?>"><?php echo plural(Hardware::getControllerFromType($type));?></a></li>
 							<?php } ?>
 						</ul>
 					</div>

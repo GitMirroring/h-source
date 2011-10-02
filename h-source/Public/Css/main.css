@@ -1940,6 +1940,19 @@ div#description_tabs_content
 	padding:6px 8px;
 	margin:20px 0;
 }
+.lspci_item_not_found_inner
+{
+	margin:10px 0 5px 0;
+	font-weight:bold;
+}
+.insert_suggestion_list
+{
+	list-style-type:none;
+}
+.insert_suggestion_list li
+{
+	margin:10px 0;
+}
 
 /*
 Start - temporarily added due to transformation of help pages

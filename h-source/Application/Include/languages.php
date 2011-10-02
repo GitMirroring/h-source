@@ -299,6 +299,8 @@ class Lang
 				/*0251*/"No sd card readers found"	=>	"Non è stato trovato alcun lettore di schede sd",
 				/*0252*/"Sd card readers"	=>	"Lettori di schede sd",
 				/*0253*/"Download the xml file of all the <b>sd card readers</b> in the database"	=>	"Scarica il file xml di tutti i <b>lettori di schede sd</b> presenti nel database",
+				/*0254*/"There are no devices in the database with the vendorid:productid code specified by you."	=>	"Non ci sono dispositivi nel database con il codice vendorid:productid da te specificato",
+				/*0255*/"Would you like to add it to the database?"	=>	"Vorresti inserirlo nel database?"
 			),
 		'es'	=>	array
 			(

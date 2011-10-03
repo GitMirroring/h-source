@@ -49,6 +49,7 @@ class NotebooksModel extends GenericModel {
 			'subtype' 		=>	gtext('subtype (notebook or netbook)'),
 			'architecture' 	=>	gtext('architecture'),
 			'bios'			=>	gtext('does it have a free bios?'),
+			'can_free_systems_be_installed'			=>	gtext('can free operating systems be installed?'),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
 			'compatibility'	=>	gtext('compatibility with free software'),

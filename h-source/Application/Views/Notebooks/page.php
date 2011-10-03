@@ -33,7 +33,7 @@
 				<!--if revision-->
 				<?php if (strcmp($this->action,'revision') === 0) { ?>
 				<div class="revision_alert">
-					This is an old revision of this page, as edited by <b><?php echo getLinkToUser($u->getUser($updated_by));?></b> at <b><?php echo smartDate($update_date); ?></b>. It may differ significantly from the <a href="<?php echo $this->baseUrl."/notebooks/view/$lang/$id_hard/".$name.$this->viewStatus;?>">current revision</a>.
+					<?php echo gtext("This is an old revision of this page, as edited by");?> <b><?php echo $u->getLinkToUserFromId($updated_by);?></b> <?php echo gtext('at');?> <b><?php echo smartDate($update_date); ?></b>. <?php echo gtext("It may differ significantly from the");?> <a href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/$id_hard/".$name.$this->viewStatus;?>"><?php echo gtext("Current revision");?></a>.
 				</div>
 				<?php } ?>
 				
@@ -60,8 +60,13 @@
 				</div>
 				
 				<div class="notebook_vendor">
-					<div class="inner_label"><?php echo gtext("does it have a free bios?");?></div>
+					<div class="inner_label"><?php echo gtext("does it have a free BIOS?");?></div>
 					<div class="inner_value"><b><?php echo $item[$tableName]['bios'];?></b></div>
+				</div>
+
+				<div class="notebook_vendor">
+					<div class="inner_label"><?php echo gtext("can free operating systems be installed?");?></div>
+					<div class="inner_value"><b><?php echo $item[$tableName]['can_free_systems_be_installed'];?></b></div>
 				</div>
 				
 				<div class="notebook_vendor">

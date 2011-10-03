@@ -102,6 +102,7 @@ create table hardware (
 	fingerprint_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	ethernet-card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	sd_card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
+	can_free_systems_be_installed varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	architecture char(15) not null default 'not-specified',
 	other_names text CHARACTER SET utf8 not null
 )engine=innodb;
@@ -140,6 +141,7 @@ create table revisions (
 	other_names text CHARACTER SET utf8 not null,
 	approved char(4) not null default 'yes',
 	cleared char(3) not null default 'no',
+	can_free_systems_be_installed varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	id_hard INT UNSIGNED NOT NULL
 )engine=innodb;
 

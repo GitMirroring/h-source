@@ -279,6 +279,8 @@ class Notebooks extends Hardware
 	);
 	
 	public static $biosSelect = 'not-specified,no,yes';
+
+	public static $installableSelect = 'not-specified,no,yes';
 	
 	public static $videoSelect = array(
 		"not specified"							=>	'not-specified',

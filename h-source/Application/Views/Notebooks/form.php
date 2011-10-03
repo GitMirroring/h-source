@@ -61,8 +61,13 @@
 				</div>
 				
 				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("does it have a free bios?");?></div>
+					<div class="entry_label"><?php echo gtext("does it have a free BIOS?");?></div>
 					<?php echo Html_Form::select('bios',$values['bios'],Notebooks::$biosSelect,"select_entry");?>
+				</div>
+
+				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("can free operating systems be installed?");?></div>
+					<?php echo Html_Form::select('can_free_systems_be_installed',$values['can_free_systems_be_installed'],Notebooks::$installableSelect,"select_entry");?>
 				</div>
 				
 				<div class="form_entry">

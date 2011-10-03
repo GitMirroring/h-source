@@ -282,6 +282,18 @@ class HardwareModel extends Model_Map {
 		return $name;
 	}
 
+	//get the model info by the vendorid:productid code
+	public function getModelByCode($code)
+	{
+		$res = $this->clear()->where(array('pci_id'=>sanitizePciid($code)))->send();
+
+		if (count($res) > 0)
+		{
+			return $res[0]['hardware'];
+		}
+		return false;
+	}
+
 	//save in the history all the action carried out by users
 	protected function updateHistory($action)
 	{

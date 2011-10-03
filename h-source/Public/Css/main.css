@@ -386,11 +386,11 @@ a.link_menu
 	clear:left;
 	clear:right;
 	font:bold 12px/1.5 sans-serif,arial;
-	padding:2px;
-	margin:5px 5px 15px 5px;
-/* 	background:TOMATO; */
-/* 	border-top:2px solid MAROON; */
-/* 	border-bottom:2px solid MAROON; */
+	padding:10px;
+	margin:5px 0px 15px 0px;
+	background:TOMATO;
+	border-top:2px solid MAROON;
+	border-bottom:2px solid MAROON;
 	color:MAROON;
 }
 

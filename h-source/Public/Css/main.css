@@ -1954,6 +1954,20 @@ div#description_tabs_content
 	margin:10px 0;
 }
 
+.issue_hidden_notice
+{
+	width:500px;
+	float:left;
+	padding:5px;
+	margin:10px 0;
+/* 	font-style:italic; */
+/* 	border: 1px solid #F65637; */
+	background-color:#F65637;
+}
+.show_hidden_box_ext
+{
+	clear:left;
+}
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

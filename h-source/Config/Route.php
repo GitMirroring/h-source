@@ -138,6 +138,8 @@ class Route
 		'history,deviceshow',
 		'history,deviceapprove',
 		'history,deviceclear',
+		'history,issuehide',
+		'history,issueshow',
 		'threegcards,catalogue',
 		'threegcards,view',
 		'threegcards,history',

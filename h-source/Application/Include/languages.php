@@ -302,6 +302,7 @@ class Lang
 				/*0254*/"There are no devices in the database with the vendorid:productid code specified by you."	=>	"Non ci sono dispositivi nel database con il codice vendorid:productid da te specificato",
 				/*0255*/"Would you like to add it to the database?"	=>	"Vorresti inserirlo nel database?",
 				/*0256*/"can free operating systems be installed?"	=>	"possono essere installati sistemi operativi liberi?",
+				/*0257*/"This issue has been deleted"	=>	"Questa questione è stata cancellata",
 			),
 		'es'	=>	array
 			(

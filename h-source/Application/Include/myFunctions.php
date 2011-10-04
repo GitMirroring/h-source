@@ -537,6 +537,9 @@ function goToModeratedItem( $row = array() )
 		case 'issue':
 			$url = 'issues/view/'.Lang::$current.'/'.$row['id'];
 			break;
+		case 'issue_del':
+			$url = 'issues/view/'.Lang::$current.'/'.$row['id'];
+			break;
 		case 'wiki_talk':
 			$url = 'wiki/talk/'.Lang::$current.'/'.getWikiPageInfoFromTalkId($row['id']).'#wiki-talk-'.$row['id'];
 			break;

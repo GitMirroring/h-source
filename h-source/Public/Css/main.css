@@ -1069,19 +1069,49 @@ ins
 }
 .issues_viewall_table
 {
-	font:normal 14px/1 sans-serif,arial;
+	font:normal 13px/1 sans-serif,arial;
 }
+
 .issues_viewall_table td
 {
-/* 	background:#E6E6FA; */
+/* 	background:#F0FFFF; */
 	padding:5px;
 /* 	border-bottom:1px solid #E6E6FA; */
 }
+.issues_viewall_table td a
+{
+	color:#3E3E3E;
+}
+.issue_deleted_yes td
+{
+	background-color:#E6E6FA;
+}
+
+.issue_deleted_yes span
+{
+	color:red;
+	padding-left:5px;
+	font-size:10px;
+}
+
+.issue_deleted_no span
+{
+	display:none;
+}
+
+.issue_deleted_yes,
+.issue_deleted_yes td a
+{
+	color:#808080;
+}
+
 .issues_viewall_table th
 {
 	background:#ADD8E6;
-	border-top:1px solid #4169E1;
-	border-bottom:1px solid #4169E1;
+/* 	font-weight:normal; */
+/* 	border-top:1px solid #4169E1; */
+/* 	border-left:4px solid #4169E1; */
+/* 	border-bottom:1px solid #4169E1; */
 	padding:5px;
 }
 
@@ -1958,11 +1988,8 @@ div#description_tabs_content
 {
 	width:500px;
 	float:left;
-	padding:5px;
-	margin:10px 0;
-/* 	font-style:italic; */
-/* 	border: 1px solid #F65637; */
-	background-color:#F65637;
+	margin-bottom:10px;
+	color:red;
 }
 .show_hidden_box_ext
 {

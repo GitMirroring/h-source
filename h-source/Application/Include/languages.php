@@ -303,6 +303,14 @@ class Lang
 				/*0255*/"Would you like to add it to the database?"	=>	"Vorresti inserirlo nel database?",
 				/*0256*/"can free operating systems be installed?"	=>	"possono essere installati sistemi operativi liberi?",
 				/*0257*/"This issue has been deleted"	=>	"Questa questione è stata cancellata",
+				/*0258*/"hidden for those who are not moderators"	=>	"Nascosto per coloro che non sono moderatori",
+				/*0259*/"This issue is hidden for all the users that are not moderators"	=>	"Questa questione è nascosta per tutti gli utenti non moderatori",
+				/*0260*/"hide the issue"	=>	"nascondi la questione",
+				/*0261*/"show the issue"	=>	"mostra la questione",
+				/*0262*/"open the issue again"	=>	"apri nuovamente la questione",
+				/*0263*/"close the issue"	=>	"chiudi la questione",
+				/*0264*/"This issue is closed"	=>	"Questa questione è stata chiusa",
+				/*0265*/"This issue is opened"	=>	"Questa questione è aperta",
 			),
 		'es'	=>	array
 			(

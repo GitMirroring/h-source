@@ -55,8 +55,10 @@
 				</thead>
 				
 				<?php foreach ($table as $row) { ?>
-				<tr>
-					<td><a href="<?php echo $this->baseUrl."/issues/view/$lang/".$row['issues']['id_issue'].$this->viewStatus;?>"><?php echo $row['issues']['title'];?></a></td>
+
+				<?php if (strcmp($row['issues']['deleted'],'no') === 0 or $ismoderator) { ?>
+				<tr class="issue_deleted_<?php echo $row['issues']['deleted']?>">
+					<td><a href="<?php echo $this->baseUrl."/issues/view/$lang/".$row['issues']['id_issue'].$this->viewStatus;?>"><?php echo $row['issues']['title'];?></a> <span>(<?php echo gtext("hidden for those who are not moderators");?>)</span></td>
 					<td><?php echo str_replace('-',' ',$row['issues']['topic']);?></td>
 					<td><?php echo getLinkToUser($u->getUser($row['issues']['created_by']));?></td>
 					<td><?php echo smartDate($row['issues']['update_date']);?></td>
@@ -76,6 +78,8 @@
 					<td><?php echo $row['issues']['status'];?></td>
 				</tr>
 				<?php } ?>
+				
+				<?php } ?>
 			</table>
 		</div>
 		
@@ -86,7 +90,7 @@
 		<?php if ($islogged === 'yes') { ?>
 			
 			<div class="add_issue_form">
-				 <div class="add_issue_form_title">
+				<div class="add_issue_form_title">
 					<a name="form"><?php echo gtext("Add a new issue");?></a>
 				</div>
 			

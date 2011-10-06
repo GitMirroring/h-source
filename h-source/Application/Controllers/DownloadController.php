@@ -96,6 +96,11 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<compatibility>".$row['hardware']['compatibility']."</compatibility>\n";
 			}
 
+			if ($type === 'printer')
+			{
+				$xml .= "\t\t<it_tracks_users>".$row['hardware']['it_tracks_users']."</it_tracks_users>\n";
+			}
+			
 			if ($type === 'notebook')
 			{
 				$xml .= "\t\t<wifi_card>".$row['hardware']['wifi_type']."</wifi_card>\n";

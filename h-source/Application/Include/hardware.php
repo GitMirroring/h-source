@@ -151,6 +151,8 @@ class Hardware
 
 	public static $commYear = 'not-specified,2011,2010,2009,2008,2007,2006,2005,2004,2003,2002,2001,2000,1999,1998,1997,1996,1995,1994,1993,1992';
 
+	public static $trackSelect = 'not-specified,no,yes';
+
 }
 
 class Printer extends Hardware

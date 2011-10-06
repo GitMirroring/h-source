@@ -54,7 +54,7 @@
 				<div class="inner_value"><?php echo nl2br($item['hardware']['other_names']);?></div>
 			</div>
 			<?php } ?>
-			
+
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("vendor");?>:</div>
 				<div class="inner_value"><?php echo betterVendor($item['hardware']['vendor']);?></div>
@@ -73,6 +73,11 @@
 			<div class="notebook_compatibility">
 				<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
 				<div class="inner_value"><?php echo $item['hardware']['compatibility'];?></div>
+			</div>
+
+			<div class="notebook_kernel">
+				<div class="inner_label"><?php echo gtext("does it adopt any techniques to track users?");?></div>
+				<div class="inner_value"><b><?php echo $item['hardware']['it_tracks_users'];?></b></div>
 			</div>
 			
 			<div class="notebook_view_link">

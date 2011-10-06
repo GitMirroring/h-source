@@ -113,6 +113,13 @@
 					<?php } ?>
 				</div>
 
+				<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
+				<div class="form_entry">
+					<div class="entry_label"><?php echo gtext("does it adopt any techniques to track users?");?></div>
+					<?php echo Html_Form::select('it_tracks_users',$values['it_tracks_users'],Hardware::$trackSelect,"select_entry");?>
+				</div>
+				<?php } ?>
+				
 				<div class="form_entry">
 					<div class="entry_label hidden_x_explorer"><?php echo gtext("free driver used");?> (<?php echo gtext("see the help page or leave blank if you are not sure");?>):</div>
 					<?php echo Html_Form::input('driver',$values['driver'],'input_entry');?>

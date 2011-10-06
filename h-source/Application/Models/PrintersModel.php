@@ -54,6 +54,7 @@ class PrintersModel extends GenericModel
 			'interface'		=>	gtext("interface"),
 			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
 			'compatibility'	=>	gtext('compatibility with free software'),
+			'it_tracks_users'	=>	gtext('does it adopt any techniques to track users?'),
 			'kernel'		=>	gtext('tested with the following kernel libre'),
 			'driver'		=>	gtext("free driver used"),
 			'description'	=>	gtext('Description'),

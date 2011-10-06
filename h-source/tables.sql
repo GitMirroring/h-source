@@ -102,6 +102,7 @@ create table hardware (
 	fingerprint_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	ethernet-card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	sd_card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
+	it_tracks_users varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	can_free_systems_be_installed varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	architecture char(15) not null default 'not-specified',
 	other_names text CHARACTER SET utf8 not null
@@ -137,6 +138,7 @@ create table revisions (
 	fingerprint_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	ethernet-card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	sd_card_works varchar(30) CHARACTER SET utf8 not null default 'not-specified',
+	it_tracks_users varchar(30) CHARACTER SET utf8 not null default 'not-specified',
 	architecture char(15) not null default 'not-specified',
 	other_names text CHARACTER SET utf8 not null,
 	approved char(4) not null default 'yes',

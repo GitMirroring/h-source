@@ -115,7 +115,7 @@
 
 				<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
 				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("does it adopt any techniques to track users?");?></div>
+					<div class="entry_label"><?php echo gtext("does it adopt any techniques to track users?");?><?php echo $tracksHelpLabel;?></div>
 					<?php echo Html_Form::select('it_tracks_users',$values['it_tracks_users'],Hardware::$trackSelect,"select_entry");?>
 				</div>
 				<?php } ?>

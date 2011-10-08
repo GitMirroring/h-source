@@ -209,7 +209,8 @@ create table deletion (
 
 create table params (
 	id_par INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-	updating char(4) not null default 'no'
+	updating char(4) not null default 'no',
+	boxes_xml text CHARACTER SET utf8 not null
 )engine=innodb;
 
 insert into params (updating) values ('no');

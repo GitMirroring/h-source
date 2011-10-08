@@ -1995,6 +1995,12 @@ div#description_tabs_content
 {
 	clear:left;
 }
+
+.box_module_label a
+{
+	color:#FF4500;
+}
+
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

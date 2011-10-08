@@ -116,7 +116,7 @@
 
 			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
 			<div class="notebook_kernel">
-				<div class="inner_label"><?php echo gtext("does it adopt any techniques to track users?");?></div>
+				<div class="inner_label"><?php echo gtext("does it adopt any techniques to track users?");?><div class="box_module_label"><?php echo $tracksHelpLabel;?></div></div>
 				<div class="inner_value"><b><?php echo $item[$tableName]['it_tracks_users'];?></b></div>
 			</div>
 			<?php } ?>

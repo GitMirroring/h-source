@@ -37,19 +37,12 @@ class HomeController extends BaseController
 	public function index($lang = 'en')
 	{
 // 		get the news container
-		$this->m['BoxesModel']->setWhereQueryClause(array('title'=>'home_news'));
-		$boxes = $this->m['BoxesModel']->getAll('boxes');
-
-		if (count($boxes) > 0)
+		$data['htmlNewsBox'] = null;
+		$xml = $this->getBox(array('top_news'));
+		if ($xml)
 		{
-			$xml = htmlspecialchars_decode($boxes[0]['boxes']['message'],ENT_QUOTES);
-
 			$box_news = new BoxParser($xml);
 			$data['htmlNewsBox'] = $box_news->render();
-		}
-		else
-		{
-			$data['htmlNewsBox'] = null;
 		}
 		
 		$this->append($data);

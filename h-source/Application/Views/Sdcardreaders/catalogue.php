@@ -36,7 +36,7 @@
 		<!--if no notebooks found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>
 		<div class="viewall_no_items_found">
-			<?php echo gtext("No sd card readers found");?>..
+			<?php echo gtext("No SD card readers found");?>..
 		</div>
 		<?php } ?>
 		

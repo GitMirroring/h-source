@@ -1999,6 +1999,13 @@ div#description_tabs_content
 .box_module_label a
 {
 	color:#FF4500;
+	font-size:12px;
+}
+
+.track_alert
+{
+	border:10px solid red;
+	padding:5px;
 }
 
 /*

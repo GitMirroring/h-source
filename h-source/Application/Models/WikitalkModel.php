@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class WikitalkModel extends Model_Tree
+class WikitalkModel extends BaseModel
 {
 
 	public function __construct() {
@@ -40,6 +40,15 @@ class WikitalkModel extends Model_Tree
 	public function pUpdate($id)
 	{
 		return parent::update($id);
+	}
+
+	public function insert()
+	{
+		if (parent::insert())
+		{
+			//update the history
+			$this->updateHistory('wiki_talk_ins');
+		}
 	}
 	
 	public $formStruct = array(

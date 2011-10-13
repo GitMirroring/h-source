@@ -64,11 +64,14 @@ class IssuesController extends BaseController
 				//set the page to 1 in the viewStatus
 				$this->viewArgs['page'] = 1;
 				$this->buildStatus();
+
+				$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
 				
-				$this->m['IssuesModel']->values['created_by'] = (int)$this->s['registered']->status['id_user'];
+				$this->m['IssuesModel']->values['created_by'] = $clean['id_user'];
 				$this->m['IssuesModel']->values['status'] = 'opened';
 				$this->m['IssuesModel']->values['update_date'] = date('Y-m-d H:i:s');
 				$this->m['IssuesModel']->updateTable('insert');
+
 			}
 		}
 		
@@ -131,15 +134,18 @@ class IssuesController extends BaseController
 				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
 				
 				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+
+				$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
 				
-				$this->m['MessagesModel']->values['created_by'] = (int)$this->s['registered']->status['id_user'];
+				$this->m['MessagesModel']->values['created_by'] = $clean['id_user'];
 				$this->m['MessagesModel']->values['id_issue'] = $clean['id_issue'];
 				$this->m['MessagesModel']->updateTable('insert');
-				
+
 				if ($this->m['MessagesModel']->queryResult)
 				{
 					$this->m['IssuesModel']->values = array('update_date' => date('Y-m-d H:i:s'));
 					$this->m['IssuesModel']->update($clean['id_issue']);
+
 					header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
 					exit;
 				}

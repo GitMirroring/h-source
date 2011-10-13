@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class MessagesModel extends Model_Tree {
+class MessagesModel extends BaseModel {
 
 	public function __construct() {
 		$this->_tables = 'messages';
@@ -48,6 +48,15 @@ class MessagesModel extends Model_Tree {
 	public function pUpdate($id)
 	{
 		return parent::update($id);
+	}
+
+	public function insert()
+	{
+		if (parent::insert())
+		{
+			//update the history
+			$this->updateHistory('message_ins');
+		}
 	}
 	
 	public $formStruct = array(

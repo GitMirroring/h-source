@@ -20,7 +20,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class IssuesModel extends Model_Tree {
+class IssuesModel extends BaseModel {
 
 	public function __construct() {
 		$this->_tables = 'issues';
@@ -103,4 +103,14 @@ class IssuesModel extends Model_Tree {
 	{
 		return parent::update($id);
 	}
+
+	public function insert()
+	{
+		if (parent::insert())
+		{
+			//update the history
+			$this->updateHistory('issue_ins');
+		}
+	}
+
 }

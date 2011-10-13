@@ -244,7 +244,7 @@ create table history (
 	id_history int not null auto_increment primary key,
 	created_by int not null,
 	creation_date timestamp default CURRENT_TIMESTAMP,
-	type char(10) not null,
+	type char(15) not null,
 	action char(15) not null,
 	id INT UNSIGNED NOT NULL,
 	message text CHARACTER SET utf8 not null,

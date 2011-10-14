@@ -112,6 +112,8 @@
 			<div class="notebook_insert_link">
 				<a title="Insert a new <?php echo singular($this->controller);?>" href="<?php echo $this->baseUrl."/".$this->controller."/insert/$lang/$token".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/new-60.png"></a>
 			</div>
+
+			<?php echo $topNotice;?>
 		
 		<?php } else if (strcmp($this->action,'history') === 0) { ?>
 		

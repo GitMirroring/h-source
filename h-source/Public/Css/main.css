@@ -2013,6 +2013,12 @@ div#description_tabs_content
 	padding:5px;
 }
 
+.catalogue_top_notice
+{
+	clear:right;
+	margin:0 5px;
+}
+
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

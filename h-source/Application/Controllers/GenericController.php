@@ -472,6 +472,8 @@ class GenericController extends BaseController
 // 		echo $this->mod->getQuery();
 		
 		$data['pageList'] = $this->h['Pages']->render($page-3,7);
+
+		$data['topNotice'] = $this->getModule(array('devices',$this->controller,'catalogue'));
 		
 		$this->append($data);
 		

@@ -34,7 +34,13 @@ class HistoryController extends BaseController
 		'device'			=>	'device page',
 		'device_app'		=>	'device page',
 		'device_cl'			=>	'device page',
-		'issue_del'			=>	'issue',
+		'issue_del'			=>	'issue',	//registered
+		'issue_ins'			=>	'issue',	//registered
+		'message_ins'		=>	'message',	//registered
+		'talk_ins'			=>	'talk',		//registered
+		'wiki_talk_ins'		=>	'wiki talk',//registered
+		'hardware'			=>	'hardware',	//registered
+		'wiki'				=>	'wiki',		//registered
 	);
 
 	public static $actionTable = array(
@@ -54,6 +60,8 @@ class HistoryController extends BaseController
 		'deviceclear'	=>	'perm deleted',
 		'issuehide'		=>	'hide',
 		'issueshow'		=>	'show',
+		'insert'		=>	'insert', //registered
+		'update'		=>	'update', //registered
 	);
 
 	protected $strings = array(

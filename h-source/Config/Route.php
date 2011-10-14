@@ -172,6 +172,7 @@ class Route
 		'special,modifications',
 		'special,modactions',
 		'special,adminactions',
+		'special,usersactions',
 		'special,deleted',
 		'special,notapproved',
 		'wiki,insert',

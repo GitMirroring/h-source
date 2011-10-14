@@ -23,7 +23,7 @@
 	<div id="left">
 		
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/my/home/$lang/$token";?>"><?php echo gtext('panel');?></a> &raquo; moderators' actions
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/my/home/$lang/$token";?>"><?php echo gtext('panel');?></a> &raquo; list of actions
 		</div>
 		
 		<div class="contrib_explain_box">
@@ -38,7 +38,7 @@
 				<td class="simpleText">TYPE</td>
 				<td class="simpleText">OBJECT ID</td>
 				<td class="simpleText text_item_date">DATE</td>
-				<td class="simpleText">MOTIVATION</td>
+				<td class="simpleText">NOTE</td>
 			</tr>
 			<?php foreach ($table as $row) { ?>
 			<tr class="listRow">

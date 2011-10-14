@@ -75,6 +75,19 @@ class SpecialController extends BaseController
 				$viewFile = 'modactions';
 
 				break;
+
+			case 'usersactions':
+				$data['title'] = 'last registered users actions - '.Website::$generalName;
+				$data['viewTitle'] = 'List of actions carried out by registered users';
+				$data['user_status'] = 'USER';
+
+				$whereClauseArray = array(
+					'gr'	=>	'registered',
+				);
+
+				$viewFile = 'modactions';
+
+				break;
 		}
 
 		$this->helper('Pages','special/'.$this->action.'/'.$this->lang,'page');
@@ -142,6 +155,15 @@ class SpecialController extends BaseController
 		$this->s['registered']->check('admin');
 
 		$this->last($lang = 'en','adminactions');
+	}
+
+	public function usersactions($lang = 'en')
+	{
+		$this->shift(1);
+
+		$this->s['registered']->check('moderator');
+
+		$this->last($lang = 'en','usersactions');
 	}
 
 	protected function pagelist($lang = 'en', $type)

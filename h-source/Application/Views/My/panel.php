@@ -48,6 +48,7 @@
 			<div class="moderator_box_title"><?php echo gtext("Special pages for moderators");?></div>
 			<ul>
 				<li><a href="<?php echo Url::getRoot('special/modactions/'.$lang);?>"><?php echo gtext("Actions carried out by moderators");?></a></li>
+				<li><a href="<?php echo Url::getRoot('special/usersactions/'.$lang);?>"><?php echo gtext("Actions carried out by users");?></a></li>
 			</ul>
 		</div>
 		<?php } ?>

@@ -40,17 +40,6 @@ class SpecialController extends BaseController
 	{
 		switch ($action)
 		{
-// 			case 'modifications':
-// 				$data['title'] = 'last modifications - '.Website::$generalName;
-// 				
-// 				$whereClauseArray = array(
-// 					'gr'	=>	'registered',
-// 					'type'	=>	'hardware',
-// 				);
-// 
-// 				$viewFile = 'modifications';
-// 				
-// 				break;
 			case 'modactions':
 				$data['title'] = 'last moderations - '.Website::$generalName;
 				$data['viewTitle'] = 'List of actions carried out by moderators';

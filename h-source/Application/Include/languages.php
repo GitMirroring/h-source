@@ -312,6 +312,7 @@ class Lang
 				/*0264*/"This issue is closed"	=>	"Questa questione è stata chiusa",
 				/*0265*/"This issue is opened"	=>	"Questa questione è aperta",
 				/*0266*/"does it adopt any techniques to track users?"	=>	"adotta qualche tecnica per tracciare gli utenti?",
+				/*0267*/"Actions carried out by users"	=>	"Azioni compiute dagli utenti"
 			),
 		'es'	=>	array
 			(

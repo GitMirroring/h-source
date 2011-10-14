@@ -561,6 +561,34 @@ function goToModeratedItem( $row = array() )
 			$hardInfo = getHardwareInfoFromId($row['id']);
 			$url = $hardInfo['controller'].'/view/'.Lang::$current.'/'.$row['id'].'/'.encodeUrl($hardInfo['model']);
 			break;
+		case 'message_ins':
+			$url = 'issues/view/'.Lang::$current.'/'.getIssueNumberFromMessageId($row['id']).'#message-'.$row['id'];
+			break;
+		case 'wiki_talk_ins':
+			$url = 'wiki/talk/'.Lang::$current.'/'.getWikiPageInfoFromTalkId($row['id']).'#wiki-talk-'.$row['id'];
+			break;
+		case 'issue_ins':
+			$url = 'issues/view/'.Lang::$current.'/'.$row['id'];
+			break;
+		case 'talk_ins':
+			$hardInfo = getHardwareInfoFromTalkId($row['id']);
+			if (isset($hardInfo))
+			{
+				$controller = Hardware::$typeToController[$hardInfo['type']];
+				$url = $controller.'/talk/'.Lang::$current.'/'.$hardInfo['id_hard'].'#talk-'.$row['id'];
+			}
+			else
+			{
+				$url = 'last/modactions/'.Lang::$current;
+			}
+			break;
+		case 'hardware':
+			$hardInfo = getHardwareInfoFromId($row['id']);
+			$url = $hardInfo['controller'].'/view/'.Lang::$current.'/'.$row['id'].'/'.encodeUrl($hardInfo['model']);
+			break;
+		case 'wiki':
+			$url = 'wiki/page/'.Lang::$current.'/'.encodeUrl(getWikiNameFromId($row['id']));
+			break;
 	}
 	return 'http://'.DOMAIN_NAME.'/'.$url;
 }

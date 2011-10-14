@@ -1591,23 +1591,28 @@ ins
 .listTable
 {
 	margin:20px 5px;
+	width:100%;
 }
 
 /*MODERATORS' PAGE*/
-tr.listRow td{
-	font: normal 14px/1 sans-serif,arial;
-	padding:10px 5px;
+tr.listRow td
+{
+	font: normal 13px/1 sans-serif,arial;
+	padding:5px 5px;
 }
-
+tr.listRow td.type_column
+{
+	width:15%;
+}
 tr.listHead {
-	font: bold 14px/1 sans-serif,arial;
+	font: bold 13px/1 sans-serif,arial;
 }
 
 tr.listHead td {
 	padding:8px 4px;
 	background:#ADD8E6;
-	border-top:1px solid #4169E1;
-	border-bottom:1px solid #4169E1;
+/* 	border-top:1px solid #4169E1; */
+/* 	border-bottom:1px solid #4169E1; */
 }
 
 .recordsBox {

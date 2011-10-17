@@ -123,6 +123,7 @@ class Route
 		'download,fingerprintreaders',
 		'download,ethernetcards',
 		'download,sdcardreaders',
+		'download,modems',
 		'history,hide',
 		'history,show',
 		'history,block',
@@ -234,6 +235,15 @@ class Route
 		'sdcardreaders,differences',
 		'sdcardreaders,climb',
 		'sdcardreaders,talk',
+		'modems,catalogue',
+		'modems,view',
+		'modems,history',
+		'modems,revision',
+		'modems,insert',
+		'modems,update',
+		'modems,differences',
+		'modems,climb',
+		'modems,talk',
 	);
 	
 	//it can be 'yes' or 'no'

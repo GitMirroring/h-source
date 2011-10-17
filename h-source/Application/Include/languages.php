@@ -312,7 +312,10 @@ class Lang
 				/*0264*/"This issue is closed"	=>	"Questa questione è stata chiusa",
 				/*0265*/"This issue is opened"	=>	"Questa questione è aperta",
 				/*0266*/"does it adopt any techniques to track users?"	=>	"adotta qualche tecnica per tracciare gli utenti?",
-				/*0267*/"Actions carried out by users"	=>	"Azioni compiute dagli utenti"
+				/*0267*/"Actions carried out by users"	=>	"Azioni compiute dagli utenti",
+				/*0268*/"No modems found"	=>	"Non è stato trovato alcun modem",
+				/*0269*/"Download the xml file of all the <b>modems</b> in the database"	=>	"Scarica il file xml di tutti i <b>modem</b> presenti nel database",
+				/*0270*/"Modems and ADSL cards"	=>	"Modem e schede ADSL",
 			),
 		'es'	=>	array
 			(
@@ -1046,6 +1049,7 @@ class Lang
 			'fingerprintreaders'		=>	'fingerprint reader',
 			'ethernetcards'		=>	'ethernet card',
 			'sdcardreaders'		=>	'sd card reader',
+			'modems'		=>	'modem',
 		),
 		'it'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1061,6 +1065,7 @@ class Lang
 			'fingerprintreaders'		=>	'lettore di impronte digitali',
 			'ethernetcards'		=>	'scheda ethernet',
 			'sdcardreaders'		=>	'lettore di schede sd',
+			'modems'		=>	'modem',
 		),
 		'es'	=>	array(
 			'notebooks'		=>	'portátil',
@@ -1076,6 +1081,7 @@ class Lang
 			'fingerprintreaders'		=>	'lector de huella digital',
 			'ethernetcards'		=>	'tarjeta de ethernet',
 			'sdcardreaders'		=>	'lector de tarjetas sd',
+			'modems'		=>	'modem',
 		),
 		'fr'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1091,6 +1097,7 @@ class Lang
 			'fingerprintreaders'		=>	'lecteur d\'empreintes digitales',
 			'ethernetcards'		=>	'carte ethernet',
 			'sdcardreaders'		=>	'sd card reader',
+			'modems'		=>	'modem',
 		),
 		'de'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1106,6 +1113,7 @@ class Lang
 			'fingerprintreaders'		=>	'fingerprint reader',
 			'ethernetcards'		=>	'ethernet card',
 			'sdcardreaders'		=>	'sd card reader',
+			'modems'		=>	'modem',
 		),
 	);
 
@@ -1124,6 +1132,7 @@ class Lang
 			'fingerprintreaders'		=>	'fingerprint readers',
 			'ethernetcards'		=>	'ethernet cards',
 			'sdcardreaders'		=>	'sd card readers',
+			'modems'		=>	'modems',
 		),
 		'it'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1139,6 +1148,7 @@ class Lang
 			'fingerprintreaders'		=>	'lettori di impronte digitali',
 			'ethernetcards'		=>	'schede ethernet',
 			'sdcardreaders'		=>	'lettori di schede sd',
+			'modems'		=>	'modem',
 		),
 		'es'	=>	array(
 			'notebooks'		=>	'portátiles',
@@ -1154,6 +1164,7 @@ class Lang
 			'fingerprintreaders'		=>	'lectores de huella digital',
 			'ethernetcards'		=>	'tarjetas de ethernet',
 			'sdcardreaders'		=>	'lectores de tarjetas sd',
+			'modems'		=>	'modems',
 		),
 		'fr'	=>	array(
 			'notebooks'		=>	'notebooks',
@@ -1169,6 +1180,7 @@ class Lang
 			'fingerprintreaders'		=>	'lecteurs d\'empreintes digitales ',
 			'ethernetcards'		=>	'cartes ethernet',
 			'sdcardreaders'		=>	'sd card readers',
+			'modems'		=>	'modems',
 		),
 		'de'	=>	array(
 			'notebooks'		=>	'notebooks',
@@ -1184,6 +1196,7 @@ class Lang
 			'fingerprintreaders'		=>	'fingerprint readers',
 			'ethernetcards'		=>	'ethernet cards',
 			'sdcardreaders'		=>	'sd card readers',
+			'modems'		=>	'modems',
 		),
 	);
 	
@@ -1238,6 +1251,7 @@ class MyStrings
 		'fingerprint-reader'	=>	'fingerprintreaders',
 		'ethernet-card'		=>	'ethernetcards',
 		'sd-card-reader'	=>	'sdcardreaders',
+		'modem'				=>	'modems',
 	);
 
 	public static function getTypes()

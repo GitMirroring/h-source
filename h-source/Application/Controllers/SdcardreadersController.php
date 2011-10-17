@@ -61,7 +61,7 @@ class SdcardreadersController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'Bluetooth';
+		$data['title'] = 'SD card readers';
 
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;

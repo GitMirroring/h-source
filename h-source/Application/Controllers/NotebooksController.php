@@ -44,8 +44,8 @@ class NotebooksController extends GenericController
 		//hardware conditions
 		$this->m['HardwareModel']->strongConditions['update'] = array(
 			"checkIsStrings|".Notebooks::vendorsList() 	=> 	"vendor",
-			"checkNotEmpty"								=>	"model|you have to fill the <i>model name</i> entry",
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\(\)\[\]\/]+$/"		=>	"model|characters not allowed in the <i>model name</i> entry",
+			"checkNotEmpty"	=>	"model|you have to fill the <i>model name</i> entry",
+			"checkMatch|".Hardware::$regExpressions['model']	=>	"model|characters not allowed in the <i>model name</i> entry",
 			"+checkIsStrings|".Notebooks::compatibilityList() 	=> 	"compatibility",
 			"checkLength|99"	=>						"model",
 			"+checkLength|299"							=>	"distribution",
@@ -62,7 +62,7 @@ class NotebooksController extends GenericController
 		$this->m['HardwareModel']->strongConditions['insert'] = $this->m['HardwareModel']->strongConditions['update'];
 
 		$this->m['HardwareModel']->softConditions['update'] = array(
-			"checkMatch|/^[a-zA-Z0-9\-\_\.\+\s]+$/"			=>	"kernel|characters not allowed in the <i>kernel</i> entry",
+			"checkMatch|".Hardware::$regExpressions['kernel']	=>	"kernel|characters not allowed in the <i>kernel</i> entry",
 			"checkLength|20000"							=>	"description",
 			"++checkLength|99"							=>	"video_card_type,wifi_type",
 			"+++checkLength|49"							=>	"kernel",

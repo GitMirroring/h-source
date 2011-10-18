@@ -30,7 +30,14 @@ class Hardware
 {
 
 	public static $translations = array(
-		"amd64"			=>	'x86-64/amd64',
+		"amd64"		=>	'x86-64/amd64',
+	);
+
+	public static $regExpressions = array(
+		"kernel"	=>	"/^[a-zA-Z0-9\-\_\.\+\s\(\)\,]+$/",
+		"driver"	=>	"/^[a-zA-Z0-9\-\_\.\+\s\/\,\:\;\(\)\[\]]+$/",
+		"vendorid_productid"	=>	"/^[a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}$/",
+		"model"		=>	"/^[a-zA-Z0-9\-\_\.\+\s\(\)\@\[\]\/]+$/",
 	);
 
 	public static function translate($string)

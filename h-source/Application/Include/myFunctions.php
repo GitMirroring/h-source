@@ -270,6 +270,10 @@ function decodeWikiText($string)
 	$string = preg_replace_callback('/(\[tab )(lang=)([^\s]+)(\s*\])(.*?)(\[\/tab\])/s', 'createTabs',$string);
 
 	$string = preg_replace('/(\[lang\])(.*?)(\[\/lang\])/s', '<div class="div_lang">${2}</div>',$string);
+
+	$string = preg_replace('/(\{\{)/s', '[',$string);
+
+	$string = preg_replace('/(\}\})/s', ']',$string);
 	
 	return Tabs::render()."\n\n".$string;
 }

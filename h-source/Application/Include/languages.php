@@ -316,6 +316,7 @@ class Lang
 				/*0268*/"No modems found"	=>	"Non è stato trovato alcun modem",
 				/*0269*/"Download the xml file of all the <b>modems</b> in the database"	=>	"Scarica il file xml di tutti i <b>modem</b> presenti nel database",
 				/*0270*/"Modems and ADSL cards"	=>	"Modem e schede ADSL",
+				/*0271*/"Table of contents"	=>	"Indice dei contenuti",
 			),
 		'es'	=>	array
 			(

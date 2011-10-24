@@ -24,6 +24,7 @@ if (!defined('EG')) die('Direct access not allowed!');
 function betterVendor($string)
 {
 	$names = array(
+		"One-Laptop-per-Child-Non-Profit"	=>	"One Laptop per Child (Non-Profit)",
 		"AT-T"	=>	"AT&T",
 		"Franklin-Wireless-Corporation"	=>	"Franklin Wireless Corporation",
 		"Novatel-Wireless"	=>	"Novatel Wireless",

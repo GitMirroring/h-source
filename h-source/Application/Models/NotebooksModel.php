@@ -41,6 +41,10 @@ class NotebooksModel extends GenericModel {
 			'subtype'		=>	gtext("subtype"),
 		);
 
+		$this->_popupFunctions = array(
+			'vendor'		=>	'betterVendor',
+		);
+		
 		$this->createPopupWhere('vendor,compatibility,comm_year,subtype');
 		
 		$this->diffFields = array(

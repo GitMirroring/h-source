@@ -259,6 +259,7 @@ class Notebooks extends Hardware
 		"Lenovo"				=>	"Lenovo",
 		"LG"					=>	"LG",
 		"msi"					=>	"msi",
+		"One Laptop per Child (Non-Profit)"	=>	"One-Laptop-per-Child-Non-Profit",
 		"Philco"				=>	"Philco",
 		"Philips"				=>	"Philips",
 		"Panasonic"				=>	"Panasonic",

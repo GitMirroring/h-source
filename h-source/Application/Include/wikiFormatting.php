@@ -82,11 +82,11 @@ function decodeWikiText($string)
 
 	if ($decodeAnotherTime and $decodeCounter<=30)
 	{
-		return decodeWikiText(Toc::render().Tabs::render().$string);
+		return decodeWikiText(Tabs::render().$string);
 	}
 	else
 	{
-		return Toc::render().Tabs::render().$string;
+		return Tabs::render().$string;
 	}
 }
 
@@ -180,14 +180,14 @@ function createNode($match,$hnodeTag,$htmlTagBegin,$htmlTagEng)
 	}
 	else
 	{
+// 		$decodeAnotherTime = false;
 		return $htmlTagBegin.$match[2].$htmlTagEng;
 	}
 }
 
 function createToc($match)
 {
-	Toc::create();
-	return null;
+	return Toc::render();
 }
 
 //table of contents
@@ -199,7 +199,7 @@ class Toc
 	
 	private static $html = null;
 	
-	public function create()
+	public function render()
 	{
 		$c=0;
 		foreach (self::$links as $link)
@@ -255,12 +255,7 @@ class Toc
 			$res[] = "</ul></div>";
 		}
 		self::$links = array();
-		self::$html = implode('',$res);
-	}
-
-	public function render()
-	{
-		echo self::$html;
+		return implode('',$res);
 	}
 }
 

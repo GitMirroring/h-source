@@ -298,6 +298,7 @@ class HistoryController extends BaseController
 			'field_name'	=>	'blocked',
 			'actions'		=>	array('pageblock','pageunblock'),
 			'group'			=>	'admin',
+			'types_to_show'	=>	'page,page_del',
 
 		),
 

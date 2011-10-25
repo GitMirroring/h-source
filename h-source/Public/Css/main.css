@@ -493,6 +493,7 @@ a.link_menu
 	margin-bottom:20px;
 	border-bottom:1px solid #d26262;
 	border-top:1px solid #d26262;
+	clear:both;
 }
 
 /*page list in history*/
@@ -701,6 +702,10 @@ ins
 	border:1px solid #C7DAEF;
 	-moz-border-radius: 15px;
     -webkit-border-radius: 15px;
+}
+.tables_of_contents a
+{
+	font-size:14px;
 }
 .tables_of_contents_title
 {
@@ -1610,8 +1615,8 @@ ins
 }
 .moderator_box_deleted
 {
-	background:#F0FFFF;
-	border:1px solid #ADD8E6;
+	background:#C7DAEF;
+/* 	border:1px solid #ADD8E6; */
 }
 
 .listTable
@@ -2015,12 +2020,16 @@ div#description_tabs_content
 	margin:10px 0;
 }
 
-.issue_hidden_notice
+.issue_hidden_notice, .wiki_hidden_notice
 {
-	width:500px;
+	width:450px;
 	float:left;
 	margin-bottom:10px;
 	color:red;
+}
+.wiki_hidden_notice
+{
+	color:#000;
 }
 .show_hidden_box_ext
 {

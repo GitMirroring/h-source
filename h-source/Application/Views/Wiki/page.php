@@ -22,13 +22,54 @@
 
 	<div id="left">
 
-		<?php $tableName = strcmp($this->action,'page') === 0 ? 'wiki' : 'wiki_revisions'; ?>
+		<?php
+			$tableName = strcmp($this->action,'page') === 0 ? 'wiki' : 'wiki_revisions';
+			$displayClass = ($isDeleted) ? 'display_none' : null;
+		?>
 
 		<?php if ( strcmp($this->action,'page') === 0 ) { ?>
-		
+
 		<div class="position_tree_box">
 			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/wiki/page/$lang/Main-Page";?>">Wiki</a> &raquo; <?php echo $tree_name;?>
 		</div>
+
+		<!--block the page-->
+		<?php if ($isadmin) { ?>
+		<div class="moderator_box_deleted">
+			<?php if ($isBlocked) { ?>
+				<?php echo gtext('This wiki page has been blocked'); ?>
+
+				<a id="<?php echo $id_wiki;?>" class="pageunblock_page block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/unlock.png"><?php echo gtext('unblock the wiki page'); ?></a>
+
+			<?php } else {	?>
+
+				<a id="<?php echo $id_wiki;?>" class="pageblock_page block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/lock.png"><?php echo gtext('block the wiki page'); ?></a>
+
+			<?php } ?>
+
+			<?php if ($isDeleted) { ?>
+				<div class="wiki_hidden_notice"><?php echo gtext('This wiki page has been deleted'); ?></div>
+
+				<a id="<?php echo $id_wiki;?>" class="pageshow_page_del block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('restore the wiki page'); ?></a>
+
+			<?php } else {	?>
+
+				<a id="<?php echo $id_wiki;?>" class="pagehide_page_del block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_cancel.png"><?php echo gtext('delete the wiki page'); ?></a>
+
+			<?php } ?>
+
+			<!--view details-->
+			<div class="show_hidden_box_ext">
+				<div class="md_type">page</div>
+				<?php if ($isDeleted) { ?>
+				<a class="hidden_message_view_page" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><?php echo gtext("see the page");?></a> |
+				<?php } ?>
+				<a id="<?php echo $id_wiki;?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
+				<div class="moderation_details_box"></div>
+			</div>
+
+		</div>
+		<?php } ?>
 
 		<div class="notebook_insert_link">
 			<div class="view_page_back_button">
@@ -77,15 +118,9 @@
 
 		<?php } ?>
 
-		<div class="wiki_external_box">
+		<div class="wiki_external_box <?php echo $displayClass;?>">
 
-			<?php if ( $isDeleted ) { ?>
-
-				<div class="revision_alert">
-					<?php echo gtext('This wiki page has been deleted'); ?>
-				</div>
-
-			<?php } else { ?>
+			<?php if (!$isDeleted or $isadmin) { ?>
 			
 				<!--if revision-->
 				<?php if (strcmp($this->action,'revision') === 0) { ?>
@@ -112,59 +147,8 @@
 
 		</div>
 
-		<?php if ( strcmp($this->action,'page') === 0 ) { ?>
-			<!--block the page-->
-			<?php if ($isadmin) { ?>
-			<div class="moderator_box">
-				<?php if ($isBlocked) { ?>
-					<?php echo gtext('This wiki page has been blocked'); ?>
-
-					<a id="<?php echo $id_wiki;?>" class="pageunblock_page block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/unlock.png"><?php echo gtext('unblock the wiki page'); ?></a>
-
-				<?php } else {	?>
-
-					<a id="<?php echo $id_wiki;?>" class="pageblock_page block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/lock.png"><?php echo gtext('block the wiki page'); ?></a>
-
-				<?php } ?>
-
-				<!--view details-->
-				<div class="show_hidden_box_ext">
-					<div class="md_type">page</div>
-					<a id="<?php echo $id_wiki;?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
-					<div class="moderation_details_box"></div>
-				</div>
-
+		<?php if ($isDeleted) { ?>
+			<div class="revision_alert">
+				<?php echo gtext('This wiki page has been deleted'); ?>
 			</div>
-			<?php } ?>
-
-			<!--delete the page-->
-			<?php if ($isadmin) { ?>
-			<div class="moderator_box_deleted">
-				<?php if ($isDeleted) { ?>
-					<?php echo gtext('This wiki page has been deleted'); ?>
-
-					<a id="<?php echo $id_wiki;?>" class="pageshow_page_del block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_ok.png"><?php echo gtext('restore the wiki page'); ?></a>
-
-				<?php } else {	?>
-
-					<a id="<?php echo $id_wiki;?>" class="pagehide_page_del block_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_cancel.png"><?php echo gtext('delete the wiki page'); ?></a>
-
-				<?php } ?>
-
-				<!--view details-->
-				<div class="show_hidden_box_ext">
-					<div class="md_type">page_del</div>
-					<a id="<?php echo $id_wiki;?>" class="hidden_message_view_details" href="<?php echo $this->baseUrl."/home/index/$lang";?>">view details</a>
-					<div class="details_of_hidden_message">
-						<?php foreach ($table as $page) { ?>
-						<div class="wiki_page_content">
-							<?php echo decodeWikiText($page[$tableName]['page'])?>
-						</div>
-						<?php } ?>
-						<div class="moderation_details_box"></div>
-					</div>
-				</div>
-
-			</div>
-			<?php } ?>
 		<?php } ?>

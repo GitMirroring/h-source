@@ -38,6 +38,7 @@ class Autoload
 		'vendors.php',
 		'license.php',
 		'vendorTranslations.php',
+		'wikiFormatting.php',
 	);
 
 }

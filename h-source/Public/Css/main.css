@@ -180,7 +180,13 @@ div#right
 
 .hardware_element
 {
-	margin:5px;
+	width:335px;
+	float:left;
+	-moz-border-radius: 8px;
+    -webkit-border-radius: 8px;
+	margin:2px;
+	margin-left:5px;
+	margin-bottom:5px;
 	padding:10px;
 	background:#c7daef;
 /* 	border-bottom:1px solid #6495ED; */
@@ -689,13 +695,16 @@ ins
 }
 .tables_of_contents
 {
-	margin:10px 0;
+	margin:20px 0;
 	padding:5px;
-	background-color:#C7DAEF;
+	background-color:#EAF2F4;
+	border:1px solid #C7DAEF;
+	-moz-border-radius: 15px;
+    -webkit-border-radius: 15px;
 }
 .tables_of_contents_title
 {
-	margin:5px;
+	margin:10px 25px;
 	font-weight:bold;
 }
 /*wiki code*/
@@ -1375,11 +1384,13 @@ ins
 
 .issues_message_item, .issues_message_item_preview, .issues_message_item_hidden, .talk_message_item_hidden
 {
+	-moz-border-radius: 12px;
+    -webkit-border-radius: 12px;
 	padding:10px;
 	margin:20px 0px;
 	background:#eaf2f4;
-	border-top:1px solid #4169E1;
-	border-bottom:1px solid #4169E1;
+/* 	border-top:1px solid #4169E1; */
+/* 	border-bottom:1px solid #4169E1; */
 }
 .issues_message_item_hidden, .talk_message_item_hidden
 {
@@ -1589,11 +1600,13 @@ ins
 
 .moderator_box, .moderator_box_deleted
 {
+	-moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
 	overflow:hidden;
 	padding:10px;
 	margin:5px 5px 25px 5px;
 	background:#fbd59a;
-	border:1px solid #f65637;
+/* 	border:1px solid #f65637; */
 }
 .moderator_box_deleted
 {

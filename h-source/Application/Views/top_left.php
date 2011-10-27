@@ -162,7 +162,7 @@
 			<div class="notebook_view_title">
 				<?php echo gtext("Insert");?> - <?php echo singular($this->controller);?>
 			</div>
-		
+
 			<div class="notebook_insert_link">
 				<a title="Back to the list of <?php echo plural($this->controller);?>" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
 			</div>
@@ -182,7 +182,7 @@
 			<div class="notebook_view_title">
 				<?php echo gtext("Talk page");?> - <?php echo singular($this->controller).' <b>'.$ne_name.'</b>';?>
 			</div>
-			
+
 			<div class="notebook_insert_link">
 				<a title="Back to the <?php echo singular($this->controller);?> specifications" href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/".$id_hard."/$name".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
 			</div>

@@ -56,7 +56,9 @@ class GenericController extends BaseController
 		
 		$this->orderPopup = $popup;
 
+		$data['howToCompileLabel'] = null;
 		$data['isApproved'] = true;
+		
 		$this->append($data);
 	}
 
@@ -113,10 +115,6 @@ class GenericController extends BaseController
 							$data['submission_response'] = 'executed';
 						}
 
-// 						if ($this->m['HardwareModel']->queryResult)
-// 						{
-// 							$data['submission_response'] = 'executed';
-// 						}
 						$this->viewRedirect($this->m['HardwareModel']->lastId);
 
 					}
@@ -131,6 +129,7 @@ class GenericController extends BaseController
 			$data['hiddenInput'] = null;
 
 			$data['tracksHelpLabel'] = $this->getModule(array('devices',$this->controller,'form','it_tracks_users'));
+			$data['howToCompileLabel'] = $this->getModule(array('devices','all','form','how_to_compile'));
 			
 			$data['values'] = $this->m['HardwareModel']->getFormValues('insert','sanitizeHtml');
 			$this->append($data);
@@ -292,7 +291,8 @@ class GenericController extends BaseController
 					$data['hiddenInput'] = "<input type='hidden' name='id_hard' value='".$clean['id_hard']."'>\n";
 
 					$data['tracksHelpLabel'] = $this->getModule(array('devices',$this->controller,'form','it_tracks_users'));
-
+					$data['howToCompileLabel'] = $this->getModule(array('devices','all','form','how_to_compile'));
+					
 					$this->append($data);
 
 					if (!isset($_POST['from_client']))

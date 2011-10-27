@@ -29,3 +29,4 @@
 		<?php echo gtext("You are not a registered user or you have not logged in. Your contribution won't be published until an administrator approves it. If you want your contributions to be automatically published please log in or create an account.");?>
 	</div>
 	<?php } ?>
+	<div class="box_module_how_to_compile"><?php echo $howToCompileLabel;?></div>

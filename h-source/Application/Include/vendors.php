@@ -2703,6 +2703,7 @@ class Vendors
 		'0906'	=>	'Faraday-Technology-Corp.',
 		'0909'	=>	'Audio-Technica-Corp.',
 		'090b'	=>	'Neurosmith',
+		'090c'	=>	'Feiya-Technology-Corp',
 		'090e'	=>	'Shining-Technology-Inc.',
 		'090f'	=>	'Fujitsu-Devices-Inc.',
 		'0910'	=>	'Alation-Systems-Inc.',

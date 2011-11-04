@@ -193,7 +193,11 @@ div#right
 }
 .hardware_element_link
 {
+	display:block;
+	width:250px;
+	float:left;
 	margin:0px 10px;
+	margin-top:10px;
 }
 .notebook_view_title
 {
@@ -1185,6 +1189,7 @@ ins
 .hardware_element_image
 {
 	height:50px;
+	float:left;
 }
 .markItUpContainer
 {

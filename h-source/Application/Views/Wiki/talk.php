@@ -66,7 +66,7 @@
 									</div>
 
 									<div class="talk_message_item_date">
-										by <?php echo getLinkToUser($u->getUser($message['wiki_talk']['created_by']));?>, <?php echo smartDate($message['wiki_talk']['creation_date']);?>
+										<?php echo gtext("by");?> <?php echo getLinkToUser($u->getUser($message['wiki_talk']['created_by']));?>, <?php echo smartDate($message['wiki_talk']['creation_date']);?>
 									</div>
 								</div>
 
@@ -126,7 +126,7 @@
 
 					<div class="talk_form_external_box">
 						<div class="talk_login_notice">
-							<a name="form">Add a message</a>
+							<a name="form"><?php echo gtext("Add a message");?></a>
 						</div>
 
 						<?php echo $notice;?>
@@ -137,16 +137,16 @@
 								<div class="edit_form">
 
 									<div class="form_entry">
-										<div class="entry_label">Title:</div>
+										<div class="entry_label"><?php echo gtext("TITLE");?>:</div>
 										<?php echo Html_Form::input('title',$values['title'],'talk_input_entry');?>
 									</div>
 
 									<div class="form_entry">
-										<div class="entry_label">Message:</div>
+										<div class="entry_label"><?php echo gtext("MESSAGE");?>:</div>
 										<?php echo Html_Form::textarea('message',$values['message'],'talk_textarea_entry','bb_code');?>
 									</div>
 
-									<input type="submit" name="insertAction" value="Save">
+									<input type="submit" name="insertAction" value="<?php echo gtext("Save");?>">
 
 								</div>
 

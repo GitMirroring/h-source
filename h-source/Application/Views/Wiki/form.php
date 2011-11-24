@@ -95,8 +95,8 @@
 
 					<?php echo $hiddenInput;?>
 
-					<input type="submit" name="previewAction" value="Preview">
-					<input type="submit" name="<?php echo $submitName;?>" value="Save">
+					<input type="submit" name="previewAction" value="<?php echo gtext("Preview");?>">
+					<input type="submit" name="<?php echo $submitName;?>" value="<?php echo gtext("Save");?>">
 
 				</div>
 

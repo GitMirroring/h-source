@@ -79,7 +79,7 @@
 
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("interface");?>:</div>
-				<div class="inner_value"><b><?php echo $item[$tableName]['interface'];?></b></div>
+				<div class="inner_value"><b><?php echo translate($item[$tableName]['interface']);?></b></div>
 			</div>
 			
 			<div class="model_tested_on">

@@ -42,9 +42,7 @@ class FingerprintreadersModel extends GenericModel
 			'interface'		=>	gtext("interface"),
 		);
 		
-		$this->_popupFunctions = array(
-			'vendor'		=>	'betterVendor',
-		);
+		$this->setPopupFunctions();
 
 		$this->createPopupWhere('vendor,fingerprint_works,comm_year,interface');
 		

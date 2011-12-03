@@ -43,6 +43,8 @@ class VideocardsModel extends GenericModel
 		);
 		
 		$this->createPopupWhere('vendor,video_card_works,comm_year,interface');
+
+		$this->setPopupFunctions();
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),

@@ -44,6 +44,8 @@ class ScannersModel extends GenericModel
 
 		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
 
+		$this->setPopupFunctions();
+		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),

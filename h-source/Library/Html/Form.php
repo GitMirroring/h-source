@@ -31,13 +31,13 @@ class Html_Form {
 	//$options: options of the select. This param can be a comma-separated list of options or an associative array ('name'=>'value')
 	//$className: the class name of the select
 	//$idName: name of the id
-	static public function select($name, $value, $options, $className = null, $idName = null)
+	static public function select($name, $value, $options, $className = null, $idName = null, $reverse = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 		
 		$returnString = null;
-		$returnString .= "<select ".$idStr." $strClass name='".$name."'>\n";
+		$returnString .= "<select $attributes ".$idStr." $strClass name='".$name."'>\n";
 		if (is_string($options)) {
 			$tempArray = explode(',',$options);
 			foreach ($tempArray as $item)
@@ -60,16 +60,26 @@ class Html_Form {
 
 		$flag = 0;
 		foreach ($optionsArray as $optionName => $optionValue) {
-			if (strcmp($optionValue,'optgroupOpen') === 0)
+
+			$a = $optionName;
+			$b = $optionValue;
+			
+			if (strcmp($reverse,'yes') === 0)
+			{
+				$b = $optionName;
+				$a = $optionValue;
+			}
+			
+			if (strcmp($b,'optgroupOpen') === 0)
 			{
 				if ($flag === 1) $returnString .= "</optgroup>\n";
-				$returnString .= "<optgroup label=" . $optionName . ">\n";
+				$returnString .= "<optgroup label='" . $a . "'>\n";
 				$flag = 1;
 			}
 			else
 			{
-				$str= (strcmp($value,$optionValue) === 0) ? "selected='$optionValue'" : null;
-				$returnString .= "<option value='".$optionValue."' $str>$optionName</option>\n";
+				$str= (strcmp($value,$b) === 0) ? "selected='$b'" : null;
+				$returnString .= "<option value='".$b."' $str>$a</option>\n";
 			}
 		}
 		if ($flag === 1) $returnString .= "</optgroup>\n";
@@ -82,12 +92,12 @@ class Html_Form {
 	//$value: the value of the input
 	//$className: the class name of the input
 	//$idName: name of the id
-	static public function input($name, $value, $className = null, $idName = null)
+	static public function input($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 		
-		$returnString ="<input ".$idStr." $strClass type='text' name='" .$name. "' value = '$value'>\n";
+		$returnString ="<input $attributes ".$idStr." $strClass type='text' name='" .$name. "' value = '$value' />\n";
 		return $returnString;
 	}
 
@@ -95,12 +105,12 @@ class Html_Form {
 	//$name: the name of the input
 	//$className: the class name of the input
 	//$idName: name of the id
-	static public function fileUpload($name, $value, $className = null, $idName = null)
+	static public function fileUpload($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 
-		$returnString ="<input ".$idStr." $strClass type='file' name='" .$name. "'>\n";
+		$returnString ="<input $attributes ".$idStr." $strClass type='file' name='" .$name. "' />\n";
 		return $returnString;
 	}
 	
@@ -110,13 +120,13 @@ class Html_Form {
 	//$option: option of the checkBox (string or number)
 	//$className: the class name of the checkBox (string)
 	//$idName: name of the id
-	static public function checkbox($name, $value, $option, $className = null, $idName = null)
+	static public function checkbox($name, $value, $option, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 		
 		$str = (strcmp($value,$option) === 0) ? "checked = 'checked'" : null;
-		return "<input ".$idStr." $strClass type='checkbox' name='".$name."' value='".$option."' $str>\n";
+		return "<input $attributes ".$idStr." $strClass type='checkbox' name='".$name."' value='".$option."' $str />\n";
 	}
 	
 	//return the HTML of a hidden entry
@@ -131,24 +141,24 @@ class Html_Form {
 	//$name: name of the password entry (string)
 	//$value: the value of the password entry (string or number)
 	//$idName: name of the id
-	static public function password($name, $value, $className = null, $idName = null)
+	static public function password($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 		
-		return "<input ".$idStr." $strClass type='password' name='" .$name. "' value='$value'>\n";
+		return "<input $attributes ".$idStr." $strClass type='password' name='" .$name. "' value='$value' />\n";
 	}
 
 	//return the HTML of a textarea
 	//$name: name of the textarea (string)
 	//$value: the value of the textarea (string or number)
 	//$idName: name of the id
-	static public function textarea($name, $value, $className = null, $idName = null)
+	static public function textarea($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 		
-		return "<textarea ".$idStr." $strClass name='" .$name. "'>$value</textarea>\n";
+		return "<textarea $attributes ".$idStr." $strClass name='" .$name. "'>$value</textarea>\n";
 	}
 	
 	//return the HTML of a radio button
@@ -158,7 +168,7 @@ class Html_Form {
 	//$className: the class name of the radio button
 	//$position: position of the strings of the radio with respect to the "circles". It can be before or after
 	//$idName: name of the id
-	static public function radio($name, $value, $options, $className = null, $position = 'after', $idName = null)
+	static public function radio($name, $value, $options, $className = null, $position = 'after', $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
@@ -189,7 +199,7 @@ class Html_Form {
 			}
 			
 			$str= (strcmp($value,$optionValue) === 0) ? "checked='checked'" : null;
-			$returnString .= "$before<input ".$idStr." $strClass type='radio' name='".$name."' value='".$optionValue."' $str>$after\n";
+			$returnString .= "$before<input $attributes ".$idStr." $strClass type='radio' name='".$name."' value='".$optionValue."' $str />$after\n";
 		}
 		
 		return $returnString;

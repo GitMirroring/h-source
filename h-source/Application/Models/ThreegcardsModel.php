@@ -41,11 +41,8 @@ class ThreegcardsModel extends GenericModel
 			'wifi_works'	=>	gtext("does it work?"),
 			'interface'		=>	gtext("interface"),
 		);
-		
-		$this->_popupFunctions = array(
-			'vendor'		=>	'betterVendor',
-			'interface'		=>	'betterVendor',
-		);
+
+		$this->setPopupFunctions();
 
 		$this->createPopupWhere('vendor,wifi_works,comm_year,interface');
 		

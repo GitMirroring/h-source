@@ -42,9 +42,7 @@ class EthernetcardsModel extends GenericModel
 			'interface'		=>	gtext("interface"),
 		);
 		
-		$this->_popupFunctions = array(
-			'vendor'		=>	'betterVendor',
-		);
+		$this->setPopupFunctions();
 
 		$this->createPopupWhere('vendor,ethernet_card_works,comm_year,interface');
 		

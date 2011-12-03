@@ -42,9 +42,7 @@ class AcquisitioncardsModel extends GenericModel
 			'interface'		=>	gtext("interface"),
 		);
 		
-		$this->_popupFunctions = array(
-			'vendor'		=>	'betterVendor',
-		);
+		$this->setPopupFunctions();
 
 		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
 		

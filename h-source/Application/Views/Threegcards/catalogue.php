@@ -28,7 +28,7 @@
 				<div class="viewall_popup_menu_status_item"><?php echo betterVendor($this->viewArgs['vendor']);?></div>
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['comm_year']?></div>
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['wifi_works']?></div>
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['interface']?></div>
+				<div class="viewall_popup_menu_status_item"><?php echo translate($this->viewArgs['interface'])?></div>
 				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['sort-by']?></div>
 			</div>
 		</div>
@@ -67,7 +67,7 @@
 			
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("interface");?>:</div>
-				<div class="inner_value"><b><?php echo ThreeGcards::$interfaceReverse[$item['hardware']['interface']];?></b></div>
+				<div class="inner_value"><b><?php echo translate($item['hardware']['interface']);?></b></div>
 			</div>
 			
 			<div class="notebook_kernel">

@@ -82,7 +82,7 @@ class AcquisitioncardsController extends GenericController
 		);
 		
 		$this->mod->setWhereQueryClause($whereArray);
-		
+
 		parent::catalogue($lang);
 	}
 

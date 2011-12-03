@@ -32,6 +32,7 @@ abstract class Form_Entry {
 	public $labelString = null; //label of the form
 	public $labelClass = null; //the class of the tag of the label
 	public $options = array(); //options (if the entry is a <select> entry or a radio button). Associative array or comma-divided list.
+	public $reverse = null; //reverse label with value in select entries
 	public $defaultValue = '';
 	public $wrap = array();
 	public $deleteButton = null;

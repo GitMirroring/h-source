@@ -31,6 +31,7 @@ class Hardware
 
 	public static $translations = array(
 		"amd64"		=>	'x86-64/amd64',
+		"PC-Card"	=>	'PCMCIA/PC-Card',
 	);
 
 	public static $regExpressions = array(

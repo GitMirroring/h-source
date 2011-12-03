@@ -55,7 +55,6 @@ class Controller {
 	protected $scaffold = null; //the reference to the scaffold object
 
 	function __construct($model, $controller, $queryString = array()) {
-
 		$this->controller = $controller;
 		$this->modelName = $model;
 		$this->_queryString = $queryString;

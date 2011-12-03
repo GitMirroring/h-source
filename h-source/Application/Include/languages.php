@@ -334,6 +334,7 @@ class Lang
 				/*0286*/"October"	=>	"ottobre",
 				/*0287*/"November"	=>	"novembre",
 				/*0288*/"December"	=>	"dicembre",
+				/*0289*/"not-specified"	=>	"non specificato",
 			),
 		'es'	=>	array
 			(

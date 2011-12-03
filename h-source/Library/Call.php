@@ -232,12 +232,13 @@ function rewrite($url)
 {
 	foreach (Route::$map as $key => $address)
 	{
+		$oldKey = $key;
 		$key = str_replace('\/','/',$key);
 		$key = str_replace('/','\/',$key);
 		if (preg_match('/^'.$key.'/',$url))
 		{
 			$nurl = preg_replace('/^'.$key.'/',$address,$url);
-			return array($nurl,$key);
+			return array($nurl,$oldKey);
 // 			return preg_replace('/^'.$key.'/',$address,$url);
 		}
 	}

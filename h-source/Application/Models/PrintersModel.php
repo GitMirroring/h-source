@@ -41,6 +41,8 @@ class PrintersModel extends GenericModel
 			'comm_year'		=>	gtext("year"),
 			'interface'		=>	gtext("interface"),
 		);
+
+		$this->setPopupFunctions();
 		
 		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
 		

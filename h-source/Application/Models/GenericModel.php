@@ -66,4 +66,39 @@ class GenericModel extends Model_Tree {
 			$this->_popupWhere[$field] = 'type="'.$this->type.'" and deleted="no" and cleared="no"';
 		}
 	}
+
+	//set the fuction to be applied upon each popup name
+	public function setPopupFunctions()
+	{
+		foreach ($this->_popupItemNames as $name => $field)
+		{
+			$this->_popupFunctions[$name] = $this->getTranslationFunction($name);
+		}
+	}
+
+	public function getPopupLabel($viewArgs)
+	{
+		$html = null;
+		foreach ($viewArgs as $field => $value)
+		{
+			$html .= "<div class='viewall_popup_menu_status_item'>$value</div>\n";
+		}
+		return $html;
+	}
+
+	//get the translation function
+	public function getTranslationFunction($fieldName)
+	{
+		$fieldsFunc = array(
+			"vendor"	=>	"betterVendor",
+			"interface"	=>	"translate",
+		);
+		
+		if (array_key_exists($fieldName,$fieldsFunc))
+		{
+			return $fieldsFunc[$fieldName];
+		}
+		
+		return "gtext";
+	}
 }

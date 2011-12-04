@@ -560,7 +560,7 @@ div.history_page_list_news a
 {
 	clear:left;
 	width:725px;
-	overflow:hidden;
+/* 	overflow:hidden; */
 	margin-left:0px;
 	text-align:center;
 }

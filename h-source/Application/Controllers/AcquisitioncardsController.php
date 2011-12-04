@@ -66,6 +66,9 @@ class AcquisitioncardsController extends GenericController
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
+
+		$data['notFoundString'] = "No acquisition card found";
+		
 		$this->append($data);
 	}
 	

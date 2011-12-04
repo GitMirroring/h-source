@@ -335,6 +335,13 @@ class Lang
 				/*0287*/"November"	=>	"novembre",
 				/*0288*/"December"	=>	"dicembre",
 				/*0289*/"not-specified"	=>	"non specificato",
+				/*0290*/"last-inserted"	=>	"ultimo inserito",
+				/*0291*/"last inserted"	=>	"ultimo inserito",
+				/*0292*/"alphabetically"	=>	"alfabeticamente",
+				/*0293*/"alphabetically-desc"	=>	"alfabeticamente decresc",
+				/*0294*/"alphabetically desc"	=>	"alfabeticamente decresc",
+				/*0295*/"undef"	=>	"tutti",
+				/*0296*/"All"	=>	"Tutti",
 			),
 		'es'	=>	array
 			(

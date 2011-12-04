@@ -452,3 +452,19 @@ function getDiffArray($associativeArray, $oldArray, $newArray)
 	}
 	return $diffArray;
 }
+
+//get the translation function
+function getTranslationFunction($fieldName)
+{
+	$fieldsFunc = array(
+		"vendor"	=>	"betterVendor",
+		"interface"	=>	"translate",
+	);
+
+	if (array_key_exists($fieldName,$fieldsFunc))
+	{
+		return $fieldsFunc[$fieldName];
+	}
+
+	return "gtext";
+}

@@ -32,6 +32,9 @@ class Hardware
 	public static $translations = array(
 		"amd64"		=>	'x86-64/amd64',
 		"PC-Card"	=>	'PCMCIA/PC-Card',
+		"works_with_3D"		=>	"works with 3D acceleration",
+		"works_without_3D"	=>	"works, but without 3D acceleration",
+		"does_not_work"		=>	"it does not work",
 	);
 
 	public static $regExpressions = array(

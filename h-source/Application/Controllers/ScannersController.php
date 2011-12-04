@@ -62,6 +62,9 @@ class ScannersController extends GenericController
 		$data['intefaceOptions'] = Printer::$interface;
 		$data['worksOptions'] = Printer::$compatibility;
 		$data['worksField'] = 'compatibility';
+
+		$data['notFoundString'] = "No scanners found";
+		
 		$this->append($data);
 	}
 	

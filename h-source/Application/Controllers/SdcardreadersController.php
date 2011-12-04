@@ -66,6 +66,9 @@ class SdcardreadersController extends GenericController
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
+
+		$data['notFoundString'] = "No SD card readers found";
+		
 		$this->append($data);
 	}
 	

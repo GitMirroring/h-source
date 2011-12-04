@@ -62,6 +62,9 @@ class WebcamsController extends GenericController
 		$data['intefaceOptions'] = Webcams::$interface;
 		$data['worksOptions'] = Webcams::$select;
 		$data['worksField'] = 'webcam_works';
+
+		$data['notFoundString'] = "No webcams found";
+		
 		$this->append($data);
 	}
 	

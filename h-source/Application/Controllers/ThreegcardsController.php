@@ -62,6 +62,9 @@ class ThreegcardsController extends GenericController
 		$data['intefaceOptions'] = Wifi::$interface;
 		$data['worksOptions'] = Wifi::$wifiSelect;
 		$data['worksField'] = 'wifi_works';
+
+		$data['notFoundString'] = "No 3G cards found";
+		
 		$this->append($data);
 	}
 	

@@ -66,6 +66,9 @@ class EthernetcardsController extends GenericController
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
+
+		$data['notFoundString'] = "No ethernet devices found";
+		
 		$this->append($data);
 	}
 	

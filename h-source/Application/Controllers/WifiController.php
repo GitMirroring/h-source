@@ -62,6 +62,9 @@ class WifiController extends GenericController
 		$data['intefaceOptions'] = Wifi::$interface;
 		$data['worksOptions'] = Wifi::$wifiSelect;
 		$data['worksField'] = 'wifi_works';
+
+		$data['notFoundString'] = "No wifi cards found";
+		
 		$this->append($data);
 	}
 	

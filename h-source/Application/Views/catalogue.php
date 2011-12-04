@@ -25,18 +25,14 @@
 				<?php echo $popup;?>
 			</div>
 			<div class="viewall_popup_menu_status">
-				<div class="viewall_popup_menu_status_item"><?php echo betterVendor($this->viewArgs['vendor'])?></div>
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['comm_year']?></div>
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['ethernet_card_works']?></div>
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['interface']?></div>
-				<div class="viewall_popup_menu_status_item"><?php echo $this->viewArgs['sort-by']?></div>
+				<?php echo $popupLabel;?>
 			</div>
 		</div>
 		
 		<!--if no notebooks found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>
 		<div class="viewall_no_items_found">
-			<?php echo gtext("No ethernet devices found");?>..
+			<?php echo gtext($notFoundString);?>..
 		</div>
 		<?php } ?>
 		
@@ -62,18 +58,31 @@
 			
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("year of commercialization");?>:</div>
-				<div class="inner_value"><b><?php echo $item['hardware']['comm_year'];?></b></div>
+				<div class="inner_value"><b><?php echo gtext($item['hardware']['comm_year']);?></b></div>
 			</div>
 			
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("interface");?>:</div>
-				<div class="inner_value"><b><?php echo $item['hardware']['interface'];?></b></div>
+				<div class="inner_value"><b><?php echo gtext(translate($item['hardware']['interface']));?></b></div>
 			</div>
 			
 			<div class="notebook_kernel">
+				<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'scanners') === 0) { ?>
+				<div class="inner_label"><?php echo gtext("compatibility with free software");?></div>
+				<?php } else if (strcmp($this->controller,'videocards') === 0 ) { ?>
+				<div class="inner_label"><?php echo gtext("how does it work with free software?");?></div>
+				<?php } else { ?>
 				<div class="inner_label"><?php echo gtext("does it work with free software?");?></div>
-				<div class="inner_value"><b><?php echo $item['hardware']['ethernet_card_works'];?></b></div>
+				<?php } ?>
+				<div class="inner_value"><b><?php echo gtext(translate($item['hardware'][$worksField]));?></b></div>
 			</div>
+
+			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
+			<div class="notebook_kernel">
+				<div class="inner_label"><?php echo gtext("does it adopt any techniques to track users?");?></div>
+				<div class="inner_value"><b><?php echo gtext($item['hardware']['it_tracks_users']);?></b></div>
+			</div>
+			<?php } ?>
 			
 			<div class="notebook_view_link">
 				<a href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/".$item['hardware']['id_hard'].'/'.encodeUrl($item['hardware']['model']).$this->viewStatus;?>"><?php echo gtext("view the other specifications");?>..</a>

@@ -342,6 +342,7 @@ class Lang
 				/*0294*/"alphabetically desc"	=>	"alfabeticamente decresc",
 				/*0295*/"undef"	=>	"tutti",
 				/*0296*/"All"	=>	"Tutti",
+				/*0297*/"inkjet"	=>	"getto d'inchiostro",
 			),
 		'es'	=>	array
 			(

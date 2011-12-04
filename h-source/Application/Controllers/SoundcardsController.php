@@ -62,6 +62,9 @@ class SoundcardsController extends GenericController
 		$data['intefaceOptions'] = Soundcards::$interface;
 		$data['worksOptions'] = Soundcards::$audioSelect;
 		$data['worksField'] = 'sound_card_works';
+
+		$data['notFoundString'] = "No sound cards found";
+		
 		$this->append($data);
 	}
 	

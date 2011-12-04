@@ -87,6 +87,9 @@ class PrintersController extends GenericController
 		$data['intefaceOptions'] = Printer::$interface;
 		$data['worksOptions'] = Printer::$compatibility;
 		$data['worksField'] = 'compatibility';
+
+		$data['notFoundString'] = "No printers found";
+		
 		$this->append($data);
 	}
 	

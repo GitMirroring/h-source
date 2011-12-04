@@ -66,6 +66,9 @@ class BluetoothController extends GenericController
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
+
+		$data['notFoundString'] = "No bluetooth devices found";
+		
 		$this->append($data);
 	}
 	

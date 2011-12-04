@@ -62,6 +62,9 @@ class VideocardsController extends GenericController
 		$data['intefaceOptions'] = Videocard::$interface;
 		$data['worksOptions'] = Videocard::$videoSelect;
 		$data['worksField'] = 'video_card_works';
+
+		$data['notFoundString'] = "No video cards found";
+		
 		$this->append($data);
 	}
 	

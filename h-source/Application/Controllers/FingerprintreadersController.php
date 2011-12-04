@@ -66,6 +66,9 @@ class FingerprintreadersController extends GenericController
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
+
+		$data['notFoundString'] = "No fingerprint readers found";
+		
 		$this->append($data);
 	}
 	

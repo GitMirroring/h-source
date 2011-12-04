@@ -170,9 +170,9 @@ class Printer extends Hardware
 {
 
 	public static $compatibility = array(
-		"A Full" 				=>	"A-Full",
-		"B Partial"				=>	"B-Partial",
-		"C None"				=>	"C-None",
+		"A-Full" 		=>	"A-Full",
+		"B-Partial"		=>	"B-Partial",
+		"C-None"		=>	"C-None",
 	);
 	
 	public static $interface = "not-specified,USB,Serial,Parallel,Firewire,SCSI,Ethernet";

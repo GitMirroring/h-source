@@ -84,6 +84,7 @@ class NotebooksModel extends GenericModel {
 
 		$this->_popupFunctions = array(
 			'architecture'		=>	'translate',
+			'bios'				=>	'gtext',
 		);
 		
 		$this->createPopupWhere('bios,architecture');

@@ -50,6 +50,9 @@ class BaseController extends Controller
 		parent::__construct($model, $controller, $queryString);
 		
 		header("Cache-Control: no-cache");
+
+		//subfolder of the Views folder where to look for view files
+		Params::$viewSubfolder = "Desktop";
 		
 		$this->model('BoxesModel');
 		$this->model('HistoryModel');

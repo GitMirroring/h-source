@@ -33,6 +33,7 @@ class RssController extends SpecialController
 
 	public function modifications($lang = 'en')
 	{
+		header ("Content-Type:application/rss+xml");
 		parent::modifications($lang);
 		$this->clean();
 		$this->load('modifications');

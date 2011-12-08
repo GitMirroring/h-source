@@ -259,6 +259,7 @@ class Notebooks extends Hardware
 		"Gateway"				=>	"Gateway",
 		"Hewlett Packard" 		=>	"Hewlett-Packard",
 		"IBM" 					=>	"IBM",
+		"Lanix"					=>	"Lanix",
 		"Lemote"				=>	"Lemote",
 		"Lenovo"				=>	"Lenovo",
 		"LG"					=>	"LG",

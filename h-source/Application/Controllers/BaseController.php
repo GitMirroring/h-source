@@ -51,9 +51,6 @@ class BaseController extends Controller
 		
 		header("Cache-Control: no-cache");
 
-		//subfolder of the Views folder where to look for view files
-		Params::$viewSubfolder = "Desktop";
-		
 		$this->model('BoxesModel');
 		$this->model('HistoryModel');
 		$this->model('ParamsModel');
@@ -93,7 +90,7 @@ class BaseController extends Controller
 		
 		$data['lang'] = 'en';
 		$this->lang = 'en';
-		
+
 		if (isset($this->_queryString[0]))
 		{
 			$lang = (strcmp($this->_queryString[0],'') !== 0) ? $this->_queryString[0] : 'en';
@@ -101,6 +98,11 @@ class BaseController extends Controller
 			$this->lang = $data['lang'];
 			Lang::$current = $data['lang'];
 		}
+
+		//set desktop or mobile version
+		Version::set();
+		//subfolder of the Views folder where to look for view files
+		Params::$viewSubfolder = "Desktop";
 		
 		$data['tm'] = $this->_topMenuClasses;
 		
@@ -109,7 +111,7 @@ class BaseController extends Controller
 		$data['querySanitized']	= $this->querySanitized;
 		$data['queryString'] = Url::createUrl($this->_queryString);
 
-		//check it they are updating the website
+		//check ft they are updating the website
 		$updating = $this->m['ParamsModel']->select('updating')->where(array('id_par'=>1))->toList('updating')->send();
 
 		$data['updating_flag'] = 'no';

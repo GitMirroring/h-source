@@ -41,7 +41,7 @@
 			</div>
 			
 			<div class="credits_item_description">
-				Las bibliotecas javascript <a href="http://jquery.com/">jQuery</a> y <a href="http://jqueryui.com/home">jQuery UI</a>  (licenciadas bajo MIT/GPL) han sido usadas en el sitio
+				Las bibliotecas javascript <a href="http://jquery.com/">jQuery</a>, <a href="http://jqueryui.com/home">jQuery UI</a> y <a href="http://jquerymobile.com/">jQuery Mobile</a> (licenciadas bajo MIT/GPL) han sido usadas en el sitio
 			</div>
 
 			<div class="credits_item_title">

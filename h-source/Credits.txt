@@ -1,5 +1,5 @@
 jQuery:
-The jQuery JavaScript Library v1.4.2 have been used through the website (see Public/Js/jquery)
+The jQuery JavaScript Library v1.7.1 have been used through the website (see Public/Js/jquery)
 http://jquery.com/
 Copyright 2010, John Resig
 Dual licensed under the MIT or GPL Version 2 licenses (http://jquery.org/license)
@@ -7,10 +7,16 @@ Includes Sizzle.js (http://sizzlejs.com/)
 Copyright 2010, The Dojo Foundation
 Released under the MIT, BSD, and GPL Licenses.
 
-jQuery UI 1.8.4
+jQuery UI 1.8.14
 Copyright 2010 (http://jqueryui.com/about)
 Dual licensed under the MIT or GPL Version 2 licenses (http://jquery.org/license)
 http://docs.jquery.com/UI
+
+jQuery Mobile Framework 1.0
+http://jquerymobile.com
+Copyright 2011 (c) jQuery Project
+Dual licensed under the MIT or GPL Version 2 licenses (http://jquery.org/license)
+http://jquery.org/license
 
 markitup:
 The markitup jQuery plugin (licensed under MIT/GPL) has been used in order to help the user to insert wiki tags (see Public/Js/jquery/markitup)

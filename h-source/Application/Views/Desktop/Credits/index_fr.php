@@ -39,7 +39,7 @@
 			</div>
 			
 			<div class="credits_item_description">
-				<a href="http://jquery.com/">jQuery</a> et la librairie javascript <a href="http://jqueryui.com/home">jQuery UI</a> (licensé sous MIT/GPL) sont utilisés sur le site.
+				<a href="http://jquery.com/">jQuery</a> , <a href="http://jqueryui.com/home">jQuery UI</a> et la librairie javascript <a href="http://jquerymobile.com/">jQuery Mobile</a> (licensé sous MIT/GPL) sont utilisés sur le site.
 			</div>
 
 			<div class="credits_item_title">

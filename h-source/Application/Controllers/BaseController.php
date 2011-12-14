@@ -102,7 +102,9 @@ class BaseController extends Controller
 		//set desktop or mobile version
 		Version::set();
 		//subfolder of the Views folder where to look for view files
-		Params::$viewSubfolder = "Desktop";
+		Params::$viewSubfolder = Version::getViewSubfolder();
+
+		
 		
 		$data['tm'] = $this->_topMenuClasses;
 		

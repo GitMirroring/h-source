@@ -14,3 +14,9 @@ if (!defined('EG')) die('Direct access not allowed!');
 Params::$htmlentititiesCharset = "UTF-8";
 
 Params::$allowedSanitizeFunc .= ",sanitizeString,sanitizeAlphanum";
+
+
+if (Version::get() === 'mobile')
+{
+	Route::$allowed = Version::$mobileAllowed;
+}

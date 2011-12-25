@@ -20,36 +20,10 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<div id="left">
-	
-		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/meet/user/$lang/$meet_username";?>">meet <b><?php echo $meet_username;?></b></a> &raquo; <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>">contributions</a> &raquo; wiki contributions
-		</div>
-		
-		<div class="contrib_explain_box">
-			wiki contributions of <?php echo $meet_username;?>
-		</div>
-		
-		<div class="external_users_contrib">
-			<?php foreach ($table as $item) {?>
-			<div class="users_contrib_item">
+	<?php
 
-				<div class="contribution_item">
-					<?php 
-					
-					$name = $item['wiki']['title'];
-					$id_wiki = $item['wiki']['id_wiki'];
-					
-					?>
-					<a href="<?php echo $this->baseUrl."/wiki/page/$lang/".encodeUrl($name);?>"><?php echo $name;?></a>
-				</div>
-				
-			</div>
-			<?php } ?>
-		</div>
+	$name = $item['wiki']['title'];
+	$id_wiki = $item['wiki']['id_wiki'];
 
-		<div class="history_page_list">
-			<?php echo gtext("page list");?>: <?php echo $pageList;?>
-		</div>
-		
-	</div>
+	?>
+	<a href="<?php echo $this->baseUrl."/wiki/page/$lang/".encodeUrl($name);?>"><?php echo $name;?></a>

@@ -20,33 +20,11 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<div id="left">
-	
-		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/meet/user/$lang/$meet_username";?>">meet <b><?php echo $meet_username;?></b></a> &raquo; <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>">contributions</a> &raquo; hardware contributions
-		</div>
-		
-		<div class="contrib_explain_box">
-			hardware contributions of <?php echo $meet_username;?>
-		</div>
-		
-		<div class="external_users_contrib">
-			<?php foreach ($table as $item) {?>
-			<div class="users_contrib_item">
+	<?php
 
-				<div class="contribution_item">
-					<?php 
-					
-					$name = $item['hardware']['model'];
-					$type = $item['hardware']['type'];
-					$id_hard = $item['hardware']['id_hard'];
-					
-					?>
-					<?php echo $type;?>	<a href="<?php echo $this->baseUrl."/".MyStrings::$reverse[$type]."/view/$lang/$id_hard/".encodeUrl($name);?>"><?php echo $name;?></a>
-				</div>
-				
-			</div>
-			<?php } ?>
-		</div>
-	
-	</div>
+	$name = $item['hardware']['model'];
+	$type = $item['hardware']['type'];
+	$id_hard = $item['hardware']['id_hard'];
+
+	?>
+	<?php echo $type;?>	<a href="<?php echo $this->baseUrl."/".MyStrings::$reverse[$type]."/view/$lang/$id_hard/".encodeUrl($name);?>"><?php echo $name;?></a>

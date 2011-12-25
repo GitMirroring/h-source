@@ -65,6 +65,7 @@ class Route
 		'meet,messages',
 		'meet,talk',
 		'meet,wiki',
+		'meet,wikitalk',
 		'wifi,catalogue',
 		'wifi,view',
 		'wifi,history',

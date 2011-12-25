@@ -54,6 +54,7 @@ class BaseController extends Controller
 		$this->model('BoxesModel');
 		$this->model('HistoryModel');
 		$this->model('ParamsModel');
+		$this->model('UsersModel');
 				
 		$this->load('header');
 		$this->load('footer','last');

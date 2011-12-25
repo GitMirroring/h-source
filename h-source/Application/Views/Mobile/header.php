@@ -35,16 +35,15 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 	<meta name="keywords" content="hardware database free software GNU Linux distribution wiki users freedom" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	
-	<link rel="stylesheet" type="text/css" href="<?php echo $this->baseUrl?>/Public/Css/main.css">
-	<link rel="Shortcut Icon" href="<?php echo $this->baseUrl?>/Public/Img/tab_icon_2.ico" type="image/x-icon">
-
-
 	<link rel="stylesheet" type="text/css" href="<?php echo $this->baseUrl;?>/Public/Js/jquery/jquery.mobile-1.0.css">
+	<link rel="stylesheet" type="text/css" href="<?php echo $this->baseUrl;?>/Public/Js/jquery/h-node-theme.css">
 	<script type="text/javascript" src="<?php echo $this->baseUrl;?>/Public/Js/jquery/jquery-1.7.1.min.js"></script>
 	<script type="text/javascript" src="<?php echo $this->baseUrl;?>/Public/Js/jquery/jquery.mobile-1.0.min.js"></script>
 
 	<script type="text/javascript" src="<?php echo $this->baseUrl;?>/Public/Js/functions.js"></script>
 
+	<link rel="stylesheet" type="text/css" href="<?php echo $this->baseUrl?>/Public/Css/mobile.css">
+	
 	<script type="text/javascript">
 	
 		var base_url = "<?php echo $this->baseUrl;?>";
@@ -63,7 +62,16 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 <body>
 
 
-<div data-role="page">
+<div data-role="page" data-theme="d">
 	<div data-role="header">
 		<img src="<?php echo $this->baseUrl;?>/Public/Img/title.png">
+
+		<div data-theme='b' data-role="navbar" data-iconpos="left">
+			<ul>
+				<li><a href="#" class="ui-btn-active">Home</a></li>
+				<li><a href="#">Hardware</a></li>
+				<li><a data-icon="gear" href="#">English</a></li>
+			</ul>
+		</div><!-- /navbar -->
+
 	</div>

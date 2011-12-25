@@ -39,10 +39,10 @@
 			</div>
 			<?php } ?>
 			
-			<!--talk messages submitted-->
+			<!--talk messages submitted (hardware pages)-->
 			<?php if ($hasTalk) { ?>
 			<div class="user_hardware_pages">
-				<a href="<?php echo $this->baseUrl."/meet/talk/$lang/$meet_username".$this->viewStatus;?>">talk messages submitted by <b><?php echo $meet_username;?></b></a>
+				<a href="<?php echo $this->baseUrl."/meet/talk/$lang/$meet_username".$this->viewStatus;?>">talk messages submitted by <b><?php echo $meet_username;?></b> (hardware pages)</a>
 			</div>
 			<?php } ?>
 			
@@ -64,6 +64,13 @@
 			<?php if ($hasWiki) { ?>
 			<div class="user_hardware_pages">
 				<a href="<?php echo $this->baseUrl."/meet/wiki/$lang/$meet_username".$this->viewStatus;?>">wiki pages inserted/updated by <b><?php echo $meet_username;?></b></a>
+			</div>
+			<?php } ?>
+
+			<!--talk messages submitted (wiki pages)-->
+			<?php if ($hasWikiTalk) { ?>
+			<div class="user_hardware_pages">
+				<a href="<?php echo $this->baseUrl."/meet/wikitalk/$lang/$meet_username".$this->viewStatus;?>">talk messages submitted by <b><?php echo $meet_username;?></b> (wiki pages)</a>
 			</div>
 			<?php } ?>
 			

@@ -26,6 +26,12 @@ class WikitalkModel extends BaseModel
 	public function __construct() {
 		$this->_tables = 'wiki_talk';
 		$this->_idFields = 'id_talk';
+
+		$this->_where=array(
+			'id_wiki'			=>	'wiki_talk',
+			'has_confirmed'		=>	'regusers',
+			'-deleted'			=>	'regusers',
+		);
 		
 		$this->orderBy = 'wiki_talk.id_talk';
 		
@@ -48,6 +54,48 @@ class WikitalkModel extends BaseModel
 		{
 			//update the history
 			$this->updateHistory('wiki_talk_ins');
+
+			$clean['id_wiki'] = (int)$this->values['id_wiki'];
+			$clean['created_by'] = (int)$this->values['created_by'];
+
+			$hard = new WikiModel();
+			$users = $hard->select('username,e_mail')
+				->where(array('id_wiki'=>$clean['id_wiki'],'has_confirmed'=>0,'deleted'=>'no'))
+				->toList('regusers.username','regusers.e_mail')
+				->send('Boxes');
+
+			$talkUsers = $this->select('username,e_mail')
+				->inner('regusers')
+				->on('wiki_talk.created_by = regusers.id_user')
+				->where(array('id_wiki'=>$clean['id_wiki'],'has_confirmed'=>0,'-deleted'=>'no'))
+				->toList('regusers.username','regusers.e_mail')
+				->send();
+
+			$allUsers = array_merge($users,$talkUsers);
+
+			$userObj = new UsersModel();
+			$myName = $userObj->getUser($clean['created_by']);
+
+			$arrayE = new ArrayExt();
+			$fusers = $arrayE->subsetComplementary($allUsers,$myName);
+
+			//remove users that do not want the email notification
+			$inString = "'".implode("','",array_keys($fusers))."'";
+			$profile = new ProfileModel();
+			$ffusers = $profile->select('username,e_mail')
+				->from('regusers inner join profile')
+				->on('regusers.id_user = profile.created_by')
+				->where(array('send_notification'=>'yes','username'=>"in($inString)"))
+				->toList('regusers.username','regusers.e_mail')
+				->send();
+
+			$ffusers = array_flip($ffusers);
+
+			//send the notice
+			Account::sendWikiTalkNotice($myName,$ffusers,$clean['id_wiki']);
+
+			header('Refresh: 0;url=http://'.DOMAIN_NAME."/wiki/talk/".Lang::$current."/".$clean['id_wiki']);
+			exit;
 		}
 	}
 	

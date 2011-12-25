@@ -26,7 +26,7 @@
 	$t_title = $item['talk']['title'];
 	$t_id = $item['talk']['id_hard'];
 	$t_id_talk = $item['talk']['id_talk'];
-	$controller = MyStrings::$reverse[$item['hardware']['type']];
+	$controller = Hardware::getControllerFromType($item['hardware']['type']);
 	?>
 
 	<?php echo "<a href='".$this->baseUrl."/$controller/talk/$lang/$t_id#talk-$t_id_talk'>".$t_title."</a> at ".smartDate($t_date);?>

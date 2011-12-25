@@ -489,11 +489,11 @@ class WikiController extends BaseController
 				
 				$this->m['WikitalkModel']->updateTable('insert');
 
-				if ($this->m['WikitalkModel']->queryResult)
-				{
-					header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
-					die();
-				}
+// 				if ($this->m['WikitalkModel']->queryResult)
+// 				{
+// 					header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
+// 					die();
+// 				}
 			}
 		}
 		

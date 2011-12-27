@@ -36,5 +36,22 @@
 
 </div> <!--fine page-->
 
+<!-- Start of second page: language dialog -->
+<div data-role="page" id="language-dialog">
+
+	<div data-role="header" data-theme="a">
+		<h1><?php echo gtext('Choose the language');?></h1>
+	</div><!-- /header -->
+
+	<div data-role="content" data-theme="d">
+		<?php echo $language_links;?>
+	</div><!-- /content -->
+
+
+	<div data-role="footer">
+		<p><?php echo gtext('list of languages');?></p>
+	</div><!-- /footer -->
+</div><!-- /page popup -->
+
 </body>
 </html> 

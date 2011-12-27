@@ -33,14 +33,25 @@ class Lang
 		'de'	=>	'de.png,Deutsch',
 	);
 
-	public static function getLabel($langCode)
+	//$pos=0: icon, $pos=1:lang name
+	public static function getLangInfo($langCode,$pos)
 	{
 		if (array_key_exists($langCode,self::$complete))
 		{
 			$all = explode(',',self::$complete[$langCode]);
-			return $all[1];
+			return $all[$pos];
 		}
 		return $langCode;
+	}
+
+	public static function getLabel($langCode)
+	{
+		return self::getLangInfo($langCode,1);
+	}
+
+	public static function getIcon($langCode)
+	{
+		return self::getLangInfo($langCode,0);
 	}
 
 	public static $i18n = array(
@@ -358,6 +369,8 @@ class Lang
 				/*0310*/"does_not_work"	=>	"non funziona",
 				/*0311*/"works_without_3D"	=>	"funziona senza 3D",
 				/*0312*/"works_with_3D"	=>	"funziona con 3D",
+				/*0313*/"list of languages"	=>	"elenco delle lingue",
+				/*0314*/"Choose the language"	=>	"Scegli la lingua",
 			),
 		'es'	=>	array
 			(

@@ -45,9 +45,13 @@ img
 }
 
 
-
 /*jquery mobile*/
 .ui-bar-a {
     background: #B7F18C;
 }
 
+/*.ui-icon, .ui-icon-searchfield:after {
+    -moz-border-radius: 0px;
+    -webkit-border-radius: 0px;
+    background: url("images/icons-18-white.png") no-repeat scroll 0 0 rgba(0, 0, 0, 0.4);
+}*/

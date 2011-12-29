@@ -1263,8 +1263,8 @@ class Lang
 			'acquisitioncards'		=>	'carte d\'acquisition',
 			'fingerprintreaders'		=>	'lecteur d\'empreintes digitales',
 			'ethernetcards'		=>	'carte ethernet',
-			'sdcardreaders'		=>	'sd card reader',
-			'modems'		=>	'modem',
+			'sdcardreaders'		=>	'lecteur de carte SD',
+			'modem'		=>	'modem',
 		),
 		'de'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1346,7 +1346,7 @@ class Lang
 			'acquisitioncards'		=>	'cartes d\'acquisition',
 			'fingerprintreaders'		=>	'lecteurs d\'empreintes digitales ',
 			'ethernetcards'		=>	'cartes ethernet',
-			'sdcardreaders'		=>	'sd card readers',
+			'sdcardreaders'		=>	'lecteurs de cartes SD',
 			'modems'		=>	'modems',
 		),
 		'de'	=>	array(

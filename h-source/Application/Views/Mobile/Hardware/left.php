@@ -66,13 +66,13 @@
 			<li>
 				<a href="<?php echo $this->baseUrl?>/soundcards/catalogue/<?php echo $lang;?>">
 					<?php echo gtext("Sound cards");?>
-					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/H2O/audio-card.png"><a class="hardware_element_link" />
+					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/H2O/audio-card.png">
 				</a>
 			</li>
 			<li>
 				<a href="<?php echo $this->baseUrl?>/webcams/catalogue/<?php echo $lang;?>">
 					<?php echo gtext("Webcams");?>
-					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/H2O/camera-web.png"><a class="hardware_element_link" />
+					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/H2O/camera-web.png">
 				</a>
 			</li>
 			<li>

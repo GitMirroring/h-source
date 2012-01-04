@@ -20,18 +20,12 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<div data-role="footer">
-		<div class="copyright_notice_box">
-			The <a href="<?php echo $this->baseUrl."/project/index/$lang";?>"><?php echo Website::$projectName;?></a> Project
-		</div>
-		
-		<div class="footer_credits_box">
-			<a href="<?php echo $this->baseUrl."/credits/index/$lang";?>">credits</a>
-		</div>
-		
-		<div class="footer_credits_box">
-			<a href="<?php echo $this->baseUrl."/contact/index/$lang";?>">contact</a>
-		</div>
+	<div id="footer" data-role="footer">
+		<div class="ui-grid-b">
+			<div class="ui-block-a"><a rel='external' href="<?php echo $this->baseUrl."/contact/index/$lang";?>">contact</a></div>
+			<div class="ui-block-b"><a rel='external' href="<?php echo $this->baseUrl."/credits/index/$lang";?>">credits</a></div>
+			<div class="ui-block-c">The <a rel='external' href="<?php echo $this->baseUrl."/project/index/$lang";?>"><?php echo Website::$projectName;?></a> Project</div>
+		</div><!-- /grid-b -->
 	</div> <!--fine footer-->
 
 </div> <!--fine page-->

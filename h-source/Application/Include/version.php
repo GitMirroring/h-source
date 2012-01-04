@@ -26,6 +26,9 @@ class Version
 
 	public static $mobileAllowed = array(
 		'home,index',
+		'contact,index',
+		'credits,index',
+		'project,index',
 	);
 
 	//get the subfolder of the Views folder where to look for the view files

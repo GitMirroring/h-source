@@ -29,6 +29,7 @@ class Version
 		'contact,index',
 		'credits,index',
 		'project,index',
+		'hardware,catalogue',
 	);
 
 	//get the subfolder of the Views folder where to look for the view files

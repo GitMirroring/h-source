@@ -20,7 +20,7 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<div id="left">
+	<div data-role="content">
 		
 		<div class="position_tree_box">
 			Home

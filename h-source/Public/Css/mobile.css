@@ -71,9 +71,24 @@ img
 	width:100%;
 }
 
+#hardware_list
+{
+	padding:0 15px;
+	margin-top:20px;
+	margin-bottom:20px;
+}
+
 /*jquery mobile*/
 .ui-bar-a {
     background: #B7F18C;
+}
+
+.ui-li-thumb {
+    left: 5px;
+    max-height: 80px;
+    max-width: 80px;
+    position: absolute;
+    top: 5px;
 }
 
 /*.ui-icon, .ui-icon-searchfield:after {

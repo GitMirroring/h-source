@@ -82,8 +82,8 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 
 		<div data-theme='b' data-role="navbar" data-iconpos="left">
 			<ul>
-				<li><a href="<?php echo $this->baseUrl."/home/index/$lang";?>" class="ui-btn-active">Home</a></li>
-				<li><a href="<?php echo $this->baseUrl."/hardware/catalogue/$lang";?>">Hardware</a></li>
+				<li><a <?php echo $tm['home']; ?> href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a></li>
+				<li><a <?php echo $tm['hardware']; ?> href="<?php echo $this->baseUrl."/hardware/catalogue/$lang";?>">Hardware</a></li>
 				<li><a data-icon="current-lang" data-rel="dialog" href="#language-dialog"><?php echo $langLabel;?></a></li>
 			</ul>
 		</div><!-- /navbar -->

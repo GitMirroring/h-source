@@ -17,14 +17,18 @@ img
 	border:0px;
 }
 
+#footer
+{
+	padding-bottom:5px;
+	padding-top:5px;
+}
 #footer div
 {
 	text-align:center;
 }
 #footer a
 {
-/* 	text-decoration:none; */
-/* 	color:#FFF; */
+/* 	color: #DC143C; */
 }
 
 .navigation-bar
@@ -44,11 +48,15 @@ img
 	border-top:1px solid #DC143C;
 	border-bottom:1px solid #DC143C;
 }
-.position_tree_box a, .position_tree_box a.ui-link:visited
+.position_tree_box a, .position_tree_box a.ui-link:visited, .position_tree_box .ui-link
 {
 	text-decoration:none;
 	color:#DC143C;
 }
+/*.ui-body-d .ui-link {
+    color:#DC143C;
+    font-weight: bold;
+}*/
 .last_tree_element
 {
 	font-weight:bold;
@@ -73,13 +81,13 @@ img
 
 #hardware_list
 {
-	padding:0 15px;
+/* 	padding:0 15px; */
 	margin-top:20px;
 	margin-bottom:20px;
 }
 
 /*jquery mobile*/
-.ui-bar-a {
+.ui-header {
     background: #B7F18C;
 }
 

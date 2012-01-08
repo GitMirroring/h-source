@@ -26,7 +26,7 @@ class HardwareController extends BaseController
 	public function __construct($model, $controller, $queryString)
 	{
    
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
+		$this->_topMenuClasses['hardware'] = " class='currentitem ui-btn-active'";
    
 		parent::__construct($model, $controller, $queryString);
 		

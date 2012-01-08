@@ -26,7 +26,7 @@ class HomeController extends BaseController
 	public function __construct($model, $controller, $queryString)
 	{
    
-		$this->_topMenuClasses['home'] = " class='currentitem'";
+		$this->_topMenuClasses['home'] = " class='currentitem ui-btn-active'";
 		
 		parent::__construct($model, $controller, $queryString);
 		

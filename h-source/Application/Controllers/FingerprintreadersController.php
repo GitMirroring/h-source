@@ -25,8 +25,6 @@ class FingerprintreadersController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
 		$worksOptions = Fingerprintreaders::$select;
 		$worksField = 'fingerprint_works';

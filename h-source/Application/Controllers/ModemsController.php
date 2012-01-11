@@ -25,8 +25,6 @@ class ModemsController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
 		$worksOptions = Modems::$select;
 		$worksField = 'compatibility';

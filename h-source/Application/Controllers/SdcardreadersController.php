@@ -25,8 +25,6 @@ class SdcardreadersController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
 		$worksOptions = Sdcardreaders::$select;
 		$worksField = 'sd_card_works';

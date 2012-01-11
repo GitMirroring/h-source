@@ -81,13 +81,20 @@ class GenericModel extends Model_Tree {
 	{
 		$html = null;
 		$listArray = array('page','history_page');
+
+		$count = 0;
 		
 		foreach ($viewArgs as $field => $value)
 		{
-			if (!in_array($field,$listArray))
+			if ($count < 5)
 			{
-				$value = getTranslationFunction($field) !== 'gtext' ? gtext(call_user_func(getTranslationFunction($field),$value)) : gtext($value);
-				$html .= "<div class='viewall_popup_menu_status_item'>".$value."</div>\n";
+				if (!in_array($field,$listArray))
+				{
+					$value = getTranslationFunction($field) !== 'gtext' ? gtext(call_user_func(getTranslationFunction($field),$value)) : gtext($value);
+					$html .= "<div class='viewall_popup_menu_status_item'>".$value."</div>\n";
+
+					$count++;
+				}
 			}
 		}
 		return $html;

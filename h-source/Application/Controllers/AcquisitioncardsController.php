@@ -25,8 +25,6 @@ class AcquisitioncardsController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
 		$worksOptions = Acquisitioncards::$select;
 		$worksField = 'compatibility';

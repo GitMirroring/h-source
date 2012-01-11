@@ -25,8 +25,6 @@ class EthernetcardsController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
 		$worksOptions = Ethernetcards::$select;
 		$worksField = 'ethernet_card_works';

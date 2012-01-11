@@ -25,9 +25,7 @@ class NotebooksController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
-		
+
 		parent::__construct($model, $controller, $queryString);
 		
 		//load the model
@@ -88,6 +86,10 @@ class NotebooksController extends GenericController
 		);
 
 		$this->setArgKeys($argKeys);
+
+		$data['worksField'] = 'compatibility';
+		
+		$data['notFoundString'] = "No notebooks found";
 		
 		$data['title'] = 'Notebooks';
 		$this->append($data);

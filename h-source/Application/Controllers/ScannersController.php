@@ -25,8 +25,6 @@ class ScannersController extends GenericController
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
-		$this->_topMenuClasses['hardware'] = " class='currentitem'";
 
 		parent::__construct($model, $controller, $queryString);
 		

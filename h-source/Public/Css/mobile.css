@@ -85,7 +85,23 @@ img
 	margin-top:20px;
 	margin-bottom:20px;
 }
-
+.bottom_licence_notice
+{
+	clear:left;
+	clear:right;
+	font:normal 12px/1.2 sans-serif,arial;
+	padding:10px;
+	background:#E0FFFF;
+	margin:25px 0px 5px 0px;
+}
+.page_list
+{
+	margin-bottom:28px;
+}
+.notebook_view_title
+{
+	margin-bottom:28px;
+}
 /*jquery mobile*/
 .ui-header {
     background: #B7F18C;

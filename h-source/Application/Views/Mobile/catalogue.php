@@ -20,17 +20,6 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-		<div class="ui-grid-a page_list">
-			<?php if ( $recordNumber > 10 ) { ?>
-			<?php if ($this->viewArgs['page'] > 1) { ?>
-				<div class="ui-block-a"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']-1);?>" data-inline="true" data-icon="arrow-l" data-theme="b" data-role="button">previous</a></div>
-			<?php } ?>
-			<?php if ($this->viewArgs['page'] < $numberOfPages) { ?>
-				<div style="text-align:right;" class="ui-block-b"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']+1);?>" data-inline="true" data-icon="arrow-r" data-iconpos="right" data-theme="b" data-role="button">next</a></div>
-			<?php } ?>
-			<?php } ?>
-		</div>
-
 		<!--if no device is found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>
 		<div class="viewall_no_items_found">
@@ -39,7 +28,8 @@
 		<?php } ?>
 		
 		<!--loop-->
-		<ul class="devices_list" data-role="listview">
+		<ul class="devices_list" data-dividertheme="b" data-role="listview">
+			<li data-role="list-divider"><h5><?php echo gtext("List of");?> <b><?php echo plural($this->controller);?></b></h5></li>
 			<?php foreach ($table as $item) {?>
 			<li><a href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/".$item['hardware']['id_hard'].'/'.encodeUrl($item['hardware']['model']).$this->viewStatus;?>">
 					<img src="<?php echo Hardware::getIconFromType($item['hardware']['type']);?>" alt="France" class="ui-li-icon" />
@@ -82,3 +72,14 @@
 			</li>
 			<?php } ?>
 		</ul>
+
+		<div class="ui-grid-a page_list">
+			<?php if ( $recordNumber > 10 ) { ?>
+			<?php if ($this->viewArgs['page'] > 1) { ?>
+				<div class="ui-block-a"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']-1);?>" data-inline="true" data-icon="arrow-l" data-theme="b" data-role="button">previous</a></div>
+			<?php } ?>
+			<?php if ($this->viewArgs['page'] < $numberOfPages) { ?>
+				<div style="text-align:right;" class="ui-block-b"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']+1);?>" data-inline="true" data-icon="arrow-r" data-iconpos="right" data-theme="b" data-role="button">next</a></div>
+			<?php } ?>
+			<?php } ?>
+		</div>

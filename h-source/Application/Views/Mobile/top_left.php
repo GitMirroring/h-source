@@ -37,11 +37,7 @@
 			</h4>
 
 		<?php } else if (strcmp($this->action,'catalogue') === 0) { ?>
-		
-			<div class="notebook_view_title">
-				<?php echo gtext("List of");?> <b><?php echo plural($this->controller);?></b>
-			</div>
-	
+
 			<?php echo $topNotice;?>
-		
+			
 		<?php } ?>

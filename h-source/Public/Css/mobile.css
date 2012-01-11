@@ -96,8 +96,9 @@ img
 }
 .page_list
 {
-	margin-bottom:28px;
+	margin-top:28px;
 }
+
 .notebook_view_title
 {
 	margin-bottom:28px;
@@ -113,6 +114,10 @@ img
     max-width: 70px;
     position: absolute;
     top: 5px;
+}
+
+.ui-content .ui-listview {
+    margin: 15px -15px;
 }
 
 /*.ui-icon, .ui-icon-searchfield:after {

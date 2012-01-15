@@ -250,6 +250,7 @@ class Notebooks extends Hardware
 		"Acer"					=>	"Acer",
 		"Apple"					=>	"Apple",
 		"Asus"					=>	"Asus",
+		"CLEVO CO."				=>	"CLEVO-CO",
 		"Compal Electronics"	=>	"Compal-Electronics",
 		"COMPAQ"				=>	"COMPAQ",
 		"Dell"					=>	"Dell",

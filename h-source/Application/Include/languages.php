@@ -371,6 +371,10 @@ class Lang
 				/*0312*/"works_with_3D"	=>	"funziona con 3D",
 				/*0313*/"list of languages"	=>	"elenco delle lingue",
 				/*0314*/"Choose the language"	=>	"Scegli la lingua",
+				/*0315*/"back"	=>	"indietro",
+				/*0316*/"next"	=>	"successivi",
+				/*0317*/"previous"	=>	"precedenti",
+				/*0318*/"type"	=>	"tipo",
 			),
 		'es'	=>	array
 			(

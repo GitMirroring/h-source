@@ -28,14 +28,14 @@
 	
 		<?php if (strcmp($this->action,'view') === 0) { ?>
 
-			<div class="notebook_view_title">
-				<?php echo singular($this->controller);?> <b><?php echo $ne_name;?></b>
+			<div class="back_button">
+				<a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang".$this->viewStatus;?>" data-inline="true" data-icon="arrow-l" data-iconpos="left" data-theme="b" data-role="button"><?php echo gtext('back');?></a>
 			</div>
-			
-			<h4 class="view_page_back_button">
-				<a title="Back to the list of <?php echo plural($this->controller);?>" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
-			</h4>
 
+			<!--<div class="device_view_title">
+				<?php echo singular($this->controller);?> <b><?php echo $ne_name;?></b>
+			</div>-->
+		
 		<?php } else if (strcmp($this->action,'catalogue') === 0) { ?>
 
 			<?php echo $topNotice;?>

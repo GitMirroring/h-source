@@ -26,6 +26,10 @@
 			<?php echo gtext($notFoundString);?>..
 		</div>
 		<?php } ?>
+
+		<div class="back_button">
+			<a rel="external" href="<?php echo $this->baseUrl."/hardware/catalogue/$lang/"?>" data-inline="true" data-icon="arrow-l" data-iconpos="left" data-theme="b" data-role="button"><?php echo gtext('back');?></a>
+		</div>
 		
 		<!--loop-->
 		<ul class="devices_list" data-dividertheme="b" data-role="listview">
@@ -76,10 +80,10 @@
 		<div class="ui-grid-a page_list">
 			<?php if ( $recordNumber > 10 ) { ?>
 			<?php if ($this->viewArgs['page'] > 1) { ?>
-				<div class="ui-block-a"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']-1);?>" data-inline="true" data-icon="arrow-l" data-theme="b" data-role="button">previous</a></div>
+				<div class="ui-block-a"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']-1);?>" data-inline="true" data-icon="arrow-l" data-theme="b" data-role="button"><?php echo gtext('previous');?></a></div>
 			<?php } ?>
 			<?php if ($this->viewArgs['page'] < $numberOfPages) { ?>
-				<div style="text-align:right;" class="ui-block-b"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']+1);?>" data-inline="true" data-icon="arrow-r" data-iconpos="right" data-theme="b" data-role="button">next</a></div>
+				<div style="text-align:right;" class="ui-block-b"><a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang/".($this->viewArgs['page']+1);?>" data-inline="true" data-icon="arrow-r" data-iconpos="right" data-theme="b" data-role="button"><?php echo gtext('next');?></a></div>
 			<?php } ?>
 			<?php } ?>
 		</div>

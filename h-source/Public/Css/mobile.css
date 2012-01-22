@@ -120,7 +120,45 @@ img
     margin: 15px -15px;
 }
 
+#language-dialog .ui-header .ui-title
+{
+    display: block;
+    font-size: 16px;
+    margin: 0.7em 0;
+    margin-left:30px;
+    margin-top:0.8em;
+    text-align: left;
+}
+.main_content_element
+{
+	padding:5px 0;
+	border-top:1px dashed #000;
+}
 
+.track_alert
+{
+	border:10px solid red;
+	padding:5px;
+}
+
+.device_description
+{
+	background-color:#E6E6FA;
+	padding:5px;
+}
+
+.ui-li-desc { white-space: normal; }
+.ui-li-heading { white-space: normal; }
+
+
+.devices_list .ui-li-desc
+{
+/* 	border-bottom:1px dashed #A9A9A9; */
+}
+
+.ui-listview .ui-li-icon {
+    top: 1.3em;
+}
 
 /*.ui-icon, .ui-icon-searchfield:after {
     -moz-border-radius: 0px;

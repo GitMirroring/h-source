@@ -56,6 +56,16 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 		background-image: url(<?php echo $this->baseUrl;?>/Public/Img/Famfamfam/<?php echo $langIcon;?>);
 		background-position:1px 4px;
 	}
+	.ui-icon-go-to-hardware
+	{
+		background-image: url(<?php echo $this->baseUrl;?>/Public/Img/Crystal/hardware.png);
+		background-position:1px 0px;
+	}
+	.ui-icon-go-to-home
+	{
+		background-image: url(<?php echo $this->baseUrl;?>/Public/Img/Crystal/home.png);
+		background-position:1px 1px;
+	}
 	</style>
 	
 	<script type="text/javascript">
@@ -82,8 +92,8 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 
 		<div data-theme='b' data-role="navbar" data-iconpos="left">
 			<ul>
-				<li><a <?php echo $tm['home']; ?> href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a></li>
-				<li><a <?php echo $tm['hardware']; ?> href="<?php echo $this->baseUrl."/hardware/catalogue/$lang";?>">Hardware</a></li>
+				<li><a data-icon="go-to-home" <?php echo $tm['home']; ?> href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a></li>
+				<li><a data-icon="go-to-hardware" <?php echo $tm['hardware']; ?> href="<?php echo $this->baseUrl."/hardware/catalogue/$lang";?>">Hardware</a></li>
 				<li><a data-icon="current-lang" data-rel="dialog" href="#language-dialog"><?php echo $langLabel;?></a></li>
 			</ul>
 		</div><!-- /navbar -->

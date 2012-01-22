@@ -28,6 +28,10 @@
 		</div>
 		<?php } ?>
 
+		<div class="version_div">
+			<a href="<?php echo $this->baseUrl."/home/index/$lang?version=mobile";?>"><img src="<?php echo $this->baseUrl."/Public/Img/mobile.png";?>"></a>
+		</div>
+		
 		<div class="login_table_box">
 		
 			<?php if ($islogged === 'yes') { ?>
@@ -147,8 +151,9 @@
 			</div>
 		</div>
 
+		
 		<div class="rss_right_box">
-			<img src="<?php echo $this->baseUrl."/Public/Img/Crystal/rss.png";?>"> <div class="rss_right_box_text"><a href="<?php echo $this->baseUrl."/rss/modifications/$lang";?>">RSS feeds</a></div>
+			<a href="<?php echo $this->baseUrl."/rss/modifications/$lang";?>"><img src="<?php echo $this->baseUrl."/Public/Img/rss.png";?>"></a>
 		</div>
 		
 		<div class="right_box_ext_box">

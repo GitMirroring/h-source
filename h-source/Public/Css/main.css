@@ -123,6 +123,8 @@ div#right
 	clear:left;
 	margin:5px;
 	margin-bottom:35px;
+/* 	border:1px solid #B7F18C; */
+/* 	padding:5px; */
 }
 .statistics_ext_box
 {
@@ -824,7 +826,7 @@ ins
 
 .who_you_are_and_logout, .your_panel_link
 {
-	margin:5px 0px 15px 0px;
+	margin:0px 0px 10px 0px;
 	padding:5px 10px;
 	background-color:#B7F18C;
 /* 	font-weight:bold; */
@@ -834,6 +836,7 @@ ins
 .your_panel_link
 {
 	background:#DC143C;
+	margin-bottom:0px;
 /* 	color:#FFF; */
 }
 .your_panel_link a
@@ -989,9 +992,12 @@ ins
 
 .manage_account_link_box
 {
-	margin:5px 0px;
+	margin-top:5px;
 }
-
+.manage_account_link_box a
+{
+	color:#000;
+}
 .login_right_box
 {
 	margin-bottom:15px;
@@ -1923,16 +1929,18 @@ span.entry_label_small
 }
 .rss_right_box
 {
-	margin-bottom:25px;
+	text-align:center;
+	padding:5px;
+	margin-bottom:15px;
+/*	margin-bottom:25px;
 	padding:5px;
 	overflow:hidden;
 	height:32px;
 	background-color:#C7DAEF;
-	color:#FFF;
-/* 	border:1px solid #E0FFFF; */
+	color:#FFF;*/
 }
 
-.rss_right_box img
+/*.rss_right_box img
 {
 	float:left;
 }
@@ -1947,7 +1955,7 @@ span.entry_label_small
 	color:#000;
 /* 	text-decoration:none; */
 	font-weight:normal;
-}
+}*/
 
 /*tabs*/
 .description_tabs
@@ -2068,6 +2076,31 @@ div#description_tabs_content
 	margin:0 5px;
 }
 
+.version_div
+{
+	margin-bottom:30px;
+	text-align:center;
+}
+/*.version_div a
+{
+	display:block;
+	background-color: #C7DAEF;
+    margin: 5px 5px;
+    margin-bottom:20px;
+    padding: 5px 10px;
+    padding-left:5px;
+    color:#000;
+    text-decoration:none;
+    font-weight:bold;
+}
+.version_div a img
+{
+	vertical-align:middle;
+}*/
+/*.version_div a div
+{
+	padding-top:14px;
+}*/
 /*
 Start - temporarily added due to transformation of help pages
 2011-05-29 joeko

@@ -52,7 +52,7 @@ class AcquisitioncardsController extends GenericController
 			'history_page:forceNat'				=>	1,
 			'vendor:sanitizeString'				=>	'undef',
 			'comm_year:sanitizeString'			=>	'undef',
-			'compatibility:sanitizeString'			=>	'undef',
+			'compatibility:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
 			'sort-by:sanitizeString'			=>	'undef'
 		);

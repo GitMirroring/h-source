@@ -45,7 +45,7 @@
 				<img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($item[$tableName]['type']);?>"> <b><?php echo $item[$tableName]['model'];?></b>
 			</h3>
 
-			<div class="model_id">(<?php echo gtext("model id");?>: <?php echo $id_hard;?>)</div>
+			<div class="model_id">(<?php echo gtext("model id");?>: <b><?php echo $id_hard;?>)</b></div>
 
 			<?php if ( strcmp($item[$tableName]['other_names'],'') !== 0 ) { ?>
 			<div class="ui-grid-a main_content_element">

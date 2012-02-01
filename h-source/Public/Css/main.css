@@ -1043,6 +1043,7 @@ ins
 
 .copyright_notice_box, .footer_credits_box
 {
+	text-align:center;
 	width:120px;
 	float:right;
 	font: normal 12px/1 sans-serif,arial;
@@ -1051,7 +1052,7 @@ ins
 }
 .footer_credits_box
 {
-	width:40px;
+	width:60px;
 	border-left:3px solid #FFF;
 }
 .home_objectives_description

@@ -25,6 +25,8 @@ class ProjectController extends BaseController
 
 	public function __construct($model, $controller, $queryString)
 	{
+		$this->_topMenuClasses['project'] = " class='currentitem ui-btn-active'";
+		
 		parent::__construct($model, $controller, $queryString);
 		
 		$data['title'] = 'project - '.Website::$generalName;

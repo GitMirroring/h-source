@@ -21,11 +21,19 @@
 ?>
 
 	<div id="footer" data-role="footer">
-		<div class="ui-grid-b">
-			<div class="ui-block-a"><a rel='external' href="<?php echo $this->baseUrl."/contact/index/$lang";?>">contact</a></div>
-			<div class="ui-block-b"><a rel='external' href="<?php echo $this->baseUrl."/credits/index/$lang";?>">credits</a></div>
-			<div class="ui-block-c">The <a rel='external' href="<?php echo $this->baseUrl."/project/index/$lang";?>"><?php echo Website::$projectName;?></a> Project</div>
-		</div><!-- /grid-b -->
+
+		<div data-theme='b' data-role="navbar">
+			<ul>
+				<li><a <?php echo $tm['contact']; ?> rel='external' href="<?php echo $this->baseUrl."/contact/index/$lang";?>"><?php echo gtext("contact us");?></a></li>
+				<li><a <?php echo $tm['credits']; ?> rel='external' href="<?php echo $this->baseUrl."/credits/index/$lang";?>"><?php echo gtext("credits");?></a></li>
+				<li><a <?php echo $tm['project']; ?> rel='external' href="<?php echo $this->baseUrl."/project/index/$lang";?>">The <?php echo Website::$projectName;?> Project</a></li>
+			</ul>
+		</div><!-- /navbar -->
+		<div data-role="navbar">
+			<ul>
+				<li><a href="<?php echo $this->baseUrl."/home/index/$lang?version=desktop";?>"><?php echo gtext("desktop version");?></a></li>
+			</ul>
+		</div><!-- /navbar -->
 	</div> <!--fine footer-->
 
 </div> <!--fine page-->

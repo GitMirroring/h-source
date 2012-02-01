@@ -26,11 +26,11 @@
 		</div>
 		
 		<div class="footer_credits_box">
-			<a href="<?php echo $this->baseUrl."/credits/index/$lang";?>">credits</a>
+			<a href="<?php echo $this->baseUrl."/credits/index/$lang";?>"><?php echo gtext("credits");?></a>
 		</div>
 		
 		<div class="footer_credits_box">
-			<a href="<?php echo $this->baseUrl."/contact/index/$lang";?>">contact</a>
+			<a href="<?php echo $this->baseUrl."/contact/index/$lang";?>"><?php echo gtext("contact us");?></a>
 		</div>
 	</div> <!--fine footer-->
 

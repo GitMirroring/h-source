@@ -26,7 +26,7 @@ class CreditsController extends BaseController
 	public function __construct($model, $controller, $queryString)
 	{
    
-		$this->_topMenuClasses['credits'] = " class='currentitem'";
+		$this->_topMenuClasses['credits'] = " class='currentitem ui-btn-active'";
 		
 		parent::__construct($model, $controller, $queryString);
 		

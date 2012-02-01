@@ -376,6 +376,9 @@ class Lang
 				/*0316*/"next"	=>	"successivi",
 				/*0317*/"previous"	=>	"precedenti",
 				/*0318*/"type"	=>	"tipo",
+				/*0319*/"contact us"	=>	"contattaci",
+				/*0320*/"credits"	=>	"crediti",
+				/*0321*/"desktop version"	=>	"versione desktop",
 			),
 		'es'	=>	array
 			(

@@ -26,7 +26,7 @@ class ContactController extends BaseController
 	public function __construct($model, $controller, $queryString)
 	{
 		
-		$this->_topMenuClasses['contact'] = " class='currentitem'";
+		$this->_topMenuClasses['contact'] = " class='currentitem ui-btn-active'";
 		
 		parent::__construct($model, $controller, $queryString);
 		

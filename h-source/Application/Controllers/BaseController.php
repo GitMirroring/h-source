@@ -44,6 +44,7 @@ class BaseController extends Controller
 		"download"		=>	null,
 		"help"			=>	null,
 		"wiki"			=>	null,
+		"project"		=>	null,
 	);
 	
 	public function __construct($model, $controller, $queryString) {

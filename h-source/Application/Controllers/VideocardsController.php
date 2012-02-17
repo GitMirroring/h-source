@@ -51,6 +51,7 @@ class VideocardsController extends GenericController
 			'video_card_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
 			'sort-by:sanitizeString'		=>	'undef',
+			'search_string:sanitizeString'	=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

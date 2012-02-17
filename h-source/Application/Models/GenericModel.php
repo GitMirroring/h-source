@@ -80,7 +80,7 @@ class GenericModel extends Model_Tree {
 	public function getPopupLabel($viewArgs)
 	{
 		$html = null;
-		$listArray = array('page','history_page');
+		$listArray = array('page','history_page','search_string');
 
 		$count = 0;
 		

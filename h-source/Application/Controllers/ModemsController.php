@@ -54,7 +54,8 @@ class ModemsController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'compatibility:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef'
+			'sort-by:sanitizeString'			=>	'undef',
+			'search_string:sanitizeString'		=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

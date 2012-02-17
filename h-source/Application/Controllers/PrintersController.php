@@ -76,6 +76,7 @@ class PrintersController extends GenericController
 			'comm_year:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
 			'sort-by:sanitizeString'		=>	'undef',
+			'search_string:sanitizeString'	=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

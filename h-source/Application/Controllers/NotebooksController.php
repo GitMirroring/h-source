@@ -83,6 +83,7 @@ class NotebooksController extends GenericController
 			'sort-by:sanitizeString'		=>	'undef',
 			'bios:sanitizeString'			=>	'undef',
 			'architecture:sanitizeString'	=>	'undef',
+			'search_string:sanitizeString'	=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

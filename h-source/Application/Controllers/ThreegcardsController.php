@@ -50,7 +50,8 @@ class ThreegcardsController extends GenericController
 			'comm_year:sanitizeString'		=>	'undef',
 			'wifi_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
-			'sort-by:sanitizeString'		=>	'undef'
+			'sort-by:sanitizeString'		=>	'undef',
+			'search_string:sanitizeString'	=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

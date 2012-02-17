@@ -54,7 +54,8 @@ class SdcardreadersController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'sd_card_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef'
+			'sort-by:sanitizeString'			=>	'undef',
+			'search_string:sanitizeString'		=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

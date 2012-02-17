@@ -50,7 +50,8 @@ class WebcamsController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'webcam_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef'
+			'sort-by:sanitizeString'			=>	'undef',
+			'search_string:sanitizeString'		=>	'undef'
 		);
 
 		$this->setArgKeys($argKeys);

@@ -2082,6 +2082,19 @@ div#description_tabs_content
 	margin-bottom:30px;
 	text-align:center;
 }
+
+.model_string_search_form
+{
+	margin:5px;
+	padding:8px;
+	background-color:#C7DAEF;
+	border: 1px solid #6495ED;
+}
+
+.model_string_search_form img
+{
+	vertical-align:-3px;
+}
 /*.version_div a
 {
 	display:block;

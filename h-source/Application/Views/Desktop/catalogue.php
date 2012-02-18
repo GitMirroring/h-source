@@ -40,6 +40,14 @@
 			</div>
 		</div>
 		<?php } ?>
+
+		<div class="model_string_search_form">
+			<form action="<?php echo $this->currPage."/$lang".$this->viewStatus;?>">
+				<input type="text" value="<?php echo $search_string_form_value;?>" name="search_string">
+				<a href="<?php echo $this->currPage."/$lang".$this->viewStatus;?>"><img src="<?php echo $this->baseUrl."/Public/Img/Crystal/button_cancel.png";?>" /></a>
+				<input type="submit" value="<?php echo gtext('Search');?>" name="submit">
+			</form>
+		</div>
 		
 		<!--if no notebooks found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>

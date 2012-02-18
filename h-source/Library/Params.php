@@ -57,4 +57,7 @@ class Params
 	//subfolder of the View folder where to look for view files
 	public static $viewSubfolder = null;
 
+	//global website language used by the models and by the helpers
+	public static $language = 'En';
+
 }

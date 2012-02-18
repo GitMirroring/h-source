@@ -121,7 +121,7 @@ abstract class Model_Base
 	protected $_arraySoftCheck; //Array_Validate_Soft object
 	
 	public $db; //reference to the database layer class
-	protected $_lang = 'En'; //language of notices
+	protected $_lang = null; //language of notices
 
 
 	public function __construct() {
@@ -135,6 +135,9 @@ abstract class Model_Base
 		$this->_arraySoftCheck = new Array_Validate_Soft($this->_lang);
 		
 		$this->identifierName = $this->_idFieldsArray[0];
+
+		//set the language of notices
+		$this->_lang = Params::$language;
 
 		//create the $_resultString object (result strings of the db queries)
 		$modelStringClass = 'Lang_'.$this->_lang.'_ModelStrings';

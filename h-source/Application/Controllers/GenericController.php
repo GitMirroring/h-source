@@ -506,7 +506,7 @@ class GenericController extends BaseController
 		
 		//set search_string to undef to clean the model name filter
 		$this->viewArgs['search_string'] = "undef";
-		$this->buildStatus();
+		$data['clearViewStatus'] = Url::createUrl($this->viewArgs);
 
 		$this->append($data);
 		

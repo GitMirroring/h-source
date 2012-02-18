@@ -42,9 +42,9 @@
 		<?php } ?>
 
 		<div class="model_string_search_form">
-			<form action="<?php echo $this->currPage."/$lang".$this->viewStatus;?>">
+			<form action="<?php echo $this->currPage."/$lang".$clearViewStatus;?>" method="GET">
 				<input type="text" value="<?php echo $search_string_form_value;?>" name="search_string">
-				<a href="<?php echo $this->currPage."/$lang".$this->viewStatus;?>"><img src="<?php echo $this->baseUrl."/Public/Img/Crystal/button_cancel.png";?>" /></a>
+				<a href="<?php echo $this->currPage."/$lang".$clearViewStatus;?>"><img src="<?php echo $this->baseUrl."/Public/Img/Crystal/button_cancel.png";?>" /></a>
 				<input type="submit" value="<?php echo gtext('Search');?>" name="submit">
 			</form>
 		</div>

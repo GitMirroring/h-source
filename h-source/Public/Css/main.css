@@ -537,8 +537,11 @@ div.history_page_list_news a
 .viewall_no_items_found
 {
 	font:normal 14px/1 sans-serif,arial;
-	margin:10px;
+	margin:20px 5px;
 	padding:5px;
+/* 	color: #FF4500; */
+	border-top:1px solid #FF4500;
+	border-bottom:1px solid #FF4500;
 }
 
 
@@ -985,7 +988,7 @@ ins
 {
 	clear:left;
 	clear:right;
-	margin-bottom:20px;
+	margin-bottom:30px;
 /* 	background:#E0FFFF; */
 	padding:0px 10px 10px 0px;
 }
@@ -2089,6 +2092,7 @@ div#description_tabs_content
 	padding:8px;
 	background-color:#C7DAEF;
 	border: 1px solid #6495ED;
+	width:280px;
 }
 
 .model_string_search_form img

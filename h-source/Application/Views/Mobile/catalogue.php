@@ -20,6 +20,19 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
+		<div class="back_button">
+			<a rel="external" href="<?php echo $this->baseUrl."/hardware/catalogue/$lang/"?>" data-inline="true" data-icon="arrow-l" data-iconpos="left" data-theme="b" data-role="button"><?php echo gtext('back');?></a>
+		</div>
+
+		<div class="ui-body ui-body-c">
+			<form action="<?php echo $this->currPage."/$lang".$clearViewStatus;?>" method="GET">
+				
+				<input type="search" name="search_string" id="basic" data-mini="true" value="<?php echo $search_string_form_value;?>"/>
+
+				<button type="submit" data-theme="d"><?php echo gtext('Search');?></button>
+			</form>
+		</div>
+		
 		<!--if no device is found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>
 		<div class="viewall_no_items_found">
@@ -27,13 +40,11 @@
 		</div>
 		<?php } ?>
 
-		<div class="back_button">
-			<a rel="external" href="<?php echo $this->baseUrl."/hardware/catalogue/$lang/"?>" data-inline="true" data-icon="arrow-l" data-iconpos="left" data-theme="b" data-role="button"><?php echo gtext('back');?></a>
-		</div>
-		
 		<!--loop-->
 		<ul class="devices_list" data-dividertheme="b" data-role="listview">
+			<?php if (count($table) > 0) { ?>
 			<li data-role="list-divider"><h5><?php echo gtext("List of");?> <b><?php echo plural($this->controller);?></b></h5></li>
+			<?php } ?>
 			<?php foreach ($table as $item) {?>
 			<li><a href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/".$item['hardware']['id_hard'].'/'.encodeUrl($item['hardware']['model']).$this->viewStatus;?>">
 					<img src="<?php echo Hardware::getIconFromType($item['hardware']['type']);?>" alt="France" class="ui-li-icon" />

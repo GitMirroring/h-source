@@ -49,7 +49,6 @@
 		<?php echo $language_links;?>
 	</div><!-- /content -->
 
-
 	<div data-role="footer">
 		<p><?php echo gtext('list of languages');?></p>
 	</div><!-- /footer -->

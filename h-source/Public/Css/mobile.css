@@ -147,6 +147,21 @@ img
 	padding:5px;
 }
 
+.viewall_no_items_found
+{
+	font:normal 14px/1 sans-serif,arial;
+	margin:20px 5px;
+	padding:5px;
+/* 	color: #FF4500; */
+	border-top:1px solid #FF4500;
+	border-bottom:1px solid #FF4500;
+}
+
+.ui-body {
+    padding-top: 0.8em;
+    margin-top:10px;
+}
+
 .ui-li-desc { white-space: normal; }
 .ui-li-heading { white-space: normal; }
 

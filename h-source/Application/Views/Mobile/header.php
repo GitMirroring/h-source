@@ -88,7 +88,10 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 
 <div data-role="page" data-theme="d">
 	<div data-role="header">
-		<img src="<?php echo $this->baseUrl;?>/Public/Img/title.png">
+		<div class="ui-grid-a">
+			<div class="ui-block-a"><img width="150px" src="<?php echo $this->baseUrl;?>/Public/Img/title.png"></div>
+			<div class="ui-block-b"></div>
+		</div><!-- /grid-a -->
 
 		<div data-theme='b' data-role="navbar" data-iconpos="left">
 			<ul>

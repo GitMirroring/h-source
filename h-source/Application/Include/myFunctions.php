@@ -81,18 +81,6 @@ function smartDate($uglyDate = null, $lang = 'en')
 	{
 		return date('H:i, j ',strtotime($uglyDate)).gtext(date('F',strtotime($uglyDate))).date(' Y',strtotime($uglyDate));
 	}
-// 	switch ($lang)
-// 	{
-// 		case 'en':
-// 			$smDate =  date('H:i, d F Y',strtotime($uglyDate));
-// 			break;
-// 		case 'it':
-// 			$smDate =  date('H:i, d F Y',strtotime($uglyDate));
-// 			break;
-// 		default:
-// 			$smDate = date('H:i, d F Y',strtotime($uglyDate)).date(' F ',strtotime($uglyDate)).date('Y',strtotime($uglyDate));
-// 	}
-// 	return $smDate;
 }
 
 function pubDateFormat($uglyDate = null)

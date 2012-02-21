@@ -23,10 +23,10 @@
 if (!defined('EG')) die('Direct access not allowed!');
 
 
-define('DB', 'hsource');
-define('USER', 'root');
-define('PWD', 'phpmyadmin');
-define('HOST', 'localhost');
+define('DB', '');
+define('USER', '');
+define('PWD', '');
+define('HOST', '');
 
 /*default controller name*/
 define('DEFAULT_CONTROLLER','home');
@@ -35,7 +35,7 @@ define('DEFAULT_CONTROLLER','home');
 define('DEFAULT_ACTION','index');
 
 /*website parameters*/
-define('DOMAIN_NAME','localhost');
+define('DOMAIN_NAME','h-source');
 
 /*type of database.*/
 //it can be: Mysql, Mysqli or None (first letter in uppercase)

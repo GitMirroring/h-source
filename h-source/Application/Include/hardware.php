@@ -197,6 +197,7 @@ class Wifi extends Hardware
 		"mini-PCI"			=>	"mini-PCI",
 		"mini-PCI-E"		=>	"mini-PCI-E",
 		"ExpressCard"		=>	"ExpressCard",
+		"Ethernet"			=>	"Ethernet",
 		"PCMCIA/PC-Card"	=>	"PC-Card",
 	);
 	
@@ -208,6 +209,7 @@ class Wifi extends Hardware
 		"mini-PCI"			=>	"mini-PCI",
 		"mini-PCI-E"		=>	"mini-PCI-E",
 		"ExpressCard"		=>	"ExpressCard",
+		"Ethernet"			=>	"Ethernet",
 		"PC-Card"			=>	"PCMCIA/PC-Card",
 	);
 	

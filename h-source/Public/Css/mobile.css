@@ -164,7 +164,7 @@ img
 
 .ui-li-desc { white-space: normal; }
 .ui-li-heading { white-space: normal; }
-
+.ui-li .ui-btn-text a.ui-link-inherit { white-space: normal;  }
 
 .devices_list .ui-li-desc
 {

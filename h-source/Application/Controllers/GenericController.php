@@ -502,7 +502,7 @@ class GenericController extends BaseController
 
 		$data['popupLabel'] = $this->mod->getPopupLabel($this->viewArgs);
 
-		$data["search_string_form_value"] = strcmp($this->viewArgs['search_string'],Params::$nullQueryValue) === 0 ? gtext("model name") : $this->viewArgs['search_string'];
+		$data["search_string_form_value"] = strcmp($this->viewArgs['search_string'],Params::$nullQueryValue) === 0 ? "" : $this->viewArgs['search_string'];
 		
 		//set search_string to undef to clean the model name filter
 		$this->viewArgs['search_string'] = "undef";

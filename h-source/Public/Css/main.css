@@ -1856,7 +1856,7 @@ td.text_item_date
 	font:normal 12px/1 sans-serif;
 	color:#000;
 }
-span.entry_label_small
+.entry_label_small
 {
 	font-weight:normal;
 	font-size:12px;

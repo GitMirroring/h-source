@@ -700,7 +700,7 @@ class Lang
 				/*0316*/"next"	=>	"siguiente",
 				/*0317*/"previous"	=>	"anterior",
 				/*0318*/"type"	=>	"tipo",
-				/*0319*/"contact us"	=>	"contactenos",
+				/*0319*/"contact us"	=>	"contacto",
 				/*0320*/"credits"	=>	"créditos",
 				/*0321*/"desktop version"	=>	"versión de escritorio",
 			),
@@ -1020,6 +1020,13 @@ class Lang
 				/*0312*/"works_with_3D"	=>	"fonctionne_avec_3D",
 				/*0313*/"list of languages"	=>	"liste de langues",
 				/*0314*/"Choose the language"	=>	"Choisissez la langue",
+				/*0315*/"back"	=>	"retour",
+				/*0316*/"next"	=>	"suivant",
+				/*0317*/"previous"	=>	"précédent",
+				/*0318*/"type"	=>	"type",
+				/*0319*/"contact us"	=>	"contactez-nous",
+				/*0320*/"credits"	=>	"crédits",
+				/*0321*/"desktop version"	=>	"version du bureau",
 			),
 		'de'	=>	array
 			(

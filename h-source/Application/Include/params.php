@@ -24,7 +24,7 @@ class Website
 {
 	static public $generalMail = "";
 	
-	static public $generalName = "h-node.com";
+	static public $generalName = "h-node.org";
 	
 	static public $projectName = "h-node";
 	

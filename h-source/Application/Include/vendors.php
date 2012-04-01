@@ -97,7 +97,7 @@ class Vendors
 		'0e55'	=>	'HaSoTec-GmbH',
 		'0f62'	=>	'Acrox-Technologies-Co.-Ltd.',
 		'1001'	=>	'Kolter-Electronic',
-		'1002'	=>	'ATI',
+		'1002'	=>	'Advanced-Micro-Devices-AMD',
 		'1003'	=>	'ULSI-Systems',
 		'1004'	=>	'VLSI-Technology-Inc',
 		'1005'	=>	'Avance-Logic-Inc.-ALI',

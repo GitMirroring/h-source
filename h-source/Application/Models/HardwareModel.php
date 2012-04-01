@@ -81,7 +81,7 @@ class HardwareModel extends Model_Map {
 			"+checkMatch|".Hardware::$regExpressions['vendorid_productid']	=>	"pci_id|<i>VendorID:ProductID</i> has to have the following format: [a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}",
 			"checkLength|99"	=>	"model",
 			"+checkLength|299"	=>	"distribution",
-			"++checkIsStrings|".Wifi::$commYear	=> 	"comm_year",
+			"++checkIsStrings|".Hardware::getCommYears()	=> 	"comm_year",
 			"+++checkIsStrings|".$worksOptions 	=> 	$worksField,
 			"++++checkIsStrings|".$interfaceOptions	=> 	"interface",
 		);

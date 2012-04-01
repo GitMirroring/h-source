@@ -47,7 +47,7 @@ class NotebooksController extends GenericController
 			"+checkIsStrings|".Notebooks::compatibilityList() 	=> 	"compatibility",
 			"checkLength|99"	=>						"model",
 			"+checkLength|299"							=>	"distribution",
-			"++checkIsStrings|".Notebooks::$commYear	=> 	"comm_year",
+			"++checkIsStrings|".Hardware::getCommYears()	=> 	"comm_year",
 			"+++checkIsStrings|".Notebooks::$subtypeSelect	=> 	"subtype",
 			"++++checkIsStrings|".Notebooks::wifiList() 	=> 	"wifi_works",
 			"+++++checkIsStrings|".Notebooks::videoList() 	=> 	"video_card_works",

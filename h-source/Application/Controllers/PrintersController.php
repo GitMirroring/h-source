@@ -47,7 +47,7 @@ class PrintersController extends GenericController
 			"checkLength|99"	=>	"model",
 			"+checkLength|299"	=>	"distribution",
 			"+checkIsStrings|".Printer::compatibilityList() 	=> 	"compatibility",
-			"++checkIsStrings|".Printer::$commYear	=> 	"comm_year",
+			"++checkIsStrings|".Hardware::getCommYears()	=> 	"comm_year",
 			"+++checkIsStrings|".Printer::$interface	=> 	"interface",
 			"++++checkIsStrings|".Printer::$subtype	=> 	"subtype",
 			"+++++checkIsStrings|".Printer::$trackSelect	=> 	"it_tracks_users",

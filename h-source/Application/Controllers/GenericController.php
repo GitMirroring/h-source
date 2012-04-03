@@ -505,8 +505,10 @@ class GenericController extends BaseController
 		$data["search_string_form_value"] = strcmp($this->viewArgs['search_string'],Params::$nullQueryValue) === 0 ? "" : $this->viewArgs['search_string'];
 		
 		//set search_string to undef to clean the model name filter
-		$this->viewArgs['search_string'] = "undef";
-		$data['clearViewStatus'] = Url::createUrl($this->viewArgs);
+		$temp = $this->viewArgs;
+		$temp['page'] = 1;
+		$temp['search_string'] = "undef";
+		$data['clearViewStatus'] = Url::createUrl($temp);
 
 		$this->append($data);
 		

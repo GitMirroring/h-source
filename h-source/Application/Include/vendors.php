@@ -68,6 +68,7 @@ class Vendors
 		'0315'	=>	'SK-Electronics-Co.-Ltd.',
 		'0357'	=>	'TTTech-AG',
 		'036f'	=>	'Trigem-Computer-Inc.',
+		'03f0'	=>	'Hewlett-Packard',
 		'0432'	=>	'SCM-Microsystems-Inc.',
 		'045e'	=>	'Microsoft',
 		'0482'	=>	'Kyocera',

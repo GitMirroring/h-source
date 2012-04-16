@@ -544,8 +544,9 @@ create table vendors (
 	id_vendor INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	creation_date timestamp default CURRENT_TIMESTAMP,
 	update_date datetime NOT NULL,
-	vendorid SMALLINT UNSIGNED not null,
+	vendorid CHAR(4) not null,
 	clean_name varchar(200) CHARACTER SET utf8 not null,
 	full_name varchar(200) CHARACTER SET utf8 not null,
-	bus ENUM('pci', 'usb')
+	bus ENUM('pci', 'usb'),
+	unique(bus,vendorid)
 )engine=innodb;

@@ -16,22 +16,8 @@
 -- You should have received a copy of the GNU General Public License
 -- along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 
--- phpMyAdmin SQL Dump
--- version 3.3.9.2
--- http://www.phpmyadmin.net
---
--- Host: localhost
--- Generation Time: Feb 11, 2012 at 11:26 AM
--- Server version: 5.1.41
--- PHP Version: 5.3.2-1ubuntu4.13
 
 SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8 */;
 
 
 -- --------------------------------------------------------
@@ -552,3 +538,14 @@ ALTER TABLE `regusers_groups`
 ALTER TABLE `wiki_users`
   ADD CONSTRAINT `wiki_users_ibfk_1` FOREIGN KEY (`id_wiki`) REFERENCES `wiki` (`id_wiki`),
   ADD CONSTRAINT `wiki_users_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`);
+
+
+create table vendors (
+	id_vendor INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	creation_date timestamp default CURRENT_TIMESTAMP,
+	update_date datetime NOT NULL,
+	vendorid SMALLINT UNSIGNED not null,
+	clean_name varchar(200) CHARACTER SET utf8 not null,
+	full_name varchar(200) CHARACTER SET utf8 not null,
+	bus ENUM('pci', 'usb')
+)engine=innodb;

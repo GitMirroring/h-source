@@ -80,7 +80,7 @@ class Hardware
 		'ethernet-card'			=>	'H2O/network-wired_22.png',
 		'sd-card-reader'		=>	'H2O/media-flash-sd-mmc_22.png',
 		'modem'					=>	'Crystal/modem_22.png',
-		'RAID-adapter'			=>	'Crystal/modem_22.png',
+		'RAID-adapter'			=>	'Crystal/1282042976_hardware.png',
 	);
 
 	public static $typeToController = array(
@@ -437,7 +437,7 @@ class Fingerprintreaders extends Acquisitioncards
 
 }
 
-class Ethernetcards extends Hardware
+class Ethernetcards extends Acquisitioncards
 {
 
 }

@@ -125,6 +125,7 @@ class Route
 		'download,ethernetcards',
 		'download,sdcardreaders',
 		'download,modems',
+		'download,raidadapters',
 		'history,hide',
 		'history,show',
 		'history,block',
@@ -245,6 +246,15 @@ class Route
 		'modems,differences',
 		'modems,climb',
 		'modems,talk',
+		'raidadapters,catalogue',
+		'raidadapters,view',
+		'raidadapters,history',
+		'raidadapters,revision',
+		'raidadapters,insert',
+		'raidadapters,update',
+		'raidadapters,differences',
+		'raidadapters,climb',
+		'raidadapters,talk',
 	);
 	
 	//it can be 'yes' or 'no'

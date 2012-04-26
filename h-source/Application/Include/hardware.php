@@ -80,6 +80,7 @@ class Hardware
 		'ethernet-card'			=>	'H2O/network-wired_22.png',
 		'sd-card-reader'		=>	'H2O/media-flash-sd-mmc_22.png',
 		'modem'					=>	'Crystal/modem_22.png',
+		'RAID-adapter'			=>	'Crystal/modem_22.png',
 	);
 
 	public static $typeToController = array(
@@ -97,6 +98,7 @@ class Hardware
 		'ethernet-card'			=>	'ethernetcards',
 		'sd-card-reader'		=>	'sdcardreaders',
 		'modem'					=>	'modems',
+		'RAID-adapter'			=>	'raidadapters',
 	);
 
 	public static function getTypes()
@@ -430,37 +432,27 @@ class Acquisitioncards extends Hardware
 
 }
 
-class Fingerprintreaders extends Hardware
+class Fingerprintreaders extends Acquisitioncards
 {
-
-	public static $select = 'yes,no';
-
-	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card,Firewire,Parallel,Serial";
 
 }
 
 class Ethernetcards extends Hardware
 {
 
-	public static $select = 'yes,no';
-
-	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card,Firewire,Parallel,Serial";
 }
 
-class Sdcardreaders extends Hardware
+class Sdcardreaders extends Acquisitioncards
 {
-
-	public static $select = 'yes,no';
-
-	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card,Firewire,Parallel,Serial";
 
 }
 
-class Modems extends Hardware
+class Modems extends Acquisitioncards
 {
 
-	public static $select = 'yes,no';
+}
 
-	public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card,Firewire,Parallel,Serial";
+class Raidadapters extends Acquisitioncards
+{
 
 }

@@ -136,7 +136,7 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<it_works>".$row['hardware']['video_card_works']."</it_works>\n";
 			}
 
-			if ($type === 'acquisition-card' or $type === 'modem')
+			if ($type === 'acquisition-card' or $type === 'modem' or $type === 'RAID-adapter')
 			{
 				$xml .= "\t\t<it_works>".$row['hardware']['compatibility']."</it_works>\n";
 			}
@@ -262,4 +262,8 @@ class DownloadController extends BaseController
 		$this->printXml($lang, array('type'=>'modem','-deleted'=>'no'));
 	}
 	
+	public function raidadapters($lang = 'en')
+	{
+		$this->printXml($lang, array('type'=>'RAID-adapter','-deleted'=>'no'));
+	}
 }

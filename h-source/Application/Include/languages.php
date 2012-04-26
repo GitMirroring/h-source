@@ -379,6 +379,9 @@ class Lang
 				/*0319*/"contact us"	=>	"contattaci",
 				/*0320*/"credits"	=>	"crediti",
 				/*0321*/"desktop version"	=>	"versione desktop",
+				/*0322*/"RAID adapters"	=>	"Adattatori RAID",
+				/*0323*/"No RAID adapter found"	=>	"Nessun adattatore RAID è stato trovato",
+				"Download the xml file of all the <b>RAID adapters</b> in the database"	=>	"Scarica il file xml di tutti gli <b>adattatori RAID</b> presenti nel database",
 			),
 		'es'	=>	array
 			(
@@ -1560,6 +1563,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'ethernet card',
 			/*13*/'sdcardreaders'		=>	'sd card reader',
 			/*14*/'modems'		=>	'modem',
+			/*15*/'raidadapters'		=>	'RAID adapter',
 		),
 		'it'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1576,6 +1580,7 @@ class Lang
 			'ethernetcards'		=>	'scheda ethernet',
 			'sdcardreaders'		=>	'lettore di schede sd',
 			'modems'		=>	'modem',
+			'raidadapters'		=>	'adattatore RAID',
 		),
 		'es'	=>	array(
 			'notebooks'		=>	'portátil',
@@ -1592,6 +1597,7 @@ class Lang
 			'ethernetcards'		=>	'tarjeta de ethernet',
 			'sdcardreaders'		=>	'lector de tarjetas sd',
 			'modems'		=>	'modem',
+			'raidadapters'		=>	'RAID adapter',
 		),
 		'fr'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1608,6 +1614,7 @@ class Lang
 			'ethernetcards'		=>	'carte ethernet',
 			'sdcardreaders'		=>	'lecteur de carte SD',
 			'modem'		=>	'modem',
+			'raidadapters'		=>	'RAID adapter',
 		),
 		'de'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1624,6 +1631,7 @@ class Lang
 			'ethernetcards'		=>	'ethernet card',
 			'sdcardreaders'		=>	'sd card reader',
 			'modems'		=>	'modem',
+			'raidadapters'		=>	'RAID adapter',
 		),
 		'gr'	=>	array(
 			/*01*/'notebooks'		=>	'Υπο-φορητοί υπολογιστές',
@@ -1640,6 +1648,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'Κάρτες ethernet',
 			/*13*/'sdcardreaders'		=>	'Συσκευές ανάγνωσης καρτών sd',
 			/*14*/'modems'		=>	'Συσκευές modem',
+			/*15*/'raidadapters'		=>	'RAID adapter',
 		),
 	);
 
@@ -1659,6 +1668,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'ethernet cards',
 			/*13*/'sdcardreaders'		=>	'sd card readers',
 			/*14*/'modems'		=>	'modems',
+			/*15*/'raidadapters'		=>	'RAID adapters',
 		),
 		'it'	=>	array(
 			/*01*/'notebooks'		=>	'notebook',
@@ -1675,6 +1685,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'schede ethernet',
 			/*13*/'sdcardreaders'		=>	'lettori di schede sd',
 			/*14*/'modems'		=>	'modem',
+			/*15*/'raidadapters'		=>	'adattatori RAID',
 		),
 		'es'	=>	array(
 			/*01*/'notebooks'		=>	'portátiles',
@@ -1691,6 +1702,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'tarjetas de ethernet',
 			/*13*/'sdcardreaders'		=>	'lectores de tarjetas sd',
 			/*14*/'modems'		=>	'modems',
+			/*15*/'raidadapters'		=>	'RAID adapters',
 		),
 		'fr'	=>	array(
 			/*01*/'notebooks'		=>	'notebooks',
@@ -1707,6 +1719,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'cartes ethernet',
 			/*13*/'sdcardreaders'		=>	'lecteurs de cartes SD',
 			/*14*/'modems'		=>	'modems',
+			/*15*/'raidadapters'		=>	'RAID adapters',
 		),
 		'de'	=>	array(
 			/*01*/'notebooks'		=>	'notebooks',
@@ -1723,6 +1736,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'ethernet cards',
 			/*13*/'sdcardreaders'		=>	'sd card readers',
 			/*14*/'modems'		=>	'modems',
+			/*15*/'raidadapters'		=>	'RAID adapters',
 		),
 		'gr'	=>	array(
 			/*01*/'notebooks'		=>	'Υπο-φορητοί υπολογιστές',
@@ -1739,6 +1753,7 @@ class Lang
 			/*12*/'ethernetcards'		=>	'Κάρτες ethernet',
 			/*13*/'sdcardreaders'		=>	'Συσκευές ανάγνωσης καρτών sd',
 			/*14*/'modems'		=>	'Συσκευές modem',
+			/*15*/'raidadapters'		=>	'RAID adapters',
 		),
 	);
 	

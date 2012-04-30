@@ -58,6 +58,8 @@ class Version
 		'modems,view',
 		'notebooks,catalogue',
 		'notebooks,view',
+		'raidadapters,catalogue',
+		'raidadapters,view',
 	);
 
 	//get the subfolder of the Views folder where to look for the view files

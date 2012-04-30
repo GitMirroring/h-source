@@ -111,5 +111,11 @@
 					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/modem.png" />
 				</a>
 			</li>
+			<li>
+				<a href="<?php echo $this->baseUrl?>/raidadapters/catalogue/<?php echo $lang;?>">
+					<?php echo gtext("RAID adapters");?>
+					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/1282042718_hardware.png" />
+				</a>
+			</li>
 		</ul>
 	</div>

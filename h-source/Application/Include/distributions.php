@@ -44,6 +44,7 @@ class Distributions
 		'ututo_xs_2010'	=>	'UTUTO XS 2010',
 		'venenux_0_8'	=>	'VENENUX 0.8',
 		'venenux_0_8_2'	=>	'VENENUX-EC 0.8.2',
+		'venenux_0_9'	=>	'VENENUX 0.9',
 	);
 	
 	public static function getList()

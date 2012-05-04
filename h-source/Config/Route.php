@@ -255,6 +255,15 @@ class Route
 		'raidadapters,differences',
 		'raidadapters,climb',
 		'raidadapters,talk',
+		'pcmcia,catalogue',
+		'pcmcia,view',
+		'pcmcia,history',
+		'pcmcia,revision',
+		'pcmcia,insert',
+		'pcmcia,update',
+		'pcmcia,differences',
+		'pcmcia,climb',
+		'pcmcia,talk',
 	);
 	
 	//it can be 'yes' or 'no'

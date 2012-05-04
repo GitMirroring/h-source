@@ -81,6 +81,7 @@ class Hardware
 		'sd-card-reader'		=>	'H2O/media-flash-sd-mmc_22.png',
 		'modem'					=>	'Crystal/modem_22.png',
 		'RAID-adapter'			=>	'Crystal/1282042976_hardware.png',
+		'PCMCIA-controller'		=>	'Crystal/1282042976_hardware.png',
 	);
 
 	public static $typeToController = array(
@@ -99,6 +100,7 @@ class Hardware
 		'sd-card-reader'		=>	'sdcardreaders',
 		'modem'					=>	'modems',
 		'RAID-adapter'			=>	'raidadapters',
+		'PCMCIA-controller'		=>	'pcmcia',
 	);
 
 	public static function getTypes()
@@ -453,6 +455,11 @@ class Modems extends Acquisitioncards
 }
 
 class Raidadapters extends Acquisitioncards
+{
+
+}
+
+class PCMCIAControllers extends Acquisitioncards
 {
 
 }

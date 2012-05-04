@@ -381,7 +381,9 @@ class Lang
 				/*0321*/"desktop version"	=>	"versione desktop",
 				/*0322*/"RAID adapters"	=>	"Adattatori RAID",
 				/*0323*/"No RAID adapter found"	=>	"Nessun adattatore RAID è stato trovato",
-				"Download the xml file of all the <b>RAID adapters</b> in the database"	=>	"Scarica il file xml di tutti gli <b>adattatori RAID</b> presenti nel database",
+				/*0324*/"Download the xml file of all the <b>RAID adapters</b> in the database"	=>	"Scarica il file xml di tutti gli <b>adattatori RAID</b> presenti nel database",
+				/*0325*/"No PCMCIA Controller found"	=>	"Nessun controller PCMCIA è stato trovato",
+				/*0326*/"PCMCIA Controllers"	=>	"Controller PCMCIA",
 			),
 		'es'	=>	array
 			(
@@ -1564,6 +1566,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'sd card reader',
 			/*14*/'modems'		=>	'modem',
 			/*15*/'raidadapters'		=>	'RAID adapter',
+			/*16*/'pcmcia'		=>	'PCMCIA Controller',
 		),
 		'it'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1581,6 +1584,7 @@ class Lang
 			'sdcardreaders'		=>	'lettore di schede sd',
 			'modems'		=>	'modem',
 			'raidadapters'		=>	'adattatore RAID',
+			'pcmcia'		=>	'Controller PCMCIA',
 		),
 		'es'	=>	array(
 			'notebooks'		=>	'portátil',
@@ -1598,6 +1602,7 @@ class Lang
 			'sdcardreaders'		=>	'lector de tarjetas sd',
 			'modems'		=>	'modem',
 			'raidadapters'		=>	'RAID adapter',
+			'pcmcia'		=>	'PCMCIA Controller',
 		),
 		'fr'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1615,6 +1620,7 @@ class Lang
 			'sdcardreaders'		=>	'lecteur de carte SD',
 			'modem'		=>	'modem',
 			'raidadapters'		=>	'RAID adapter',
+			'pcmcia'		=>	'PCMCIA Controller',
 		),
 		'de'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1632,6 +1638,7 @@ class Lang
 			'sdcardreaders'		=>	'sd card reader',
 			'modems'		=>	'modem',
 			'raidadapters'		=>	'RAID adapter',
+			'pcmcia'		=>	'PCMCIA Controller',
 		),
 		'gr'	=>	array(
 			/*01*/'notebooks'		=>	'Υπο-φορητοί υπολογιστές',
@@ -1649,6 +1656,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'Συσκευές ανάγνωσης καρτών sd',
 			/*14*/'modems'		=>	'Συσκευές modem',
 			/*15*/'raidadapters'		=>	'RAID adapter',
+			'pcmcia'		=>	'PCMCIA Controller',
 		),
 	);
 
@@ -1669,6 +1677,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'sd card readers',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
+			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
 		),
 		'it'	=>	array(
 			/*01*/'notebooks'		=>	'notebook',
@@ -1686,6 +1695,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'lettori di schede sd',
 			/*14*/'modems'		=>	'modem',
 			/*15*/'raidadapters'		=>	'adattatori RAID',
+			/*16*/'pcmcia'		=>	'Controller PCMCIA',
 		),
 		'es'	=>	array(
 			/*01*/'notebooks'		=>	'portátiles',
@@ -1703,6 +1713,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'lectores de tarjetas sd',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
+			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
 		),
 		'fr'	=>	array(
 			/*01*/'notebooks'		=>	'notebooks',
@@ -1720,6 +1731,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'lecteurs de cartes SD',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
+			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
 		),
 		'de'	=>	array(
 			/*01*/'notebooks'		=>	'notebooks',
@@ -1737,6 +1749,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'sd card readers',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
+			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
 		),
 		'gr'	=>	array(
 			/*01*/'notebooks'		=>	'Υπο-φορητοί υπολογιστές',
@@ -1754,6 +1767,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'Συσκευές ανάγνωσης καρτών sd',
 			/*14*/'modems'		=>	'Συσκευές modem',
 			/*15*/'raidadapters'		=>	'RAID adapters',
+			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
 		),
 	);
 	

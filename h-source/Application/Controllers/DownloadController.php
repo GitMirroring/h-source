@@ -86,6 +86,7 @@ class DownloadController extends BaseController
 			$xml .= "\t\t<kernel_libre>".$row['hardware']['kernel']."</kernel_libre>\n";
 			$xml .= "\t\t<distribution>".$row['hardware']['distribution']."</distribution>\n";
 			$xml .= "\t\t<year>".$row['hardware']['comm_year']."</year>\n";
+			
 			if ($type !== 'notebook')
 			{
 				$xml .= "\t\t<interface>".$row['hardware']['interface']."</interface>\n";
@@ -95,7 +96,43 @@ class DownloadController extends BaseController
 			{
 				$xml .= "\t\t<compatibility>".$row['hardware']['compatibility']."</compatibility>\n";
 			}
-
+			else if ($type === '3G-card' or $type === 'wifi')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['wifi_works']."</it_works>\n";
+			}
+			else if ($type === 'soundcard')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['sound_card_works']."</it_works>\n";
+			}
+			else if ($type === 'bluetooth')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['bluetooth_works']."</it_works>\n";
+			}
+			else if ($type === 'webcam')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['webcam_works']."</it_works>\n";
+			}
+			else if ($type === 'videocard')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['video_card_works']."</it_works>\n";
+			}
+			else if ($type === 'acquisition-card' or $type === 'modem' or $type === 'RAID-adapter' or $type === 'PCMCIA-controller')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['compatibility']."</it_works>\n";
+			}
+			else if ($type === 'fingerprint-reader')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['fingerprint_works']."</it_works>\n";
+			}
+			else if ($type === 'ethernet-card')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['ethernet_card_works']."</it_works>\n";
+			}
+			else if ($type === 'sd-card-reader')
+			{
+				$xml .= "\t\t<it_works>".$row['hardware']['sd_card_works']."</it_works>\n";
+			}
+			
 			if ($type === 'printer')
 			{
 				$xml .= "\t\t<it_tracks_users>".$row['hardware']['it_tracks_users']."</it_tracks_users>\n";
@@ -111,51 +148,6 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<webcam_works>".$row['hardware']['webcam_works']."</webcam_works>\n";
 			}
 			
-			if ($type === '3G-card' or $type === 'wifi')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['wifi_works']."</it_works>\n";
-			}
-			
-			if ($type === 'soundcard')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['sound_card_works']."</it_works>\n";
-			}
-
-			if ($type === 'bluetooth')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['bluetooth_works']."</it_works>\n";
-			}
-
-			if ($type === 'webcam')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['webcam_works']."</it_works>\n";
-			}
-			
-			if ($type === 'videocard')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['video_card_works']."</it_works>\n";
-			}
-
-			if ($type === 'acquisition-card' or $type === 'modem' or $type === 'RAID-adapter')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['compatibility']."</it_works>\n";
-			}
-
-			if ($type === 'fingerprint-reader')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['fingerprint_works']."</it_works>\n";
-			}
-
-			if ($type === 'ethernet-card')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['ethernet_card_works']."</it_works>\n";
-			}
-
-			if ($type === 'sd-card-reader')
-			{
-				$xml .= "\t\t<it_works>".$row['hardware']['sd_card_works']."</it_works>\n";
-			}
-
 			if ($type !== "notebook")
 			{
 				$xml .= "\t\t<driver>".$row['hardware']['driver']."</driver>\n";
@@ -265,5 +257,10 @@ class DownloadController extends BaseController
 	public function raidadapters($lang = 'en')
 	{
 		$this->printXml($lang, array('type'=>'RAID-adapter','-deleted'=>'no'));
+	}
+	
+	public function pcmcia($lang = 'en')
+	{
+		$this->printXml($lang, array('type'=>'PCMCIA-controller','-deleted'=>'no'));
 	}
 }

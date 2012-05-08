@@ -384,6 +384,7 @@ class Lang
 				/*0324*/"Download the xml file of all the <b>RAID adapters</b> in the database"	=>	"Scarica il file xml di tutti gli <b>adattatori RAID</b> presenti nel database",
 				/*0325*/"No PCMCIA Controller found"	=>	"Nessun controller PCMCIA è stato trovato",
 				/*0326*/"PCMCIA Controllers"	=>	"Controller PCMCIA",
+				/*0327*/"Download the xml file of all the <b>PCMCIA Controllers</b> in the database"	=>	"Scarica il file xml di tutti i <b>Controller PCMCIA</b> presenti nel database",
 			),
 		'es'	=>	array
 			(
@@ -1566,7 +1567,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'sd card reader',
 			/*14*/'modems'		=>	'modem',
 			/*15*/'raidadapters'		=>	'RAID adapter',
-			/*16*/'pcmcia'		=>	'PCMCIA Controller',
+			/*16*/'pcmcia'		=>	'PCMCIA controller',
 		),
 		'it'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1584,7 +1585,7 @@ class Lang
 			'sdcardreaders'		=>	'lettore di schede sd',
 			'modems'		=>	'modem',
 			'raidadapters'		=>	'adattatore RAID',
-			'pcmcia'		=>	'Controller PCMCIA',
+			'pcmcia'		=>	'controller PCMCIA',
 		),
 		'es'	=>	array(
 			'notebooks'		=>	'portátil',
@@ -1602,7 +1603,7 @@ class Lang
 			'sdcardreaders'		=>	'lector de tarjetas sd',
 			'modems'		=>	'modem',
 			'raidadapters'		=>	'RAID adapter',
-			'pcmcia'		=>	'PCMCIA Controller',
+			'pcmcia'		=>	'PCMCIA controller',
 		),
 		'fr'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1620,7 +1621,7 @@ class Lang
 			'sdcardreaders'		=>	'lecteur de carte SD',
 			'modem'		=>	'modem',
 			'raidadapters'		=>	'RAID adapter',
-			'pcmcia'		=>	'PCMCIA Controller',
+			'pcmcia'		=>	'PCMCIA controller',
 		),
 		'de'	=>	array(
 			'notebooks'		=>	'notebook',
@@ -1638,7 +1639,7 @@ class Lang
 			'sdcardreaders'		=>	'sd card reader',
 			'modems'		=>	'modem',
 			'raidadapters'		=>	'RAID adapter',
-			'pcmcia'		=>	'PCMCIA Controller',
+			'pcmcia'		=>	'PCMCIA controller',
 		),
 		'gr'	=>	array(
 			/*01*/'notebooks'		=>	'Υπο-φορητοί υπολογιστές',
@@ -1656,7 +1657,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'Συσκευές ανάγνωσης καρτών sd',
 			/*14*/'modems'		=>	'Συσκευές modem',
 			/*15*/'raidadapters'		=>	'RAID adapter',
-			'pcmcia'		=>	'PCMCIA Controller',
+			'pcmcia'		=>	'PCMCIA controller',
 		),
 	);
 
@@ -1677,7 +1678,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'sd card readers',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
-			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
+			/*16*/'pcmcia'		=>	'PCMCIA controllers',
 		),
 		'it'	=>	array(
 			/*01*/'notebooks'		=>	'notebook',
@@ -1695,7 +1696,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'lettori di schede sd',
 			/*14*/'modems'		=>	'modem',
 			/*15*/'raidadapters'		=>	'adattatori RAID',
-			/*16*/'pcmcia'		=>	'Controller PCMCIA',
+			/*16*/'pcmcia'		=>	'controller PCMCIA',
 		),
 		'es'	=>	array(
 			/*01*/'notebooks'		=>	'portátiles',
@@ -1713,7 +1714,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'lectores de tarjetas sd',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
-			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
+			/*16*/'pcmcia'		=>	'PCMCIA controllers',
 		),
 		'fr'	=>	array(
 			/*01*/'notebooks'		=>	'notebooks',
@@ -1731,7 +1732,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'lecteurs de cartes SD',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
-			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
+			/*16*/'pcmcia'		=>	'PCMCIA controllers',
 		),
 		'de'	=>	array(
 			/*01*/'notebooks'		=>	'notebooks',
@@ -1749,7 +1750,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'sd card readers',
 			/*14*/'modems'		=>	'modems',
 			/*15*/'raidadapters'		=>	'RAID adapters',
-			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
+			/*16*/'pcmcia'		=>	'PCMCIA controllers',
 		),
 		'gr'	=>	array(
 			/*01*/'notebooks'		=>	'Υπο-φορητοί υπολογιστές',
@@ -1767,7 +1768,7 @@ class Lang
 			/*13*/'sdcardreaders'		=>	'Συσκευές ανάγνωσης καρτών sd',
 			/*14*/'modems'		=>	'Συσκευές modem',
 			/*15*/'raidadapters'		=>	'RAID adapters',
-			/*16*/'pcmcia'		=>	'PCMCIA Controllers',
+			/*16*/'pcmcia'		=>	'PCMCIA controllers',
 		),
 	);
 	

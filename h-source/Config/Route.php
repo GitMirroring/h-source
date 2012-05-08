@@ -126,6 +126,7 @@ class Route
 		'download,sdcardreaders',
 		'download,modems',
 		'download,raidadapters',
+		'download,pcmcia',
 		'history,hide',
 		'history,show',
 		'history,block',

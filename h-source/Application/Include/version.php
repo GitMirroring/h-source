@@ -60,6 +60,8 @@ class Version
 		'notebooks,view',
 		'raidadapters,catalogue',
 		'raidadapters,view',
+		'pcmcia,catalogue',
+		'pcmcia,view',
 	);
 
 	//get the subfolder of the Views folder where to look for the view files

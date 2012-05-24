@@ -35,7 +35,6 @@ class Autoload
 		'myFunctions.php',
 		'hardware.php',
 		'languages.php',
-		'vendors.php',
 		'license.php',
 		'vendorTranslations.php',
 		'wikiFormatting.php',

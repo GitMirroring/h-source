@@ -33,7 +33,7 @@ class GenericController extends BaseController
 		
 		parent::__construct($model, $controller, $queryString);
 
-		$this->model('UsersModel');
+		$this->model('VendorsModel');
 		
 		$popup = new Popup();
 		$popup->name = gtext('sort by');
@@ -111,7 +111,7 @@ class GenericController extends BaseController
 					{
 						if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
 						{
-							$this->m['HardwareModel']->values['vendor'] = sanitizeAll(Vendors::getName($pci_id,$interface));
+							$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
 
 							$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
 						}
@@ -275,7 +275,7 @@ class GenericController extends BaseController
 							{
 								if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
 								{
-									$this->m['HardwareModel']->values['vendor'] = sanitizeAll(Vendors::getName($pci_id,$interface));
+									$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
 									
 									$this->m['HardwareModel']->databaseConditions['update']['+checkUniqueCompl'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
 								}
@@ -356,7 +356,7 @@ class GenericController extends BaseController
 			{
 				if (preg_match('/^[a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}$/',$_POST['pci_id']))
 				{
-					if (Vendors::check($_POST['pci_id'],$interface))
+					if ($this->m['VendorsModel']->check($_POST['pci_id'],$interface))
 					{
 						return true;
 					}

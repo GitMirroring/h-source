@@ -547,6 +547,6 @@ create table vendors (
 	vendorid CHAR(4) not null,
 	clean_name varchar(200) CHARACTER SET utf8 not null,
 	full_name varchar(200) CHARACTER SET utf8 not null,
-	bus ENUM('pci', 'usb'),
+	bus ENUM('PCI', 'USB'),
 	unique(bus,vendorid)
 )engine=innodb;

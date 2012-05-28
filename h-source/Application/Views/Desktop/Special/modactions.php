@@ -42,6 +42,17 @@
 				<td class="simpleText">NOTE</td>
 				<?php } ?>
 			</tr>
+			<tr>
+				<td>&nbsp</td>
+				<td>&nbsp</td>
+				<td>&nbsp</td>
+				<td>&nbsp</td>
+				<td>&nbsp</td>
+				<td>&nbsp</td>
+				<?php if (strcmp($this->action,'usersactions') !== 0) { ?>
+				<td>&nbsp</td>
+				<?php } ?>
+			</tr>
 			<?php foreach ($table as $row) { ?>
 			<tr class="listRow">
 				<td class="simpleText">

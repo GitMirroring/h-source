@@ -97,6 +97,9 @@ class SpecialController extends BaseController
 		
 		$data['pageList'] = $this->h['Pages']->render($page-5,11);
 
+		//the value of the filter
+		$data['filterValue'] = strcmp($this->viewArgs['username'],'undef') === 0 ? null : $this->viewArgs['username'];
+
 		$this->append($data);
 		$this->load($viewFile);
 		$this->right();

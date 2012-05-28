@@ -2099,6 +2099,20 @@ div#description_tabs_content
 {
 	vertical-align:-3px;
 }
+
+.user_action_filter
+{
+	width:190px;
+}
+.user_action_filter img, .user_action_filter_submit
+{
+	vertical-align:middle;
+}
+.user_action_filter_text
+{
+	width:130px;
+}
+
 /*.version_div a
 {
 	display:block;

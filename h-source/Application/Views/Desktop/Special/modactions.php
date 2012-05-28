@@ -44,7 +44,13 @@
 			</tr>
 			<tr>
 				<td>&nbsp</td>
-				<td>&nbsp</td>
+				<td>
+					<form class="user_action_filter" action="<?php echo $this->currPage."/1/undef";?>">
+						<input class="user_action_filter_text" type="text" name="username" value="<?php echo $filterValue;?>" />
+						<a title='clear the filter' href='<?php echo $this->currPage."/1/undef";?>'><img src='<?php echo Url::getRoot();?>/Public/Img/Icons/elementary_2_5/clear_filter.png' /></a>
+						<input class="user_action_filter_submit" type='image' title='filter' src='<?php echo $this->baseUrl?>/Public/Img/Icons/elementary_2_5/find.png' value='trova'>
+					</form>
+				</td>
 				<td>&nbsp</td>
 				<td>&nbsp</td>
 				<td>&nbsp</td>

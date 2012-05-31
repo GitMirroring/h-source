@@ -17,7 +17,11 @@ while (($line = fgets($ids_fp)) !== false) {
 		$full_name = sanitizeDb(decode_soft($matches[2]));
 		$clean_name = sanitizeDb(decode($matches[2]));
 // 		echo "$vendorid $full_name $clean_name".PHP_EOL;
-		$query = "INSERT INTO vendors (bus,vendorid,clean_name,full_name) VALUES ('pci','$vendorid','$clean_name','$full_name');";
+		//insert
+		$query = "INSERT INTO vendors (bus,vendorid,clean_name,full_name) VALUES ('PCI','$vendorid','$clean_name','$full_name');";
+		DB::$instance->query($query);
+		//update
+		$query = "UPDATE vendors SET clean_name='$clean_name', full_name='$full_name' WHERE vendorid='$vendorid' AND bus='PCI';";
 		DB::$instance->query($query);
 	}
 }
@@ -34,7 +38,11 @@ while (($line = fgets($ids_fp)) !== false) {
 		$full_name = sanitizeDb(decode_soft($matches[2]));
 		$clean_name = sanitizeDb(decode($matches[2]));
 // 		echo "$vendorid $full_name $clean_name".PHP_EOL;
-		$query = "INSERT INTO vendors (bus,vendorid,clean_name,full_name) VALUES ('usb','$vendorid','$clean_name','$full_name');";
+		//insert
+		$query = "INSERT INTO vendors (bus,vendorid,clean_name,full_name) VALUES ('USB','$vendorid','$clean_name','$full_name');";
+		DB::$instance->query($query);
+		//update
+		$query = "UPDATE vendors SET clean_name='$clean_name', full_name='$full_name' WHERE vendorid='$vendorid' AND bus='USB';";
 		DB::$instance->query($query);
 	}
 }

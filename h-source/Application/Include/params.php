@@ -33,6 +33,8 @@ class Website
 	static public $mailPassword = "";
 
 	static public $allowAnonymousSubmission = "yes";
+	
+	static public $statusnetGroupText = "";
 }
 
 class Account

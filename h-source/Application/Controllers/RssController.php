@@ -35,8 +35,21 @@ class RssController extends SpecialController
 	{
 		header ("Content-Type:application/rss+xml");
 		parent::modifications($lang);
+		
+		$data['statusnetText'] = null;
+		$this->append($data);
+		
 		$this->clean();
 		$this->load('modifications');
+	}
+
+	//RSS feeds for identi.ca or StatusNet 
+	public function statusnet($lang = 'en')
+	{
+		$this->modifications($lang);
+		
+		$data['statusnetText'] = Website::$statusnetGroupText;
+		$this->append($data);
 	}
 
 	public function notapproved($lang = 'en')

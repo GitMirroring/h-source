@@ -172,6 +172,7 @@ class Route
 		'webcams,climb',
 		'webcams,talk',
 		'rss,modifications',
+		'rss,statusnet',
 		'rss,notapproved',
 		'special,modifications',
 		'special,modactions',

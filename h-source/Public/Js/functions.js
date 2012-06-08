@@ -1,5 +1,8 @@
 <!--
 
+// @licstart  The following is the entire license notice for the 
+// JavaScript code in this page.
+ 
 // h-source, a web software to build a community of people that want to share their hardware information.
 // Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
 //
@@ -17,6 +20,9 @@
 // 
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
+
+// @licend  The above is the entire license notice
+//  for the JavaScript code in this page.
 
 function dist_list_helper()
 {

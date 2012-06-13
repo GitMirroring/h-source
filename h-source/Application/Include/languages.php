@@ -385,6 +385,14 @@ class Lang
 				/*0325*/"No PCMCIA Controller found"	=>	"Nessun controller PCMCIA è stato trovato",
 				/*0326*/"PCMCIA Controllers"	=>	"Controller PCMCIA",
 				/*0327*/"Download the xml file of all the <b>PCMCIA Controllers</b> in the database"	=>	"Scarica il file xml di tutti i <b>Controller PCMCIA</b> presenti nel database",
+				/*0328*/"notebook"	=>	"notebook",
+				/*0329*/"netbook"	=>	"netbook",
+				/*0330*/"motherboard"	=>	"scheda madre",
+				/*0331*/"tablet"	=>	"tablet",
+				/*0332*/"netbooks"	=>	"netbook",
+				/*0333*/"Notebooks"	=>	"Notebook",
+				/*0334*/"tablet PC"	=>	"PC tablet",
+				/*0335*/"motherboards"	=>	"schede madri",
 			),
 		'es'	=>	array
 			(

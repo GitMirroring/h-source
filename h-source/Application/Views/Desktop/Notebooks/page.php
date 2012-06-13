@@ -45,13 +45,13 @@
 				</div>
 
 				<div class="notebook_vendor">
-					<div class="inner_label"><?php echo gtext("vendor");?>:</div>
-					<div class="inner_value"><b><?php echo betterVendor($item[$tableName]['vendor']);?></b></div>
+					<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo gtext("notebook");?>, <?php echo gtext("netbook");?>, <?php echo gtext("motherboard");?>, <?php echo gtext("tablet");?>):</div>
+					<div class="inner_value"><b><?php echo gtext($item[$tableName]['subtype']);?></b></div>
 				</div>
 				
 				<div class="notebook_vendor">
-					<div class="inner_label"><?php echo gtext("subtype (notebook, netbook, tablet)");?>:</div>
-					<div class="inner_value"><b><?php echo gtext($item[$tableName]['subtype']);?></b></div>
+					<div class="inner_label"><?php echo gtext("vendor");?>:</div>
+					<div class="inner_value"><b><?php echo betterVendor($item[$tableName]['vendor']);?></b></div>
 				</div>
 
 				<div class="notebook_vendor">

@@ -301,7 +301,7 @@ class Notebooks extends Hardware
 		"E Garbage"				=>	"E-garbage"
 	);
 	
-	public static $subtypeSelect = 'notebook,netbook,tablet,not-specified';
+	public static $subtypeSelect = 'notebook,netbook,motherboard,tablet,not-specified';
 
 	public static $architectureSelect = array(
 		"not specified"			=>	'not-specified',
@@ -311,7 +311,11 @@ class Notebooks extends Hardware
 		"ARM"					=>	'ARM',
 	);
 	
-	public static $biosSelect = 'not-specified,no,yes';
+	public static $biosSelect = array(
+		"not specified"		=>	'not-specified',
+		"no"				=>	'no',
+		"yes"				=>	'yes'
+	);
 
 	public static $installableSelect = 'not-specified,no,yes';
 	
@@ -387,6 +391,11 @@ class Notebooks extends Hardware
 	public static function architectureList()
 	{
 		return implode(',',array_values(self::$architectureSelect));
+	}
+	
+	public static function biosList()
+	{
+		return implode(',',array_values(self::$biosSelect));
 	}
 }
 

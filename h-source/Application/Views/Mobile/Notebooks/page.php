@@ -44,20 +44,15 @@
 				<div class="model_id">(<?php echo gtext("model id");?>: <b><?php echo $id_hard;?>)</b></div>
 
 				<div class="ui-grid-a main_content_element">
-					<div class="ui-block-a"><?php echo gtext("type");?>:</div>
-					<div class="ui-block-b"><b><?php echo singular($this->controller);?></b></div>
+					<div class="ui-block-a"><?php echo gtext("subtype");?> (<?php echo gtext("notebook");?>, <?php echo gtext("netbook");?>, <?php echo gtext("motherboard");?>, <?php echo gtext("tablet");?>):</div>
+					<div class="ui-block-b"><b><?php echo gtext($item[$tableName]['subtype']);?></b></div>
 				</div>
 
 				<div class="ui-grid-a main_content_element">
 					<div class="ui-block-a"><?php echo gtext("vendor");?>:</div>
 					<div class="ui-block-b"><b><?php echo betterVendor($item[$tableName]['vendor']);?></b></div>
 				</div>
-
-				<div class="ui-grid-a main_content_element">
-					<div class="ui-block-a"><?php echo gtext("subtype (notebook, netbook, tablet)");?>:</div>
-					<div class="ui-block-b"><b><?php echo gtext($item[$tableName]['subtype']);?></b></div>
-				</div>
-
+				
 				<div class="ui-grid-a main_content_element">
 					<div class="ui-block-a"><?php echo gtext("architecture");?>:</div>
 					<div class="ui-block-b"><b><?php echo gtext(translate($item[$tableName]['architecture']));?></b></div>

@@ -71,17 +71,17 @@
 			</div>
 			<?php } ?>
 			
+			<?php if (strcmp($this->controller,'notebooks') === 0 ) { ?>
+			<div class="notebook_vendor">
+				<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo gtext("notebook");?>, <?php echo gtext("netbook");?>, <?php echo gtext("motherboard");?>, <?php echo gtext("tablet");?>):</div>
+				<div class="inner_value"><b><?php echo gtext($item['hardware']['subtype']);?></b></div>
+			</div>
+			<?php } ?>
+			
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("vendor");?>:</div>
 				<div class="inner_value"><?php echo betterVendor($item['hardware']['vendor']);?></div>
 			</div>
-
-			<?php if (strcmp($this->controller,'notebooks') === 0 ) { ?>
-			<div class="notebook_vendor">
-				<div class="inner_label"><?php echo gtext("subtype (notebook, netbook, tablet)");?>:</div>
-				<div class="inner_value"><b><?php echo gtext($item['hardware']['subtype']);?></b></div>
-			</div>
-			<?php } ?>
 			
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("year of commercialization");?>:</div>

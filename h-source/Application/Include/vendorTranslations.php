@@ -28,6 +28,7 @@ function betterVendor($string)
 	$exceptions = array(
 		"One-Laptop-per-Child-Non-Profit"	=>	"One Laptop per Child (Non-Profit)",
 		"ZaReason-Inc"	=>	"ZaReason, Inc",
+		"Blue-Light"	=>	"Blue Light",
 	);
 	
 	return (array_key_exists($string,$exceptions)) ? $exceptions[$string] : $vendors->getFullName($string);

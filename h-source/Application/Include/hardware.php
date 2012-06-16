@@ -63,6 +63,8 @@ class Hardware
 		'0401'	=>	'acquisitioncards',
 		'0480'	=>	'acquisitioncards',
 		'0805'	=>	'sdcardreaders',
+		'0703'	=>	'modems',
+		'0104'	=>	'raidadapters',
 	);
 
 	public static $icons = array(

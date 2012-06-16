@@ -129,7 +129,8 @@ class SearchController extends BaseController
 				while(current($lspciArray) !== false)
 				{
 					$item = current($lspciArray);
-					if (stristr($item,'Slot'))
+					if( preg_match( '/Slot\:(.*)([0-9a-zA-Z]{2}\:[0-9a-zA-Z]{2}\.[0-9a-zA-Z]{1})/i', $item ) )
+// 					if (stristr($item,'Slot'))
 					{
 						$temp = array();
 // 						class

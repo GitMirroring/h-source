@@ -30,6 +30,7 @@ function encodeUrl($url)
 	$url = str_replace('(','-',$url);
 	$url = str_replace(')','-',$url);
 	$url = str_replace('/','-',$url);
+	$url = str_replace('&#039;','-',$url);
 	$url = str_replace('@','-at-',$url);
 	$url = str_replace('?','-',$url);
 	

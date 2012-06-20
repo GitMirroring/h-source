@@ -24,6 +24,7 @@ function encodeUrl($url)
 {
 	$url = str_replace(' ','-',$url);
 	$url = str_replace('.','-',$url);
+	$url = str_replace(',','-',$url);
 	$url = str_replace('[','-',$url);
 	$url = str_replace(']','-',$url);
 	$url = str_replace('(','-',$url);

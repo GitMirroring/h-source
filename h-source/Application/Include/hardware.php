@@ -41,7 +41,7 @@ class Hardware
 		"kernel"	=>	"/^[a-zA-Z0-9\-\_\.\+\s\(\)\,]+$/",
 		"driver"	=>	"/^[a-zA-Z0-9\-\_\.\+\s\/\,\:\;\(\)\[\]]+$/",
 		"vendorid_productid"	=>	"/^[a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}$/",
-		"model"		=>	"/^[a-zA-Z0-9\-\_\.\+\s\(\)\@\[\]\/]+$/",
+		"model"		=>	"/^[a-zA-Z0-9\-\_\.\+\s\(\)\@\[\]\/\,]+$/",
 	);
 
 	public static function translate($string)

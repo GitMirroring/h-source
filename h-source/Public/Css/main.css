@@ -712,6 +712,7 @@ ins
 	border:1px solid #C7DAEF;
 	-moz-border-radius: 15px;
     -webkit-border-radius: 15px;
+     border-radius: 15px;
 }
 .tables_of_contents a
 {
@@ -1407,6 +1408,7 @@ ins
 {
 	-moz-border-radius: 12px;
     -webkit-border-radius: 12px;
+     border-radius: 12px;
 	padding:10px;
 	margin:20px 0px;
 	background:#eaf2f4;

@@ -850,6 +850,18 @@ class GenericController extends BaseController
 			}
 		}
 		
+		//if preview
+		if (isset($_POST['previewAction']))
+		{
+			if ($this->s['registered']->status['status'] === 'logged')
+			{
+				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
+				
+				$data['preview_message'] = $this->request->post('message','','sanitizeHtml');
+				$this->m['TalkModel']->result = false;
+			}
+		}
+		
 		$data['table'] = $this->m['TalkModel']->select()->where(array('id_hard'=>$clean['id_hard']))->orderBy('id_talk')->send();
 		
 		$data['values'] = $this->m['TalkModel']->getFormValues('insert','sanitizeHtml');

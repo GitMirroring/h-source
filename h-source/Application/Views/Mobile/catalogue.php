@@ -36,7 +36,7 @@
 		<!--if no device is found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>
 		<div class="viewall_no_items_found">
-			<?php echo gtext($notFoundString);?>..
+			<?php echo gtext($notFoundString);?>...
 		</div>
 		<?php } ?>
 

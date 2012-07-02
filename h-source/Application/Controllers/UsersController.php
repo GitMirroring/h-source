@@ -54,7 +54,8 @@ class UsersController extends BaseController
 			$this->s['registered']->checkStatus();
 				
 			if ($this->s['registered']->status['status']=='logged') { //check if already logged
-				$this->s['registered']->redirect('logged');
+				$this->redirect('home/index/'.Lang::$current,3,'You are already logged...');
+				die();
 			}
 			if (isset($_POST['username']) and isset($_POST['password']))
 			{

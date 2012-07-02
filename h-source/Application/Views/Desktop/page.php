@@ -89,7 +89,7 @@
 			
 			<div class="notebook_kernel">
 				<div class="inner_label"><?php echo gtext("tested with the following kernel libre");?>:</div>
-				<div class="inner_value"><b><?php echo $item[$tableName]['kernel'];?></b></div>
+				<div class="inner_value"><b><?php echo implode("<br />",explode(',',$item[$tableName]['kernel']));?></b></div>
 			</div>
 			
 			<div class="notebook_kernel">

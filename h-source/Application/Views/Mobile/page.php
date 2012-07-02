@@ -93,7 +93,7 @@
 
 			<div class="ui-grid-a main_content_element">
 				<div class="ui-block-a"><?php echo gtext("tested with the following kernel libre");?>:</div>
-				<div class="ui-block-b"><b><?php echo $item[$tableName]['kernel'];?></b></div>
+				<div class="ui-block-b"><b><?php echo implode("<br />",explode(',',$item[$tableName]['kernel']));?></b></div>
 			</div>
 
 			<div class="ui-grid-a main_content_element">

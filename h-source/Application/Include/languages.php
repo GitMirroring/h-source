@@ -393,6 +393,8 @@ class Lang
 				/*0333*/"Notebooks"	=>	"Notebook",
 				/*0334*/"tablet PC"	=>	"PC tablet",
 				/*0335*/"motherboards"	=>	"schede madri",
+				/*0336*/"Write a comma-separated list of kernel versions"	=>	"Scrivi una lista di kernel separati da virgole",
+				/*0337*/"Example"	=>	"Esempio",
 			),
 		'es'	=>	array
 			(

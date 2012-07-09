@@ -395,6 +395,9 @@ class Lang
 				/*0335*/"motherboards"	=>	"schede madri",
 				/*0336*/"Write a comma-separated list of kernel versions"	=>	"Scrivi una lista di kernel separati da virgole",
 				/*0337*/"Example"	=>	"Esempio",
+				/*0338*/"free boot firmware?"	=>	"firmware per boot libero?",
+				/*0339*/"can be installed"	=>	"può essere installato",
+				/*0340*/"does it have free boot firmware (BIOS,UEFI,...) ?"	=>	"ha un firmware per il boot (BIOS, UEFI,..) libero?"
 			),
 		'es'	=>	array
 			(

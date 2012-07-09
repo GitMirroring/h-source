@@ -591,7 +591,8 @@ ul#menuBlock {
 ul#menuBlock li.innerItem
 {
 	height:22px;
-	padding-top:3px;
+	padding-top:5px;
+	font-size:12px;
 }
 ul#menuBlock li {
 	position:relative;

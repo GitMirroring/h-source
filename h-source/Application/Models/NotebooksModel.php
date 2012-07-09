@@ -78,13 +78,13 @@ class NotebooksModel extends GenericModel {
 		);
 
 		$this->_popupLabels = array(
-			'bios'			=>	gtext("free bios"),
+			'bios'			=>	gtext("free boot firmware?"),
 			'architecture'	=>	gtext("architecture"),
 		);
 
 		$this->_popupFunctions = array(
 			'architecture'		=>	'translate',
-			'bios'				=>	'gtext',
+			'bios'				=>	'translate_and_gtext',
 		);
 		
 		$this->createPopupWhere('bios,architecture');

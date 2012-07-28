@@ -397,7 +397,13 @@ class Lang
 				/*0337*/"Example"	=>	"Esempio",
 				/*0338*/"free boot firmware?"	=>	"firmware per boot libero?",
 				/*0339*/"can be installed"	=>	"può essere installato",
-				/*0340*/"does it have free boot firmware (BIOS,UEFI,...) ?"	=>	"ha un firmware per il boot (BIOS, UEFI,..) libero?"
+				/*0340*/"does it have free boot firmware (BIOS,UEFI,...) ?"	=>	"ha un firmware per il boot (BIOS, UEFI,..) libero?",
+				/*0341*/"Hello,\n\nyou have registered an account at"=>"Ciao,\n\nhai richiesto l'attivazione di un account al sito",
+				/*0342*/"with the following data:\nusername: " => "con i seguenti dati:\nusername: ",
+				/*0343*/"in order to confirm the registration of the new account please follow the link below"	=>	"per confermare la registrazione per favore segui il link sottostante",
+				/*0343*/"If you don't want to confirm the account registration\nthen wait one hour and your username and e-mail will be deleted from the database"	=>	"Se non vuoi confermare la registrazione dell'account\naspetta un ora e il tuo username e la tua e-mail verranno cancellati dal nostro database",
+				/*0344*/"If you received this e-mail for error, please simply disregard this message"	=>	"Se hai ricevuto questa e-mail per errore, per favore cancellala",
+				/*0345*/"account registration"	=>	"registrazione account",
 			),
 		'es'	=>	array
 			(

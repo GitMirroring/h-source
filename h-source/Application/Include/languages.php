@@ -397,7 +397,7 @@ class Lang
 				/*0337*/"Example"	=>	"Esempio",
 				/*0338*/"free boot firmware?"	=>	"firmware per boot libero?",
 				/*0339*/"can be installed"	=>	"può essere installato",
-				/*0340*/"does it have free boot firmware (BIOS,UEFI,...) ?"	=>	"ha un firmware per il boot (BIOS, UEFI,..) libero?",
+				/*0340*/"does it have a free boot firmware (BIOS,UEFI,...) ?"	=>	"ha un firmware per il boot (BIOS, UEFI,..) libero?",
 				/*0341*/"Hello,\n\nyou have registered an account at"=>"Ciao,\n\nhai richiesto l'attivazione di un account al sito",
 				/*0342*/"with the following data:\nusername: " => "con i seguenti dati:\nusername: ",
 				/*0343*/"in order to confirm the registration of the new account please follow the link below"	=>	"per confermare la registrazione per favore segui il link sottostante",

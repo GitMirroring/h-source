@@ -102,8 +102,8 @@
 							<td><a href="<?php echo $this->baseUrl."/download/raidadapters/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 						<tr>
-							<td><?php echo gtext("Download the xml file of all the <b>PCMCIA Controllers</b> in the database");?></td>
-							<td><a href="<?php echo $this->baseUrl."/download/pcmcia/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
+							<td><?php echo gtext("Download the xml file of all the <b>Host Controllers</b> in the database");?></td>
+							<td><a href="<?php echo $this->baseUrl."/download/hostcontrollers/$lang";?>"><img src="<?php echo $this->baseUrl?>/Public/Img/H2O/download.png"></a></td>
 						</tr>
 					</table>
 				</div>

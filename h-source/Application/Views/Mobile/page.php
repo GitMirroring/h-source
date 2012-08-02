@@ -59,10 +59,10 @@
 				<div class="ui-block-b"><b><?php echo singular($this->controller);?></b></div>
 			</div>
 			
-			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
+			<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'hostcontrollers') === 0) { ?>
 			<div class="ui-grid-a main_content_element">
-				<div class="ui-block-a"><?php echo gtext("subtype");?> (laser, inkjet, ..):</div>
-				<div class="ui-block-b"><b><?php echo gtext($item[$tableName]['subtype']);?></b></div>
+				<div class="ui-block-a"><?php echo gtext("subtype");?> (<?php echo $subtypeHelpLabel;?>):</div>
+				<div class="ui-block-b"><b><?php echo translate_and_gtext($item[$tableName]['subtype']);?></b></div>
 			</div>
 			<?php } ?>
 

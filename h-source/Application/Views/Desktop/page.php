@@ -60,10 +60,10 @@
 				<div class="inner_value"><b><?php echo betterVendor($item[$tableName]['vendor']);?></b></div>
 			</div>
 
-			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>
+			<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'hostcontrollers') === 0) { ?>
 			<div class="notebook_vendor">
-				<div class="inner_label"><?php echo gtext("subtype");?> (laser, inkjet, ..):</div>
-				<div class="inner_value"><b><?php echo gtext($item[$tableName]['subtype']);?></b></div>
+				<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo $subtypeHelpLabel;?>):</div>
+				<div class="inner_value"><b><?php echo translate_and_gtext($item[$tableName]['subtype']);?></b></div>
 			</div>
 			<?php } ?>
 			

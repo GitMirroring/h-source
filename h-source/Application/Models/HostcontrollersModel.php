@@ -20,10 +20,10 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class PcmciaModel extends GenericModel
+class HostcontrollersModel extends GenericModel
 {
 
-	public $type = 'PCMCIA-controller'; //device type
+	public $type = 'host-controller'; //device type
 	
 	public function __construct()
 	{
@@ -32,24 +32,25 @@ class PcmciaModel extends GenericModel
 			'vendor'		=>	'vendor',
 			'comm_year'		=>	'comm_year',
 			'compatibility'	=>	'compatibility',
-			'interface'		=>	'interface',
+			'subtype'		=>	'subtype',
 		);
    
 		$this->_popupLabels = array(
 			'vendor'		=>	gtext("vendor"),
 			'comm_year'		=>	gtext("year"),
 			'compatibility'	=>	gtext("does it work?"),
-			'interface'		=>	gtext("interface"),
+			'subtype'		=>	gtext("subtype"),
 		);
 		
 		$this->setPopupFunctions();
 
-		$this->createPopupWhere('vendor,compatibility,comm_year,interface');
+		$this->createPopupWhere('vendor,compatibility,comm_year,subtype');
 		
 		$this->diffFields = array(
 			'vendor' 		=>	gtext("vendor"),
 			'model' 		=>	gtext('model name'),
 			'other_names' 		=>	gtext('possible other names of the device'),
+			'subtype' 		=>	gtext('subtype')." (laser, inkjet, ..)",
 			'pci_id'		=>	gtext("VendorID:ProductID code of the device"),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'interface'		=>	gtext("interface"),

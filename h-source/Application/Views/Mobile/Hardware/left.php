@@ -118,8 +118,8 @@
 				</a>
 			</li>
 			<li>
-				<a href="<?php echo $this->baseUrl?>/pcmcia/catalogue/<?php echo $lang;?>">
-					<?php echo gtext("PCMCIA Controllers");?>
+				<a href="<?php echo $this->baseUrl?>/hostcontrollers/catalogue/<?php echo $lang;?>">
+					<?php echo gtext("Host Controllers");?>
 					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/1282042718_hardware.png" />
 				</a>
 			</li>

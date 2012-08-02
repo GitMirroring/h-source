@@ -71,10 +71,14 @@
 			</div>
 			<?php } ?>
 			
-			<?php if (strcmp($this->controller,'notebooks') === 0 ) { ?>
+			<?php if (strcmp($this->controller,'notebooks') === 0 or strcmp($this->controller,'hostcontrollers') === 0) { ?>
 			<div class="notebook_vendor">
+				<?php if (strcmp($this->controller,'notebooks') === 0) { ?>
 				<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo gtext("notebook");?>, <?php echo gtext("netbook");?>, <?php echo gtext("motherboard");?>, <?php echo gtext("tablet");?>):</div>
-				<div class="inner_value"><b><?php echo gtext($item['hardware']['subtype']);?></b></div>
+				<?php } else { ?>
+				<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo $subtypeHelpLabel;?>):</div>
+				<?php } ?>
+				<div class="inner_value"><b><?php echo translate_and_gtext($item['hardware']['subtype']);?></b></div>
 			</div>
 			<?php } ?>
 			

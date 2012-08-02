@@ -89,6 +89,8 @@ class PrintersController extends GenericController
 
 		$data['notFoundString'] = "No printers found";
 		
+		$data['subtypeHelpLabel'] = "laser, inkjet, ..";
+		
 		$this->append($data);
 	}
 	

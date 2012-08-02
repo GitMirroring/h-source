@@ -448,7 +448,8 @@ function getTranslationFunction($fieldName)
 {
 	$fieldsFunc = array(
 		"vendor"	=>	"betterVendor",
-		"interface"	=>	"translate",
+		"interface"	=>	"translate_and_gtext",
+		"subtype"	=>	"translate_and_gtext",
 	);
 
 	if (array_key_exists($fieldName,$fieldsFunc))

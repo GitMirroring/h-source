@@ -54,6 +54,9 @@
 					<div class="entry_label"><?php echo gtext("subtype");?> (laser, inkjet, ..):</div>
 					<?php echo Html_Form::select('subtype',$values['subtype'],Printer::$subtype,"select_entry");?>
 				</div>
+				<?php } else if (strcmp($this->controller,'hostcontrollers') === 0 ) { ?>
+					<div class="entry_label"><?php echo gtext("subtype");?> (<?php echo $subtypeHelpLabel;?>):</div>
+					<?php echo Html_Form::select('subtype',$values['subtype'],Hostcontrollers::$subtype,"select_entry");?>
 				<?php } ?>
 				
 				<div class="form_entry">

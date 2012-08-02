@@ -23,6 +23,11 @@ if (!defined('EG')) die('Direct access not allowed!');
 //rewrite the vendor name
 function betterVendor($string)
 {
+	if ($string === 'undef')
+	{
+		return gtext($string);
+	}
+	
 	$vendors = new VendorsModel();
 	
 	$exceptions = array(

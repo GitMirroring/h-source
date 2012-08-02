@@ -90,7 +90,7 @@ class GenericModel extends Model_Tree {
 			{
 				if (!in_array($field,$listArray))
 				{
-					$value = getTranslationFunction($field) !== 'gtext' ? gtext(call_user_func(getTranslationFunction($field),$value)) : gtext($value);
+					$value = call_user_func(getTranslationFunction($field),$value);
 					$html .= "<div class='viewall_popup_menu_status_item'>".$value."</div>\n";
 
 					$count++;

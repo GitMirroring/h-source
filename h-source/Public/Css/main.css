@@ -2118,6 +2118,11 @@ div#description_tabs_content
 	width:130px;
 }
 
+.no_bold
+{
+	font-weight:normal;
+}
+
 /*.version_div a
 {
 	display:block;

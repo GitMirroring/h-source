@@ -361,6 +361,12 @@ class Notebooks extends Hardware
 		"can be installed"	=>	'can-be-installed',
 	);
 
+	public static $preventWifiSelect = array(
+		"not specified"	=>	'not-specified',
+		"no" =>	'no',
+		"yes (please specify in the description entry)"	=>	'yes',
+	);
+	
 	public static $installableSelect = 'not-specified,no,yes';
 	
 	public static $videoSelect = array(
@@ -440,6 +446,11 @@ class Notebooks extends Hardware
 	public static function biosList()
 	{
 		return implode(',',array_values(self::$biosSelect));
+	}
+	
+	public static function preventWifiList()
+	{
+		return implode(',',array_values(self::$preventWifiSelect));
 	}
 }
 

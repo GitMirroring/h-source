@@ -72,6 +72,7 @@ class DownloadController extends BaseController
 				$xml .= "\t\t<architecture>".translate($row['hardware']['architecture'])."</architecture>\n";
 				$xml .= "\t\t<free_bios>".$row['hardware']['bios']."</free_bios>\n";
 				$xml .= "\t\t<can_free_systems_be_installed>".$row['hardware']['can_free_systems_be_installed']."</can_free_systems_be_installed>\n";
+				$xml .= "\t\t<prevent_wifi>".$row['hardware']['prevent_wifi']."</prevent_wifi>\n";
 			}
 			
 			$xml .= "\t\t<model_name>".$row['hardware']['model']."</model_name>\n";

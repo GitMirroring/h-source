@@ -169,6 +169,7 @@ CREATE TABLE IF NOT EXISTS `hardware` (
   `sd_card_works` varchar(30) NOT NULL DEFAULT 'not-specified',
   `can_free_systems_be_installed` varchar(30) NOT NULL DEFAULT 'not-specified',
   `it_tracks_users` varchar(30) NOT NULL DEFAULT 'not-specified',
+  `prevent_wifi` char(20) NOT NULL DEFAULT 'not-specified',
   PRIMARY KEY (`id_hard`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=503 ;
 
@@ -418,6 +419,7 @@ CREATE TABLE IF NOT EXISTS `revisions` (
   `sd_card_works` varchar(30) NOT NULL DEFAULT 'not-specified',
   `can_free_systems_be_installed` varchar(30) NOT NULL DEFAULT 'not-specified',
   `it_tracks_users` varchar(30) NOT NULL DEFAULT 'not-specified',
+  `prevent_wifi` char(20) NOT NULL DEFAULT 'not-specified',
   PRIMARY KEY (`id_rev`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=627 ;
 

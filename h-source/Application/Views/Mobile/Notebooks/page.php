@@ -69,6 +69,11 @@
 				</div>
 
 				<div class="ui-grid-a main_content_element">
+					<div class="ui-block-a"><?php echo gtext("does the device prevent the installation of wifi cards not-approved by the vendor?");?></div>
+					<div class="ui-block-b"><b><?php echo translate_and_gtext($item[$tableName]['prevent_wifi']);?></b> <?php if (strcmp($item[$tableName]['prevent_wifi'],'yes') === 0) echo "<span class='no_bold'>(".gtext("see the details inside the description entry").")</span>";?></div>
+				</div>
+				
+				<div class="ui-grid-a main_content_element">
 					<div class="ui-block-a"><?php echo gtext("year of commercialization");?>:</div>
 					<div class="ui-block-b"><b><?php echo gtext($item[$tableName]['comm_year']);?></b></div>
 				</div>

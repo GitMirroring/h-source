@@ -413,6 +413,8 @@ class Lang
 				/*0352*/"HECI Controller" => "Controller HECI",
 				/*0353*/"device type"	=>	"tipo di dispositivo",
 				/*0354*/"Thanks for your contribution!"	=>	"Grazie per il tuo contributo!",
+				/*0355*/"does the device prevent the installation of wifi cards not-approved by the vendor?"	=> "il dispositivo impedisce l'installazione di schede wifi non approvate dal rivenditore/distributore?",
+				/*0356*/"see the details inside the description entry"	=>	"guarda i dettagli all'interno del campo descrizione",
 			),
 		'es'	=>	array
 			(

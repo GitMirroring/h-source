@@ -73,6 +73,7 @@ class GenericController extends BaseController
 		$data['modelNameLabel'] = $this->getModule(array('devices','all','form','model_name_entry_help_label'));
 		$data['vendoridProductidLabel'] = $this->getModule(array('devices','not_notebook','form','vendorid_productid_label'));
 		$data['descriptionLabel'] = $this->getModule(array('devices','all','form','description_entry_help_label'));
+		$data['preventWifiLabel'] = $this->getModule(array('devices','notebook','form','prevent_wifi_label'));
 		
 		$this->append($data);
 	}

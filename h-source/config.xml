@@ -710,10 +710,23 @@
 				</vendorid_productid_label>
 			</form>
 		</not_notebook>
-		<!--<notebook>
+		<notebook>
 			<form>
-				
+				<prevent_wifi_label>
+					<en>
+						<mod>
+							<type>raw</type>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">learn how to fill this entry</a> ]]></text>
+						</mod>
+					</en>
+					<it>
+						<mod>
+							<type>raw</type>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">guida su come scegliere questo campo</a> ]]></text>
+						</mod>
+					</it>
+				</prevent_wifi_label>
 			</form>
-		</notebook>-->
+		</notebook>
 	</devices>
 </config>

@@ -39,6 +39,13 @@ class Website
 	static public $statusnetGroupText = "";
 	
 	static public $useSMTP = true;
+	
+	//use a xml file the modules of the website?
+	static public $useXmlConfigFile = true;
+	
+	//folder of the xml configuration file
+	//the constant ROOT contains the path to the root folder of your installaton of h-source
+	static public $xmlConfigFileFolder = ROOT;
 }
 
 class Account

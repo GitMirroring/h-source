@@ -131,9 +131,21 @@ class BaseController extends Controller
 		if (count($xmlRes)>0)
 		{
 			$configXml = htmlspecialchars_decode($xmlRes[0],ENT_QUOTES);
-			if (@simplexml_load_string($configXml))
+			
+			if (Website::$useXmlConfigFile)
 			{
-				$this->_configXml = simplexml_load_string($configXml);
+				$xmlConfigFile = rtrim(Website::$xmlConfigFileFolder,'/') . '/config.xml';
+				if (@simplexml_load_file($xmlConfigFile))
+				{
+					$this->_configXml = simplexml_load_file($xmlConfigFile);
+				}
+			}
+			else
+			{
+				if (@simplexml_load_string($configXml))
+				{
+					$this->_configXml = simplexml_load_string($configXml);
+				}
 			}
 		}
 

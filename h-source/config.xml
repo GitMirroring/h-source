@@ -1,4 +1,43 @@
 <config>
+	<top_menu>
+		<help_page_link>
+			<en>
+				<mod>
+					<type>TopLink</type>
+					<text>Help</text>
+					<href><![CDATA[http://h-node.org/wiki/page/en/Help]]></href>
+				</mod>
+			</en>
+			<it>
+				<mod>
+					<type>TopLink</type>
+					<text>Aiuto</text>
+					<href><![CDATA[http://h-node.org/wiki/page/it/Help]]></href>
+				</mod>
+			</it>
+			<es>
+				<mod>
+					<type>TopLink</type>
+					<text>Ayuda</text>
+					<href><![CDATA[http://h-node.org/wiki/page/es/Help]]></href>
+				</mod>
+			</es>
+			<fr>
+				<mod>
+					<type>TopLink</type>
+					<text>Télécharger</text>
+					<href><![CDATA[http://h-node.org/wiki/page/fr/Help]]></href>
+				</mod>
+			</fr>
+			<gr>
+				<mod>
+					<type>TopLink</type>
+					<text>Βοήθεια</text>
+					<href><![CDATA[http://h-node.org/wiki/page/gr/Help]]></href>
+				</mod>
+			</gr>
+		</help_page_link>
+	</top_menu>
 	<top_news>
 		<en>
 			<mod>

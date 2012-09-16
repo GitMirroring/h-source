@@ -20,23 +20,22 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-class HelpController extends BaseController
+class HelpController extends WikiController
 {
 
 	public function __construct($model, $controller, $queryString)
 	{
-		
 		$this->_topMenuClasses['help'] = " class='currentitem'";
 		
 		parent::__construct($model, $controller, $queryString);
 		
+		$this->_topMenuClasses['wiki'] = null;
+		
+		$data['tm'] = $this->_topMenuClasses;
+		
 		$data['title'] = 'help index - '.Website::$generalName;
+		
 		$this->append($data);
-	}
-	
-	public function index($lang = 'en')
-	{
-		$this->cleverLoad('index');
 	}
 
 }

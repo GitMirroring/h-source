@@ -149,6 +149,11 @@ class BaseController extends Controller
 			}
 		}
 
+		//elements of the top menu from the config.xml file
+		//help link
+		$mod = new BoxParser($this->getBox(array("top_menu","help_page_link")));
+		$data["topMenuHelpLink"] = $mod->modules[0]->render($this->_topMenuClasses["help"]);
+		
 		$this->append($data);
 	}
 

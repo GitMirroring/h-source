@@ -31,7 +31,7 @@ class Route
 		'contact,index',
 		'credits,index',
 		'hardware,catalogue',
-		'help,index',
+		'help,page',
 		'home,index',
 		'image,captcha',
 		'issues,viewall',

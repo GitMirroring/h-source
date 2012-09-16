@@ -196,7 +196,7 @@ class WikiController extends BaseController
 				{
 					$data['talk_number'] = $this->m['WikitalkModel']->select('count(*) as numb,id_wiki')->where(array('id_wiki'=>$res[0]['wiki']['id_wiki'],'deleted'=>'no'))->rowNumber();
 
-					$viewFile = 'page';
+					$viewFile = 'wiki_page';
 					$data['id_wiki'] = $res[0]['wiki']['id_wiki'];
 				}
 				else
@@ -320,7 +320,7 @@ class WikiController extends BaseController
 		}
 		
 		$this->append($data);
-		$this->load('page');
+		$this->load('wiki_page');
 		$this->load('bottom_left');
 		$this->right();
 	}

@@ -344,7 +344,7 @@ class Notebooks extends Hardware
 		"E Garbage"				=>	"E-garbage"
 	);
 	
-	public static $subtypeSelect = 'notebook,netbook,motherboard,tablet,not-specified';
+	public static $subtypeSelect = 'notebook,netbook,tablet,not-specified';
 
 	public static $architectureSelect = array(
 		"not specified"			=>	'not-specified',
@@ -367,7 +367,13 @@ class Notebooks extends Hardware
 		"yes (please specify in the description entry)"	=>	'yes',
 	);
 	
-	public static $installableSelect = 'not-specified,no,yes';
+	public static $installableSelect = array(
+		"not specified"	=>	'not-specified',
+		"no (please specify in the description entry)" =>	'no',
+		"yes"	=>	'yes',
+	);
+	
+// 	public static $installableSelect = 'not-specified,no,yes';
 	
 	public static $videoSelect = array(
 		"not specified"							=>	'not-specified',
@@ -451,6 +457,11 @@ class Notebooks extends Hardware
 	public static function preventWifiList()
 	{
 		return implode(',',array_values(self::$preventWifiSelect));
+	}
+	
+	public static function installableList()
+	{
+		return implode(',',array_values(self::$installableSelect));
 	}
 }
 

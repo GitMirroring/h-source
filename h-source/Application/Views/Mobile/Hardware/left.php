@@ -29,7 +29,7 @@
 		<ul id="hardware_list" data-role="listview" data-theme="c" style="overflow:hidden;">
 			<li>
 				<a href="<?php echo $this->baseUrl?>/notebooks/catalogue/<?php echo $lang;?>">
-					<?php echo gtext("Notebooks");?>, <?php echo gtext("netbooks");?>, <?php echo gtext("motherboards");?>, <?php echo gtext("tablet PC");?>
+					<?php echo gtext("Notebooks");?>, <?php echo gtext("netbooks");?>, <?php echo gtext("tablet PC");?>
 					<img class="image_thumb_list" src="<?php echo $this->baseUrl;?>/Public/Img/H2O/computer-laptop.png" />
 				</a>
 			</li>

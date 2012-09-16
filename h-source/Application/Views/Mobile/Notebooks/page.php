@@ -65,7 +65,7 @@
 
 				<div class="ui-grid-a main_content_element">
 					<div class="ui-block-a"><?php echo gtext("can free operating systems be installed?");?></div>
-					<div class="ui-block-b"><b><?php echo gtext($item[$tableName]['can_free_systems_be_installed']);?></b></div>
+					<div class="ui-block-b"><b><?php echo gtext($item[$tableName]['can_free_systems_be_installed']);?></b> <?php if (strcmp($item[$tableName]['can_free_systems_be_installed'],'no') === 0) echo "<span class='no_bold'>(".gtext("see the details inside the description entry").")</span>";?></div>
 				</div>
 
 				<div class="ui-grid-a main_content_element">

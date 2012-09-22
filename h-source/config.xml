@@ -5,38 +5,75 @@
 				<mod>
 					<type>TopLink</type>
 					<text>Help</text>
-					<href><![CDATA[http://h-node.org/wiki/page/en/Help]]></href>
+					<href><![CDATA[http://h-node.org/help/page/en/Help]]></href>
 				</mod>
 			</en>
 			<it>
 				<mod>
 					<type>TopLink</type>
 					<text>Aiuto</text>
-					<href><![CDATA[http://h-node.org/wiki/page/it/Help]]></href>
+					<href><![CDATA[http://h-node.org/help/page/it/Help]]></href>
 				</mod>
 			</it>
 			<es>
 				<mod>
 					<type>TopLink</type>
 					<text>Ayuda</text>
-					<href><![CDATA[http://h-node.org/wiki/page/es/Help]]></href>
+					<href><![CDATA[http://h-node.org/help/page/es/Help]]></href>
 				</mod>
 			</es>
 			<fr>
 				<mod>
 					<type>TopLink</type>
 					<text>Télécharger</text>
-					<href><![CDATA[http://h-node.org/wiki/page/fr/Help]]></href>
+					<href><![CDATA[http://h-node.org/help/page/fr/Help]]></href>
 				</mod>
 			</fr>
 			<gr>
 				<mod>
 					<type>TopLink</type>
 					<text>Βοήθεια</text>
-					<href><![CDATA[http://h-node.org/wiki/page/gr/Help]]></href>
+					<href><![CDATA[http://h-source/help/page/gr/Help]]></href>
 				</mod>
 			</gr>
 		</help_page_link>
+		<faq_link>
+			<en>
+				<mod>
+					<type>TopLink</type>
+					<text>FAQ</text>
+					<href><![CDATA[http://h-source/faq/page/en/FAQ]]></href>
+				</mod>
+			</en>
+			<it>
+				<mod>
+					<type>TopLink</type>
+					<text>FAQ</text>
+					<href><![CDATA[http://h-source/faq/page/it/FAQ]]></href>
+				</mod>
+			</it>
+			<es>
+				<mod>
+					<type>TopLink</type>
+					<text>FAQ</text>
+					<href><![CDATA[http://h-source/faq/page/es/FAQ]]></href>
+				</mod>
+			</es>
+			<fr>
+				<mod>
+					<type>TopLink</type>
+					<text>FAQ</text>
+					<href><![CDATA[http://h-source/faq/page/fr/FAQ]]></href>
+				</mod>
+			</fr>
+			<gr>
+				<mod>
+					<type>TopLink</type>
+					<text>FAQ</text>
+					<href><![CDATA[http://h-source/faq/page/gr/FAQ]]></href>
+				</mod>
+			</gr>
+		</faq_link>
 	</top_menu>
 	<top_news>
 		<en>

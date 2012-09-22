@@ -32,6 +32,7 @@ class Route
 		'credits,index',
 		'hardware,catalogue',
 		'help,page',
+		'faq,page',
 		'home,index',
 		'image,captcha',
 		'issues,viewall',

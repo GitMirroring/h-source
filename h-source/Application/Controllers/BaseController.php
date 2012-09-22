@@ -44,6 +44,7 @@ class BaseController extends Controller
 		"download"		=>	null,
 		"help"			=>	null,
 		"wiki"			=>	null,
+		"faq"			=>	null,
 		"project"		=>	null,
 	);
 	
@@ -153,6 +154,9 @@ class BaseController extends Controller
 		//help link
 		$mod = new BoxParser($this->getBox(array("top_menu","help_page_link")));
 		$data["topMenuHelpLink"] = $mod->modules[0]->render($this->_topMenuClasses["help"]);
+		//faq link
+		$mod = new BoxParser($this->getBox(array("top_menu","faq_link")));
+		$data["topMenuFaqLink"] = $mod->modules[0]->render($this->_topMenuClasses["faq"]);
 		
 		$this->append($data);
 	}

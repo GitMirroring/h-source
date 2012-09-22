@@ -62,7 +62,7 @@ class NotebooksController extends GenericController
 
 		$this->m['HardwareModel']->softConditions['update'] = array(
 			"checkMatch|".Hardware::$regExpressions['kernel']	=>	"kernel|characters not allowed in the <i>kernel</i> entry",
-			"checkLength|20000"							=>	"description",
+			"checkLength|40000"							=>	"description",
 			"++checkLength|99"							=>	"video_card_type,wifi_type",
 			"+++checkLength|49"							=>	"kernel",
 			"+checkMatch|/^[a-zA-Z0-9\-\_\.\+\s\/\,\:\;\(\)\[\]]+$/"	=>	"video_card_type|only the following characters are allowed for the <i>videocard</i> entry: a-z A-Z 0-9 - _ . + / , : ; ( ) [ ]",

@@ -45,7 +45,7 @@ class NotebooksController extends GenericController
 			"checkNotEmpty"	=>	"model|you have to fill the <i>model name</i> entry",
 			"checkMatch|".Hardware::$regExpressions['model']	=>	"model|characters not allowed in the <i>model name</i> entry",
 			"+checkIsStrings|".Notebooks::compatibilityList() 	=> 	"compatibility",
-			"checkLength|99"	=>						"model",
+			"checkLength|190"	=>						"model",
 			"+checkLength|299"							=>	"distribution",
 			"++checkIsStrings|".Hardware::getCommYears()	=> 	"comm_year",
 			"+++checkIsStrings|".Notebooks::$subtypeSelect	=> 	"subtype",

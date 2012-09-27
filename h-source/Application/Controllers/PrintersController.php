@@ -44,7 +44,7 @@ class PrintersController extends GenericController
 			"checkNotEmpty"	=>	"model|you have to fill the <i>model name</i> entry",
 			"checkMatch|".Hardware::$regExpressions['model']	=>	"model|characters not allowed in the <i>model name</i> entry",
 			"+checkMatch|".Hardware::$regExpressions['vendorid_productid']		=>	"pci_id|<i>VendorID:ProductID</i> has to have the following format: [a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}",
-			"checkLength|99"	=>	"model",
+			"checkLength|190"	=>	"model",
 			"+checkLength|299"	=>	"distribution",
 			"+checkIsStrings|".Printer::compatibilityList() 	=> 	"compatibility",
 			"++checkIsStrings|".Hardware::getCommYears()	=> 	"comm_year",

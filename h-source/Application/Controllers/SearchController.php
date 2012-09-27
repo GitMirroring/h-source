@@ -217,7 +217,7 @@ class SearchController extends BaseController
 				}
 				if (count($lspciResult) === 0 or $flag === false)
 				{
-					$data['notice'] = "<div class='alert'>".gtext('the text submitted by you does not seem the lspci -vmmnn output. Please check the text and try again')."</div>\n";
+					$data['notice'] = "<div class='alert'>".gtext('the text submitted by you does not seem to be the lspci -vmmnn output. Please check the text and try again')."</div>\n";
 					$flag = false;
 				}
 			}

@@ -158,6 +158,9 @@ class BaseController extends Controller
 		$mod = new BoxParser($this->getBox(array("top_menu","faq_link")));
 		$data["topMenuFaqLink"] = $mod->modules[0]->render($this->_topMenuClasses["faq"]);
 		
+		//link to the "discover your hardware" wiki page
+		$data['discoverYourHardwareLink'] = $this->getModule(array('right_column','discover_your_hardware'));
+		
 		$this->append($data);
 	}
 

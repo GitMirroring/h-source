@@ -86,9 +86,7 @@
 			
 		</div>
 
-		<div class="discover_hardware">
-			<a href="<?php echo $this->baseUrl."/help/index/$lang#discover-hardware";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/discover.png"></a>
-		</div>
+		<?php echo $discoverYourHardwareLink;?>
 		
 		<div class="download_database">
 			<a href="<?php echo $this->baseUrl."/download/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/download.png"></a>

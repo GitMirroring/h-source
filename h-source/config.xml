@@ -158,6 +158,17 @@
 		</fr>
 	</top_news>
 	<right_column>
+		<discover_your_hardware>
+			<en>
+				<mod>
+					<type>raw</type>
+					<div>discover_hardware</div>
+					<text><![CDATA[
+						<a href="http://h-node.org/wiki/page/en/Discover-your-hardware"><img src="http://h-node.org/Public/Img/discover.png"></a>
+					]]></text>
+				</mod>
+			</en>
+		</discover_your_hardware>
 		<en>
 			<mod>
 				<type>raw</type>

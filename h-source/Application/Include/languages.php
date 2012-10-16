@@ -413,8 +413,10 @@ class Lang
 				/*0352*/"HECI Controller" => "Controller HECI",
 				/*0353*/"device type"	=>	"tipo di dispositivo",
 				/*0354*/"Thanks for your contribution!"	=>	"Grazie per il tuo contributo!",
-				/*0355*/"does the device prevent the installation of wifi cards not-approved by the vendor?"	=> "il dispositivo impedisce l'installazione di schede wifi non approvate dal rivenditore/distributore?",
+				/*0355*/"does the device prevent installing wifi cards not-approved by the vendor?"	=> "il dispositivo impedisce l'installazione di schede wifi non approvate dal rivenditore/distributore?",
 				/*0356*/"see the details inside the description entry"	=>	"guarda i dettagli all'interno del campo descrizione",
+				/*0357*/"Thanks for helping the h-node project and the free software movement!"	=>	"Grazie per aver aiutato il progetto h-node e il movimento del software libero!",
+				/*0357*/"You have just inserted a new notebook into the database. Can you please insert its devices separately too? Thanks!"	=>	"Hai appena inserito un nuovo portatile. Potresti gentilmente inserire separatamente anche i suoi dispositivi?",
 			),
 		'es'	=>	array
 			(

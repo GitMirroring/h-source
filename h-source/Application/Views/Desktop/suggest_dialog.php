@@ -38,6 +38,6 @@
 </script>
 
 <div id="suggest_dialog" title="Insert new hardware">
-	<p>Thanks for helping the h-node project and the free software movement!</p>
-	<p>You have just inserted a new notebook in the database.. can you please insert its devices separately too? Thanks!</p>
+	<p><?php echo gtext("Thanks for helping the h-node project and the free software movement!");?></p>
+	<p><?php echo gtext("You have just inserted a new notebook into the database. Can you please insert its devices separately too? Thanks!");?></p>
 </div>

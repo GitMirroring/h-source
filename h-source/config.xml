@@ -33,7 +33,7 @@
 				<mod>
 					<type>TopLink</type>
 					<text>Βοήθεια</text>
-					<href><![CDATA[http://h-source/help/page/gr/Help]]></href>
+					<href><![CDATA[http://h-node.org/help/page/gr/Help]]></href>
 				</mod>
 			</gr>
 		</help_page_link>
@@ -42,35 +42,35 @@
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[http://h-source/faq/page/en/FAQ]]></href>
+					<href><![CDATA[http://h-node.org/faq/page/en/FAQ]]></href>
 				</mod>
 			</en>
 			<it>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[http://h-source/faq/page/it/FAQ]]></href>
+					<href><![CDATA[http://h-node.org/faq/page/it/FAQ]]></href>
 				</mod>
 			</it>
 			<es>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[http://h-source/faq/page/es/FAQ]]></href>
+					<href><![CDATA[http://h-node.org/faq/page/es/FAQ]]></href>
 				</mod>
 			</es>
 			<fr>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[http://h-source/faq/page/fr/FAQ]]></href>
+					<href><![CDATA[http://h-node.org/faq/page/fr/FAQ]]></href>
 				</mod>
 			</fr>
 			<gr>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[http://h-source/faq/page/gr/FAQ]]></href>
+					<href><![CDATA[http://h-node.org/faq/page/gr/FAQ]]></href>
 				</mod>
 			</gr>
 		</faq_link>
@@ -626,65 +626,59 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/wiki/page/en/discover-your-hardware#The%20model%20name%20of%20your%20notebook" target="_blank">learn how to find it</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/page/en/discover-your-hardware#The%20model%20name%20of%20your%20notebook" target="_blank">learn how to find it</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/wiki/page/en/Scopri-il-tuo-hardware#Il%20modello%20del%20tuo%20notebook" target="_blank">scopri come individuarlo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/page/en/Scopri-il-tuo-hardware#Il%20modello%20del%20tuo%20notebook" target="_blank">scopri come individuarlo</a> ]]></text>
 						</mod>
 					</it>
 					<es>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/wiki/page/en/Descubra-su-hardware#El%20modelo%20de%20su%20computador%20port%C3%A1til" target="_blank">aprenda como encontrarlo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/page/en/Descubra-su-hardware#El%20modelo%20de%20su%20computador%20port%C3%A1til" target="_blank">aprenda como encontrarlo</a> ]]></text>
 						</mod>
 					</es>
-					<fr>
-						<mod>
-							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/fr#discover-hardware" target="_blank">apprenez à le trouver</a> ]]></text>
-						</mod>
-					</fr>
-					<de>
-						<mod>
-							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/de#discover-hardware" target="_blank">Wie kann man das herausfinden?</a> ]]></text>
-						</mod>
-					</de>
 				</model_name_entry_help_label>
 				<description_entry_help_label>
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/en#wiki-syntax">discover all the wiki tags</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/help/page/en/wiki-tutorial">discover all the wiki tags</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/it#wiki-syntax">scopri tutti i tag della wiki</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/help/page/it/wiki-tutorial">scopri tutti i tag della wiki</a> ]]></text>
 						</mod>
 					</it>
 					<es>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/es#wiki-syntax">mostrar todas las etiquetas del wiki</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/help/page/es/wiki-tutorial">mostrar todas las etiquetas del wiki</a> ]]></text>
 						</mod>
 					</es>
 					<fr>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/fr#wiki-syntax">voir tous les tags wiki</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/help/page/fr/wiki-tutorial">voir tous les tags wiki</a> ]]></text>
 						</mod>
 					</fr>
 					<de>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/de#wiki-syntax">Wiki-Elemente</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/help/page/de/wiki-tutorial">Wiki-Elemente</a> ]]></text>
 						</mod>
 					</de>
+					<gr>
+						<mod>
+							<type>raw</type>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/help/page/gr/wiki-tutorial">Wiki-Elemente</a> ]]></text>
+						</mod>
+					</gr>
 				</description_entry_help_label>
 			</form>
 		</all>
@@ -782,18 +776,6 @@
 							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/wiki/page/en/Descubra-su-hardware#El%20c%C3%B3digo%20VendorID:ProductID%20de%20su%20dispositivo" target="blank">aprenda como encontrarlo</a> ]]></text>
 						</mod>
 					</es>
-					<fr>
-						<mod>
-							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/fr#vendoridproductid" target="blank">apprenez à le trouver</a> ]]></text>
-						</mod>
-					</fr>
-					<de>
-						<mod>
-							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://www.h-node.org/help/index/de#vendoridproductid" target="blank">Wie kann man das herausfinden?</a> ]]></text>
-						</mod>
-					</de>
 				</vendorid_productid_label>
 			</form>
 		</not_notebook>
@@ -809,7 +791,7 @@
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="http://h-node.org/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">guida su come scegliere questo campo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="http://h-node.org/wiki/page/it/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">guida su come scegliere questo campo</a> ]]></text>
 						</mod>
 					</it>
 				</prevent_wifi_label>

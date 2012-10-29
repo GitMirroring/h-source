@@ -128,26 +128,29 @@ class BaseController extends Controller
 		}
 
 		//get the configuration xml
-		$xmlRes = $this->m['ParamsModel']->select('boxes_xml')->where(array('id_par'=>1))->toList('boxes_xml')->send();
-		if (count($xmlRes)>0)
+		if (Website::$useXmlConfigFile)
 		{
-			$configXml = htmlspecialchars_decode($xmlRes[0],ENT_QUOTES);
-			
-			if (Website::$useXmlConfigFile)
+			$xmlConfigFile = rtrim(Website::$xmlConfigFileFolder,'/') . '/config.xml';
+
+			if (@simplexml_load_file($xmlConfigFile))
 			{
-				$xmlConfigFile = rtrim(Website::$xmlConfigFileFolder,'/') . '/config.xml';
-				if (@simplexml_load_file($xmlConfigFile))
-				{
-					$this->_configXml = simplexml_load_file($xmlConfigFile);
-				}
+				$this->_configXml = simplexml_load_file($xmlConfigFile);
 			}
-			else
+		}
+		else
+		{
+			$xmlRes = $this->m['ParamsModel']->select('boxes_xml')->where(array('id_par'=>1))->toList('boxes_xml')->send();
+			
+			if (count($xmlRes)>0)
 			{
+				$configXml = htmlspecialchars_decode($xmlRes[0],ENT_QUOTES);
+				
 				if (@simplexml_load_string($configXml))
 				{
 					$this->_configXml = simplexml_load_string($configXml);
 				}
 			}
+			
 		}
 
 		//elements of the top menu from the config.xml file

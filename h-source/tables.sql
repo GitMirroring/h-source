@@ -402,7 +402,7 @@ CREATE TABLE IF NOT EXISTS `revisions` (
   `comm_year` char(15) NOT NULL,
   `id_hard` int(10) unsigned NOT NULL,
   `pci_id` char(10) NOT NULL,
-  `subtype` char(25)) NOT NULL,
+  `subtype` char(25) NOT NULL,
   `driver` varchar(50) NOT NULL,
   `interface` char(15) NOT NULL DEFAULT 'not-specified',
   `bios` char(20) NOT NULL DEFAULT 'not-specified',

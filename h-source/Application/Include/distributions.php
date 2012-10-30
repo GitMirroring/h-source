@@ -29,7 +29,7 @@ class Distributions
 		'blag_140000'	=>	'BLAG 140000',
 		'dragora_1_1'	=>	'Dragora 1.1',
 		'dragora_2_0'	=>	'Dragora 2.0 Ardi',
-		'dragora_2_2' 	=>	'Dragora 2.0 Rafaela',
+		'dragora_2_2' 	=>	'Dragora 2.2 Rafaela',
 		'dynebolic_2_5_2'	=>	'Dyne:bolic 2.5.2 DHORUBA',
 		'dynebolic_3_0_X'	=>	'Dyne:III 3.0.X MUNIR',
 		'gnewsense_2_3'	=>	'gNewSense 2.3 Deltah',

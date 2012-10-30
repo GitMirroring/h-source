@@ -244,26 +244,29 @@ class SearchController extends BaseController
 						$lspciFiltered[] = $device;
 					}
 				}
-				$whereString = "'".implode("','",$vendorIDProductIDArray)."'";
-				$data['table'] = $this->m['HardwareModel']->select()->where(array('pci_id'=>"in($whereString)"))->send();
-
-				$foundPciidArray = $this->m['HardwareModel']
-									->select('pci_id')
-									->where(array('pci_id'=>"in($whereString)"))
-									->toList('pci_id')
-									->send();
-
-				$notFoundDevices = array();
-				
-				foreach ($lspciFiltered as $device)
+				if (count($vendorIDProductIDArray) > 0)
 				{
-					if (!in_array($device['vendorId'].":".$device['deviceId'],$foundPciidArray))
-					{
-						$notFoundDevices[] = $device;
-					}
-				}
+					$whereString = "'".implode("','",$vendorIDProductIDArray)."'";
+					$data['table'] = $this->m['HardwareModel']->select()->where(array('pci_id'=>"in($whereString)"))->send();
 
-				$data['notFoundDevices'] = $notFoundDevices;
+					$foundPciidArray = $this->m['HardwareModel']
+										->select('pci_id')
+										->where(array('pci_id'=>"in($whereString)"))
+										->toList('pci_id')
+										->send();
+
+					$notFoundDevices = array();
+					
+					foreach ($lspciFiltered as $device)
+					{
+						if (!in_array($device['vendorId'].":".$device['deviceId'],$foundPciidArray))
+						{
+							$notFoundDevices[] = $device;
+						}
+					}
+
+					$data['notFoundDevices'] = $notFoundDevices;
+				}
 				
 			}
 			$this->append($data);

@@ -737,7 +737,7 @@
 			</catalogue>-->
 		</printers>
 		<videocards>
-			<catalogue>
+			<!--<catalogue>
 				<en>
 					<mod>
 						<type>raw</type>
@@ -753,7 +753,7 @@
 						]]></text>
 					</mod>
 				</en>
-			</catalogue>
+			</catalogue>-->
 		</videocards>
 		<not_notebook>
 			<form>

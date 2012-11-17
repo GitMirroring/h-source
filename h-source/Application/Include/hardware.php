@@ -78,6 +78,8 @@ class Hardware
 		'0c00'	=>	'hostcontrollers',
 		'0c03'	=>	'hostcontrollers',
 		'0780'	=>	'hostcontrollers',
+		'0607'	=>	'hostcontrollers',
+		'0e00'	=>	'raidadapters',
 	);
 
 	public static $icons = array(

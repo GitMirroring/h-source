@@ -76,6 +76,8 @@ class Hardware
 		'0703'	=>	'modems',
 		'0104'	=>	'raidadapters',
 		'0c00'	=>	'hostcontrollers',
+		'0c03'	=>	'hostcontrollers',
+		'0780'	=>	'hostcontrollers',
 	);
 
 	public static $icons = array(

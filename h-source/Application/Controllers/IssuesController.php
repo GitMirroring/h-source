@@ -103,6 +103,11 @@ class IssuesController extends BaseController
 		//get the number of records
 		$this->m['IssuesModel']->from('issues')->left('messages')->using('id_issue')->groupBy('issues.id_issue')->orderBy('issues.update_date desc');
 		
+		if ($this->islogged === "no")
+		{
+			$this->m['IssuesModel']->where(array("n!issues.deleted"=>"no"));
+		}
+		
 		$recordNumber = $this->m['IssuesModel']->rowNumber();
 		$page = $this->viewArgs['page'];
 		//set the limit clause

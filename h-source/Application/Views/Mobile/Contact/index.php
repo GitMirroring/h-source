@@ -20,12 +20,13 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<div data-role="content">
-		
-		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; contact
-		</div>
-		
-		<p>write in the file <b>Application/Views/Contact/index.php</b> your contact information</p>
-	
-	</div>
+<?php
+	if (file_exists(ROOT."/Template/".Params::$viewSubfolder."/Contact/index_$lang.php"))
+	{
+		include(ROOT."/Template/".Params::$viewSubfolder."/Contact/index_$lang.php");
+	}
+	else
+	{
+		include(ROOT."/Template/".Params::$viewSubfolder."/Contact/index.php");
+	}
+?>

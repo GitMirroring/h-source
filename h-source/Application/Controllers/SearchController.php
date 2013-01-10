@@ -255,13 +255,18 @@ class SearchController extends BaseController
 										->toList('pci_id')
 										->send();
 
-					$notFoundDevices = array();
+					$notFoundDevices = array(); //list of devices not found inside the database
+					$notFoundPciIdList = array(); //to check that it does not take the same device twice
 					
 					foreach ($lspciFiltered as $device)
 					{
 						if (!in_array($device['vendorId'].":".$device['deviceId'],$foundPciidArray))
 						{
-							$notFoundDevices[] = $device;
+							if (!in_array($device['vendorId'].":".$device['deviceId'],$notFoundPciIdList))
+							{
+								$notFoundDevices[] = $device;
+								$notFoundPciIdList[] = $device['vendorId'].":".$device['deviceId'];
+							}
 						}
 					}
 

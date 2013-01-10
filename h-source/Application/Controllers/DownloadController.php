@@ -171,6 +171,13 @@ class DownloadController extends BaseController
 	{
 		header ("Content-Type:text/xml");
 
+// 		header("Content-Type: application/force-download");
+// 		header("Content-Type: application/octet-stream");
+// 		header("Content-Type: application/download");
+
+		$filename = array_key_exists('type',$whereArray) ? $whereArray['type'] : "all";
+		header("Content-Disposition: attachment; filename=h-node-".$filename.".xml;");
+		
 		$res = $this->m['HardwareModel']->clear()->select()->where($whereArray)->aWhere(array("cleared"=>"no"))->orderBy("type,hardware.id_hard")->send();
 
 		$data['xml'] = $this->getXml($res);

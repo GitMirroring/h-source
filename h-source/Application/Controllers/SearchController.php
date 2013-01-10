@@ -137,11 +137,6 @@ class SearchController extends BaseController
 						if (next($lspciArray) !== false)
 						{
 							$item = trim(current($lspciArray));
-// 							if( !preg_match( '/^[a-zA-Z0-9\-\_\.\,\;\:\+\s\(\)\/\[\]\#]+$/i', $item ) )
-// 							{
-// 								$flag = false;
-// 								break;
-// 							}
 							if( preg_match( '/Class\:(.*)\[(.*)\]/i', $item, $matches ) )
 							{
 								$temp['className'] =  sanitizeAll($matches[1]);
@@ -163,11 +158,6 @@ class SearchController extends BaseController
 						if (next($lspciArray) !== false)
 						{
 							$item = trim(current($lspciArray));
-// 							if( !preg_match( '/^[a-zA-Z0-9\-\_\.\,\;\:\+\s\(\)\/\[\]\#]+$/i', $item ) )
-// 							{
-// 								$flag = false;
-// 								break;
-// 							}
 							if( preg_match( '/Vendor\:(.*)\[(.*)\]/i', $item, $matches ) )
 							{
 								$temp['vendorName'] =  sanitizeAll($matches[1]);
@@ -189,11 +179,6 @@ class SearchController extends BaseController
 						if (next($lspciArray) !== false)
 						{
 							$item = trim(current($lspciArray));
-// 							if( !preg_match( '/^[a-zA-Z0-9\-\_\.\,\;\:\+\s\(\)\/\[\]\#]+$/i', $item ) )
-// 							{
-// 								$flag = false;
-// 								break;
-// 							}
 							if( preg_match( '/Device\:(.*)\[(.*)\]/i', $item, $matches ) )
 							{
 								$temp['deviceName'] =  sanitizeAll($matches[1]);

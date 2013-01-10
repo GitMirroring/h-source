@@ -417,6 +417,7 @@ class Lang
 				/*0356*/"see the details inside the description entry"	=>	"guarda i dettagli all'interno del campo descrizione",
 				/*0357*/"Thanks for helping the h-node project and the free software movement!"	=>	"Grazie per aver aiutato il progetto h-node e il movimento del software libero!",
 				/*0357*/"You have just inserted a new notebook into the database. Can you please insert its devices separately too? Thanks!"	=>	"Hai appena inserito un nuovo portatile. Potresti gentilmente inserire separatamente anche i suoi dispositivi?",
+				/*0358*/"insert"	=>	"inserisci",
 			),
 		'es'	=>	array
 			(

@@ -98,7 +98,7 @@
 
 		<?php if (!$isDeleted) { ?>
 			<div class="talk_numb_ext_wiki">
-				<a href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_wiki";?>"><?php echo gtext("talk messages");?>: <?php echo $talk_number;?></a>
+				<a href="<?php echo $this->baseUrl."/wiki/talk/$lang/$id_wiki";?>"><?php echo gtext("talk messages");?>: <?php echo $talk_number;?></a>
 			</div>
 		<?php } ?>
 		

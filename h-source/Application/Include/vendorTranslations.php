@@ -35,6 +35,7 @@ function betterVendor($string)
 		"ZaReason-Inc"	=>	"ZaReason, Inc",
 		"Blue-Light"	=>	"Blue Light",
 		"Openpandora-Ltd"	=>	"Openpandora Ltd.",
+		"Packard-Bell"		=>	"Packard Bell",
 	);
 	
 	return (array_key_exists($string,$exceptions)) ? $exceptions[$string] : $vendors->getFullName($string);

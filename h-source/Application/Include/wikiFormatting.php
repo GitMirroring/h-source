@@ -99,7 +99,7 @@ function createTabs($match)
 	return null;
 }
 
-//create the HTM Lof the tabs in the description entry
+//create the HTML of the tabs in the description entry
 class Tabs
 {
 	public static $tabList = array();

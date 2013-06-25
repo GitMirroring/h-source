@@ -2123,6 +2123,11 @@ div#description_tabs_content
 	font-weight:normal;
 }
 
+.languages_link_box
+{
+	font-size:12px;
+}
+
 /*.version_div a
 {
 	display:block;

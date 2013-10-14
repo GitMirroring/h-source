@@ -33,7 +33,7 @@ class Form_Hidden extends Form_Entry
 
 	public function render($value = null)
 	{
-		$returnString = Html_Form::hidden($this->entryName, $value);
+		$returnString = Html_Form::hidden($this->entryName, $value, $this->className, $this->idName);
 		return $returnString;
 	}
 

@@ -49,6 +49,7 @@ class Lang_En_Generic
 		'pages'		=>	'pages',
 		'filter'	=>	'filter',
 		'clear the filter'	=>	'clear the filter',
+		'Save'		=>	'Save',
 	);
 
 	public function gtext($string)

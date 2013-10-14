@@ -270,7 +270,8 @@ class Db_Mysql {
 		$result = mysql_query($query);
 		$temp = array();
 		while ($row = mysql_fetch_assoc($result)) {
-			$temp[$row['Field']] = reset(explode('(',$row['Type']));
+			$e = explode('(',$row['Type']);
+			$temp[$row['Field']] = reset($e);
 		}
 
 		$types = array();

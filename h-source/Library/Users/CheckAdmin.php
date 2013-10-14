@@ -60,6 +60,11 @@ class Users_CheckAdmin {
 		$this->uid = isset($_COOKIE[$this->_params['cookie_name']]) ? sanitizeAlnum($_COOKIE[$this->_params['cookie_name']]) : null;
 	}
 
+	public function setParam($key, $value)
+	{
+		$this->_params[$key] = $value;
+	}
+
 	private function cleanSessions()
 	{
 		#cancello le sessioni scadute

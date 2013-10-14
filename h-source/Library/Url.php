@@ -31,7 +31,7 @@ class Url {
 	}
 
 	//create an url string (element1/element2/element4) from the values of the array $valuesArray considering only the elements indicated in the numeric string $numericString (in this case '1,2,4')
-	public function createUrl($valuesArray,$numericString = null) {
+	public static function createUrl($valuesArray,$numericString = null) {
 		$elementsArray = explode(',',$numericString);
 		$valuesArray = array_values($valuesArray);
 		$urlString = null;

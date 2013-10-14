@@ -74,7 +74,7 @@ class Scaffold
 			'recordPerPage'		=>	10,
 			'mainMenu'			=>	'panel,add',
 			'formMenu'			=>	'panel,back',
-			'postSubmitValue'	=>	'Save',
+			'postSubmitValue'	=>	$this->strings->gtext('Save'),
 			'popup'				=>	false,
 			'popupType'			=>	'exclusive'
 		);
@@ -141,7 +141,7 @@ class Scaffold
 						$this->itemList->addItem('delForm',$this->_controller.'/'.$this->params['mainAction'],";".$primaryKey.";");
 						break;
 					case 'ledit':
-						$this->itemList->addItem('ledit',$this->_controller.'/'.$this->params['mainAction'].'/;'.$primaryKey.';','Edit','Edit');
+						$this->itemList->addItem('ledit',$this->_controller.'/'.$this->params['modifyAction'].'/;'.$primaryKey.';','Edit','Edit');
 						break;
 				}
 			}

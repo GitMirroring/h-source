@@ -172,9 +172,15 @@ class Helper_List extends Helper_Html {
 	public function replaceFields($string,$rowArray) {
 		$this->__rowArray = $rowArray; //used by the replaceField  method
 
-		$string = preg_replace_callback('/(\;)(.*?)(\;)/', 'Helper_List::replaceField' ,$string);
+		$string = preg_replace_callback('/(\;)(.*?)(\;)/', array($this, 'replaceField') ,$string);
 
 		return $string;
+	}
+
+	//get : or . as char used to separate table and field
+	public function getChar($string)
+	{
+		return strstr($string,':') ? ':' : '.';
 	}
 
 	//replace a single string wrapped by ; with its correspondent value taken by the $recordArray associative array (a row of the select query)
@@ -182,37 +188,32 @@ class Helper_List extends Helper_Html {
 	{
 		$string = $match[2];
 		
-		if (strstr($string,':') or strstr($string,'.')) {
-			if (strstr($string,':'))
+		//check if a function has been indicated
+		if (strstr($string,'|'))
+		{
+			//get the function
+			$firstArray = explode('|',$string);
+			if (strstr($firstArray[1],':') or strstr($firstArray[1],'.'))
 			{
-				$char = ':';
-			}
-			else
-			{
-				$char = '.';
-			}
-			//check if a function has been indicated
-			if (strstr($string,'|'))
-			{
-				//get the function
-				$firstArray = explode('|',$string);
 				$func = $firstArray[0];
 				//replace the fields
+				$char = $this->getChar($firstArray[1]);
 				$temp =  explode($char,$firstArray[1]);
 				$string = $this->__rowArray[$temp[0]][$temp[1]];
 
-				if (!function_exists($func)) {
-					throw new Exception('Error in <b>'.__METHOD__.'</b>: function <b>'.$func.'</b> does not exists..');
-				}
-				//apply the function
-				$string = call_user_func($func,$string);
+				$string = callFunction($func,$string,__METHOD__);
 			}
-			else
+		}
+		else
+		{
+			if (strstr($string,':') or strstr($string,'.'))
 			{
+				$char = $this->getChar($string);
 				$temp = explode($char,$string);
 				$string = $this->__rowArray[$temp[0]][$temp[1]];
 			}
 		}
+
 		return $string;
 	}
 
@@ -476,6 +477,10 @@ class Helper_List extends Helper_Html {
 			$this->viewArgs[$viewArgsName] = Params::$nullQueryValue;
 			$viewStatus = Url::createUrl(array_values($this->viewArgs));
 			if (strcmp($value,Params::$nullQueryValue) === 0) $value = '';
+		}
+		else
+		{
+			$viewStatus = $this->viewStatus;
 		}
 		$this->viewArgs[$viewArgsName] = $temp;
 		

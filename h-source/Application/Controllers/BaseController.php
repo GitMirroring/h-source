@@ -164,6 +164,8 @@ class BaseController extends Controller
 		//link to the "discover your hardware" wiki page
 		$data['discoverYourHardwareLink'] = $this->getModule(array('right_column','discover_your_hardware'));
 		
+		Distributions::setAllowedList();
+		
 		$this->append($data);
 	}
 

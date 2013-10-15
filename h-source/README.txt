@@ -39,6 +39,12 @@ where username and password have to be changed with the real username and passwo
 
 Now you have created the database named <db>
 
+This will also create the default user having the following credentials:
+
+username: admin
+password: admin
+
+You will be able to login using the admin user and change the website preferences and the admin password.
 
 Open the Config/Config.php file
 

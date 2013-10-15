@@ -35,7 +35,7 @@ class Distributions
 	{
 		$distros = new DistrosModel();
 
-		self::$allowed = $distros->clear()->toList("clean_name","full_name")->send();
+		self::$allowed = $distros->clear()->toList("clean_name","full_name")->orderBy("id_order")->send();
 	}
 	
 	public static function getName($distList = '')

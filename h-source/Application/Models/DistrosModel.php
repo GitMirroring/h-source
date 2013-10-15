@@ -26,6 +26,8 @@ class DistrosModel extends Model_Tree {
 		$this->_tables = 'distros';
 		$this->_idFields = 'id_distro';
 		
+		$this->_idOrder = 'id_order';
+		
 		parent::__construct();
 	}
 

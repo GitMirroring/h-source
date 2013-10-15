@@ -267,6 +267,7 @@ class Route
 		'hostcontrollers,differences',
 		'hostcontrollers,climb',
 		'hostcontrollers,talk',
+		'manager,distros',
 	);
 	
 	//it can be 'yes' or 'no'

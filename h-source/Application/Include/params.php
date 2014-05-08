@@ -22,7 +22,7 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class Website
 {
-	static public $generalMail = "";
+	static public $generalMail = "test@apineindustriose.org";
 	
 	static public $fromEmail = "noreply@h-node.org";
 	
@@ -30,9 +30,9 @@ class Website
 	
 	static public $projectName = "h-node";
 	
-	static public $mailServer = "";
+	static public $mailServer = "smtp.apineindustriose.org";
 	
-	static public $mailPassword = "";
+	static public $mailPassword = "lt241rskav1";
 
 	static public $allowAnonymousSubmission = "yes";
 	

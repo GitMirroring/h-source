@@ -31,7 +31,7 @@ class Distributions
 	}
 	
 	//fill the $allowed property with the list of allowed distros from the distros MySQL table
-	public function setAllowedList()
+	public static function setAllowedList()
 	{
 		$distros = new DistrosModel();
 

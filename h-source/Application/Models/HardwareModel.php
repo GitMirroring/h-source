@@ -170,7 +170,7 @@ class HardwareModel extends Model_Map {
 		 
 	}
 
-	public function update($id)
+	public function update($id = null, $where = null)
 	{
 		$clean['id'] = (int)$id;
 		
@@ -267,7 +267,7 @@ class HardwareModel extends Model_Map {
 		
 	}
 
-	public function associate($id_record)
+	public function associate($id_record = null, $idGroup = null)
 	{
 		return parent::associate((int)$id_record,(int)$this->id_user);
 	}

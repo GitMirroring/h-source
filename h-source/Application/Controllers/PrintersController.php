@@ -59,7 +59,7 @@ class PrintersController extends GenericController
 			"checkMatch|".Hardware::$regExpressions['kernel']	=>	"kernel|characters not allowed in the <i>kernel</i> entry",
 			"checkLength|40000"	=>	"description",
 			"+checkLength|49"	=>	"driver",
-			"++checkLength|49"	=>	"kernel",
+			"++checkLength|99"	=>	"kernel",
 			"++checkMatch|".Hardware::$regExpressions['driver']	=>	"driver|only the following characters are allowed for the <i>driver</i> entry: a-z A-Z 0-9 - _ . + s / , : ; ( ) [ ]",
 			"+++checkLength|1000"	=>	"other_names|the <i>other names</i> entry exceeds the value of 1000 characters",
 		);

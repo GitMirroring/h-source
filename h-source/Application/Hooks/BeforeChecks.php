@@ -15,6 +15,7 @@ Params::$htmlentititiesCharset = "UTF-8";
 
 Params::$allowedSanitizeFunc .= ",sanitizeString,sanitizeAlphanum";
 
+Params::$language = "En";
 
 if (Version::get() === 'mobile')
 {

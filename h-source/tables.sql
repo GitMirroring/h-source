@@ -565,9 +565,9 @@ create table distros (
 insert into distros (clean_name, full_name, id_order) values ('blag_90001', 'BLAG 90001', 1);
 insert into distros (clean_name, full_name, id_order) values ('blag_120000', 'BLAG 120000', 2);
 insert into distros (clean_name, full_name, id_order) values ('blag_140000', 'BLAG 1400000', 3);
-insert into distros (clean_name, full_name, id_order) values ('debian_6_0', 'Debian GNU/Linux 6.0 squeeze', 4);
-insert into distros (clean_name, full_name, id_order) values ('debian_7_0', 'Debian GNU/Linux 7.0 wheezy', 5);
-insert into distros (clean_name, full_name, id_order) values ('debian_7_5', 'Debian GNU/Linux 7.5 wheezy', 6);
+insert into distros (clean_name, full_name, id_order) values ('debian', 'Debian GNU/Linux Testing/Unstable', 4);
+insert into distros (clean_name, full_name, id_order) values ('debian_6', 'Debian GNU/Linux 6 squeeze', 5);
+insert into distros (clean_name, full_name, id_order) values ('debian_7', 'Debian GNU/Linux 7 wheezy', 6);
 insert into distros (clean_name, full_name, id_order) values ('dragora_1_1', 'Dragora 1.1', 7);
 insert into distros (clean_name, full_name, id_order) values ('dragora_2_0', 'Dragora 2.0 Ardi', 8);
 insert into distros (clean_name, full_name, id_order) values ('dragora_2_2', 'Dragora 2.2 Rafaela', 9);

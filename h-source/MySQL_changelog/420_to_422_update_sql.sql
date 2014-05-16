@@ -1,4 +1,4 @@
--- Apply these queries in order to update your database from revision 420 to revision 421
+-- Apply these queries in order to update your database from revision 420 to revision 422
 
 drop table distros;
 
@@ -38,11 +38,3 @@ insert into distros (clean_name, full_name, id_order) values ('ututo_xs_2012_04'
 insert into distros (clean_name, full_name, id_order) values ('venenux_0_8', 'VENENUX 0.8', 26);
 insert into distros (clean_name, full_name, id_order) values ('venenux_0_8_2', 'VENENUX-EC 0.8.2', 27);
 insert into distros (clean_name, full_name, id_order) values ('venenux_0_9', 'VENENUX 0.9', 28);
-
-insert into reggroups (name) values ('manager');
-insert into reggroups (name) values ('admin');
-insert into reggroups (name) values ('moderator');
-
-insert into regusers (username,password) values ('admin',sha1('admin'));
-
-insert into regusers_groups (id_user, id_group) values (1,1);

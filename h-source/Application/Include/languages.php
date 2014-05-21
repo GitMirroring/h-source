@@ -785,6 +785,9 @@ class Lang
 				/*0358*/"Thanks for helping the h-node project and the free software movement!"	=>	"¡Gracias por ayudar al proyecto h-node y al movimiento de software libre!",
 				/*0359*/"You have just inserted a new notebook into the database. Can you please insert its devices separately too? Thanks!"	=>	"Ha agregado un nuevo computador portátil dentro de la base de datos. ¿Podría agregar los dispositivos por separado también? ¡Gracias!",
 				/*0360*/"insert"	=>	"insertar",
+				/*0361*/"List of allowed fully free distributions"	=>	"Lista de distribuciones completamente libres permitidas",
+				/*0362*/"Insert a new distro"	=>	"Inserte una nueva distribución",
+				/*0363*/"DISTRO-CODE"	=>	"CÓDIGO DE DISTRIBUCIÓN",
 			),
 		'fr'	=>	array
 			(

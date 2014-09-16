@@ -270,6 +270,8 @@ CREATE TABLE IF NOT EXISTS `params` (
   PRIMARY KEY (`id_par`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 ;
 
+insert into params (updating) values ('no');
+
 -- --------------------------------------------------------
 
 --

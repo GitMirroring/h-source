@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
+// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -109,9 +109,16 @@ class Helper_Pages extends Helper_Html
 	public function html($pageNumber,$string = null) {
 		if (isset($string)) {
 			$strNumber = $string;
-			$strClass = "class='itemListPage'";
+			if (strcmp($pageNumber,"1") === 0)
+			{
+				$strClass = "class='itemListPage previous_page'";
+			}
+			else
+			{
+				$strClass = "class='itemListPage next_page'";
+			}
 		} else {
-			if ($pageNumber === $this->_currentPage)
+			if (strcmp($pageNumber,$this->_currentPage) === 0)
 			{
 				$strNumber = $pageNumber;
 				$strClass = "class='currentPage'";
@@ -123,7 +130,7 @@ class Helper_Pages extends Helper_Html
 			}
 		}
 		$this->viewArgs[$this->_variableArg] = $pageNumber;
-		$viewStatus = Url::createUrl(array_values($this->viewArgs));
+		$viewStatus = Url::createUrl($this->viewArgs);
 		$href= Url::getRoot(null) . $this->_urlViewAction .$viewStatus;
 		return $this->getATag($href,$strNumber,$strClass);
 	}

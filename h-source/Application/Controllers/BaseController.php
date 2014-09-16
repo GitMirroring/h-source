@@ -119,7 +119,7 @@ class BaseController extends Controller
 
 		//check ft they are updating the website
 		$updating = $this->m['ParamsModel']->select('updating')->where(array('id_par'=>1))->toList('updating')->send();
-
+		
 		$data['updating_flag'] = 'no';
 		if (count($updating)>0)
 		{
@@ -152,7 +152,6 @@ class BaseController extends Controller
 			}
 			
 		}
-
 		//elements of the top menu from the config.xml file
 		//help link
 		$mod = new BoxParser($this->getBox(array("top_menu","help_page_link")));

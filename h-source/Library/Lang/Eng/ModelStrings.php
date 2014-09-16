@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
+// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -30,7 +30,8 @@ class Lang_Eng_ModelStrings extends Lang_ResultStrings {
 		"associate" => "<div class='alert'>Referential integrity problem: record associated to some other record in a child table. Break the association before.</div>\n",
 		"no-id" => "<div class='alert'>Alert: record identifier not defined!</div>\n",
 		"not-linked" => "<div class='alert'>The Item is not associated : you can't dissociate it</div>",
-		"linked" => "<div class='alert'>The Item is already associated: you can't associate it another time</div>"
+		"linked" => "<div class='alert'>The Item is already associated: you can't associate it another time</div>",
+		"not-existing-fields" => "<div class='alert'>Some fields in the query do not exist</div>\n",
 	);
 	
 }

@@ -96,7 +96,8 @@ class TalkModel extends BaseModel {
 				//send the notice
 				Account::sendTalkNotice($myName,$ffusers,$clean['id_hard']);
 
-				header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
+				$domainName = rtrim(Url::getRoot(),"/");
+				header('Refresh: 0;url='.$domainName.$_SERVER['REQUEST_URI']);
 				exit;
 			}
 		}

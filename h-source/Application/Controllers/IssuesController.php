@@ -151,7 +151,8 @@ class IssuesController extends BaseController
 					$this->m['IssuesModel']->values = array('update_date' => date('Y-m-d H:i:s'));
 					$this->m['IssuesModel']->update($clean['id_issue']);
 
-					header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
+					$domainName = rtrim(Url::getRoot(),"/");
+					header('Refresh: 0;url='.$domainName.$_SERVER['REQUEST_URI']);
 					exit;
 				}
 			}

@@ -309,7 +309,7 @@ class WikiModel extends Model_Map {
 	{
 		$clean['id'] = (int)$id;
 		$title = $this->getTheModelName($clean['id'], true);
-		return "http://".DOMAIN_NAME."/wiki/page/".Lang::$current."/".$title;
+		return Url::getRoot()."wiki/page/".Lang::$current."/".$title;
 	}
 
 	public function getDiffArray($oldArray, $newArray)

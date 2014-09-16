@@ -186,7 +186,7 @@ class Hardware
 	{
 		if (array_key_exists($type,self::$icons))
 		{
-			return "http://".DOMAIN_NAME."/Public/Img/".self::$icons[$type];
+			return Url::getRoot()."Public/Img/".self::$icons[$type];
 		}
 		return null;
 	}

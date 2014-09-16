@@ -70,7 +70,8 @@ class UsersController extends BaseController
 						if (strcmp($redirect,'') !== 0)
 						{
 							$redirect = html_entity_decode($redirect,ENT_QUOTES,DEFAULT_CHARSET);
-							header('Location: http://'.DOMAIN_NAME."/".$redirect);
+							$domainName = rtrim(Url::getRoot(),"/");
+							header('Location:'.$domainName."/".$redirect);
 						}
 						else
 						{

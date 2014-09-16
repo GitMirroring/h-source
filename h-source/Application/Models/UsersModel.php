@@ -102,7 +102,7 @@ class UsersModel extends Model_Map
 		}
 		else
 		{
-			return "<a href='http://".DOMAIN_NAME."/meet/user/".Lang::$current."/$user'>$user</a>";
+			return "<a href='".Url::getRoot()."meet/user/".Lang::$current."/$user'>$user</a>";
 		}
 	}
 

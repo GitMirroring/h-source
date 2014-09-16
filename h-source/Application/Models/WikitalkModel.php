@@ -94,7 +94,7 @@ class WikitalkModel extends BaseModel
 			//send the notice
 			Account::sendWikiTalkNotice($myName,$ffusers,$clean['id_wiki']);
 
-			header('Refresh: 0;url=http://'.DOMAIN_NAME."/wiki/talk/".Lang::$current."/".$clean['id_wiki']);
+			header('Refresh: 0;url='.Url::getRoot()."wiki/talk/".Lang::$current."/".$clean['id_wiki']);
 			exit;
 		}
 	}

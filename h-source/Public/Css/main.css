@@ -579,9 +579,8 @@ div.history_page_list_news a
 	font-weight:bold;
 	font: bold 13px/1 sans-serif,arial;
 }
-
+/*
 ul#menuBlock {
-/* 	float:right; */
 	float:left;
 	margin:0px;
 	padding:0px;
@@ -600,10 +599,8 @@ ul#menuBlock li {
 	float:left;
 	margin-left:3px;
 	width:139px;
-/* 	height:22px; */
 	text-align:center;
 	background: url('../Img/popup_back.png') no-repeat top left;
-/* 	background:#FFA500; */
 }
 
 ul#menuBlock li a {
@@ -628,9 +625,88 @@ ul#menuBlock li ul li {
 	background:#ffef84;
 	border-top:1px solid #ec8459;
 	padding:3px 0;
+}*/
+
+
+ul.menuBlock {
+	float:left;
+	margin:0px;
+	padding:0px;
+	list-style:none;
+ 	height:25px;
+ 	font-size:11px;
+	cursor:pointer;
+}
+ul.menuBlock li {
+	position:relative;
+	display:block;
+	float:left;
+	margin-left:3px;
+	width:139px;
+	min-height:22px;
+	text-align:left;
+	background:#ffffff;
+	padding-top:3px;
+	text-align:center;
+	background: url('../Img/popup_back.png') no-repeat top left;
+}
+ul.menuBlock > li
+{
+	border:1px solid #D3D3D3;
+}
+ul.menuBlock li ul li
+{
+/* 	width:201px; */
+	cursor:default;
+	width:140px;
+}
+/*ul.menuBlock li.inner_item_id_c {
+	width:300px;
+}*/
+ul.menuBlock li a {
+	color:#000000;
+	font: normal 12px/1 sans-serif,arial;
 }
 
+ul.menuBlock li ul {
+	margin:0px;
+	padding:0px;
+	list-style:none;
+	position:absolute;
+	top:24px;
+	left:-4px;
+	display:none;
+}
 
+ul.menuBlock:hover li ul
+{
+	display:block;
+}
+
+ul.menuBlock li ul li {
+	background:#ffef84;
+	border-top:1px solid #ec8459;
+	padding:3px 0;
+}
+
+/*.viewall_popup_menu_status
+{
+	clear:left;
+	width:825px;
+	overflow:hidden;
+	margin-left:100px;
+	text-align:center;
+}
+.viewall_popup_menu_status_item
+{
+	width:150px;
+	float:left;
+	margin-left:3px;
+	color:#FF4500;
+	font-weight:bold;
+	margin-top:5px;
+	font: bold 13px/1 sans-serif,arial;
+}*/
 /*view files with differences*/
 .diff_ext_box
 {

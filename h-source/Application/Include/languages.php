@@ -2307,12 +2307,12 @@ class Go
 
 	public static function toHardwareType($type)
 	{
-		return "http://".DOMAIN_NAME."/".Hardware::getControllerFromType($type)."/catalogue/".Lang::$current;
+		return Url::getRoot().Hardware::getControllerFromType($type)."/catalogue/".Lang::$current;
 	}
 
 	public static function toHardwareInsert($type)
 	{
-		return "http://".DOMAIN_NAME."/".Hardware::getControllerFromType($type)."/insert/".Lang::$current;
+		return Url::getRoot().Hardware::getControllerFromType($type)."/insert/".Lang::$current;
 	}
 
 	//go to the page of one device from the id of that device

@@ -4,7 +4,7 @@
 
 <channel>
 <title><?php echo Website::$generalName;?></title>
-<link><?php echo "http://".DOMAIN_NAME;?></link>
+<link><?php echo Url::getRoot();?></link>
 <description><?php echo gtext("Device pages that have to be approved");?></description>
 
 <?php foreach ($table as $row) { ?>

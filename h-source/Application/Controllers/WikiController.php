@@ -62,7 +62,8 @@ class WikiController extends BaseController
 
 				if ($this->m['WikiModel']->queryResult)
 				{
-					header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
+					$domainName = rtrim(Url::getRoot(),"/");
+					header('Location: '.$domainName.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
 					die();
 				}
 			}
@@ -126,7 +127,8 @@ class WikiController extends BaseController
 
 					if ($this->m['WikiModel']->queryResult)
 					{
-						header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
+						$domainName = rtrim(Url::getRoot(),"/");
+						header('Location: '.$domainName.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
 						die();
 					}
 				}
@@ -149,7 +151,8 @@ class WikiController extends BaseController
 			}
 			else
 			{
-				header('Location: http://'.DOMAIN_NAME."/users/login/".$this->lang."?redirect=".$this->controller."/page/".$this->lang."/".titleForRedirect($title));
+				$domainName = rtrim(Url::getRoot(),"/");
+				header('Location: '.$domainName."/users/login/".$this->lang."?redirect=".$this->controller."/page/".$this->lang."/".titleForRedirect($title));
 				die();
 			}
 		}
@@ -213,7 +216,8 @@ class WikiController extends BaseController
 					$clean['idWiki'] = $rev->getIdPage($res_rev[0]['wiki_revisions']['id_rev']);
 					$newTitle = $this->m['WikiModel']->getTheModelName($clean['idWiki']);
 					$n = titleForRedirect($newTitle);
-					header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$n);
+					$domainName = rtrim(Url::getRoot(),"/");
+					header('Location: '.$domainName.'/wiki/page/'.$this->lang.'/'.$n);
 					die();
 				}
 				else
@@ -439,7 +443,8 @@ class WikiController extends BaseController
 
 					if ($this->m['WikiModel']->queryResult)
 					{
-						header('Location: http://'.DOMAIN_NAME.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
+						$domainName = rtrim(Url::getRoot(),"/");
+						header('Location: '.$domainName.'/wiki/page/'.$this->lang.'/'.$this->m['WikiModel']->lastTitleClean);
 						die();
 					}
 

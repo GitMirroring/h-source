@@ -23,10 +23,10 @@
 if (!defined('EG')) die('Direct access not allowed!');
 
 
-define('DB', '');
-define('USER', '');
-define('PWD', '');
-define('HOST', '');
+define('DB', 'h-source');
+define('USER', 'root');
+define('PWD', 'Nnppdclp12vag');
+define('HOST', 'localhost');
 
 /*default controller name*/
 define('DEFAULT_CONTROLLER','home');

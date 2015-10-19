@@ -27,7 +27,12 @@
 		</div>
 		
 		<?php echo $htmlNewsBox;?>
+				
+		<p>¡¡funciona!!</p>
 		
+		<p>modifique el archivo <b>Template/Desktop/left.php</b> para lograr cambiar la versión en inglés de su página de inicio</p>
+
+		<p>modifique el archivo <b>Application/Include/languages.php</b> para agregar nuevos idiomas</p>
 		
 		
 	</div>

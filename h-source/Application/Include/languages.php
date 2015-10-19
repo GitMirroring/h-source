@@ -788,6 +788,10 @@ class Lang
 				/*0361*/"List of allowed fully free distributions"	=>	"Lista de distribuciones completamente libres permitidas",
 				/*0362*/"Insert a new distro"	=>	"Inserte una nueva distribución",
 				/*0363*/"DISTRO-CODE"	=>	"CÓDIGO DE DISTRIBUCIÓN",
+				/*0364*/"Login form:"	=>	"Inicio de sesión:",
+				/*0365*/"username"	=>	"usuario",
+				/*0366*/"password"	=>	"contraseña",
+				/*0367*/"login"	=>	"entrar",
 			),
 		'fr'	=>	array
 			(

@@ -46,7 +46,7 @@
 			<?php } else { ?>
 			
 			<div class="who_you_are_and_logout">
-				Login form:
+				<?php echo gtext("Login form:");?>
 			</div>
 			<!--login form-->
 			<form action="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$currPos.$queryString;?>" method="POST">
@@ -54,7 +54,7 @@
 				<div class="login_right_box">
 					<div class="login_right_item">
 						<div class="login_right_label">
-							username
+							<?php echo gtext("username");?>
 						</div>
 						<div class="login_right_form">
 							<input class="login_input" type="text" name="username" value="">
@@ -62,14 +62,14 @@
 					</div>
 					<div class="login_right_item">
 						<div class="login_right_label">
-							password
+							<?php echo gtext("password");?>
 						</div>
 						<div class="login_right_form">
 							<input class="login_input" type="password" name="password" value="">
 						</div>
 					</div>
 					<div>
-						<input type="submit" name="login" value="login">
+						<input type="submit" name="login" value="<?php echo gtext("login");?>">
 					</div>
 				</div>
 			</form>

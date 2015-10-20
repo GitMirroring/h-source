@@ -515,7 +515,7 @@ class Lang
 				/*0088*/"necessary to confirm the registration"	=>	"necesario para confirmar el registro",
 				/*0089*/"choose the password"	=>	"elija la contraseña",
 				/*0090*/"confirm the password"	=>	"confirme la contraseña",
-				/*0091*/"write the code above"	=>	"escriba el código mostrado superior",
+				/*0091*/"write the code above"	=>	"escriba el código mostrado en la parte superior",
 				/*0092*/"write your username"	=>	"escriba su nombre de usuario",
 				/*0093*/"Actions carried out by moderators"	=>	"Acciones efectuadas por los moderadores",
 				/*0094*/"meet"	=>	"conoce a",
@@ -792,6 +792,7 @@ class Lang
 				/*0365*/"username"	=>	"usuario",
 				/*0366*/"password"	=>	"contraseña",
 				/*0367*/"login"	=>	"entrar",
+				/*0367*/"JavaScript license information"	=>	"información de licencia JavaScript",
 			),
 		'fr'	=>	array
 			(

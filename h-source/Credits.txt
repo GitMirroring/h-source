@@ -25,7 +25,7 @@ Dual licensed under the MIT and GPL licenses.
 http://markitup.jaysalvat.com/
 
 php diff algoritm:
-Paul's Simple Diff Algorithm v 0.1 algorithm (licensed under the zlib free license) has been used in order to highlight the differences between two different revisions of the same hadrware model (<http://www.paulbutler.org/>)
+Paul's Simple Diff Algorithm v 0.1 algorithm (licensed under the zlib free license) has been used in order to highlight the differences between two different revisions of the same hardware model (<http://www.paulbutler.org/>)
 (C) Paul Butler 2007 <http://www.paulbutler.org/>
 May be used and distributed under the zlib/libpng license.
 

@@ -331,6 +331,8 @@ class Notebooks extends Hardware
 		"Lemote"				=>	"Lemote",
 		"Lenovo"				=>	"Lenovo",
 		"LG"					=>	"LG",
+		"Libiquity"				=>	"Libiquity",
+		"Minifree"				=>	"Minifree",
 		"msi"					=>	"msi",
 		"Olimex"				=>	"Olimex",
 		"One Laptop per Child (Non-Profit)"	=>	"One-Laptop-per-Child-Non-Profit",

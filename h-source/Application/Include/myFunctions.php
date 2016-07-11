@@ -122,13 +122,13 @@ function getOrderByClause($string)
 			$orderBy = 'model desc';
 			break;
 		case 'compatibility':
-			$orderBy = 'compatibility';
+			$orderBy = 'compatibility, hardware.id_hard desc';
 			break;
 		case 'undef':
-			$orderBy = 'hardware.id_hard desc';
+			$orderBy = 'compatibility, hardware.id_hard desc';
 			break;
 		default:
-			$orderBy = 'hardware.id_hard desc';
+			$orderBy = 'compatibility, hardware.id_hard desc';
 	}
 	
 	return $orderBy;

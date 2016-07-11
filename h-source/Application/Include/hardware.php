@@ -344,6 +344,7 @@ class Notebooks extends Hardware
 		"Philips"				=>	"Philips",
 		"Positivo"				=>	"Positivo",
 		"Purism"				=>	"Purism",
+		"Qbex"					=>	"Qbex",
 		"SAMSUNG"				=>	"SAMSUNG",
 		"Sony"					=>	"Sony",
 		"System76"				=>	"System76",

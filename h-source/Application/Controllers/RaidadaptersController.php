@@ -54,7 +54,7 @@ class RaidadaptersController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'compatibility:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef',
+			'sort-by:sanitizeString'			=>	'compatibility-desc',
 			'search_string:sanitizeString'		=>	'undef'
 		);
 

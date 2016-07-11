@@ -54,7 +54,7 @@ class BluetoothController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'bluetooth_works:sanitizeString'	=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef',
+			'sort-by:sanitizeString'			=>	'bluetooth-works',
 			'search_string:sanitizeString'		=>	'undef'
 		);
 

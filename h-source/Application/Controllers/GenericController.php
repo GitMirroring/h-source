@@ -55,6 +55,84 @@ class GenericController extends BaseController
 				$popup->itemsName = $popNames;
 				$popup->itemsValue = $popValues;
 				break;
+			case 'wifi':
+				$popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('wifi works'));
+				$popValues = array('last-inserted','alphabetically','alphabetically-desc','wifi-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+				break;
+			case 'videocards':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('video card works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','video-card-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'threegcards':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('wifi works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','wifi-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'soundcards':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('sound card works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','sound-card-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'webcams':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('webcam works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','webcam-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'bluetooth':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('bluetooth works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','bluetooth-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'acquisitioncards':
+				$popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('compatibility desc'));
+                		$popValues = array('last-inserted','alphabetically','alphabetically-desc','compatibility-desc');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'fingerprintreaders':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('fingerprint works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','fingerprint-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'ethernetcards':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('ethernet works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','ethernet-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'sdcardreaders':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('sdcard works'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','sdcard-works');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'modems':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('compatibility desc'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','compatibility-desc');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'raidadapters':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('compatibility desc'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','compatibility-desc');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
+			case 'hostcontrollers':
+                                $popNames = array(gtext('last inserted'),gtext('alphabetically'),gtext('alphabetically desc'),gtext('compatibility desc'));
+                                $popValues = array('last-inserted','alphabetically','alphabetically-desc','compatibility-desc');
+                                $popup->itemsName = $popNames;
+                                $popup->itemsValue = $popValues;
+                                break;
 			default:
 				array_pop($popNames);
 				array_pop($popValues);

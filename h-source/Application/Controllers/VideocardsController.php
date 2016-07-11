@@ -50,7 +50,7 @@ class VideocardsController extends GenericController
 			'comm_year:sanitizeString'		=>	'undef',
 			'video_card_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
-			'sort-by:sanitizeString'		=>	'undef',
+			'sort-by:sanitizeString'		=>	'video-card-works',
 			'search_string:sanitizeString'	=>	'undef'
 		);
 

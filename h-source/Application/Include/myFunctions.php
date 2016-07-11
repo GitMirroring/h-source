@@ -124,13 +124,39 @@ function getOrderByClause($string)
 		case 'compatibility':
 			$orderBy = 'compatibility, hardware.id_hard desc';
 			break;
+		case 'compatibility-desc':
+                        $orderBy = 'compatibility desc, hardware.id_hard desc';
+                        break;
+		case 'wifi-works':
+			$orderBy = 'wifi_works desc, hardware.id_hard desc';
+			break;
+		case 'video-card-works':
+                        $orderBy = 'video_card_works desc, hardware.id_hard desc';
+                        break;
+		case 'sound-card-works':
+                        $orderBy = 'sound_card_works desc, hardware.id_hard desc';
+                        break;
+		case 'webcam-works':
+                        $orderBy = 'webcam_works desc, hardware.id_hard desc';
+                        break;
+		case 'bluetooth-works':
+                        $orderBy = 'bluetooth_works desc, hardware.id_hard desc';
+                        break;
+		case 'fingerprint-works':
+                        $orderBy = 'fingerprint_works desc, hardware.id_hard desc';
+                        break;
+		case 'ethernet-works':
+                        $orderBy = 'ethernet_card_works desc, hardware.id_hard desc';
+                        break;
+		case 'sdcard-works':
+                        $orderBy = 'sd_card_works desc, hardware.id_hard desc';
+                        break;
 		case 'undef':
 			$orderBy = 'compatibility, hardware.id_hard desc';
 			break;
 		default:
 			$orderBy = 'compatibility, hardware.id_hard desc';
 	}
-	
 	return $orderBy;
 }
 

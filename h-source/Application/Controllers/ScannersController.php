@@ -50,7 +50,7 @@ class ScannersController extends GenericController
 			'compatibility:sanitizeString'	=>	'undef',
 			'comm_year:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
-			'sort-by:sanitizeString'		=>	'undef',
+			'sort-by:sanitizeString'		=>	'compatibility',
 			'search_string:sanitizeString'	=>	'undef'
 		);
 

@@ -81,7 +81,7 @@ class NotebooksController extends GenericController
 			'compatibility:sanitizeString'	=>	'undef',
 			'comm_year:sanitizeString'		=>	'undef',
 			'subtype:sanitizeString'		=>	'undef',
-			'sort-by:sanitizeString'		=>	'undef',
+			'sort-by:sanitizeString'		=>	'compatibility',
 			'bios:sanitizeString'			=>	'undef',
 			'architecture:sanitizeString'	=>	'undef',
 			'search_string:sanitizeString'	=>	'undef'

@@ -50,7 +50,7 @@ class SoundcardsController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'sound_card_works:sanitizeString'	=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef',
+			'sort-by:sanitizeString'			=>	'sound-card-works',
 			'search_string:sanitizeString'		=>	'undef'
 		);
 

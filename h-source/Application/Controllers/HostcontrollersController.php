@@ -58,7 +58,7 @@ class HostcontrollersController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'compatibility:sanitizeString'		=>	'undef',
 			'subtype:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef',
+			'sort-by:sanitizeString'			=>	'compatibility-desc',
 			'search_string:sanitizeString'		=>	'undef'
 		);
 

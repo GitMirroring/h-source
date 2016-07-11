@@ -50,7 +50,7 @@ class WebcamsController extends GenericController
 			'comm_year:sanitizeString'			=>	'undef',
 			'webcam_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'			=>	'undef',
-			'sort-by:sanitizeString'			=>	'undef',
+			'sort-by:sanitizeString'			=>	'webcam-works',
 			'search_string:sanitizeString'		=>	'undef'
 		);
 

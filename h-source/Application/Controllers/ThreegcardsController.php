@@ -50,7 +50,7 @@ class ThreegcardsController extends GenericController
 			'comm_year:sanitizeString'		=>	'undef',
 			'wifi_works:sanitizeString'		=>	'undef',
 			'interface:sanitizeString'		=>	'undef',
-			'sort-by:sanitizeString'		=>	'undef',
+			'sort-by:sanitizeString'		=>	'wifi-works',
 			'search_string:sanitizeString'	=>	'undef'
 		);
 

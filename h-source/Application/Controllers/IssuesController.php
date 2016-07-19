@@ -111,10 +111,10 @@ class IssuesController extends BaseController
 		$recordNumber = $this->m['IssuesModel']->rowNumber();
 		$page = $this->viewArgs['page'];
 		//set the limit clause
-		$this->m['IssuesModel']->limit = $this->h['Pages']->getLimit($page,$recordNumber,20);
+		$this->m['IssuesModel']->limit = $this->h['Pages']->getLimit($page,$recordNumber,30);
 		$data['table'] = $this->m['IssuesModel']->select('issues.*,messages.message,count(*) as numb_mess')->send();
 		
-		$data['pageList'] = $this->h['Pages']->render($page-3,7);
+		$data['pageList'] = $this->h['Pages']->render($page-4,10);
 
 		$this->append($data);
 		$this->load('viewall');

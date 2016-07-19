@@ -25,6 +25,8 @@ class Distributions
 	
 	public static $allowed = array();
 	
+	public static $allowed_active = array();
+	
 	public static function getList()
 	{
 		return implode(' , ',array_keys(self::$allowed));
@@ -36,6 +38,7 @@ class Distributions
 		$distros = new DistrosModel();
 
 		self::$allowed = $distros->clear()->toList("clean_name","full_name")->orderBy("id_order")->send();
+		self::$allowed_active = $distros->clear()->where(array('active'=>'1'))->toList("clean_name","full_name")->orderBy("id_order")->send();
 	}
 	
 	public static function getName($distList = '')
@@ -73,7 +76,7 @@ class Distributions
 	{
 		$str = "<div class='dist_checkboxes_hidden_box'>";
 		$str .= "<div class='dist_checkboxes_hidden_box_inner'>";
-		foreach (self::$allowed as $value => $label)
+		foreach (self::$allowed_active as $value => $label)
 		{
 			$str .= "<div class=\"hidden_box_item\"><input class=\"hidden_box_input $value\" type=\"checkbox\" name=\"$value\" value=\"$value\"/> $label</div>";
 		}

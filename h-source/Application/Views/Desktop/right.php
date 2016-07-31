@@ -136,12 +136,16 @@
 			</div>
 			
 			<table width="100%">
-				<?php foreach ($stat as $type => $number) { ?>
+				<?php $total_number=0;foreach ($stat as $type => $number) { $total_number+=$number; $type=displayName($type);?>
 				<tr>
-					<td><?php echo $type;?></td>
-					<td><?php echo "<b>".$number."</b>";?></td>
+					<td><?php echo gtext($type);?></td>
+					<td align="right"><?php echo "<b>".$number."</b>";?></td>
 				</tr>
 				<?php } ?>
+				<tr>
+					<td><?php echo gtext("<b>TOTAL</b>");?></td>
+					<td align="right"><?php echo "<b>".$total_number."</b>";?></td>
+				</tr>
 			</table>
 			
 			<div class="statistics_hard_title">

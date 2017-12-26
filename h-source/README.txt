@@ -1,19 +1,18 @@
 
 == Introduction ==
 
-h-source is a web software that can be used to build a community of people that want to share their hardware information. It is based on the EasyGiant PHP framework (www.easygiant.org) and can be considered an EasyGiant application
+h-source is web software that can be used to build a community of people that want to share their hardware information. It is based on the EasyGiant PHP framework (www.easygiant.org) and can be considered an EasyGiant application (note that EasyGiant is no longer active).
 
 
 == Requirements ==
 
+* Web server with URL rewrite (such as Apache with mod-rewrite)
+* PHP 5.2 or newer (does not work with PHP 7)
+* Any version of MariaDB, or MySQL 5 or newer (note that strict mode must be off, so this default must be changed in MariaDB 10.2+ or MySQL 5.7+)
 * php5-gd
 * php5-cli
 
-
 == Installation and configuration ==
-
-In order to use h-source you have to install a web server that supports the URL rewrite feature (such as the Apache server with the mod_rewrite module installed), PHP 5.2 or newer and Mysql 5 or newer.
-
 
 Extract the tarball inside a folder of your filesystem.
 
@@ -60,6 +59,8 @@ You have to set the following constants:
 Now you have to copy the extracted h-source files inside the DocumentRoot of your server. You can choose to leave all the files inside the DocumentRoot or not, see the explanations in this page (http://www.easygiant.org/learn/index/6).
 
 You have now to assure that the allowOverride directive is active in the configuration file of your Apache server. You have to activate the allowOverride directive for the folder inside which you have saved the h-source files (and the index.php file). If you have not activated the allowOverride directive, then your URL won't be interpreted by the mod_rewrite module (you won't be able to use h-source). In a GNU/Linux system the apache configuration file is usually saved at /etc/apache2/apache2.conf.
+
+If necessary, make sure the .htaccess file is in place.
 
 Direct your browser to the following URL:
 

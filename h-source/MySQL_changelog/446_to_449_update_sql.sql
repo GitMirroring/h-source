@@ -1,4 +1,4 @@
--- Apply these queries in order to update your database from revision 443 to revision 446
+-- Apply these queries in order to update your database from revision 446 to revision 449
 
 drop table distros;
 

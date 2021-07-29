@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
+// Copyright (C) 2009 - 2011  Antonio Gallo
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -24,106 +24,70 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class Lang_En_ValCondStrings {
 	
-	//get the HTMl of the hidden alert notices
-	public function getHiddenAlertElement($element)
-	{
-		$html = "";
-		$t = explode(",",$element);
-		
-		foreach ($t as $el)
-		{
-			$html .= "<div style='display:none;' rel='hidden_alert_notice'>$el</div>";
-		}
-		
-		return $html;
-	}
-	
 	//if the element is not defined
 	public function getNotDefinedResultString($element)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please fill the field <i>". getFieldLabel($element) ."</i>.</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>". $element ." not defined!</div>\n";
 	}
 	
 	//if the elements are not equal
 	public function getNotEqualResultString($element)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the fields <i>".getFieldLabel($element)."</i> are equal</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>Different values: $element</div>\n";
 	}
 	
 	//if the element is not alphabetic
 	public function getNotAlphabeticResultString($element)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is alphabetic</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." has to be alphabetic</div>\n";
 	}
 
 	//if the element is not alphanumeric
 	public function getNotAlphanumericResultString($element)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> has to be alphanumeric</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." has to be alphanumeric</div>\n";
 	}
 	
 	//if the element is not a decimal digit
 	public function getNotDecimalDigitResultString($element)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is a decimal digit</div>\n".$this->getHiddenAlertElement($element);
-	}
-	
-	//if the element hasn't the mail format
-	public function getNotMailFormatResultString($element)
-	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is an e-mail address</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." has to be a decimal digit</div>\n";
 	}
 
-	//if the element is not numeric
+	//if the element has the mail format
+	public function getNotMailFormatResultString($element)
+	{
+		return "<div class='alert'>".$element." doesn't seem an e-mail address</div>\n";
+	}
+
+	//if the element is numeric
 	public function getNotNumericResultString($element)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is numeric</div>\n".$this->getHiddenAlertElement($element);
-	}
-	
-	//if the element is not an integer
-	public function getNotIntegerFormatResultString($element)
-	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is an integer number</div>\n".$this->getHiddenAlertElement($element);
-	}
-	
-	//if the element is not a real date
-	public function getNotDateResultString($element)
-	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is a real date</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." has to be a numeric</div>\n";
 	}
 	
 	//if the element (string) length exceeds the value of characters (defined by $maxLength)
 	public function getLengthExceedsResultString($element,$maxLength)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> does not exceed the value of $maxLength characters</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." exceeds the value of $maxLength characters</div>\n";
 	}
 
 	//if the element is one of the strings indicated by $stringList (a comma-separated list of strings)
 	public function getIsForbiddenStringResultString($element,$stringList)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is not one of the following strings: $stringList</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." can't be one of the following strings: $stringList</div>\n";
 	}
 
 	//if the element is not one of the strings indicated by $stringList (a comma-separated list of strings)
 	public function getIsNotStringResultString($element,$stringList)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is one of the following strings: $stringList</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." has to be one of the following strings: $stringList</div>\n";
 	}
 
-	//if the element does not match the reg expr indicated by $regExp
+	//if the element is not one of the strings indicated by $stringList (a comma-separated list of strings)
 	public function getDoesntMatchResultString($element,$regExp)
 	{
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> matchs the following regular expression: $regExp</div>\n".$this->getHiddenAlertElement($element);
-	}
-	
-	//if the element is not decimal
-	public function getNotDecimalResultString($element, $format)
-	{
-		$t = explode(",",$format);
-		$M = (int)$t[0];
-		$D = (int)$t[1];
-		$I = $M - $D;
-		return "<div class='".Params::$errorStringClassName."'>Please check that the field <i>".getFieldLabel($element)."</i> is a decimal number (maximum number of integer digits:$I, maximum number of decimal digits: $D)</div>\n".$this->getHiddenAlertElement($element);
+		return "<div class='alert'>".$element." has to match the following regular expression: $regExp</div>\n";
 	}
 	
 }

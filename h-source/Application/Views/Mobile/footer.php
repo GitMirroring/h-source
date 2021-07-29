@@ -34,6 +34,12 @@
 				<li><a href="<?php echo $this->baseUrl."/home/index/$lang?version=desktop";?>"><?php echo gtext("desktop version");?></a></li>
 			</ul>
 		</div><!-- /navbar -->
+
+<?php
+//$sid="23552";
+//include("/var/www/h-node.org/traffica/write_logs.php");
+?>
+
 	</div> <!--fine footer-->
 
 </div> <!--fine page-->

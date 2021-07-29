@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
+// Copyright (C) 2009 - 2011  Antonio Gallo
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -23,12 +23,12 @@
 if (!defined('EG')) die('Direct access not allowed!');
 
 //error strings in the case database conditions are not satisfied
-class Lang_En_DbCondStrings extends Lang_En_ValCondStrings {
+class Lang_En_DbCondStrings {
 
 	//get the error string in the case that the value of the field $field is already present in the table $table
 	public function getNotUniqueString($field)
 	{
-		return "<div class='alert'>The value of <i>". getFieldLabel($field) ."</i> is already present. Please choose a different value.</div>\n".$this->getHiddenAlertElement($field);
+		return "<div class='alert'>The value of <i>". $field ."</i> is already present. Please choose a different value.</div>\n";
 	}
 
 }

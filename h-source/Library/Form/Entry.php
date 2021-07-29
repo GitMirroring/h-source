@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
+// Copyright (C) 2009 - 2011  Antonio Gallo
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -33,7 +33,6 @@ abstract class Form_Entry {
 	public $labelClass = null; //the class of the tag of the label
 	public $options = array(); //options (if the entry is a <select> entry or a radio button). Associative array or comma-divided list.
 	public $reverse = null; //reverse label with value in select entries
-	public $attributes = null; //attributes of the field
 	public $defaultValue = '';
 	public $wrap = array();
 	public $deleteButton = null;

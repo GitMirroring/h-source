@@ -119,7 +119,7 @@ class BaseController extends Controller
 
 		//check ft they are updating the website
 		$updating = $this->m['ParamsModel']->select('updating')->where(array('id_par'=>1))->toList('updating')->send();
-		
+
 		$data['updating_flag'] = 'no';
 		if (count($updating)>0)
 		{
@@ -128,30 +128,28 @@ class BaseController extends Controller
 		}
 
 		//get the configuration xml
-		if (Website::$useXmlConfigFile)
+		$xmlRes = $this->m['ParamsModel']->select('boxes_xml')->where(array('id_par'=>1))->toList('boxes_xml')->send();
+		if (count($xmlRes)>0)
 		{
-			$xmlConfigFile = rtrim(Website::$xmlConfigFileFolder,'/') . '/config.xml';
-
-			if (@simplexml_load_file($xmlConfigFile))
-			{
-				$this->_configXml = simplexml_load_file($xmlConfigFile);
-			}
-		}
-		else
-		{
-			$xmlRes = $this->m['ParamsModel']->select('boxes_xml')->where(array('id_par'=>1))->toList('boxes_xml')->send();
+			$configXml = htmlspecialchars_decode($xmlRes[0],ENT_QUOTES);
 			
-			if (count($xmlRes)>0)
+			if (Website::$useXmlConfigFile)
 			{
-				$configXml = htmlspecialchars_decode($xmlRes[0],ENT_QUOTES);
-				
+				$xmlConfigFile = rtrim(Website::$xmlConfigFileFolder,'/') . '/config.xml';
+				if (@simplexml_load_file($xmlConfigFile))
+				{
+					$this->_configXml = simplexml_load_file($xmlConfigFile);
+				}
+			}
+			else
+			{
 				if (@simplexml_load_string($configXml))
 				{
 					$this->_configXml = simplexml_load_string($configXml);
 				}
 			}
-			
 		}
+
 		//elements of the top menu from the config.xml file
 		//help link
 		$mod = new BoxParser($this->getBox(array("top_menu","help_page_link")));
@@ -162,9 +160,9 @@ class BaseController extends Controller
 		
 		//link to the "discover your hardware" wiki page
 		$data['discoverYourHardwareLink'] = $this->getModule(array('right_column','discover_your_hardware'));
-		
+	
 		Distributions::setAllowedList();
-		
+	
 		$this->append($data);
 	}
 

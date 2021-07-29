@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
+// Copyright (C) 2009 - 2011  Antonio Gallo
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -50,7 +50,7 @@ class ArrayExt {
 				if (!in_array($temp[1],explode(',',Params::$allowedSanitizeFunc))) {
 					throw new Exception('"'.$temp[1]. '" function not allowed');
 				}
-				if (array_key_exists($temp[0],$associativeArray) and !is_array($associativeArray[$temp[0]])) {
+				if (array_key_exists($temp[0],$associativeArray)) {
 					$tempArray[$temp[0]] = call_user_func($temp[1],$associativeArray[$temp[0]]);
 				} else {
 					$tempArray[$temp[0]] = '';

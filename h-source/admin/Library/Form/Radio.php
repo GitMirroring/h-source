@@ -1,0 +1,30 @@
+<?php
+
+// All EasyGiant code is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+// See COPYRIGHT.txt and LICENSE.txt.
+
+if (!defined('EG')) die('Direct access not allowed!');
+
+//create the HTML of a radio entry
+class Form_Radio extends Form_Entry
+{
+
+	public function __construct($entryName = null)
+	{
+		$this->entryName = $entryName;
+	}
+
+	public function render($value = null)
+	{
+		$wrap = $this->getWrapElements();
+		$returnString = "<div class='".$this->getEntryClass()."'>\n\t";
+		$returnString .= $wrap[0];
+		$returnString .= $this->getLabelTag();
+		$returnString .= $wrap[1];
+		$returnString .= Html_Form::radio($this->entryName,$value,$this->options,$this->className, 'after', $this->idName);
+		$returnString .= $wrap[2];
+		$returnString .="</div>\n";
+		return $returnString;
+	}
+
+}

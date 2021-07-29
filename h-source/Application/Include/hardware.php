@@ -346,7 +346,7 @@ class Notebooks extends Hardware
 		"Purism"				=>	"Purism",
 		"Qbex"					=>	"Qbex",
 		"SAMSUNG"				=>	"SAMSUNG",
-		"Slimbook"				=>	"Slimbook",
+		"Slimbook"                              =>      "Slimbook",
 		"Sony"					=>	"Sony",
 		"System76"				=>	"System76",
 		"ThinkPenguin"				=>	"ThinkPenguin",

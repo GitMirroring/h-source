@@ -89,8 +89,8 @@ $currPos = $querySanitized ? $this->controller."/".$this->action : 'home/index';
 <div data-role="page" data-theme="d">
 	<div data-role="header">
 		<div class="ui-grid-a">
-			<div class="ui-block-a"><img width="150px" src="<?php echo $this->baseUrl;?>/Public/Img/title.png"></div>
-			<div class="ui-block-b"></div>
+			<div class="ui-block-a"><img style="padding-top:5px;" width="110px" src="<?php echo $this->baseUrl;?>/Public/Img/title.png"></div>
+			<div class="ui-block-b"><a href="http://www.fsf.org"><img style="padding-top:10px;" width="150px" src="<?php echo $this->baseUrl;?>/Public/Img/fsf_logo.png"></a></div>
 		</div><!-- /grid-a -->
 
 		<div data-theme='b' data-role="navbar" data-iconpos="left">

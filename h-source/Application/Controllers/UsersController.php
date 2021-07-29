@@ -136,8 +136,8 @@ class UsersController extends BaseController
 			);
 			
 			$this->m['UsersModel']->databaseConditions['insert'] = array(
-				"checkUnique"		=>	"username|the username is already present",
-				"+checkUnique"		=>	"e_mail|the e-mail address is already present"
+				"checkUnique"		=>	"username",
+				"+checkUnique"		=>	"e_mail"
 			);
 			
 			if ($this->s['registered']->status['status'] === 'logged')

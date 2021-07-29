@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
+// Copyright (C) 2009 - 2011  Antonio Gallo
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -230,8 +230,7 @@ class Files_Upload
 	{
 		if (strstr($file,'.'))
 		{
-			$extArray = explode('.', $file);
-			return strtolower(end($extArray));
+			return strtolower(end(explode('.', $file)));
 		}
 		return '';
 	}
@@ -269,23 +268,6 @@ class Files_Upload
 		
 	}
 
-	//get a not existing folder name
-	public function getUniqueFolderName($folder,$int = 0)
-	{
-		$token = $int === 0 ? null : $this->params['fileUploadBeforeTokenChar'].$int;
-		
-		$newName = $folder.$token;
-		if (!is_dir($this->base.$this->directory.$newName))
-		{
-			return $newName;
-		}
-		else
-		{
-			return $this->getUniqueFolderName($folder,$int+1);
-		}
-		
-	}
-	
 	protected function parentDir() { #individuo la cartella madre
 	
 		$folders = explode(self::DS,$this->directory);
@@ -351,7 +333,7 @@ class Files_Upload
 	}
 
 	//check if the $name folder is empty or not
-	public function isEmpty($name)
+	protected function isEmpty($name)
 	{
 		$items = scandir($name);
 		foreach( $items as $this_file ) {

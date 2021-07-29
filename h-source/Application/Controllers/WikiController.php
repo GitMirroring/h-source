@@ -259,8 +259,7 @@ class WikiController extends BaseController
 		$data['title'] = 'history - '.Website::$generalName;
 		
 		//get the first revision
-		$res = $this->m['WikirevisionsModel']->db->select('wiki_revisions','id_rev','id_wiki='.$clean['id'],null,'id_rev',1);
-// 		echo $this->m['WikirevisionsModel']->getQuery();
+		$res = $this->m['WikirevisionsModel']->db->select('revisions','id_rev','id_wiki='.$clean['id'],null,'id_rev',1);
 		if (count($res) > 0)
 		{
 			$data['firstRev'] = $res[0]['wiki_revisions']['id_rev'];

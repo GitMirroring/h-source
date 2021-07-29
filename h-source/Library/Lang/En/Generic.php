@@ -2,7 +2,7 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2014  Antonio Gallo (info@laboratoriolibero.com)
+// Copyright (C) 2009 - 2011  Antonio Gallo
 // See COPYRIGHT.txt and LICENSE.txt.
 //
 // This file is part of EasyGiant
@@ -49,9 +49,6 @@ class Lang_En_Generic
 		'pages'		=>	'pages',
 		'filter'	=>	'filter',
 		'clear the filter'	=>	'clear the filter',
-		'Save'		=>	'Save',
-		'Actions'	=>	'Actions',
-		'-- Select bulk action --' => '-- Select bulk action --',
 	);
 
 	public function gtext($string)

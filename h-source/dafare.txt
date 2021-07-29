@@ -1,0 +1,12 @@
+da fare:
+
+mettere coppie controller,action ->non mettere generic,history - generic,revision
+
+
+
+
+togliere link in wiki?
+
+mettere le coppie che sono accessibili controller,action
+
+controllo username (ctype_alnum) in users e adminusers

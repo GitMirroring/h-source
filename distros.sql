@@ -11,7 +11,7 @@ create table distros (
 
 insert into distros (clean_name, full_name, id_order, active) values ('blag_90001',           'BLAG 90001',                        1, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('blag_120000',          'BLAG 120000',                       2, 0);
-insert into distros (clean_name, full_name, id_order, active) values ('blag_140000',          'BLAG 1400000',                      3, 0);
+insert into distros (clean_name, full_name, id_order, active) values ('blag_140000',          'BLAG 140000',                       3, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('debian',               'Debian GNU/Linux Testing/Unstable', 4, 1);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_6',             'Debian GNU/Linux 6 squeeze',        5, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_7',             'Debian GNU/Linux 7 wheezy',         6, 0);

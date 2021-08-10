@@ -13,7 +13,6 @@
 #	> ^D
 # and populate the schema/initial data with:
 #	mysql -uadmin -pXXX -h127.0.0.1 hnode < h-source/tables.sql
-#	mysql -uadmin -pXXX -h127.0.0.1 hnode < h-source/admin/tables.sql
 
 patch -p1 < config-docker.patch
 

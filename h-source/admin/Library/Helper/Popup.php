@@ -78,7 +78,7 @@ class Helper_Popup extends Helper_Html {
 				$this->viewArgs[$field] = $tempArg;
 			}
 			if (count($this->popupArray)>0) {
-				$returnString .= "<script type=\"text/javascript\" src=\"http://".DOMAIN_NAME."/Public/Js/DisplayTag.js\"></script>\n";
+				$returnString .= "<script type=\"text/javascript\" src=\"/admin/Public/Js/DisplayTag.js\"></script>\n";
 			}
 		}
 		return $returnString;

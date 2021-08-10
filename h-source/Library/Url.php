@@ -27,9 +27,7 @@ class Url {
 	//get the url starting from the root folder
 	public static function getRoot($pathFromRootFolder = null) {
 
-		$protocol = Params::$useHttps ? "https" : "http";
-
-		$url = MOD_REWRITE_MODULE === true ? "$protocol://" . DOMAIN_NAME . '/' . $pathFromRootFolder : "$protocol://" . DOMAIN_NAME . '/index.php/' . $pathFromRootFolder;
+		$url = MOD_REWRITE_MODULE === true ? '/' . $pathFromRootFolder : '/index.php/' . $pathFromRootFolder;
 		return $url;
 	}
 

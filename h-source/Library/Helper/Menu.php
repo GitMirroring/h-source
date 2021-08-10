@@ -36,7 +36,7 @@ class Helper_Menu extends Helper_Html
 	
 	public function __construct()
 	{
-		$baseUrl = "http://".DOMAIN_NAME.'/Public/Img/Icons/elementary_2_5/';
+		$baseUrl = '/Public/Img/Icons/elementary_2_5/';
 
 		//get the generic language class
 		$this->strings = Factory_Strings::generic(Params::$language);

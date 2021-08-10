@@ -496,7 +496,7 @@ class WikiController extends BaseController
 
 // 				if ($this->m['WikitalkModel']->queryResult)
 // 				{
-// 					header('Refresh: 0;url=http://'.DOMAIN_NAME.$_SERVER['REQUEST_URI']);
+// 					header('Refresh: 0;url='.$_SERVER['REQUEST_URI']);
 // 					die();
 // 				}
 			}

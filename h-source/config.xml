@@ -5,35 +5,35 @@
 				<mod>
 					<type>TopLink</type>
 					<text>Help</text>
-					<href><![CDATA[https://h-node.org/help/page/en/Help]]></href>
+					<href><![CDATA[/help/page/en/Help]]></href>
 				</mod>
 			</en>
 			<it>
 				<mod>
 					<type>TopLink</type>
 					<text>Aiuto</text>
-					<href><![CDATA[https://h-node.org/help/page/it/Help]]></href>
+					<href><![CDATA[/help/page/it/Help]]></href>
 				</mod>
 			</it>
 			<es>
 				<mod>
 					<type>TopLink</type>
 					<text>Ayuda</text>
-					<href><![CDATA[https://h-node.org/help/page/es/Help]]></href>
+					<href><![CDATA[/help/page/es/Help]]></href>
 				</mod>
 			</es>
 			<fr>
 				<mod>
 					<type>TopLink</type>
 					<text>Télécharger</text>
-					<href><![CDATA[https://h-node.org/help/page/fr/Help]]></href>
+					<href><![CDATA[/help/page/fr/Help]]></href>
 				</mod>
 			</fr>
 			<gr>
 				<mod>
 					<type>TopLink</type>
 					<text>Βοήθεια</text>
-					<href><![CDATA[https://h-node.org/help/page/gr/Help]]></href>
+					<href><![CDATA[/help/page/gr/Help]]></href>
 				</mod>
 			</gr>
 		</help_page_link>
@@ -42,35 +42,35 @@
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[https://h-node.org/faq/page/en/FAQ]]></href>
+					<href><![CDATA[/faq/page/en/FAQ]]></href>
 				</mod>
 			</en>
 			<it>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[https://h-node.org/faq/page/it/FAQ]]></href>
+					<href><![CDATA[/faq/page/it/FAQ]]></href>
 				</mod>
 			</it>
 			<es>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[https://h-node.org/faq/page/es/FAQ]]></href>
+					<href><![CDATA[/faq/page/es/FAQ]]></href>
 				</mod>
 			</es>
 			<fr>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[https://h-node.org/faq/page/fr/FAQ]]></href>
+					<href><![CDATA[/faq/page/fr/FAQ]]></href>
 				</mod>
 			</fr>
 			<gr>
 				<mod>
 					<type>TopLink</type>
 					<text>FAQ</text>
-					<href><![CDATA[https://h-node.org/faq/page/gr/FAQ]]></href>
+					<href><![CDATA[/faq/page/gr/FAQ]]></href>
 				</mod>
 			</gr>
 		</faq_link>
@@ -128,7 +128,7 @@
 					<type>raw</type>
 					<div>discover_hardware</div>
 					<text><![CDATA[
-						<a href="https://h-node.org/wiki/page/en/Discover-your-hardware"><img src="https://h-node.org/Public/Img/discover.png"></a>
+						<a href="/wiki/page/en/Discover-your-hardware"><img src="/Public/Img/discover.png"></a>
 					]]></text>
 				</mod>
 			</en>
@@ -155,7 +155,7 @@
 				<text><![CDATA[
 				<div style="margin:3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">subscribe to our</div>
 				<div style="background:#B7F18C;padding:5px 10px;text-align:left;border-top:2px solid #015512;">
-				<a href="https://h-node.org/wiki/page/en/mailing-lists"><img height="50px" align="middle" src="https://h-node.org/Public/Img/mailing.png"></a>
+				<a href="/wiki/page/en/mailing-lists"><img height="50px" align="middle" src="/Public/Img/mailing.png"></a>
 				</div>
 
 				]]></text>
@@ -166,7 +166,7 @@
 				<type>raw</type>
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">client for h-node</div>
-				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Please help in the development of the client for h-node (h-client project). See <a href="https://h-node.org/wiki/page/en/client-for-h-node-com">here</a> and <a href="http://savannah.nongnu.org/projects/h-client/">here</a>
+				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Please help in the development of the client for h-node (h-client project). See <a href="/wiki/page/en/client-for-h-node-com">here</a> and <a href="http://savannah.nongnu.org/projects/h-client/">here</a>
 				</div>
 
 				]]></text>
@@ -177,7 +177,7 @@
 				<type>raw</type>
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">related projects</div>
-				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Please help in the development of the <a href="https://h-node.org/source/ht/ismyhwok_25thSep2010-1.tar.gz">IsMyHWOK</a> software, a different h-node client
+				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Please help in the development of the <a href="/source/ht/ismyhwok_25thSep2010-1.tar.gz">IsMyHWOK</a> software, a different h-node client
 				</div>
 
 				]]></text>
@@ -189,7 +189,7 @@
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">download the source code</div>
 				<div style="text-align:left;border-top:2px solid #FF4500;padding:4px 4px 0px 4px;">
-				<a href="https://h-node.org/source/notes_0.2.html"><img width="180px" src="https://h-node.org/Public/Img/download_code_gpl3.png"></a>
+				<a href="/source/notes_0.2.html"><img width="180px" src="/Public/Img/download_code_gpl3.png"></a>
 				</div>
 
 				]]></text>
@@ -280,7 +280,7 @@
 				<text><![CDATA[
 				<div style="margin:3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">iscriviti alla nostra</div>
 				<div style="background:#B7F18C;padding:5px 10px;text-align:left;border-top:2px solid #015512;">
-				<a href="https://h-node.org/wiki/page/en/mailing-lists"><img height="50px" align="middle" src="https://h-node.org/Public/Img/mailing.png"></a>
+				<a href="/wiki/page/en/mailing-lists"><img height="50px" align="middle" src="/Public/Img/mailing.png"></a>
 				</div>
 
 				]]></text>
@@ -291,7 +291,7 @@
 				<type>raw</type>
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">client per h-node</div>
-				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Puoi aiutare nello sviluppo del client per h-node (progetto h-client). Leggi <a href="https://h-node.org/wiki/page/en/client-for-h-node-com">qui</a> e <a href="http://savannah.nongnu.org/projects/h-client/">qui</a>
+				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Puoi aiutare nello sviluppo del client per h-node (progetto h-client). Leggi <a href="/wiki/page/en/client-for-h-node-com">qui</a> e <a href="http://savannah.nongnu.org/projects/h-client/">qui</a>
 				</div>
 
 				]]></text>
@@ -302,7 +302,7 @@
 				<type>raw</type>
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">progetti correlati</div>
-				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Puoi aiutare nello sviluppo del software <a href="https://h-node.org/source/ht/ismyhwok_25thSep2010-1.tar.gz">IsMyHWOK</a>, un diverso client per h-node
+				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Puoi aiutare nello sviluppo del software <a href="/source/ht/ismyhwok_25thSep2010-1.tar.gz">IsMyHWOK</a>, un diverso client per h-node
 				</div>
 
 				]]></text>
@@ -314,7 +314,7 @@
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">scarica il codice sorgente</div>
 				<div style="text-align:left;border-top:2px solid #FF4500;padding:4px 4px 0px 4px;">
-				<a href="https://h-node.org/source/notes_0.2.html"><img width="180px" src="https://h-node.org/Public/Img/download_code_gpl3.png"></a>
+				<a href="/source/notes_0.2.html"><img width="180px" src="/Public/Img/download_code_gpl3.png"></a>
 				</div>
 
 				]]></text>
@@ -405,7 +405,7 @@
 				<text><![CDATA[
 				<div style="margin:3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">suscríbase a nuestra</div>
 				<div style="background:#B7F18C;padding:5px 10px;text-align:left;border-top:2px solid #015512;">
-				<a href="https://h-node.org/wiki/page/en/mailing-lists"><img height="50px" align="middle" src="https://h-node.org/Public/Img/mailing.png"></a>
+				<a href="/wiki/page/en/mailing-lists"><img height="50px" align="middle" src="/Public/Img/mailing.png"></a>
 				</div>
 
 				]]></text>
@@ -416,7 +416,7 @@
 				<type>raw</type>
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">cliente para h-node</div>
-				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Por favor ayude en el desarrollo del cliente de h-node (proyecto h-client). Vea <a href="https://h-node.org/wiki/page/en/client-for-h-node-com">aquí</a> y <a href="http://savannah.nongnu.org/projects/h-client/">aquí</a>
+				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Por favor ayude en el desarrollo del cliente de h-node (proyecto h-client). Vea <a href="/wiki/page/en/client-for-h-node-com">aquí</a> y <a href="http://savannah.nongnu.org/projects/h-client/">aquí</a>
 				</div>
 
 				]]></text>
@@ -427,7 +427,7 @@
 				<type>raw</type>
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">proyectos relacionados</div>
-				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Por favor ayuda en el desarrollo del programa <a href="https://h-node.org/source/ht/ismyhwok_25thSep2010-1.tar.gz">IsMyHWOK</a>, un cliente diferente para h-node
+				<div style="text-align:left;border-top:2px solid #1E90FF;padding:4px 4px 4px 8px;background:#E0FFFF;font:normal 12px/1.5 sans-serif,arial,Verdana;">Por favor ayuda en el desarrollo del programa <a href="/source/ht/ismyhwok_25thSep2010-1.tar.gz">IsMyHWOK</a>, un cliente diferente para h-node
 				</div>
 
 				]]></text>
@@ -439,7 +439,7 @@
 				<text><![CDATA[
 				<div style="margin:16px 0px 3px 0px;text-align:left;font:normal 14px/1 sans-serif,arial,Verdana;">descargue el código fuente</div>
 				<div style="text-align:left;border-top:2px solid #FF4500;padding:4px 4px 0px 4px;">
-				<a href="https://h-node.org/source/notes_0.2.html"><img width="180px" src="https://h-node.org/Public/Img/download_code_gpl3.png"></a>
+				<a href="/source/notes_0.2.html"><img width="180px" src="/Public/Img/download_code_gpl3.png"></a>
 				</div>
 
 				]]></text>
@@ -516,13 +516,13 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ please read the <a href="https://h-node.org/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">guidelines on how to compile a hardware device page</a> ]]></text>
+							<text><![CDATA[ please read the <a href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">guidelines on how to compile a hardware device page</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ per favore leggi la <a href="https://h-node.org/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">guida su come compilare una pagina di hardware</a> ]]></text>
+							<text><![CDATA[ per favore leggi la <a href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">guida su come compilare una pagina di hardware</a> ]]></text>
 						</mod>
 					</it>
 				</how_to_compile>
@@ -530,19 +530,19 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/help/page/en/discover-your-hardware#The%20model%20name%20of%20your%20notebook" target="_blank">learn how to find it</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/help/page/en/discover-your-hardware#The%20model%20name%20of%20your%20notebook" target="_blank">learn how to find it</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/help/page/en/Scopri-il-tuo-hardware#Il%20modello%20del%20tuo%20notebook" target="_blank">scopri come individuarlo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/help/page/en/Scopri-il-tuo-hardware#Il%20modello%20del%20tuo%20notebook" target="_blank">scopri come individuarlo</a> ]]></text>
 						</mod>
 					</it>
 					<es>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/help/page/en/Descubra-su-hardware#El%20modelo%20de%20su%20computador%20port%C3%A1til" target="_blank">aprenda como encontrarlo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/help/page/en/Descubra-su-hardware#El%20modelo%20de%20su%20computador%20port%C3%A1til" target="_blank">aprenda como encontrarlo</a> ]]></text>
 						</mod>
 					</es>
 				</model_name_entry_help_label>
@@ -550,37 +550,37 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/wiki-tutorial">discover all the wiki tags</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/wiki-tutorial">discover all the wiki tags</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/it/tutorial-della-wiki">scopri tutti i tag della wiki</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/it/tutorial-della-wiki">scopri tutti i tag della wiki</a> ]]></text>
 						</mod>
 					</it>
 					<es>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/es/tutorial-del-wiki">mostrar todas las etiquetas del wiki</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/es/tutorial-del-wiki">mostrar todas las etiquetas del wiki</a> ]]></text>
 						</mod>
 					</es>
 					<fr>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/wiki-tutorial">voir tous les tags wiki</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/wiki-tutorial">voir tous les tags wiki</a> ]]></text>
 						</mod>
 					</fr>
 					<de>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/wiki-tutorial">Wiki-Elemente</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/wiki-tutorial">Wiki-Elemente</a> ]]></text>
 						</mod>
 					</de>
 					<gr>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/wiki-tutorial">Wiki-Elemente</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/wiki-tutorial">Wiki-Elemente</a> ]]></text>
 						</mod>
 					</gr>
 				</description_entry_help_label>
@@ -665,19 +665,19 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/discover-your-hardware#The%20VendorID:ProductID%20code%20of%20your%20device" target="blank">learn how to find it</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/discover-your-hardware#The%20VendorID:ProductID%20code%20of%20your%20device" target="blank">learn how to find it</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/Scopri-il-tuo-hardware#Il%20codice%20VendorID:ProductID%20del%20tuo%20dispositivo" target="blank">scopri come individuarlo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/Scopri-il-tuo-hardware#Il%20codice%20VendorID:ProductID%20del%20tuo%20dispositivo" target="blank">scopri come individuarlo</a> ]]></text>
 						</mod>
 					</it>
 					<es>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/Descubra-su-hardware#El%20c%C3%B3digo%20VendorID:ProductID%20de%20su%20dispositivo" target="blank">aprenda como encontrarlo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/Descubra-su-hardware#El%20c%C3%B3digo%20VendorID:ProductID%20de%20su%20dispositivo" target="blank">aprenda como encontrarlo</a> ]]></text>
 						</mod>
 					</es>
 				</vendorid_productid_label>
@@ -689,13 +689,13 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">learn how to fill this entry</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">learn how to fill this entry</a> ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ <a target="_blank" href="https://h-node.org/wiki/page/it/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">guida su come scegliere questo campo</a> ]]></text>
+							<text><![CDATA[ <a target="_blank" href="/wiki/page/it/guidelines-on-how-to-compile-a-hardware-device-page#Does%20the%20device%20prevent%20the%20installation%20of%20wifi%20cards%20not-approved%20by%20the%20vendor?" target="_blank">guida su come scegliere questo campo</a> ]]></text>
 						</mod>
 					</it>
 				</prevent_wifi_label>

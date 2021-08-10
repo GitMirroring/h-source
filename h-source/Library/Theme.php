@@ -39,11 +39,9 @@ class Theme {
 	
 	function __construct($controller) {
 
-		$protocol = Params::$useHttps ? "https" : "http";
-
 		$this->controller = $controller;
-		$this->baseUrl = MOD_REWRITE_MODULE === true ? "$protocol://" . DOMAIN_NAME : "$protocol://" . DOMAIN_NAME . '/index.php';
-		$this->baseUrlSrc = "$protocol://" . DOMAIN_NAME;
+		$this->baseUrl = MOD_REWRITE_MODULE === true ? '': '/index.php';
+		$this->baseUrlSrc = '';
 	}
 
 

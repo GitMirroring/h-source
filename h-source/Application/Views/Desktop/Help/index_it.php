@@ -424,10 +424,8 @@ Bus 002 Device 003: ID <b>08ff:2580</b> AuthenTec, Inc. AES2501 Fingerprint Sens
 	<p>In ordine alfabetico</p>
 	
 	<ul>
-		<li><a href="http://www.blagblagblag.org/">BLAG GNU/Linux</a></li>
 		<li><a href="http://www.dragora.org">Dragora GNU/Linux</a></li>
 		<li><a href="http://dynebolic.org/">Dynebolic GNU/Linux</a></li>
-		<li><a href="http://www.gnewsense.org/">gNewSense GNU/Linux</a></li>
 		<li><a href="http://www.musix.org.ar/">Musix GNU+Linux</a></li>
 		<li><a href="https://parabolagnulinux.org/">Parabola GNU/Linux</a></li>
 		<li><a href="http://trisquel.info/">Trisquel GNU/Linux</a></li>

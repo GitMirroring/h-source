@@ -12,9 +12,7 @@
 #	> create database hnode;
 #	> ^D
 # and populate the schema/initial data with:
-#	mysql -uadmin -pXXX -h127.0.0.1 hnode < h-source/tables.sql
-
-patch -p1 < config-docker.patch
+#	mysql -uadmin -pXXX -h127.0.0.1 hnode < ../h-source/tables.sql
 
 docker-compose up --build lamp-php5
 

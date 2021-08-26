@@ -11,4 +11,4 @@ services:
       - 3306:3306
     volumes:
       - "../h-source:/app"
-      - "./mysql:/var/lib/mysql"
+      - "../mysql:/var/lib/mysql"

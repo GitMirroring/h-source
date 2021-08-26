@@ -8,9 +8,7 @@
 # - Apache on port 80
 #
 # Don't forget to create the database:
-#	mysql -uadmin -pXXX -h127.0.0.1
-#	> create database hnode;
-#	> ^D
+#	mysql -uadmin -pXXX -h127.0.0.1 -e "create database hnode;"
 # and populate the schema/initial data with:
 #	mysql -uadmin -pXXX -h127.0.0.1 hnode < ../h-source/tables.sql
 

@@ -1,6 +1,13 @@
 #!/bin/bash
 #
-# INSTRUCTIONS for testing with docker-lamp-php5:
+# Spin up a docker lamp image.
+#
+# Usage:
+# ./readme-lamp.sh [php-version]
+#
+# php-version: 5 or 7 (default)
+#
+# INSTRUCTIONS for testing with docker-lamp-php{5,7}:
 #
 # After the docker container spins up,
 # the mysql password will be displayed.
@@ -12,5 +19,8 @@
 # and populate the schema/initial data with:
 #	mysql -uadmin -pXXX -h127.0.0.1 hnode < ../h-source/tables.sql
 
-docker-compose up --build lamp-php5
-
+if [ -z "$1"]; then
+    docker-compose up --build lamp-php7
+else
+    docker-compose up --build lamp-php"$1"
+fi

@@ -14,9 +14,7 @@ services:
   # Image for LAMP based on https://github.com/mattrayner/docker-lamp
   # (Docker image licenced under Apache 2.0)  
   lamp-php7:
-    build:
-      dockerfile: lamp-php7.Dockerfile
-      context: .
+    image: mattrayner/lamp:latest-1804
     ports:
       - 80:80
       - 3306:3306

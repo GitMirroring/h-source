@@ -257,7 +257,7 @@ function getQueryString()
 	return '';
 }
 
-function __autoload($className)
+function autoloader($className)
 {
 
 	$backupName = $className;
@@ -290,6 +290,7 @@ function __autoload($className)
 	}
 	
 }
+spl_autoload_register('autoloader');
 
 try {
 
@@ -324,7 +325,8 @@ try {
 	//load the files defined inside Config/Autoload.php
 	foreach (Autoload::$files as $file)
 	{
-		$ext = strtolower(end(explode('.', $file)));
+        $parts = explode('.', $file);
+		$ext = strtolower(end($parts));
 		$path = ROOT . DS . APPLICATION_PATH . DS . 'Include' . DS . $file;
 		if (file_exists($path) and $ext === 'php')
 		{

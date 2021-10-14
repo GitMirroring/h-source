@@ -1,18 +1,18 @@
-From 4eccedeb80e83cf6e6b276a4ee91ee1efd603d5d Mon Sep 17 00:00:00 2001
+From d00ede2e9a33cf88b6a5d20358f127b1cf1d5863 Mon Sep 17 00:00:00 2001
 From: Yuchen Pei <hi@ypei.me>
-Date: Wed, 22 Sep 2021 12:23:40 +1000
+Date: Tue, 12 Oct 2021 09:08:38 +1100
 Subject: [PATCH] Adding prominant notice that the site is staging.
 
 And directing visitors to the official site.
 ---
- h-source/Application/Include/params.php       | 4 ++--
+ h-source/Application/Include/params.php       | 2 +-
  h-source/Application/Views/Desktop/header.php | 1 +
  h-source/Application/Views/Mobile/header.php  | 4 +++-
  h-source/config.xml                           | 9 +++++++++
- 4 files changed, 15 insertions(+), 3 deletions(-)
+ 4 files changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/h-source/Application/Include/params.php b/h-source/Application/Include/params.php
-index 19f1ed7..29cdc6c 100644
+index 5ab28df..29cdc6c 100644
 --- a/h-source/Application/Include/params.php
 +++ b/h-source/Application/Include/params.php
 @@ -26,7 +26,7 @@ class Website
@@ -24,13 +24,6 @@ index 19f1ed7..29cdc6c 100644
  	
  	static public $projectName = "h-node";
  	
-@@ -225,4 +225,4 @@ class Account
- 		$result = $mailer->batchSend($message);
- 
- 	}
--}
-\ No newline at end of file
-+}
 diff --git a/h-source/Application/Views/Desktop/header.php b/h-source/Application/Views/Desktop/header.php
 index d153840..2a20ef6 100644
 --- a/h-source/Application/Views/Desktop/header.php

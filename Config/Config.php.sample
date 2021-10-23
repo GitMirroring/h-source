@@ -23,19 +23,20 @@
 if (!defined('EG')) die('Direct access not allowed!');
 
 
+/*db parameters*/
 define('DB', 'hnode');
 define('USER', 'root');
 define('PWD', '');
 define('HOST', 'localhost');
+
+/*website parameters*/
+define('DOMAIN_NAME','localhost');
 
 /*default controller name*/
 define('DEFAULT_CONTROLLER','home');
 
 /*default action*/
 define('DEFAULT_ACTION','index');
-
-/*website parameters*/
-define('DOMAIN_NAME','localhost');
 
 /*type of database.*/
 //it can be: Mysql, Mysqli or None (first letter in uppercase)

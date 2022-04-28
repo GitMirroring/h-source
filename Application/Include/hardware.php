@@ -314,6 +314,8 @@ class Notebooks extends Hardware
     "Google"        =>  "Google",
     "Hasee"         =>  "Hasee",
     "Hewlett Packard"     =>  "Hewlett-Packard",
+    "Honor" => "Honor",
+    "Huawei" => "Huawei",
     "IBM"           =>  "IBM",
     "Intel"         =>  "Intel",
     "Lanix"         =>  "Lanix",

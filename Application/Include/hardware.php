@@ -341,6 +341,7 @@ class Notebooks extends Hardware
     "ThinkPenguin"        =>  "ThinkPenguin",
     "Thomson"       =>  "Thomson",
     "TOSHIBA"       =>  "TOSHIBA",
+    "VAIO Corporation" => "VAIO-Corporation",
     "ZaReason, Inc"     =>  "ZaReason-Inc",
   );
 

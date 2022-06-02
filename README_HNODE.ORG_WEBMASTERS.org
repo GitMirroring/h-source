@@ -1,0 +1,7 @@
+* Staging deployment patch
+
+When deploying to staging, run
+
+#+begin_src sh
+  patch -p2 <mark-staging.patch
+#+end_src

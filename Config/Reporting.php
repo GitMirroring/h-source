@@ -14,8 +14,8 @@ define ('RUNTIME_CONFIGURATION',true);
 
 // !!! the following four directives will be applied only if RUNTIME_CONFIGURATION has been set to true !!!
 
-//set the php.ini error_reporting directive
-define ('ERROR_REPORTING_DIRECTIVE','E_ALL & ~E_DEPRECATED & ~E_STRICT');
+//set the php.ini error_reporting directive (bit-mask)
+define ('ERROR_REPORTING_DIRECTIVE',E_ALL);
 
 //set the php.ini display_errors directive
 //set to On or Off

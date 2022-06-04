@@ -14,6 +14,7 @@ class Array_Validate_Base
 
 	protected $_lang; //language of notices
 	protected $_resultString; //reference to the class arraycheckStrings containing all the result strings
+	protected $_strength; // If not 'soft', then check is made upon array values equal to '' or null
 
 
 	public function __construct($lang = 'Eng')
@@ -68,50 +69,44 @@ class Array_Validate_Base
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are alphabetic values
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
-	public function checkAlpha($associativeArray,$keyString,$strength = 'strong')
+	public function checkAlpha($associativeArray,$keyString)
 	{
-		return $this->checkGeneric($associativeArray,$keyString,$strength,'ctype_alpha','getNotAlphabeticResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_alpha','getNotAlphabeticResultString');
 	}
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are alphanumeric values
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
-	public function checkAlphaNum($associativeArray,$keyString,$strength = 'strong')
+	public function checkAlphaNum($associativeArray,$keyString)
 	{
-		return $this->checkGeneric($associativeArray,$keyString,$strength,'ctype_alnum','getNotAlphanumericResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotAlphanumericResultString');
 	}
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are decimal digits
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
-	public function checkDigit($associativeArray,$keyString,$strength = 'strong')
+	public function checkDigit($associativeArray,$keyString)
 	{
-		return $this->checkGeneric($associativeArray,$keyString,$strength,'ctype_digit','getNotDecimalDigitResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_digit','getNotDecimalDigitResultString');
 	}
 	
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) have mail format
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
-	public function checkMail($associativeArray,$keyString,$strength = 'strong')
+	public function checkMail($associativeArray,$keyString)
 	{
-		return $this->checkGeneric($associativeArray,$keyString,$strength,'checkMail','getNotMailFormatResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'checkMail','getNotMailFormatResultString');
 	}
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) is a number (integer or number). It makes use of the is_numeric PHP built-in function
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
-	public function checkNumeric($associativeArray,$keyString,$strength = 'strong')
+	public function checkNumeric($associativeArray,$keyString)
 	{
-		return $this->checkGeneric($associativeArray,$keyString,$strength,'is_numeric','getNotNumericResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'is_numeric','getNotNumericResultString');
 	}
 	
 	
 	//apply a generic check function
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
 	//$func: the function to apply
 	//$strFunc: the method of the object $this->_resultString to apply
-	private function checkGeneric($associativeArray,$keyString,$strength,$func,$strFunc)
+	private function checkGeneric($associativeArray,$keyString,$func,$strFunc)
 	{
 
 		$errorString = null;
@@ -122,7 +117,7 @@ class Array_Validate_Base
 		{
 			if (array_key_exists($keyArray[$i],$associativeArray))
 			{
-				if (strcmp($associativeArray[$keyArray[$i]],'') !== 0 or $strength === 'strong')
+				if (strcmp($associativeArray[$keyArray[$i]],'') !== 0 or $this->_strength !== 'soft')
 				{
 					if (!call_user_func($func,$associativeArray[$keyArray[$i]]))
 					{
@@ -188,8 +183,7 @@ class Array_Validate_Base
 	}
 	
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are one of the values indicated in the argument $strings (a comma-separated list of words)
-	//$strength: hard or soft. If $strength is set equal to soft than non check is made upon array values equalt to '' or null
-	public function checkIsStrings($associativeArray,$keyString,$strings = '',$strength = 'strong')
+	public function checkIsStrings($associativeArray,$keyString,$strings = '')
 	{
 		$errorString = null;
 		$keyArray = explode(',',$keyString);
@@ -200,7 +194,7 @@ class Array_Validate_Base
 		{
 			if (array_key_exists($keyArray[$i],$associativeArray))
 			{
-				if (strcmp($associativeArray[$keyArray[$i]],'') !== 0 or $strength === 'strong')
+				if (strcmp($associativeArray[$keyArray[$i]],'') !== 0 or $this->_strength !== 'soft')
 				{
 					if (!in_array($associativeArray[$keyArray[$i]],$stringsArray))
 					{
@@ -215,7 +209,7 @@ class Array_Validate_Base
 	}
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) match the regular expression $regExp
-	public function checkMatch($associativeArray,$keyString,$regExp = '/./',$strength = 'strong')
+	public function checkMatch($associativeArray,$keyString,$regExp = '/./')
 	{
 			$errorString = null;
 			$keyArray = explode(',',$keyString);
@@ -224,7 +218,7 @@ class Array_Validate_Base
 			{
 				if (array_key_exists($keyArray[$i],$associativeArray))
 				{
-					if (strcmp($associativeArray[$keyArray[$i]],'') !== 0 or $strength === 'strong')
+					if (strcmp($associativeArray[$keyArray[$i]],'') !== 0 or $this->_strength !== 'soft')
 					{
 						if (!preg_match($regExp,$associativeArray[$keyArray[$i]]))
 						{

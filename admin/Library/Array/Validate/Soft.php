@@ -12,6 +12,7 @@ class Array_Validate_Soft extends Array_Validate_Base
 	public function __construct($lang = 'Eng')
 	{
 		parent::__construct($lang);
+		$this->_strength = 'soft';
 	}
 
 
@@ -24,35 +25,35 @@ class Array_Validate_Soft extends Array_Validate_Base
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are alphabetic values
 	public function checkAlpha($associativeArray,$keyString)
 	{
-		return parent::checkAlpha($associativeArray,$keyString,'soft');
+		return parent::checkAlpha($associativeArray,$keyString);
 	}
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are alphanumeric values
 	public function checkAlphaNum($associativeArray,$keyString)
 	{
-		return parent::checkAlphaNum($associativeArray,$keyString,'soft');
+		return parent::checkAlphaNum($associativeArray,$keyString);
 	}
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are decimal digits
 	public function checkDigit($associativeArray,$keyString)
 	{
-		return parent::checkDigit($associativeArray,$keyString,'soft');
+		return parent::checkDigit($associativeArray,$keyString);
 	}
 	
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) have mail format
 	public function checkMail($associativeArray,$keyString)
 	{
-		return parent::checkMail($associativeArray,$keyString,'soft');
+		return parent::checkMail($associativeArray,$keyString);
 	}
 
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) is a number (integer or number). It makes use of the is_numeric PHP built-in function
 	public function checkNumeric($associativeArray,$keyString)
 	{
-		return parent::checkNumeric($associativeArray,$keyString,'soft');
+		return parent::checkNumeric($associativeArray,$keyString);
 	}
 	
 	
@@ -73,13 +74,13 @@ class Array_Validate_Soft extends Array_Validate_Base
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) are one of the values indicated in the argument $strings (a comma-separated list of words)
 	public function checkIsStrings($associativeArray,$keyString,$strings = '')
 	{
-		return parent::checkIsStrings($associativeArray,$keyString,$strings,'soft');
+		return parent::checkIsStrings($associativeArray,$keyString,$strings);
 	}
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) match the regular expression $regExp
 	public function checkMatch($associativeArray,$keyString,$regExp = '/./')
 	{
-		return parent::checkMatch($associativeArray,$keyString,$regExp,'soft');
+		return parent::checkMatch($associativeArray,$keyString,$regExp);
 	}
 	
 }

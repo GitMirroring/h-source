@@ -29,6 +29,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 	public function __construct($lang = 'Eng')
 	{
 		parent::__construct($lang);
+		$this->_strength = 'strong';
 	}
 
 
@@ -77,7 +78,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkAlpha($associativeArray,$keyString,'strong');
+			return parent::checkAlpha($associativeArray,$keyString);
 			
 		} else {
 			return false;
@@ -91,7 +92,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkAlphaNum($associativeArray,$keyString,'strong');
+			return parent::checkAlphaNum($associativeArray,$keyString);
 			
 		} else {
 			return false;
@@ -105,7 +106,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkDigit($associativeArray,$keyString,'strong');
+			return parent::checkDigit($associativeArray,$keyString);
 			
 		} else {
 			return false;
@@ -119,7 +120,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkMail($associativeArray,$keyString,'strong');
+			return parent::checkMail($associativeArray,$keyString);
 			
 		} else {
 			return false;
@@ -133,7 +134,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkNumeric($associativeArray,$keyString,'strong');
+			return parent::checkNumeric($associativeArray,$keyString);
 			
 		} else {
 			return false;
@@ -175,7 +176,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkIsStrings($associativeArray,$keyString,$strings,'strong');
+			return parent::checkIsStrings($associativeArray,$keyString,$strings);
 			
 		} else {
 			return false;
@@ -188,7 +189,7 @@ class Array_Validate_Strong extends Array_Validate_Base
 		if ($this->checkNotEmpty($associativeArray,$keyString))
 		{
 			
-			return parent::checkMatch($associativeArray,$keyString,$regExp,'strong');
+			return parent::checkMatch($associativeArray,$keyString,$regExp);
 			
 		} else {
 			return false;

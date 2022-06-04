@@ -1,4 +1,4 @@
-drop table distros;
+drop table if exists distros;
 
 create table distros (
 	id_distro INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

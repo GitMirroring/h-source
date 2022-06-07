@@ -547,7 +547,7 @@ ALTER TABLE `wiki_users`
 create table vendors (
 	id_vendor INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	creation_date timestamp default CURRENT_TIMESTAMP,
-	update_date datetime NOT NULL,
+	update_date datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	vendorid CHAR(4) not null,
 	clean_name varchar(200) CHARACTER SET utf8 not null,
 	full_name varchar(200) CHARACTER SET utf8 not null,

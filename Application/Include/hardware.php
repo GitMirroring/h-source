@@ -285,7 +285,7 @@ class Videocard extends Hardware
     "does_not_work"   =>  "it does not work",
   );
 
-  public static $interface = "not-specified,PCI,AGP,PCI-E,ISA,MCA,VLB";
+  public static $interface = "not-specified,PCI,AGP,PCI-E,ISA,MCA,VLB,USB";
 
   public static function videoList(): string
   {

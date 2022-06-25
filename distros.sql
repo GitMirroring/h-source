@@ -30,7 +30,8 @@ insert into distros (clean_name, full_name, id_order, active) values ('gnewsense
 insert into distros (clean_name, full_name, id_order, active) values ('gnewsense_3_0_parkes', 'gNewSense 3.0 Parkes',             19, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('gnewsense_4_0',        'gNewSense 4.0 Ucclia',             20, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('guix_0_10',            'GuixSD 0.10',                      21, 0);
-insert into distros (clean_name, full_name, id_order, active) values ('guix',                 'GNU Guix System',                  22, 1);
+insert into distros (clean_name, full_name, id_order, active) values ('guix',                 'GNU Guix System with GNU/Linux',   22, 1);
+insert into distros (clean_name, full_name, id_order, active) values ('guix_hurd',            'GNU Guix System with GNU/Hurd',    23, 1);
 insert into distros (clean_name, full_name, id_order, active) values ('hyperbola',            'Hyperbola GNU/Linux',              23, 1);
 insert into distros (clean_name, full_name, id_order, active) values ('librecmc_1_4_9',       'LibreCMC v1.4.9',                  24, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('librecmc_1_5_0',       'LibreCMC v1.5.0',                  25, 0);

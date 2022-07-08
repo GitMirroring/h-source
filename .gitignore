@@ -7,6 +7,13 @@ TAGS
 .htaccess
 Config/Config.php
 admin/Config/Config.php
+Application/Include/params.php
+admin/Application/Include/params.php
 
 # litter
 *~
+
+# packaging and tools
+vendor
+composer.json
+composer.lock

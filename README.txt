@@ -13,6 +13,7 @@ TODO: It is not clear what are the exact php modules required for the site to ru
 * Web server with PHP and URL rewrite (such as Apache with mod-rewrite)
 * Any version of MariaDB, or MySQL 5 or newer
 * php (currently v7)
+* php-fpm (also needs to be enabled)
 * php-cli
 * php-gd
 * php-mbstring

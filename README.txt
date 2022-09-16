@@ -204,6 +204,13 @@ Be sure you have installed php-cli, then write the following command:
 
 It will fill the 'vendors' MySql table.
 
+== Learn the EasyGiant PHP framework ==
+
+Since h-source is an application of the EasyGiant PHP framework you can use the EasyGiant features in order to modify the h-source source code. Visit www.easygiant.org (archived at http://web.archive.org/web/20161027164429/http://www.easygiant.org/).
+
+You may find a guide to EasyGiant at http://www.easygiant.org/media/guide/20150326.pdf (archived at http://web.archive.org/web/20161027162658/http://www.easygiant.org/media/guide/20150326.pdf).
+
+
 <!-- NOTE: this file is legal mediawiki syntax -->
 
 <!-- LICENSE

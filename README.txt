@@ -92,6 +92,8 @@ Now you have created the database named <DB> and populated it with the default a
 
   username: admin
   password: admin
+
+Make sure you change the password of this user!
   
 * FIXME: apparently, this is not created sometimes.
 

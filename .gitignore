@@ -9,6 +9,7 @@ Config/Config.php
 admin/Config/Config.php
 Application/Include/params.php
 admin/Application/Include/params.php
+scripts/vendorid/connect.php
 
 # litter
 *~

@@ -1,0 +1,36 @@
+-------
+h-source
+-------
+
+h-source - web software to collect information about computer hardware components,
+           which are known to work without proprietary software/drivers/firmware.
+
+Copyright 2010      Antonio Gallo <tonicucoz@yahoo.com>
+Copyright 2016      Ian Gilfillan <ian@greenman.co.za>
+Copyright 2021      Damien Zammit <damien@zamaudio.com>
+Copyright 2021      Yuchen Pei    <hi@ypei.me>
+Copyright 2022,2024 bill-auger    <bill-auger@gnu.org>
+
+License: GNU GPL version 3 or later
+
+
+-------
+EasyGiant
+-------
+
+EasyGiant - PHP framework for creating and managing dynamic content
+
+Copyright (C) 2009 - 2010 Antonio Gallo
+
+License: GNU GPL version 3 or later
+
+
+-------
+FreeFont (FreeMono.ttf)
+-------
+
+Copyright (C) 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009 Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA
+
+License: GNU GPL version 3 or later
+
+Project URL: http://savannah.gnu.org/projects/freefont/

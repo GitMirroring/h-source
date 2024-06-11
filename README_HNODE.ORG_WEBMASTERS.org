@@ -1,3 +1,10 @@
+* Routine maintenance
+
+h-node.org pulls from the Savannah 'h-node' branch weekly.
+There is also a staging instance (<https://staging.h-node.org/>)
+which tracks the 'development' branch daily.
+
+
 * Staging deployment patch
 
 When deploying to staging, run

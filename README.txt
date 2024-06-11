@@ -1,14 +1,34 @@
 == Introduction ==
 
-h-source is web software that can be used to build a community of people that want to share their hardware information. It is based on the EasyGiant PHP framework (www.easygiant.org) and can be considered an EasyGiant application.
+=== h-source ===
+
+h-source is web software to collect information from the Free Software community, about their computer hardware components, in order to present a searchable database of hardware which is known to work without proprietary software/drivers/firmware (eg: on FSF-endorsed distros, debian[main]/freedombox, etc). It is an EasyGiant application, built upon the EasyGiant PHP framework.
+
+The EasyGiant PHP framework exposes a web interface for both database input and output; but the h-client (see below) is the preferred tool for data entry and modifications.
+
+The primary public instance is hosted at https://h-node.org/; but as this is libre software, published under the GPL v3-or-later license, anyone may operate their own instance. All hardware data in in plain XML format; so it can be easily shared among instance admins, application and web developers, documentation writers. and so on.
+
+The h-source source code and bug tracker are hosted on Savannah (<https://savannah.nongnu.org/projects/h-source/>). The h-source web software includes it's own integrated bug tracker.
+
+A number of associated projects exist to collaborate with h-source instances.
+
+=== h-client ===
+
+h-client is a user-friendly Python/GTK GUI program which interacts with an h-source server. It is the easiest and least error-prone method for the community to input and modify h-source hardware entries. It can collect the relevant hardware information from the user's computer programatically, format it properly for consumption by an h-source server, download existing data from the server for comparison, and upload changes or new data to the server.
+
+The h-client source code is hosted on Savannah (<https://savannah.nongnu.org/projects/h-client/>).
+
+=== h-admin ===
+
+h-admin is a set of tools to carry out administrative actions upon the h-source database tables (eg: change the group of a registered user). It is available as a supplement to the EasyGiant directory structure of this application, in a tar-ball under the source/ directory of this code-base.
 
 
 == Requirements ==
 
-TODO: It is not clear what are the exact php modules required for the site to run.
+TODO: It is not clear what are the exact PHP modules required for the site to run.
       Help with formalizing the module dependencies would be appreciated.
       On a debian-like distro, typically it is sufficient to have the following
-      extra modules installed on top of a standard php 7 installation:
+      extra modules installed on top of a standard PHP 7 installation:
 
 * Web server with PHP and URL rewrite (such as Apache with mod-rewrite)
 * Any version of MariaDB, or MySQL 5 or newer
@@ -31,7 +51,7 @@ In a sql shell, do
 
   > SET GLOBAL sql_mode = REPLACE(@@GLOBAL.SQL_MODE, 'STRICT_TRANS_TABLES', '');
 
-* FIXME: apparently this is not needed in some cases.  Find the root cause.
+* FIXME: apparently this is not needed in some cases. Find the root cause.
 
 
 == Installation and configuration ==
@@ -60,7 +80,7 @@ The following constants are mandatory:
 * PWD         // database password
 * HOST        // hostname of the mysql server (usually localhost)
 * DOMAIN_NAME // domain name of the website (use 'localhost'
-                 or create a virtual host in your web server)
+              // or create a virtual host in your web server)
 
 Note that the <USERNAME>, <PASSWORD>, and <DB> in the commands below, must correspond to the "/*db parameters*/" in Config/Config.php and admin/Config/Config.php.
 
@@ -76,7 +96,7 @@ where <DB> is the database name you want to use. Close Mysql by typing the follo
 
   > exit
 
-Now you have to move inside the folder that contains the tables.sql file and type the following commands:
+Now you have to move inside the directory that contains the tables.sql file and type the following commands:
 
   # mysql -u <USERNAME> -p<PASSWORD> <DB> < tables.sql
   # mysql -u <USERNAME> -p<PASSWORD> <DB> < distros.sql
@@ -87,37 +107,38 @@ Now you have created the database named <DB> and populated it with the default a
   username: admin
   password: admin
 
-Make sure you change the password of this user!
-  
-* FIXME: apparently, this is not created sometimes.
+Make sure that you change the password of this user!
+
+* FIXME: apparently, the 'admin' user is not created sometimes. Find the root cause.
 
   > CREATE USER '<USERNAME>'@'localhost' IDENTIFIED BY '<PASSWORD>';
   > GRANT ALL ON <DB>.* TO '<USERNAME>'@'localhost' IDENTIFIED BY '<PASSWORD>' WITH GRANT OPTION;
   > FLUSH PRIVILEGES;
 
-Create an apache virtual host conf pointing to the h-source directory (say it's /var/www/h-source), enable it and reload the apache web server.  Here's a simple example of the Apache virtual host conf:
+Create an Apache virtual host configuration pointing to the h-source directory (/var/www/h-source in the example below), enable it and reload the apache web server.  Here's a simple example Apache virtual host conf:
 
   <VirtualHost *:80>
     ServerName <DOMAIN_NAME>
-  
+
     DocumentRoot /var/www/h-source
-  
-  	<Directory /var/www/h-source>
-  		Options Indexes FollowSymLinks MultiViews
-  		AllowOverride All
-  		Order allow,deny
-  		allow from all
-  	</Directory>
-  	
-  	ErrorLog ${APACHE_LOG_DIR}/error.log
+
+    <Directory /var/www/h-source>
+      Options Indexes FollowSymLinks MultiViews
+      AllowOverride All
+      Order allow,deny
+      allow from all
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
   </VirtualHost>
-  
+
+Ensure that the 'allowOverride' directive in the configuration file of your Apache server is active for the directory inside which you have saved the h-source files (and the index.php file). If it is not, then your URL won't be interpreted by the 'mod_rewrite' module (the website will be unusable). On a GNU/Linux system, the Apache configuration file is usually saved at /etc/apache2/apache2.conf.
 
 Direct your browser to the following URL:
 
   http://<DOMAIN_NAME>/
 
-where DOMAIN_NAME is the domain name you have previously set (eg: localhost). You should see the home page of the h-source software.
+where <DOMAIN_NAME> is the domain name you have previously set (eg: localhost). You should see the home page of the h-source software.
 
 You will be able to login to the website using the 'admin' user and change the website preferences and the admin password.
 
@@ -130,11 +151,11 @@ If you want that the system can send e-mails you have to specify the name of the
   $generalMail = "";  // set the username of your mail account (always needed)
   $mailPassword = ""; // set the password of your mail account (if $useSMTP = true)
   $fromEmail = "";    // this is the "from address e-mail" used inside the mails
-                         sent by h-source (example: confirmation requesta e-mail,
-                         change password e-mail, ...)
+                      // sent by h-source (example: confirmation requesta e-mail,
+                      // change password e-mail, ...)
   $useSMTP = true;    // if you want to use a SMTP account. It can be true or false.
-                         Set $useSMTP to false if you want that the software rely on
-                         the mail() PHP function.
+                      // Set $useSMTP to false if you want that the software rely on
+                      // the mail() PHP function.
 
 You can also set these constants:
 
@@ -143,20 +164,21 @@ You can also set these constants:
 
 To configure for the admin app, do the same for admin/Application/Include/params.php.sample.
 
+
 == Configure the HTML template (right column, top notices, top menu, etc.) ==
 
-Modify the file config.xml inside the ROOT folder of your h-source installation.
+Modify the file config.xml inside the ROOT directory of your h-source installation.
 
 If you want to change the position of the config.xml file change the following static attribute of the Website class inside the Application/Include/params.php file:
 
-  static public $xmlConfigFileFolder = ROOT; // the constant ROOT contains the
-                                                path to the root folder of your
-                                                h-source installaton
+  static public $xmlConfigFileFolder = ROOT; // the 'ROOT' constant is the path to the
+                                             // base directory of your h-source install
+                                             // (the directory containing this README)
 
 
 == Change the homepage ==
 
-Modify the PHP files inside the folder Application/Views/Home
+Modify the PHP files inside the directory Application/Views/Home
 
 
 == Change the hardware ==
@@ -174,7 +196,7 @@ Modify the PHP file Application/Include/distributions.php
 Modify the PHP file Application/Include/languages.php
 
 
-== How to fill the vendors table ==
+== Fill the vendors table ==
 
 After the installation, you have to fill the MySQL table containing the USB/PCI vendors IDs.  Note this corresponds to vendors for the USB/PCI interface, which are different from say the notebook vendors which are stored in Application/Include/hardware.php.
 
@@ -198,33 +220,46 @@ Be sure you have installed php-cli, then write the following command:
 
 It will fill the 'vendors' MySql table.
 
-== Learn the EasyGiant PHP framework ==
 
-Since h-source is an application of the EasyGiant PHP framework you can use the EasyGiant features in order to modify the h-source source code. Visit www.easygiant.org (archived at http://web.archive.org/web/20161027164429/http://www.easygiant.org/).
+== Hacking with the EasyGiant PHP framework ==
 
-You may find a guide to EasyGiant at http://www.easygiant.org/media/guide/20150326.pdf (archived at http://web.archive.org/web/20161027162658/http://www.easygiant.org/media/guide/20150326.pdf).
+h-source has been developed using the EasyGiant PHP framework. The EasyGiant PHP framework website is no longer online, but the documentation is archived by archive.org (<https://web.archive.org/web/20161027162658/http://www.easygiant.org/media/guide/20150326.pdf>).
+
+The EasyGiant PHP framework forces the developer to adopt the MVC (model-view-controller) paradigm. According to this paradigm, each web page served is handled by a Controller, based on a Model, and represented by one or more View files. This is the classic MVC paradigm, which will be familiar to many readers. Those familiar with the MVC paradigm can probably skip reading this section.
+
+For example, consider the following URL:
+
+  http://www.h-node.org/wiki/page/en/h-source
+
+We can split the above URL into four distinct parts:
+
+- http://www.h-node.org -> the domain name
+- wiki -> the controller, that is a PHP class
+- page -> the public method of the controller class, used to serve the appropriate HTML
+- en/h-source -> the query string, a list of slash ('/') separated arguments to the page method
+
+The h-source source code includes the following file:
+
+  Application/Controllers/WikiController.php
+
+The WikiController.php file defines the controller class associated with the wiki feature. That class has a public method named: 'page', which requires two arguments: 'en' and 'h-source' (parsed from the URL query string: 'en/h-source') In this way, it is easy to find the PHP file which handles each HTTP request.
+
+The model manages database queries, inserting new data to the database, updating old data and retrieving some data. Each model is a PHP class. All model classes are saved inside the Application/Models directory. Each model manages a single database table. In this case, the WikiModel.php file, the model PHP class, is used to manage the wiki MySQL table.
+
+The view files are simple PHP files that contain the HTML code that forms the web page, mixed with some simple PHP instructions. All the logic is written inside the controller (WikiController.php) and the model (WikiModel.php).
+
+All the view files used by a controller are saved inside the directory Application/Views or Application/Views/<controller>, where <controller> is the controller name. The view files placed inside Application/Views can be used by all controllers while the view files saved inside Application/Views/<controller> can be used only by the controller named <controller>.
+
+So, in the case of the wiki (WikiController.php) controller, all view files are placed inside a directory:
+
+  Application/Views/Wiki
+
+The view file that serves the content of this page is Application/Views/Wiki/page.php
+
+
+=== License ===
+
+See LICENSES.txt in this code-base.
 
 
 <!-- NOTE: this file is legal mediawiki syntax -->
-
-<!-- LICENSE
-  h-source, a web software to build a community of people that want to share their hardware information.
-
-  Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
-  Copyright (C) 2022 bill-auger <h-source-users@nongnu.org>
-
-  This file is part of h-source
-
-  h-source is free software: you can redistribute it and/or modify
-  it under the terms of the GNU General Public License as published by
-  the Free Software Foundation, either version 3 of the License, or
-  (at your option) any later version.
-
-  h-source is distributed in the hope that it will be useful,
-  but WITHOUT ANY WARRANTY; without even the implied warranty of
-  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  GNU General Public License for more details.
-
-  You should have received a copy of the GNU General Public License
-  along with h-source.  If not, see <http://www.gnu.org/licenses/>.
--->

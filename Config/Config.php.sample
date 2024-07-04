@@ -25,8 +25,8 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 /*db parameters*/
 define('DB', 'hnode');
-define('USER', 'root');
-define('PWD', '');
+define('USER', 'huser');
+define('PWD', 'changeme');
 define('HOST', 'localhost');
 
 /*website parameters*/

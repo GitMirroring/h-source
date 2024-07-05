@@ -288,7 +288,8 @@ try {
 	//load the files defined inside Config/Autoload.php
 	foreach (Autoload::$files as $file)
 	{
-		$ext = strtolower(end(explode('.', $file)));
+		$filename_parts = explode('.', $file);
+		$ext = strtolower(end($filename_parts));
 		$path = ROOT . DS . APPLICATION_PATH . DS . 'Include' . DS . $file;
 		if (file_exists($path) and $ext === 'php')
 		{

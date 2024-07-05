@@ -221,7 +221,8 @@ class Db_Mysqli
 		$result = $this->db->query($query);
 		$temp = array();
 		while ($row = $result->fetch_assoc()) {
-			$temp[$row['Field']] = reset(explode('(',$row['Type']));
+			$type = explode('(',$row['Type']);
+			$temp[$row['Field']] = reset($type);
 		}
 		$result->close();
 

@@ -565,6 +565,7 @@ insert into reggroups (name) values ('admin');
 insert into reggroups (name) values ('moderator');
 
 insert into regusers (username,password) values ('admin',sha1('admin'));
+insert into adminusers (username,password) values ('admin',sha1('admin'));
 
 insert into regusers_groups (id_user, id_group) values (1,1);
 insert into regusers_groups (id_user, id_group) values (1,2);

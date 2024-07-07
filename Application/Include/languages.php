@@ -1225,7 +1225,7 @@ class Lang
 				/*0061*/"No video cards found"		=>	"Es wurde keine Grafikkarte gefunden",
 				/*0062*/"how does it work with free software?"	=>	"Funktioniert einwandfrei mit Freie Software?",
 				/*0063*/"No wifi cards found"		=>	"Es wurde kein WLAN (intern/extern) gefunden",
-                /*0064*/"does it work with free software?"	=>	"Funktioniert mit Freie Software?",
+				/*0064*/"does it work with free software?"	=>	"Funktioniert mit Freie Software?",
 				/*0065*/"differences in the entry"		=>	"Unterschiede",
 				/*0066*/"No 3G cards found"			=>	"Es wurde kein Mobilfunkstandard der dritten Generation (3G) gefunden",
 				/*0067*/"Please specify in the below description entry the Internet Service Provider (ISP) and the country where the service is provided"	=>	"Bitte geben Sie in der folgenden Beschreibung den Internetdienstanbieter (ISP) und Land an, in dem die Dienstleistung erbracht wird",

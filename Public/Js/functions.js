@@ -2,7 +2,7 @@
 
 // @licstart  The following is the entire license notice for the 
 // JavaScript code in this page.
- 
+
 // h-source, a web software to build a community of people that want to share their hardware information.
 // Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
 //
@@ -12,17 +12,18 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
-// 
+//
 // h-source is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 
 // @licend  The above is the entire license notice
 //  for the JavaScript code in this page.
+
 
 function dist_list_helper()
 {
@@ -34,8 +35,6 @@ function dist_list_helper()
 		$(".dist_checkboxes_hidden_box").css({"display" : "block","z-index" : "500"});
 		
 		$(".hidden_x_explorer").css({"visibility" : "hidden"});
-		
-// 		$(".hidden_x_explorer").css({"visibility" : "hidden"});
 		
 		//remove checked attribute
 		$(".hidden_box_input").each(function(){
@@ -136,7 +135,7 @@ function moderator_dialog(md_action,md_type)
 				} 
 			}
 		});
-	
+		
 		$("#delete_dialog").dialog('open');
 		
 		return false;
@@ -156,7 +155,6 @@ function animateTabs(defaultTag)
 			return false;
 		});
 	});
-
 }
 
 //show a single tab

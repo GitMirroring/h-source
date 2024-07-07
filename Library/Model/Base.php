@@ -412,7 +412,7 @@ abstract class Model_Base
 					$values = $this->arrayExt->subset($tempArray,$this->fields,$funcPost);
 					
 				}
-			}
+			} // if ($this->result)
 			else
 			{
 				$values = $this->arrayExt->subset($_POST,$this->fields,$funcPost);
@@ -437,8 +437,8 @@ abstract class Model_Base
 							}
 						}
 					}
-				}
-			}
+				} // if ($queryType === 'update')
+			} // else (! $this->result)
 		}
 		return $values;
 	}

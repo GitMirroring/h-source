@@ -217,7 +217,7 @@
 
 					<?php echo $notice;?>
 
-					<!--preiview-->
+					<!--preview-->
 					<?php if (isset($preview_message)) { ?>
 						<div class="message_preview_notice">
 							<?php echo gtext("preview of the message");?>:

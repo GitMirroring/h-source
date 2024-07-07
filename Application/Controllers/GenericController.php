@@ -225,6 +225,7 @@ class GenericController extends BaseController
 			$data['values'] = $this->m['HardwareModel']->getFormValues('insert','sanitizeHtml');
 			$this->append($data);
 
+			// response HTML (web client) or XML (h-client)
 			if (!isset($_POST['from_client']))
 			{
 				$this->load('top_left');
@@ -239,7 +240,7 @@ class GenericController extends BaseController
 				$this->clean();
 				$this->load('xml_response');
 			}
-		}
+		} // 'logged' and Website::$allowAnonymousSubmission
 		else
 		{
 			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
@@ -377,7 +378,6 @@ class GenericController extends BaseController
 					
 					$data['id_hard'] = $clean['id_hard'];
 					$data['submitName'] = "updateAction";
-		// 			echo $this->m['HardwareModel']->fields;
 					$data['values'] = $this->m['HardwareModel']->getFormValues('update','sanitizeHtml');
 					$data['hiddenInput'] = "<input type='hidden' name='id_hard' value='".$clean['id_hard']."'>\n";
 

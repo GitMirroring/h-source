@@ -15,18 +15,20 @@
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
-	<div class="top_licence_notice">
-		<div><b><?php echo gtext("License information");?>:</b></div>
-		<?php echo License::getSubmissionNotice();?>
-	</div>
-	<?php if ($islogged === 'no') { ?>
+<div class="top_licence_notice">
+	<div><b><?php echo gtext("License information");?>:</b></div>
+	<?php echo License::getSubmissionNotice();?>
+</div>
+
+<?php if ($islogged === 'no') { ?>
 	<div class="not_logged_license">
 		<?php echo gtext("You are not a registered user or you have not logged in. Your contribution won't be published until an administrator approves it. If you want your contributions to be automatically published please log in or create an account.");?>
 	</div>
-	<?php } ?>
-	<div class="box_module_how_to_compile"><?php echo $howToCompileLabel;?></div>
+<?php } ?>
+
+<div class="box_module_how_to_compile"><?php echo $howToCompileLabel;?></div>

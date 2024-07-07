@@ -555,6 +555,11 @@ create table vendors (
 	unique(bus,vendorid)
 )engine=innodb;
 
+
+--
+-- Seeds
+--
+
 insert into reggroups (name) values ('manager');
 insert into reggroups (name) values ('admin');
 insert into reggroups (name) values ('moderator');

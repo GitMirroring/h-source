@@ -54,7 +54,7 @@ class NotebooksModel extends GenericModel {
 			'can_free_systems_be_installed'			=>	gtext('can free operating systems be installed?'),
 			'prevent_wifi'			=>	gtext('does the device prevent the installation of wifi cards not-approved by the vendor?'),
 			'comm_year'		=>	gtext('year of commercialization'),
-			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
+			'distribution' 	=>	gtext('OS distribution used for the test'),
 			'compatibility'	=>	gtext('compatibility with free software'),
 			'kernel'		=>	gtext('tested with the following kernel libre'),
 			'video_card_type' 	=>	gtext('video card model'),

@@ -33,7 +33,7 @@
 			<li><a href="<?php echo $this->currPage."/$lang#wiki-syntax";?>">Wiki syntax</a></li>
 			<li><a href="<?php echo $this->currPage."/$lang#compatibility";?>">Compatibility classes</a></li>
 			<li><a href="<?php echo $this->currPage."/$lang#discover-hardware";?>">Discover your hardware</a></li>
-			<li><a href="<?php echo $this->currPage."/$lang#fully-free";?>">List of fully free GNU/Linux distributions</a></li>
+			<li><a href="<?php echo $this->currPage."/$lang#fully-free";?>">List of fully free OS distributions</a></li>
 		</ul>
 	</div>
 	

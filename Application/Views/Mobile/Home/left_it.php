@@ -48,13 +48,15 @@
 				Software libero:
 			</div>
 			<div class="home_objectives_description">
-				<img height="100px" src="https://savannah.nongnu.org/images/Savannah.theme/floating.png">Per poter aggiungere un dispositivo nel database di h-node, devi verificare che funzioni usando solo software libero. Per questo scopo, puoi unicamente  utilizzare:
-
-				<p>1) Una delle distribuzioni GNU/Linux elencate <a   href="http://www.gnu.org/distros/free-distros.html">nella lista delle distribuzioni approvate dalla FSF</a></p>
-
-				<p>2) <a href="http://www.debian.org">Debian GNU/Linux</a>, <strong>con solo la zona archivio main attivata</strong>. Le aree "contrib" e "non-free" non devono essere abilitate durante il test dell'hardware. Controlla che sia così lanciando <code>apt-cache policy</code>. La sola zona archivio dei pacchetti deve essere <strong>main</strong>.</p>
-				
-				<p>h-node elenca solo hardware che funziona con driver liberi e senza firmware non libero. Le altre distribuzioni GNU/Linux (oppure Debian con contrib, non-free, o archivi di terze parti abilitati) includono file di firmware non liberi, quindi non possono essere utilizzate per i test.</p>
+				<img height="100px" src="https://savannah.nongnu.org/images/Savannah.theme/floating.png">
+				Per aggiungere un dispositivo al database di h-node, è necessario
+				verificare che funzioni solo con software libero. h-node elenca solo
+				l'hardware che funziona con driver liberi e senza firmware non libero.
+				La maggior parte delle distribuzioni del sistema operativo include
+				moduli firmware non liberi e quindi è molto probabile che dia risultati
+				falsi positivi. Per questo motivo, si consiglia vivamente di eseguire il
+				test su un
+				<a href="http://www.gnu.org/distros/free-distros.html">sistema operativo approvato dalla FSF</a>.
 			</div>
 
 			<div class="home_objectives_title">

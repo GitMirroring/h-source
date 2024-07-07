@@ -12,14 +12,14 @@ create table distros (
 insert into distros (clean_name, full_name, id_order, active) values ('blag_90001',           'BLAG 90001',                        1, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('blag_120000',          'BLAG 120000',                       2, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('blag_140000',          'BLAG 140000',                       3, 0);
-insert into distros (clean_name, full_name, id_order, active) values ('debian',               'Debian Testing/Unstable',           4, 1);
+insert into distros (clean_name, full_name, id_order, active) values ('debian',               'Debian Testing/Unstable',           4, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_6',             'Debian 6 Squeeze',                  5, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_7',             'Debian 7 Wheezy',                   6, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_8',             'Debian 8 Jessie',                   7, 1);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_9',             'Debian 9 Stretch',                  8, 1);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_10',            'Debian 10 Buster',                  9, 1);
 insert into distros (clean_name, full_name, id_order, active) values ('debian_11',            'Debian 11 Bullseye',               10, 1);
-insert into distros (clean_name, full_name, id_order, active) values ('debian_12',            'Debian 12 Bookworm',               11, 1);
+insert into distros (clean_name, full_name, id_order, active) values ('debian_12',            'Debian 12 Bookworm',               11, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('dragora_1_1',          'Dragora 1.1',                      12, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('dragora_2_0',          'Dragora 2.0 Ardi',                 13, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('dragora_2_2',          'Dragora 2.2 Rafaela',              14, 0);
@@ -70,5 +70,3 @@ insert into distros (clean_name, full_name, id_order, active) values ('ututo_xs_
 insert into distros (clean_name, full_name, id_order, active) values ('venenux_0_8',          'VENENUX 0.8',                      59, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('venenux_0_8_2',        'VENENUX-EC 0.8.2',                 60, 0);
 insert into distros (clean_name, full_name, id_order, active) values ('venenux_0_9',          'VENENUX 0.9',                      61, 0);
-insert into distros (clean_name, full_name, id_order, active) values ('debian_testing',       'Debian Testing',                   62, 0);
-insert into distros (clean_name, full_name, id_order, active) values ('debian_unstable',      'Debian Unstable',                  63, 0);

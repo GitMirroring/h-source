@@ -33,7 +33,7 @@ function decodeWikiText($string)
 	$decodeCounter++;
 	
 	$decodeAnotherTime = false;
-	
+
 	$string = preg_replace('/(\[hr\])/', '<hr />',$string);
 
 	$string = preg_replace_callback('/(\[\[)(.*?)\|(.*?)(\]\])/', 'linkToInternalPageWithText' ,$string);
@@ -79,6 +79,11 @@ function decodeWikiText($string)
 	$string = preg_replace('/(\{\{)/s', '[',$string);
 
 	$string = preg_replace('/(\}\})/s', ']',$string);
+
+	// transform newlines into HTML page-breaks
+	$string = preg_replace('/<\/p>\\r\\n(\\r\\n)?/' , "</p>"   , $string) ;
+	$string = preg_replace('/\\r\\n<p>/'            , '<p>'    , $string) ;
+	$string = preg_replace('/\\r\\n/'               , '<br />' , $string) ;
 
 	if ($decodeAnotherTime and $decodeCounter<=30)
 	{

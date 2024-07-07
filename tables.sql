@@ -221,7 +221,7 @@ CREATE TABLE IF NOT EXISTS `issues` (
   `message` text NOT NULL,
   `priority` char(15) NOT NULL,
   `status` char(15) NOT NULL,
-  `notice` text NOT NULL,
+  `notice` text NOT NULL DEFAULT '',
   `deleted` char(4) NOT NULL DEFAULT 'no',
   PRIMARY KEY (`id_issue`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;

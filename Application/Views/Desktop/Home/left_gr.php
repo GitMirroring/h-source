@@ -47,15 +47,14 @@
 			</div>
 			<div class="home_objectives_description">
 				<img height="100px" src="https://savannah.nongnu.org/images/Savannah.theme/floating.png">
-				
-				In order to add a device to the h-node database, you must verify that it works using only free software. For this purpose, you must be running either:
-
-				<p>1) A GNU/Linux distribution that is on the <a   href="http://www.gnu.org/distros/free-distros.html">FSF's list of   endorsed distributions</a></p>
-
-				<p>2) <a href="http://www.debian.org">Debian GNU/Linux</a>, <strong>with only the main archive area enabled</strong>. The "contrib" and   "non-free" areas must not be enabled when testing hardware.   Double-check this by running <code>apt-cache policy</code>. The only package archive area mentioned in the output should be <strong>main</strong>.</p>
-				
-				<p>h-node lists only hardware that works with free drivers and without non-free firmware. Other GNU/Linux distributions (or Debian with contrib, non-free, or some 3rd-party archives enabled) include non-free firmware files, so they cannot be used for testing.</p>
-				
+				Για να προσθέσετε μια συσκευή στη βάση δεδομένων h-node, πρέπει να
+				επαληθεύσετε ότι λειτουργεί μόνο με ελεύθερο λογισμικό. h-node παραθέτει
+				μόνο υλικό που λειτουργεί με ελεύθερα προγράμματα οδήγησης και χωρίς μη
+				ελεύθερο υλικολογισμικό. Οι περισσότερες διανομές λειτουργικών συστημάτων
+				περιλαμβάνουν μονάδες μη-ελεύθερου υλικολογισμικού και έτσι είναι πολύ
+				πιθανό να δώσουν ψευδώς θετικά αποτελέσματα. Για το σκοπό αυτό, συνιστάται
+				έντονα η δοκιμή σε ένα
+				<a href="http://www.gnu.org/distros/free-distros.html">λειτουργικό σύστημα εγκεκριμένο από το FSF</a>.
 			</div>
 
 			<div class="home_objectives_title">

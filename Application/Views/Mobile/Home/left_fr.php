@@ -48,13 +48,15 @@
 				Logiciel libre:
 			</div>
 			<div class="home_objectives_description">
-				<img height="100px" src="https://savannah.nongnu.org/images/Savannah.theme/floating.png">In order to add a device to the h-node database, you must verify that it works using only free software. For this purpose, you must be running either:
-
-				<p>1) A GNU/Linux distribution that is on the <a   href="http://www.gnu.org/distros/free-distros.html">FSF's list of   endorsed distributions</a></p>
-
-				<p>2) <a href="http://www.debian.org">Debian GNU/Linux</a>, <strong>with only the main archive area enabled</strong>. The "contrib" and   "non-free" areas must not be enabled when testing hardware.   Double-check this by running <code>apt-cache policy</code>. The only package archive area mentioned in the output should be <strong>main</strong>.</p>
-				
-				<p>h-node lists only hardware that works with free drivers and without non-free firmware. Other GNU/Linux distributions (or Debian with contrib, non-free, or some 3rd-party archives enabled) include non-free firmware files, so they cannot be used for testing.</p>
+				<img height="100px" src="https://savannah.nongnu.org/images/Savannah.theme/floating.png">
+				Pour ajouter un appareil à la base de données h-node, vous devez vérifier
+				qu'il fonctionne uniquement avec des logiciels libres. h-node ne répertorie
+				que le matériel qui fonctionne avec des pilotes libres et sans
+				microprogrammes non libres. La plupart des distributions de systèmes
+				d'exploitation incluent des modules de microprogrammes non libres et sont
+				donc susceptibles de donner des résultats faussement positifs. À cette fin,
+				il est fortement recommandé de tester sur un
+				<a href="http://www.gnu.org/distros/free-distros.html">système d'exploitation approuvé par la FSF</a>.
 			</div>
 
 			<div class="home_objectives_title">

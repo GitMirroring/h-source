@@ -75,7 +75,7 @@
 				</div>
 				
 				<div class="form_entry td_with_distribution_checkboxes">
-					<div class="entry_label"><?php echo gtext("GNU/Linux distribution used for the test");?>: <b>*</b></div>
+					<div class="entry_label"><?php echo gtext("OS distribution used for the test");?>: <b>*</b></div>
 					<?php include(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . Params::$viewSubfolder. DS . 'noscript_distributions.php');?>
 					<?php echo Html_Form::input('distribution',$values['distribution'],'input_entry input_distribution');?>
 					<?php echo Distributions::getFormHtml();?>

@@ -53,7 +53,7 @@ class ScannersModel extends GenericModel
 			'pci_id'		=>	gtext("VendorID:ProductID code of the device"),
 			'comm_year'		=>	gtext('year of commercialization'),
 			'interface'		=>	gtext("interface"),
-			'distribution' 	=>	gtext('GNU/Linux distribution used for the test'),
+			'distribution' 	=>	gtext('OS distribution used for the test'),
 			'compatibility'	=>	gtext('compatibility with free software'),
 			'kernel'		=>	gtext('tested with the following kernel libre'),
 			'driver'		=>	gtext("free driver used"),

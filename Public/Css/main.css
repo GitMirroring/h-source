@@ -679,32 +679,6 @@ ins
 }
 
 
-
-.td_with_distribution_checkboxes
-{
-	position:relative;
-	display:block;
-}
-.dist_checkboxes_hidden_box
-{
-	display:none;
-	position:absolute;
-	background:#C1E3EF;
-	top:20px;
-	left:0px;
-	width:400px;
-	padding:3px;
-}
-.dist_checkboxes_hidden_box_inner
-{
-	height:150px;
-	overflow:auto;
-	z-index:400;
-}
-.hidden_box_item
-{
-	margin-bottom:10px;
-}
 .tables_of_contents
 {
 	margin:20px 0;

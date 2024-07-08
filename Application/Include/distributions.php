@@ -72,20 +72,4 @@ class Distributions
 		return true;
 	}
 	
-	public static function getFormHtml()
-	{
-		$str = "<div class='dist_checkboxes_hidden_box'>";
-		$str .= "<div class='dist_checkboxes_hidden_box_inner'>";
-		foreach (self::$allowed_active as $value => $label)
-		{
-			$str .= "<div class=\"hidden_box_item\"><input class=\"hidden_box_input $value\" type=\"checkbox\" name=\"$value\" value=\"$value\"/> $label</div>";
-		}
-		$str .= "</div>";
-		$str .= "<input class=\"hidden_box_distribution_submit\" type=\"submit\" value=\"apply\">";
-		$str .= "<input class=\"hidden_box_distribution_cancel\" type=\"submit\" value=\"cancel\">";
-		$str .= "</div>";
-		
-		return $str;
-	}
-	
 }

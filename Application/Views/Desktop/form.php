@@ -21,15 +21,9 @@
 ?>
 
 	<script>
-	
 		$(document).ready(function() {
-			
-			dist_list_helper();
-			
 			$("#bb_code").markItUp(mySettings);
-			
 		});
-		
 	</script>
 
 	<?php echo $notice;?>
@@ -74,11 +68,14 @@
 					<?php echo Html_Form::select('interface',$values['interface'],$intefaceOptions,"select_entry");?>
 				</div>
 				
-				<div class="form_entry td_with_distribution_checkboxes">
+				<div id="distros-div" class="form_entry">
 					<div class="entry_label"><?php echo gtext("OS distribution used for the test");?>: <b>*</b></div>
-					<?php include(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . Params::$viewSubfolder. DS . 'noscript_distributions.php');?>
-					<?php echo Html_Form::input('distribution',$values['distribution'],'input_entry input_distribution');?>
-					<?php echo Distributions::getFormHtml();?>
+						<?php $values['distribution'] = 'other' ; ?>
+						<?php echo Html_Form::radioFieldset(gtext("Distros") , 'distribution'   ,
+						                                    $values['distribution']             ,
+						                                    Distributions::$allowed_active      ,
+						                                    'input_select input_distribution'   ,
+						                                    'after' , 'distro-radio' , '' , true) ;?>
 				</div>
 				
 				<div class="form_entry">

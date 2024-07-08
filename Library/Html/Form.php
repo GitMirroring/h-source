@@ -224,5 +224,48 @@ class Html_Form {
 
 		return $returnString;
 	}
-	
+
+	//return the HTML of a set of radio-button within an HTML fieldset in a grid layout
+	//$header: header text of the 'fieldset' element
+	//$name: HTML 'name' of the radio-button set
+	//$value: the value of the selected radio-button (set $value equal to null if you don't want to select an option)
+	//$options: options of the radio-buttons. This param can be a comma-separated list of options or an associative array ('name'=>'value').
+	//$class: the HTML 'class' of the radio-buttons
+	//$position: position of the labels with respect to the "circles". It can be 'before' or 'after'.
+	//$id: HTML 'id' prefix
+	//$attributes: additional attributes for the HTML 'input' element
+	//$invert_options: remap key->value pairs of options as value->key
+	static public function radioFieldset($header , $name , $value , $options ,
+	                                     $class = null , $position = 'after' ,
+	                                     $id = null , $attributes = null     ,
+	                                     $invert_options = false             )
+	{
+			$radios   = Html_Form::radio($name , $value , $options , $class , $position ,
+			                             $id , $attributes , $invert_options            ) ;
+			$radios   = array_filter(explode("\n" , $radios)) ;
+			$n_radios = count($radios) ;
+			$html     = "<fieldset style='display: grid ;'>" ;
+			$html    .= "<legend>" . gtext($header) . "</legend>" ;
+			if ($n_radios === 1)
+				$html .= $radios[0] ;
+			elseif ($n_radios > 1)
+			{
+				$option_n    = 0 ;
+				$mid_radio_n = ($n_radios % 2) ? ($n_radios + 1) / 2 : $n_radios / 2 ;
+				foreach($radios as $radio)
+				{
+					$col   = ($option_n < $mid_radio_n) ? 1 : 2 ;
+					$row   = ($option_n % $mid_radio_n) + 1 ;
+					$html .= "<div style='grid-column: $col ; grid-row: $row' ;>" ;
+					$html .= $radio ;
+					$html .= "</div>" ;
+
+					++$option_n ;
+				}
+			}
+			$html .= "</fieldset>" ;
+
+			return $html ;
+	}
+
 }

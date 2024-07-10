@@ -164,18 +164,21 @@ class Html_Form {
 		return "<textarea $attributes ".$idStr." $strClass name='" .$name. "'>$value</textarea>\n";
 	}
 	
-	//return the HTML of a radio button
-	//$name: name of the radio button
-	//$value: the selected value of the radio button (set $value equal to null if you don't want to select an option)
-	//$options: options of the radio button. This param can be a comma-separated list of options or an associative array ('name'=>'value')
-	//$className: the class name of the radio button
-	//$position: position of the strings of the radio with respect to the "circles". It can be before or after
-	//$idName: name of the id
-	static public function radio($name, $value, $options, $className = null, $position = 'after', $idName = null, $attributes = null)
+	//return the HTML of a set of radio-buttons
+	//$name: HTML 'name' of the radio-button set
+	//$value: the value of the selected radio-button (set $value equal to null if you don't want to select an option)
+	//$options: options of the radio-buttons. This param can be a comma-separated list of options or an associative array ('name'=>'value').
+	//$className: the HTML 'class' of the radio-buttons
+	//$position: position of the labels with respect to the "circles". It can be 'before' or 'after'.
+	//$idName: HTML 'id' prefix
+	//$attributes: additional attributes for the HTML 'input' element
+	//$invert_options: remap key->value pairs of options as value->key
+	static public function radio($name , $value , $options , $className = null ,
+	                             $position = 'after' , $idName = null          ,
+	                             $attributes = null , $invert_options = false  )
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
-		$idStr = isset($idName) ? "id='".$idName."'" : null;
-		
+		$option_n = 0;
 		$returnString = null;
 		
 		if (is_string($options)) {
@@ -200,11 +203,18 @@ class Html_Form {
 				$before = null;
 				$after = $optionName;
 			}
-			
-			$str= (strcmp($value,$optionValue) === 0) ? "checked='checked'" : null;
-			$returnString .= "$before<input $attributes ".$idStr." $strClass type='radio' name='".$name."' value='".$optionValue."' $str />$after\n";
+
+			$idStr         = isset($idName) ? "id='{$idName}-{$option_n}'" : null ;
+			$is_checked    = strcmp($value,$optionValue) === 0 ;
+			$checked       = ($is_checked) ? "checked='checked'" : null ;
+			$returnString .= $before ;
+			$returnString .= "<input $attributes $idStr $strClass type='radio' " ;
+			$returnString .= "name='$name' value='$optionValue' $checked />" ;
+			$returnString .= "$after\n";
+
+			$option_n++;
 		}
-		
+
 		return $returnString;
 	}
 	

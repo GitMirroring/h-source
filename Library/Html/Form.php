@@ -193,6 +193,13 @@ class Html_Form {
 		
 		foreach ($optionsArray as $optionName => $optionValue) {
 			
+			if ($invert_options === true)
+			{
+				$swap        = $optionName ;
+				$optionName  = $optionValue ;
+				$optionValue = $swap ;
+			}
+
 			if ($position === 'before')
 			{
 				$before = $optionName;

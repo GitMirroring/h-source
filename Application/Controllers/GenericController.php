@@ -185,15 +185,20 @@ class GenericController extends BaseController
 				{
 					$pci_id = $this->request->post('pci_id','','sanitizeAll');
 					$interface = $this->request->post('interface','not-defined','sanitizeAll');
+					$hardware_type = $this->m['HardwareModel']->type ;
+					$unused_columns = GenericModel::UNUSED_COLUMNS[$hardware_type] ?? array() ;
 
 					if ($this->checkVendorId($interface))
 					{
-						if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
+						// normalize incoming data to DB schema
+						if (strcmp($hardware_type , 'notebook') !== 0)
 						{
 							$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
 
 							$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
 						}
+						foreach ($unused_columns as $column)
+							$this->m['HardwareModel']->values[$column] = 'n/a' ;
 
 						//insert the new device
 						$this->m['HardwareModel']->updateTable('insert');

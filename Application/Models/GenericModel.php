@@ -22,6 +22,11 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class GenericModel extends Model_Tree {
 
+	// default values for NOT NULL columns, to avoid disabling STRICT_TRANS_TABLES
+	public const UNUSED_COLUMNS = array(
+		'notebook' => array( 'driver' , 'other_names' , 'pci_id' )
+	) ;
+
 	public $type = ''; //device type
 	public $diffFields = array();
 	public $fieldsWithBreaks = array();

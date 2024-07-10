@@ -94,13 +94,13 @@
 
 		<div class="search_form_lspci">
 			<div class="search_form_label">
-				<img class="search_img" src="<?php echo $this->baseUrl;?>/Public/Img/Glaze/viewmag.png"> <span class="span_search_desc"><?php echo gtext("analyze the output of the lspci command");?></span>
+				<img class="search_img" src="<?php echo $this->baseUrl;?>/Public/Img/Glaze/viewmag.png"> <span class="span_search_desc"><?php echo gtext("Analyze the output of the `lspci` command:");?></span>
 			</div>
 			<form action="<?php echo $this->baseUrl."/search/lspci/".Lang::$current;?>" method="POST">
 				<table>
 					<tr>
-						<td valign="top"><?php echo gtext("paste the output of the lspci command");?>:<div class="lspci_notice">lspci -vmmnn</div></td>
-						<td><?php echo Html_Form::textarea('lspci',gtext('write here the output of lspci -vmmnn'),'textarea_entry_search');?></td>
+						<td valign="top"><?php echo gtext("Paste the output of the `lspci` command:");?>:<div class="lspci_notice">lspci -vmmnn</div></td>
+						<td><?php echo Html_Form::textarea('lspci',gtext('Write here the output of `lspci -vmmnn`'),'textarea_entry_search');?></td>
 					</tr>
 					<tr>
 						<td><input type="submit" name="search_pci" value="<?php echo gtext('Search');?>"></td>

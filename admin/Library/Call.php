@@ -221,9 +221,8 @@ function getQueryString()
 	return '';
 }
 
-function __autoload($className)
+function autoloader($className)
 {
-
 	$backupName = $className;
 
 	if (strstr($className,'_'))
@@ -252,8 +251,9 @@ function __autoload($className)
 	{
 		require_once(ROOT . DS . APPLICATION_PATH . DS . 'Strings' . DS . $className . '.php');
 	}
-	
 }
+spl_autoload_register('autoloader');
+
 
 try {
 

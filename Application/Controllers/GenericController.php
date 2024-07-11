@@ -448,7 +448,7 @@ class GenericController extends BaseController
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice .= "<p>The model name was not specified.</p>";
+				$this->m['HardwareModel']->notice .= "<p>" . gtext("The model name was not specified.") . "</p>";
 				return false;
 			}
 		}
@@ -469,14 +469,14 @@ class GenericController extends BaseController
 				else
 				{
 					$this->m['HardwareModel']->result = false;
-					$this->m['HardwareModel']->notice .= "<p>Distribution not allowed.</p>";
+					$this->m['HardwareModel']->notice .= "<p>" . gtext("The specified OS Distribution is invalid.") . "</p>" ;
 					return false;
 				}
 			}
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice .= "<p>Distribution not defined.</p>";
+				$this->m['HardwareModel']->notice .= "<p>" . gtext("The OS Distribution was not specified.") . "</p>" ;
 				return false;
 			}
 		}
@@ -500,21 +500,25 @@ class GenericController extends BaseController
 					}
 					else
 					{
+						$notice_html = "<p>" . gtext("The specified vendor/device ID is not in our database.") . "</p>" .
+						               "<p>" . gtext("Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which to select, try 'not-defined'.") . "</p>" .
+						               "<p>" . gtext("If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor. ") .
+						               "<a href='" . $this->baseUrl . "/issues/viewall/" . Lang::$current . "'>" . gtext("Open an issue ticket.") . "</a></p>" ;
 						$this->m['HardwareModel']->result = false;
-						$this->m['HardwareModel']->notice .= "<p>Your vendor has not been found.<br /><br />Your vendorid code is not present in the list. If it is a USB device, please choose the right interface (USB), otherwise the system will check inside the PCI ID vendors' list. If it is not a USB device, and you are not sure about the right interface, choose not-defined, and it should work fine (the system will check inside the PCI ID vendors' list if you choose an interface other than USB). <br/><br />If your vendor has not been found yet, please open an issue <a href='".$this->baseUrl."/issues/viewall/".Lang::$current."'>here</a> in order to ask the insertion of your vendor.<br /><br />If your vendor has not been found you could also send your PCI ID or USB ID to the PCI ID repository (http://pciids.sourceforge.net/) or to the USB ID repository (http://www.linux-usb.org/usb-ids.html).</p>";
+						$this->m['HardwareModel']->notice .= $notice_html ;
 						return false;
 					}
 				}
 				else
 				{
 					$this->m['HardwareModel']->result = false;
-					$this->m['HardwareModel']->notice .= "<p><i>VendorID:ProductID</i> is not of the proper format. It must be two sets of four letters and numbers, separated by a colon character. E.g. 1234:ABCD.</p>";
+					$this->m['HardwareModel']->notice .= "<p>" . gtext("The VendorID:ProductID is not of the proper format. It must be two sets of four letters and numbers, separated by a colon character (e.g. 1234:ABCD).") . "</p>" ;
 				}
 			}
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice .= "<p>Vendorid:Productid code not defined.</p>";
+				$this->m['HardwareModel']->notice .= "<p>" . gtext("The VendorID:ProductID code was not specified.") . "</p>" ;
 				return false;
 			}
 		}

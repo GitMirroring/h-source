@@ -422,6 +422,13 @@ class Lang
 				/*0361*/"List of allowed fully free distributions"	=>	"Lista delle distribuzioni completamente libere ammesse",
 				/*0362*/"Insert a new distro"	=>	"Inserisci una nuova distribuzione",
 				/*0363*/"DISTRO-CODE"	=>	"CODICE DISTRIBUZIONE",
+				/*0364*/"The specified vendor/device ID is not in our database." => "The specified vendor/device ID is not in our database.",
+				/*0365*/"Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'." => "Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'.",
+				/*0366*/"If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor." => "If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor.",
+				/*0367*/"Open an issue ticket." => "Open an issue ticket.",
+				/*0368*/"The old password is wrong." => "The old password is wrong.",
+				/*0369*/"The `lspci` text is too long." => "The `lspci` text is too long.",
+				/*0370*/"You can't logout because you are not logged in." => "You can't logout because you are not logged in.",
 			),
 		'es'	=>	array
 			(
@@ -788,11 +795,18 @@ class Lang
 				/*0361*/"List of allowed fully free distributions"	=>	"Lista de distribuciones completamente libres permitidas",
 				/*0362*/"Insert a new distro"	=>	"Inserte una nueva distribución",
 				/*0363*/"DISTRO-CODE"	=>	"CÓDIGO DE DISTRIBUCIÓN",
-				/*0364*/"Login form:"	=>	"Inicio de sesión:",
-				/*0365*/"username"	=>	"usuario",
-				/*0366*/"password"	=>	"contraseña",
-				/*0367*/"login"	=>	"entrar",
-				/*0367*/"JavaScript license information"	=>	"información de licencia JavaScript",
+				/*0364*/"The specified vendor/device ID is not in our database." => "The specified vendor/device ID is not in our database.",
+				/*0365*/"Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'." => "Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'.",
+				/*0366*/"If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor." => "If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor.",
+				/*0367*/"Open an issue ticket." => "Open an issue ticket.",
+				/*0368*/"The old password is wrong." => "The old password is wrong.",
+				/*0369*/"The `lspci` text is too long." => "The `lspci` text is too long.",
+				/*0370*/"You can't logout because you are not logged in." => "You can't logout because you are not logged in.",
+				/*0371*/"Login form:"	=>	"Inicio de sesión:",
+				/*0372*/"username"	=>	"usuario",
+				/*0373*/"password"	=>	"contraseña",
+				/*0374*/"login"	=>	"entrar",
+				/*0375*/"JavaScript license information"	=>	"información de licencia JavaScript",
 			),
 		'fr'	=>	array
 			(
@@ -1159,6 +1173,13 @@ class Lang
 				/*0361*/"List of allowed fully free distributions"	=>	"Liste des distributions totalement libres autorisées",
 				/*0362*/"Insert a new distro"	=>	"Insérer une nouvelle distribution",
 				/*0363*/"DISTRO-CODE"	=>	"CODE-DISTRO",
+				/*0364*/"The specified vendor/device ID is not in our database." => "The specified vendor/device ID is not in our database.",
+				/*0365*/"Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'." => "Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'.",
+				/*0366*/"If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor." => "If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor.",
+				/*0367*/"Open an issue ticket." => "Open an issue ticket.",
+				/*0368*/"The old password is wrong." => "The old password is wrong.",
+				/*0369*/"The `lspci` text is too long." => "The `lspci` text is too long.",
+				/*0370*/"You can't logout because you are not logged in." => "You can't logout because you are not logged in.",
 			),
 		'de'	=>	array
 			(
@@ -1352,6 +1373,13 @@ class Lang
 				/*0188*/"Write here the model name obtained by the `lspci` or `lsusb` command."	=>	"Geben Sie hier die vom Befehl &#8222;`lspci`&#8220; oder &#8222;lsusb&#8220; ermittelte Modellbezeichnung ein.",
 				/*0189*/"This is the name of the chipset of your device."	=>	"Dies ist der Name des Chipsatzes Ihres Gerätes.",
 				/*0190*/"possible other names of the device"	=>	"Andere mögliche Gerätenamen",
+				/*0364*/"The specified vendor/device ID is not in our database." => "The specified vendor/device ID is not in our database.",
+				/*0365*/"Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'." => "Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'.",
+				/*0366*/"If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor." => "If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor.",
+				/*0367*/"Open an issue ticket." => "Open an issue ticket.",
+				/*0368*/"The old password is wrong." => "The old password is wrong.",
+				/*0369*/"The `lspci` text is too long." => "The `lspci` text is too long.",
+				/*0370*/"You can't logout because you are not logged in." => "You can't logout because you are not logged in.",
 			),
 		'gr'	=>	array
 			(
@@ -1673,6 +1701,13 @@ class Lang
 				/*0316*/"next"	=>	"τα επόμενα",
 				/*0317*/"previous"	=>	"τα προηγούμενα",
 				/*0318*/"type"	=>	"τύπος",
+				/*0364*/"The specified vendor/device ID is not in our database." => "The specified vendor/device ID is not in our database.",
+				/*0365*/"Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'." => "Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'.",
+				/*0366*/"If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor." => "If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor.",
+				/*0367*/"Open an issue ticket." => "Open an issue ticket.",
+				/*0368*/"The old password is wrong." => "The old password is wrong.",
+				/*0369*/"The `lspci` text is too long." => "The `lspci` text is too long.",
+				/*0370*/"You can't logout because you are not logged in." => "You can't logout because you are not logged in.",
 			),
 		'pt'	=>	array
 			(
@@ -2039,6 +2074,13 @@ class Lang
 				/*0361*/"List of allowed fully free distributions"	=>	"Lista de distribuições consideradas totalmente livres",
 				/*0362*/"Insert a new distro"	=>	"Inserir uma nova distribuição",
 				/*0363*/"DISTRO-CODE"	=>	"CÓDIGO DA DISTRIBUIÇÃO",
+				/*0364*/"The specified vendor/device ID is not in our database." => "The specified vendor/device ID is not in our database.",
+				/*0365*/"Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'." => "Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which interface to select, try 'not-defined'.",
+				/*0366*/"If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor." => "If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor.",
+				/*0367*/"Open an issue ticket." => "Open an issue ticket.",
+				/*0368*/"The old password is wrong." => "The old password is wrong.",
+				/*0369*/"The `lspci` text is too long." => "The `lspci` text is too long.",
+				/*0370*/"You can't logout because you are not logged in." => "You can't logout because you are not logged in.",
 			),
 	);
 

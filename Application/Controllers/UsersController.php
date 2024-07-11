@@ -98,7 +98,7 @@ class UsersController extends BaseController
 		
 		if ($res === 'not-logged')
 		{
-			$data['notice'] = "You can't logout because you are not logged in.";
+			$data['notice'] = gtext("You can't logout because you are not logged in.");
 		}
 		else if ($res === 'was-logged')
 		{

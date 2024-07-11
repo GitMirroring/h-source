@@ -208,7 +208,7 @@ class SearchController extends BaseController
 			}
 			else
 			{
-				$data['notice'] = "The lspci output is too long.";
+				$data['notice'] = gtext("The `lspci` text is too long.");
 				$flag = false;
 			}
 

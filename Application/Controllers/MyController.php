@@ -89,7 +89,7 @@ class MyController extends BaseController
 			}
 			else
 			{
-				$data['notice'] = "The old password is wrong.";
+				$data['notice'] = gtext("The old password is wrong.");
 			}
 		}
 

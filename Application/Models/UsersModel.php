@@ -66,7 +66,7 @@ class UsersModel extends Model_Map
 	
 	public function deleteNotRegistered()
 	{
-		$limit = time() - EmailOut::$confirmTime;
+		$limit = time() - (class_exists('EmailOut') ? EmailOut::CONFIRM_TIME : 3600) ;
 		$this->db->del('regusers','has_confirmed = 1 and deleted = "no" and creation_time < '.$limit);
 	}
 
@@ -163,8 +163,8 @@ class UsersModel extends Model_Map
 	public function insert()
 	{
 		//create the token
-		$confirmation_token = md5(randString(20));
-		$this->values['confirmation_token'] = $confirmation_token;
+		$confirm_token = md5(randString(20));
+		$this->values['confirmation_token'] = $confirm_token;
 		//has_confirmed flag
 		$this->values['has_confirmed'] = 1;
 		$this->values['creation_time'] = time();
@@ -177,30 +177,32 @@ class UsersModel extends Model_Map
 		{
 			if ( strcmp($_SESSION['captchaString'],$_POST['captcha']) === 0 )
 			{
-				
 				parent::insert();
-				
+
 				if ($this->queryResult)
 				{
 					$resId = $this->db->select("regusers","id_user","temp_field='$randomId'");
 					$clean['id_user'] = $resId[0]['regusers']['id_user'];
 					$this->db->update("regusers",'temp_field',array(''),'id_user='.$clean['id_user']);
-					
-					$result = EmailOut::confirm($this->values['username'],$this->values['e_mail'],$clean['id_user'],$confirmation_token);
-					
-					if ($result)
-					{
+
+					$lang         = Lang::$current ;
+					$id_user      = $clean['id_user'] ;
+					$username     = $this->values['username'] ;
+					$email        = $this->values['e_mail'] ;
+					$confirm_url  = Url::getRoot() . "users/confirm/$lang/$id_user/$confirm_token" ;
+					$notice_url   = "users/notice/$lang" ;
+					$redirect_url = $notice_url ;
+
+					if (! class_exists('EmailOut'))
+						$redirect_url       = $confirm_url ; # automatic self-registration
+						$_SESSION['status'] = 'sent-no-email';
+					elseif (EmailOut::confirm($username , $email , $id_user , $confirm_url))
 						$_SESSION['status'] = 'sent';
-					}
 					else
-					{
 						$_SESSION['status'] = 'regerror';
-					}
-					
-					$hed = new HeaderObj(DOMAIN_NAME);
-					$hed->redirect('users/notice/'.Lang::$current);
+
+					(new HeaderObj(DOMAIN_NAME))->redirect($redirect_url) ;
 				}
-			
 			}
 			else
 			{
@@ -257,26 +259,27 @@ class UsersModel extends Model_Map
 				if (count($res) > 0)
 				{
 					$e_mail = $res[0]['regusers']['e_mail'];
-					$id_user = (int)$res[0]['regusers']['id_user'];
+					$clean['id_user'] = (int)$res[0]['regusers']['id_user'];
 					$forgot_token = md5(randString(20));
 					$forgot_time = time();
 					$updateArray = array($forgot_token, $forgot_time);
 					$this->db->update('regusers','forgot_token,forgot_time',$updateArray,'username="'.$clean['username'].'"');
-					
-					$result = EmailOut::sendnew($clean['username'],$e_mail,$id_user,$forgot_token);
-					
-					if ($result)
-					{
+
+					$lang        = Lang::$current ;
+					$id_user     = $clean['id_user'] ;
+					$username    = $clean['username'] ;
+					$confirm_url = Url::getRoot() . "users/change/$lang/$id_user/$forgot_token" ;
+					$notice_url  = "users/notice/$lang" ;
+
+					if (! class_exists('EmailOut'))
+						$_SESSION['status'] = 'sent_new-no-email' ;
+					elseif ($result = EmailOut::sendnew($username , $e_mail , $id_user , $forgot_token))
 						$_SESSION['status'] = 'sent_new';
-					}
 					else
-					{
 						$_SESSION['status'] = 'sent_new_error';
-					}
-					
+
 					$hed = new HeaderObj(DOMAIN_NAME);
 					$hed->redirect('users/notice/'.Lang::$current,1);
-					
 				}
 				else
 				{

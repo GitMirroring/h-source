@@ -94,7 +94,8 @@ class TalkModel extends BaseModel {
 				$ffusers = array_flip($ffusers);
 
 				//send the notice
-				EmailOut::sendTalkNotice($myName,$ffusers,$clean['id_hard']);
+				if (class_exists('EmailOut'))
+					EmailOut::sendTalkNotice($myName,$ffusers,$clean['id_hard']);
 
 				$domainName = rtrim(Url::getRoot(),"/");
 				header('Refresh: 0;url='.$domainName.$_SERVER['REQUEST_URI']);

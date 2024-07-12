@@ -61,7 +61,7 @@ class UsersModel extends Model_Map
 
 	public function deleteNotRegistered()
 	{
-		$limit = time() - EmailOut::$confirmTime;
+		$limit = time() - (class_exists('EmailOut') ? EmailOut::$confirmTime : 3600) ;
 		$this->db->del('regusers','has_confirmed = 1 and deleted = "no" and creation_time < '.$limit);
 	}
 
@@ -105,30 +105,24 @@ class UsersModel extends Model_Map
 		{
 			if ( strcmp($_SESSION['captchaString'],$_POST['captcha']) === 0 )
 			{
-				
 				parent::insert();
-				
+
 				if ($this->queryResult)
 				{
 					$resId = $this->db->select("regusers","id_user","temp_field='$randomId'");
 					$clean['id_user'] = $resId[0]['regusers']['id_user'];
 					$this->db->update("regusers",'temp_field',array(''),'id_user='.$clean['id_user']);
-					
-					$result = EmailOut::confirm($this->values['username'],$this->values['e_mail'],$clean['id_user'],$confirmation_token);
-					
-					if ($result)
-					{
+
+					if (! class_exists('EmailOut'))
+						$_SESSION['status'] = 'sent-no-email';
+					elseif (EmailOut::confirm($this->values['username'],$this->values['e_mail'],$clean['id_user'],$confirmation_token))
 						$_SESSION['status'] = 'sent';
-					}
 					else
-					{
 						$_SESSION['status'] = 'regerror';
-					}
-					
+
 					$hed = new HeaderObj(DOMAIN_NAME);
 					$hed->redirect('users/notice/'.Lang::$current);
 				}
-			
 			}
 			else
 			{
@@ -190,21 +184,16 @@ class UsersModel extends Model_Map
 					$forgot_time = time();
 					$updateArray = array($forgot_token, $forgot_time);
 					$this->db->update('regusers','forgot_token,forgot_time',$updateArray,'username="'.$clean['username'].'"');
-					
-					$result = EmailOut::sendnew($clean['username'],$e_mail,$id_user,$forgot_token);
-					
-					if ($result)
-					{
+
+					if (! class_exists('EmailOut'))
+						$_SESSION['status'] = 'sent_new-no-email';
+					elseif ($result = EmailOut::sendnew($clean['username'],$e_mail,$id_user,$forgot_token))
 						$_SESSION['status'] = 'sent_new';
-					}
 					else
-					{
 						$_SESSION['status'] = 'sent_new_error';
-					}
-					
+
 					$hed = new HeaderObj(DOMAIN_NAME);
 					$hed->redirect('users/notice/'.Lang::$current,1);
-					
 				}
 				else
 				{

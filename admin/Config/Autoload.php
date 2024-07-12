@@ -13,7 +13,8 @@ class Autoload
 {
 
 	public static $files = array(
-		'params.php',
+		'website.php',
+		'email.php',
 		'distributions.php',
 		'myFunctions.php',
 		'hardware.php',

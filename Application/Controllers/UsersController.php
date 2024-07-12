@@ -195,7 +195,7 @@ class UsersController extends BaseController
 				if (count($res) > 0)
 				{
 					$now = time();
-					$checkTime = $res[0]['regusers']['creation_time'] + Account::$confirmTime;
+					$checkTime = $res[0]['regusers']['creation_time'] + EmailOut::$confirmTime;
 					if ($checkTime > $now)
 					{
 						$this->m['UsersModel']->values = array('has_confirmed' => 0, 'creation_time' => 0);
@@ -246,7 +246,7 @@ class UsersController extends BaseController
 				if (count($res) > 0)
 				{
 					$now = time();
-					$checkTime = $res[0]['regusers']['forgot_time'] + Account::$confirmTime;
+					$checkTime = $res[0]['regusers']['forgot_time'] + EmailOut::$confirmTime;
 					if ($checkTime > $now)
 					{
 						$username = $res[0]['regusers']['username'];
@@ -256,7 +256,7 @@ class UsersController extends BaseController
 						$this->m['UsersModel']->values = array('password' => sha1($newPassword), 'forgot_time' => 0);
 						if ($this->m['UsersModel']->update($clean['id_user']))
 						{
-							$result = Account::sendpassword($username,$email,$newPassword);
+							$result = EmailOut::sendpassword($username,$email,$newPassword);
 							
 							if ($result)
 							{

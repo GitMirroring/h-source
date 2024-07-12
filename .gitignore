@@ -5,10 +5,13 @@ TAGS
 
 # secrets
 .htaccess
+admin/.htaccess
 Config/Config.php
 admin/Config/Config.php
-Application/Include/params.php
-admin/Application/Include/params.php
+Application/Include/email.php
+admin/Application/Include/email.php
+Application/Include/website.php
+admin/Application/Include/website.php
 scripts/vendorid/connect.php
 
 # litter

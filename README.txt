@@ -216,7 +216,7 @@ The h-node website should now be fully-operational. Direct your browser to the f
 If you want the h-source service to send e-mails, you must configure it for your SMTP server.
 This is optional. However, if email is not configured, self-registration via the website will not be possible. You will need to manage users in the database manually.
 
-Copy the file Application/Include/params.php.sample to Application/Include/params.php. For the companion 'admin' website, copy admin/Application/Include/params.php.sample to admin/Application/Include/params.php. Set the following constants:
+Copy the file Application/Include/email.php.sample to Application/Include/email.php. For the companion 'admin' website, copy admin/Application/Include/email.php.sample to admin/Application/Include/email.php. Set the following constants:
 
   $emailServer = "";   // set the mail server (if $useSMTP = true)
   $emailLogin = "";    // set the username of your mail account (always needed)
@@ -233,23 +233,25 @@ Copy the file Application/Include/params.php.sample to Application/Include/param
 
 === Branding ===
 
-You can set the following website-related constants in Application/Include/params.php:
+Copy the file Application/Include/website.php.sample to Application/Include/website.php. For the companion 'admin' website, copy admin/Application/Include/website.php.sample to admin/Application/Include/website.php. The default values are adequate for testing/development. You may want to change the following website-related constants for production:
 
-  $generalName = "";                 // the display string for the HTML <title>
-  $projectName = "";                 // the project name for various web pages
-  $allowAnonymousSubmission = "yes"; // should hardware data submissions require login
+  $generalName = DOMAIN_NAME ;        // the display string for the HTML <title>
+  $projectName = "My h-source" ;      // the project name for various web pages
+  $allowAnonymousSubmission = 'yes' ; // should hardware data submissions require login
+
+Note that if you keep $allowAnonymousSubmission -> 'yes' for a producion website, you will need to manually review and accept submissions from anonymous internet users - expect spam.
 
 === Configure HTML layout ===
 
 Modify the XML file config.xml in the h-source ROOT directory. This file declares the GUI layout (right column, top notices, top menu, etc.).
 
-If you prefer, the location (though not the filename) of the config.xml file can be changed in the file Application/Include/params.php:
+If you prefer, the location (though not the filename) of the config.xml file can be changed in the file Application/Include/website.php:
 
   $xmlConfigFileFolder = ROOT; // the 'ROOT' constant is the path to the
                                // base directory of your h-source install
                                // (the directory containing this README)
 
-If you prefer not to use config.xml, that also can be changed in the file Application/Include/params.php:
+If you prefer not to use config.xml, that also can be changed in the file Application/Include/website.php:
 
   $useXmlConfigFile = true; // whether or not the layout will be based on config.xml
 

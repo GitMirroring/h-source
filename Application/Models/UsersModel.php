@@ -66,7 +66,7 @@ class UsersModel extends Model_Map
 	
 	public function deleteNotRegistered()
 	{
-		$limit = time() - Account::$confirmTime; 
+		$limit = time() - EmailOut::$confirmTime;
 		$this->db->del('regusers','has_confirmed = 1 and deleted = "no" and creation_time < '.$limit);
 	}
 
@@ -186,7 +186,7 @@ class UsersModel extends Model_Map
 					$clean['id_user'] = $resId[0]['regusers']['id_user'];
 					$this->db->update("regusers",'temp_field',array(''),'id_user='.$clean['id_user']);
 					
-					$result = Account::confirm($this->values['username'],$this->values['e_mail'],$clean['id_user'],$confirmation_token);
+					$result = EmailOut::confirm($this->values['username'],$this->values['e_mail'],$clean['id_user'],$confirmation_token);
 					
 					if ($result)
 					{
@@ -263,7 +263,7 @@ class UsersModel extends Model_Map
 					$updateArray = array($forgot_token, $forgot_time);
 					$this->db->update('regusers','forgot_token,forgot_time',$updateArray,'username="'.$clean['username'].'"');
 					
-					$result = Account::sendnew($clean['username'],$e_mail,$id_user,$forgot_token);
+					$result = EmailOut::sendnew($clean['username'],$e_mail,$id_user,$forgot_token);
 					
 					if ($result)
 					{

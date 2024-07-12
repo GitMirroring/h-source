@@ -92,9 +92,9 @@ class TalkModel extends BaseModel {
 					->send();
 
 				$ffusers = array_flip($ffusers);
-				
+
 				//send the notice
-				Account::sendTalkNotice($myName,$ffusers,$clean['id_hard']);
+				EmailOut::sendTalkNotice($myName,$ffusers,$clean['id_hard']);
 
 				$domainName = rtrim(Url::getRoot(),"/");
 				header('Refresh: 0;url='.$domainName.$_SERVER['REQUEST_URI']);

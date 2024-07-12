@@ -92,7 +92,7 @@ class WikitalkModel extends BaseModel
 			$ffusers = array_flip($ffusers);
 
 			//send the notice
-			Account::sendWikiTalkNotice($myName,$ffusers,$clean['id_wiki']);
+			EmailOut::sendWikiTalkNotice($myName,$ffusers,$clean['id_wiki']);
 
 			header('Refresh: 0;url='.Url::getRoot()."wiki/talk/".Lang::$current."/".$clean['id_wiki']);
 			exit;

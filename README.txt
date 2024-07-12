@@ -241,6 +241,8 @@ Copy the file Application/Include/website.php.sample to Application/Include/webs
 
 Note that if you keep $allowAnonymousSubmission -> 'yes' for a producion website, you will need to manually review and accept submissions from anonymous internet users - expect spam.
 
+You can supply a custom logo by replacing Public/Img/title.png with a compatible image file. The image size should be 175x80 and the background color is #B7F18C.
+
 === Configure HTML layout ===
 
 Modify the XML file config.xml in the h-source ROOT directory. This file declares the GUI layout (right column, top notices, top menu, etc.).

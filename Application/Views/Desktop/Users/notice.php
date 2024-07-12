@@ -37,14 +37,21 @@
 				<p>If you don't want to confirm the account registration then wait one hour and your username and e-mail will be deleted from the database.</p>
 				<p>go to the <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">homepage</a></p>
 			</div>
-			
+
+			<?php } else if (strcmp($_SESSION['status'],'sent_no-email') === 0) { ?>
+
+			<div class="confirm_notice">
+				<p>Self-Registration disabled</p>
+				<p>Email is not configured; so accounts must be managed in the database manually.</p>
+			</div>
+
 			<?php } else if (strcmp($_SESSION['status'],'regerror') === 0) { ?>
-			
+
 			<div class="confirm_notice">
 				<p>Registration failed</p>
 				<p>go to the <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">homepage</a></p>
 			</div>
-			
+
 			<?php } else if (strcmp($_SESSION['status'],'sent_new') === 0) { ?>
 			
 			<div class="confirm_notice">
@@ -54,14 +61,21 @@
 				<p>The confirmation link will expire in a hour.</p>
 				<p>go to the <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">homepage</a></p>
 			</div>
-			
+
+			<?php } else if (strcmp($_SESSION['status'],'sent_new-no-email') === 0) { ?>
+
+			<div class="confirm_notice">
+				<p>Self-Registration disabled</p>
+				<p>Email is not configured; so accounts must be managed in the database manually.</p>
+			</div>
+
 			<?php } else if (strcmp($_SESSION['status'],'sent_new_error') === 0) { ?>
-			
+
 			<div class="confirm_notice">
 				<p>Registration failed</p>
 				<p>go to the <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">homepage</a></p>
 			</div>
-			
+
 			<?php } else if (strcmp($_SESSION['status'],'sent_new_password') === 0) { ?>
 			
 			<div class="confirm_notice">
@@ -69,14 +83,21 @@
 				<p>If you have received no mail, then check inside the spam too</p>
 				<p>go to the <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">homepage</a></p>
 			</div>
-			
+
+			<?php } else if (strcmp($_SESSION['status'],'sent_new_password-no-email') === 0) { ?>
+
+			<div class="confirm_notice">
+				<p>Self-Registration disabled</p>
+				<p>Email is not configured; so accounts must be managed in the database manually.</p>
+			</div>
+
 			<?php } else if (strcmp($_SESSION['status'],'sent_new_password_error') === 0) { ?>
-			
+
 			<div class="confirm_notice">
 				<p>Operation failed</p>
 				<p>go to the <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">homepage</a></p>
 			</div>
-			
+
 			<?php } else if (strcmp($_SESSION['status'],'deleted') === 0) { ?>
 			
 			<div class="confirm_notice">

@@ -195,7 +195,7 @@ class UsersController extends BaseController
 				if (count($res) > 0)
 				{
 					$now = time();
-					$checkTime = $res[0]['regusers']['creation_time'] + EmailOut::$confirmTime;
+					$checkTime = $res[0]['regusers']['creation_time'] + (class_exists('EmailOut') ? EmailOut::$confirmTime : 3600);
 					if ($checkTime > $now)
 					{
 						$this->m['UsersModel']->values = array('has_confirmed' => 0, 'creation_time' => 0);
@@ -246,7 +246,7 @@ class UsersController extends BaseController
 				if (count($res) > 0)
 				{
 					$now = time();
-					$checkTime = $res[0]['regusers']['forgot_time'] + EmailOut::$confirmTime;
+					$checkTime = $res[0]['regusers']['forgot_time'] + (class_exists('EmailOut') ? EmailOut::$confirmTime : 3600);
 					if ($checkTime > $now)
 					{
 						$username = $res[0]['regusers']['username'];
@@ -256,20 +256,15 @@ class UsersController extends BaseController
 						$this->m['UsersModel']->values = array('password' => sha1($newPassword), 'forgot_time' => 0);
 						if ($this->m['UsersModel']->update($clean['id_user']))
 						{
-							$result = EmailOut::sendpassword($username,$email,$newPassword);
-							
-							if ($result)
-							{
+							if (! class_exists('EmailOut'))
+								$_SESSION['status'] = 'sent_new_password-no-email';
+							elseif (EmailOut::sendpassword($username,$email,$newPassword))
 								$_SESSION['status'] = 'sent_new_password';
-							}
 							else
-							{
 								$_SESSION['status'] = 'sent_new_password_error';
-							}
-							
+
 							$hed = new HeaderObj(DOMAIN_NAME);
 							$hed->redirect('users/notice/'.Lang::$current,1);
-							
 						}
 					}
 				}

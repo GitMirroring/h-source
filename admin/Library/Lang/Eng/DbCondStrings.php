@@ -11,7 +11,9 @@ class Lang_Eng_DbCondStrings {
 	//get the error string in the case that the value of the field $field is already present in the table $table
 	public function getNotUniqueString($field)
 	{
-		return "<div class='alert'>The value of <i>". $field ."</i> is already present. Please choose a different value.</div>\n";
+		if     ($field == 'e_mail'  ) return "That email address is already registered. Please <a href='/users/forgot/en'>request new password</a> instead." ;
+		elseif ($field == 'username') return "That username is already registered. Please choose another." ;
+		else                          return "The value of <i>" . $field . "</i> is already present. Please provide a different value." ;
 	}
 
 }

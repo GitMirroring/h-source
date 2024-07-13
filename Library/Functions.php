@@ -185,9 +185,16 @@ function sanitizeIp($ip)
 //check if a string has the mail format (abc.efg@hij.klm.on)
 //modification of the rule found at http://www.sastgroup.com/tutorials/8-espressioni-regolari-per-validare-un-po-di-tutto
 //original rule: /^[^0-9][a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)*[@][a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)*[.][a-zA-Z]{2,4}$/
+//rule prior to 2024-07 had MAX_EMAIL_TLD_LEN=4
+define('MAX_EMAIL_LOGIN_N_DOTS'  , 2) ;
+define('MAX_EMAIL_DOMAIN_N_DOTS' , 2) ;
+define('MAX_EMAIL_TLD_LEN'       , 9) ;
 function checkMail($string)
 {
-	if (preg_match('/^[a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,2}[@][a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,2}[.][a-zA-Z]{2,4}$/',$string))
+	if (preg_match('/^[a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,'   . MAX_EMAIL_LOGIN_N_DOTS  . # login
+	               '}[@][a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,' . MAX_EMAIL_DOMAIN_N_DOTS . # domain
+	               '}[.][a-zA-Z]{2,'                            . MAX_EMAIL_TLD_LEN       . # TLD
+	               '}$/' , $string                                                        ))
 	{
 		return true;
 	}

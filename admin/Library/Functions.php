@@ -90,9 +90,6 @@ SANITIZE DEEP
 */
 
 function stripslashesDeep($value) {
-	if(get_magic_quotes_gpc()) {#if stripslashes
-		return array_map('stripslashes', $value);
-	}
 	return $value;
 }
 

@@ -38,10 +38,8 @@ class Swift_ByteStream_FileByteStream
   
   /** A lazy-loaded resource handle for writing the file */
   private $_writer;
-  
-  /** If magic_quotes_runtime is on, this will be true */
-  private $_quotes = false;
-  
+
+
   /**
    * Create a new FileByteStream for $path.
    * @param string $path
@@ -51,9 +49,8 @@ class Swift_ByteStream_FileByteStream
   {
     $this->_path = $path;
     $this->_mode = $writable ? 'w+b' : 'rb';
-    $this->_quotes = get_magic_quotes_runtime();
   }
-  
+
   /**
    * Get the complete path to the file.
    * @return string
@@ -77,15 +74,7 @@ class Swift_ByteStream_FileByteStream
     $fp = $this->_getReadHandle();
     if (!feof($fp))
     {
-      if ($this->_quotes)
-      {
-        set_magic_quotes_runtime(0);
-      }
       $bytes = fread($fp, $length);
-      if ($this->_quotes)
-      {
-        set_magic_quotes_runtime(1);
-      }
       $this->_offset = ftell($fp);
       return $bytes;
     }

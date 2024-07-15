@@ -311,6 +311,13 @@ The script scripts/generate-helpers will create some helper scripts, useful for 
 
 * scripts/monitor-log - tail the apache error log file, with meta-data removed
                         for readability
+* test/cucumber-watch - run the test suite whenever any file under features/
+                        is modified -requires 'inotify-tools'
+
+=== Testing ===
+
+A BDD-style test suite (aka: user-acceptance tests) is included under the test/
+directory. Refer to test/README.testing for details.
 
 === Debugging ===
 

@@ -191,23 +191,20 @@ define('MAX_EMAIL_DOMAIN_N_DOTS' , 2) ;
 define('MAX_EMAIL_TLD_LEN'       , 9) ;
 function checkMail($string)
 {
-	if (preg_match('/^[a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,'   . MAX_EMAIL_LOGIN_N_DOTS  . # login
-	               '}[@][a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,' . MAX_EMAIL_DOMAIN_N_DOTS . # domain
-	               '}[.][a-zA-Z]{2,'                            . MAX_EMAIL_TLD_LEN       . # TLD
-	               '}$/' , $string                                                        ))
-	{
-		return true;
-	}
-	else
-	{
-		return false;
-	}
+  return preg_match('/^[a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,'   . MAX_EMAIL_LOGIN_N_DOTS  . # login
+                    '}[@][a-zA-Z0-9_\-]+([.][a-zA-Z0-9_\-]+){0,' . MAX_EMAIL_DOMAIN_N_DOTS . # domain
+                    '}[.][a-zA-Z]{2,'                            . MAX_EMAIL_TLD_LEN       . # TLD
+                    '}$/' , $string                                                        ) ;
 }
 
 
+/*
+	STRING FUNCTIONS
+*/
 
-function wrap($string,$tag_class) {#wrap the string with the tag and its class
-	#$tag_class has to be an associative array (tag1=>class1,$tag2=>class2,.. )!!
+#wrap the string with the tag and its class
+#$tag_class has to be an associative array (tag1=>class1,$tag2=>class2,.. )!!
+function wrap($string,$tag_class) {
 	$str_front=null;
 	$str_rear=null;
 	if (is_array($tag_class)) {
@@ -258,6 +255,21 @@ function generateString($charNumb = 8,$allowedChars = '0123456789abcdefghijklmno
 	return $str;
 }
 
+function xml_encode($string)
+{
+	$trans = get_html_translation_table(HTML_ENTITIES, ENT_QUOTES);
+	foreach ($trans as $k=>$v)
+	{
+		$trans[$k]= "&#".ord($k).";";
+	}
+
+	return strtr($string, $trans);
+}
+
+
+/*
+	WEB FUNCTIONS
+*/
 
 function getIp()
 {
@@ -285,8 +297,6 @@ function getIp()
     return $ip;
 }
 
-
-
 function getUserAgent() {
 	if (isset($_SERVER['HTTP_USER_AGENT']))
 	{
@@ -296,16 +306,4 @@ function getUserAgent() {
 	{
 		return md5('firefox');
 	}
-}
-
-
-function xml_encode($string)
-{
-	$trans = get_html_translation_table(HTML_ENTITIES, ENT_QUOTES);
-	foreach ($trans as $k=>$v)
-	{
-		$trans[$k]= "&#".ord($k).";";
-	}
-	
-	return strtr($string, $trans);
 }

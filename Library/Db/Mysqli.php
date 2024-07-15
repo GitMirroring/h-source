@@ -323,18 +323,11 @@ class Db_Mysqli
 			$query="INSERT INTO $table ($fields) VALUES ($values);";
 			$this->query=$query;
 
-			$ris = $this->db->query($query);
+			$result = $this->db->query($query);
 
-			#check the result
-			if ($ris) {
-				return true;
-			} else {
-				return false;
-			}
-
-		} else {
-			return false;
-		}
+      if ($result) return true  ; // $result is not necessarily a boolean
+      else         return false ;
+    } else         return false ; // $fields is empty
 	}
 
 	// 	Retrieves the ID generated for an AUTO_INCREMENT column by the previous query (usually INSERT). 

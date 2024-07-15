@@ -1,9 +1,9 @@
 <?php
 
-// EasyGiant is a PHP framework for creating and managing dynamic content
+// EasyGiant - PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
-// See COPYRIGHT.txt and LICENSE.txt.
+// Copyright (C) 2009-2011 Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024      bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of EasyGiant
 //
@@ -20,28 +20,39 @@
 // You should have received a copy of the GNU General Public License
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
-if (!defined('EG')) die('Direct access not allowed!');
-if (!defined('DB')) die('Config.php must be sourced before Bootstrap.php!');
+
+## state checks ##
+
+if (!defined('EG')) die('Direct access not allowed!'                      ) ;
+if (!defined('DB')) die('Config.php must be sourced before Bootstrap.php!') ;
+
+
+## dependency/environment checks ##
 
 if (in_array(DATABASE_TYPE , array('Mysql' , 'Mysqli')) && ! class_exists('mysqli'))
   echo("ERROR: Failed to load 'mysql' PHP module. Is 'php-mysql' installed?<br />") ;
 
 
-require_once (ROOT . DS . 'Config' . DS . 'Reporting.php');
-require_once (ROOT . DS . 'Config' . DS . 'Restricted.php');
-require_once (ROOT . DS . 'Config' . DS . 'Autoload.php');
-require_once (ROOT . DS . 'Library' . DS . 'Functions.php');
-require_once (ROOT . DS . 'Library' . DS . 'Strings' . DS . 'Functions.php');
-require_once (ROOT . DS . 'Library' . DS . 'ErrorReporting.php');
-require_once (ROOT . DS . 'Library' . DS . 'Call.php');
+## initialize ##
+
+require_once (ROOT . DS . 'Config'  . DS . 'Reporting.php'                 ) ;
+require_once (ROOT . DS . 'Config'  . DS . 'Restricted.php'                ) ;
+require_once (ROOT . DS . 'Config'  . DS . 'Autoload.php'                  ) ;
+require_once (ROOT . DS . 'Library' . DS . 'Functions.php'                 ) ;
+require_once (ROOT . DS . 'Library' . DS . 'Strings' . DS . 'Functions.php') ;
+require_once (ROOT . DS . 'Library' . DS . 'ErrorReporting.php'            ) ;
+require_once (ROOT . DS . 'Library' . DS . 'Call.php'                      ) ;
 
 
-if (! defined('RUNTIME_CONFIGURATION' )) echo("ERROR: Failed to load Reporting.php.<br />"        ) ;
-if (! defined('PASSWORD_HASH'         )) echo("ERROR: Failed to load Restricted.php.<br />"       ) ;
-if (! class_exists('Autoload'         )) echo("ERROR: Failed to load Autoload.php.<br />"         ) ;
-if (  class_exists       ('EmailOut'  )  &&
-    ! get_extension_funcs('gd'        )) echo("ERROR: Failed to load 'gd' PHP module. Is 'php-gd' installed?<br />") ;
-if (! function_exists('sanitizeHtml'  )) echo("ERROR: Failed to load Functions.php.<br />"        ) ;
-if (! function_exists('eg_strlen'     )) echo("ERROR: Failed to load Strings/Functions.php.<br />") ;
-if (! function_exists('ErrorReporting')) echo("ERROR: Failed to load ErrorReporting.php.<br />"   ) ;
-if (! function_exists('autoloader'    )) echo("ERROR: Failed to load Call.php.<br />"             ) ;
+## initialization checks ##
+
+if (! defined            ('RUNTIME_CONFIGURATION' )) echo("ERROR: Failed to load Reporting.php.<br />"                              ) ;
+if (! defined            ('PASSWORD_HASH'         )) echo("ERROR: Failed to load Restricted.php.<br />"                             ) ;
+if (! class_exists       ('Autoload'              )) echo("ERROR: Failed to load Autoload.php.<br />"                               ) ;
+if (! class_exists       ('Website'               )) echo("ERROR: Failed to load the website configuration file: website.php.<br />") ;
+if (  class_exists       ('EmailOut'              )  &&
+    ! get_extension_funcs('gd'                    )) echo("ERROR: Failed to load 'gd' PHP module. Is 'php-gd' installed?<br />"     ) ;
+if (! function_exists    ('sanitizeHtml'          )) echo("ERROR: Failed to load Functions.php.<br />"                              ) ;
+if (! function_exists    ('eg_strlen'             )) echo("ERROR: Failed to load Strings/Functions.php.<br />"                      ) ;
+if (! function_exists    ('ErrorReporting'        )) echo("ERROR: Failed to load ErrorReporting.php.<br />"                         ) ;
+if (! function_exists    ('autoloader'            )) echo("ERROR: Failed to load Call.php.<br />"                                   ) ;

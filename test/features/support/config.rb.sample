@@ -1,0 +1,6 @@
+# protocol and address how to contact the h-source server
+HOST_URL = 'http://localhost'
+
+# passwords of testing users in the h-source database
+PASSWORDS = { 'testadmin' => 'changeme' ,
+              'testuser'  => 'changeme' }

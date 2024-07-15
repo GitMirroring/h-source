@@ -25,3 +25,4 @@ composer.lock
 
 # helpers
 scripts/monitor-log
+test/cucumber-watch

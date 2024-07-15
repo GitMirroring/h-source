@@ -32,8 +32,8 @@ class HeaderObj {
 		$this->domainName = $domainName;
 	}
 
-	//redirect to $path after the time $time
-	//string that  appears until the page is redirected
+	// redirect to $path after the time $time
+	// $string is displayed until the page is redirected
 	public function redirect($path,$time = 0,$string = null)
 	{
 		$completePath = Url::getRoot().$path;

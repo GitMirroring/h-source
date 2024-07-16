@@ -290,7 +290,7 @@ class BaseController extends Controller
 	protected function cleverLoad($file)
 	{
 		$fileInt = $file."_".$this->lang;
-		if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . Params::$viewSubfolder . DS . ucwords($this->controller) . DS . $fileInt . '.php'))
+		if (file_exists(VIEWS_PATH . Params::$viewSubfolder . DS . ucwords($this->controller) . DS . $fileInt . '.php'))
 		{
 			$this->load($fileInt);
 		}

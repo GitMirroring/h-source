@@ -80,18 +80,18 @@ class Theme {
 		$subfolder = isset(Params::$viewSubfolder) ? Params::$viewSubfolder . DS : null;
 
 		foreach ($this->_viewFiles as $file) {
-			if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS .$subfolder. ucwords($this->controller) . DS . $file . '.php')) {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS .$subfolder. ucwords($this->controller) . DS . $file . '.php');
+			if (file_exists(VIEWS_PATH .$subfolder. ucwords($this->controller) . DS . $file . '.php')) {
+				include (VIEWS_PATH .$subfolder. ucwords($this->controller) . DS . $file . '.php');
 			} else {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS .$subfolder. $file . '.php');
+				include (VIEWS_PATH .$subfolder. $file . '.php');
 			}
 		}
 
 		if (isset($this->_lastView)) {
-			if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS .$subfolder. ucwords($this->controller) . DS . $this->_lastView . '.php')) {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS .$subfolder. ucwords($this->controller) . DS . $this->_lastView . '.php');
+			if (file_exists(VIEWS_PATH .$subfolder. ucwords($this->controller) . DS . $this->_lastView . '.php')) {
+				include (VIEWS_PATH .$subfolder. ucwords($this->controller) . DS . $this->_lastView . '.php');
 			} else {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS .$subfolder. $this->_lastView . '.php');
+				include (VIEWS_PATH .$subfolder. $this->_lastView . '.php');
 			}
 		}
 

@@ -35,13 +35,13 @@ if (in_array(DATABASE_TYPE , array('Mysql' , 'Mysqli')) && ! class_exists('mysql
 
 ## initialize ##
 
-require_once (ROOT . DS . 'Config'  . DS . 'Reporting.php'                 ) ;
-require_once (ROOT . DS . 'Config'  . DS . 'Restricted.php'                ) ;
-require_once (ROOT . DS . 'Config'  . DS . 'Autoload.php'                  ) ;
-require_once (ROOT . DS . 'Library' . DS . 'Functions.php'                 ) ;
-require_once (ROOT . DS . 'Library' . DS . 'Strings' . DS . 'Functions.php') ;
-require_once (ROOT . DS . 'Library' . DS . 'ErrorReporting.php'            ) ;
-require_once (ROOT . DS . 'Library' . DS . 'Call.php'                      ) ;
+require_once(CONFIG_PATH  . 'Reporting.php'                 ) ;
+require_once(CONFIG_PATH  . 'Restricted.php'                ) ;
+require_once(CONFIG_PATH  . 'Autoload.php'                  ) ;
+require_once(LIBRARY_PATH . 'Functions.php'                 ) ;
+require_once(LIBRARY_PATH . 'Strings' . DS . 'Functions.php') ;
+require_once(LIBRARY_PATH . 'ErrorReporting.php'            ) ;
+require_once(LIBRARY_PATH . 'Call.php'                      ) ;
 
 
 ## initialization checks ##

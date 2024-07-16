@@ -59,18 +59,18 @@ class Theme {
 		extract($this->_data);
 
 		foreach ($this->_viewFiles as $file) {
-			if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . ucwords($this->controller) . DS . $file . '.php')) {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . ucwords($this->controller) . DS . $file . '.php');
+			if (file_exists(VIEWS_PATH . ucwords($this->controller) . DS . $file . '.php')) {
+				include (VIEWS_PATH . ucwords($this->controller) . DS . $file . '.php');
 			} else {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . $file . '.php');
+				include (VIEWS_PATH . $file . '.php');
 			}
 		}
 
 		if (isset($this->_lastView)) {
-			if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . ucwords($this->controller) . DS . $this->_lastView . '.php')) {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . ucwords($this->controller) . DS . $this->_lastView . '.php');
+			if (file_exists(VIEWS_PATH . ucwords($this->controller) . DS . $this->_lastView . '.php')) {
+				include (VIEWS_PATH . ucwords($this->controller) . DS . $this->_lastView . '.php');
 			} else {
-				include (ROOT . DS . APPLICATION_PATH . DS . 'Views' . DS . $this->_lastView . '.php');
+				include (VIEWS_PATH . $this->_lastView . '.php');
 			}
 		}
 

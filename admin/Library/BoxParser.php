@@ -43,7 +43,7 @@ class BoxParser {
 			$className = 'Mod'.ucwords((string)$mod->type);
 			if (class_exists($className))
 			{
-				if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Modules' . DS . $className . '.php'))
+				if (file_exists(MODULES_PATH . $className . '.php'))
 				{
 					$newModule = new $className($mod);
 					if ($newModule instanceof ModAbstract)

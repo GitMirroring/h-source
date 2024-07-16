@@ -125,7 +125,7 @@ function callHook()
 
 	//check that the controller class belongs to the application/controllers folder
 	//otherwise set the controller to the default controller
-	if (!file_exists(ROOT.DS.APPLICATION_PATH.DS.'Controllers'.DS.ucwords($controller).'Controller.php'))
+	if (!file_exists(CONTROLLERS_PATH . ucwords($controller) . 'Controller.php'))
 	{
 		$controller = $errorController;
 		$action = $errorAction;
@@ -172,7 +172,7 @@ function callHook()
 	$model .= 'Model';
 
 	//include the file containing the set of actions to carry out before the initialization of the controller class
-	Hooks::load(ROOT . DS . APPLICATION_PATH . DS . 'Hooks' . DS . 'BeforeInitialization.php');
+	Hooks::load(APPLICATION_PATH . 'Hooks' . DS . 'BeforeInitialization.php');
 
 	if (class_exists($controller))
 	{
@@ -183,7 +183,7 @@ function callHook()
 		$dispatch->currPage = $dispatch->baseUrl.'/'.$dispatch->controller.'/'.$dispatch->action;
 		
 		//require the file containing the set of actions to carry out after the initialization of the controller class
-		Hooks::load(ROOT . DS . APPLICATION_PATH . DS . 'Hooks' . DS . 'AfterInitialization.php');
+		Hooks::load(APPLICATION_PATH . 'Hooks' . DS . 'AfterInitialization.php');
 
 		$templateFlag= true;
 
@@ -240,37 +240,22 @@ function getQueryString()
 
 function autoloader($className)
 {
-	$backupName = $className;
+	$pathedName      = str_replace("_" , DS , $className) ;
+	$library_file    = LIBRARY_PATH     . $pathedName . '.php' ;
+	$controller_file = CONTROLLERS_PATH . $className  . '.php' ;
+	$model_file      = MODELS_PATH      . $className  . '.php' ;
+	$modules_file    = MODULES_PATH     . $className  . '.php' ;
+	$strings_file    = STRINGS_PATH     . $pathedName . '.php' ;
 
-	if (strstr($className,'_'))
-	{
-		$parts = explode('_',$className);
-		$className = implode(DS,$parts);
-	}
-
-	if (file_exists(ROOT . DS . 'Library' . DS . $className . '.php'))
-	{
-		require_once(ROOT . DS . 'Library' . DS . $className . '.php'); 
-	}
-	else if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Controllers' . DS . $backupName . '.php'))
-	{
-		require_once(ROOT . DS . APPLICATION_PATH . DS . 'Controllers' . DS . $backupName . '.php');
-	}
-	else if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Models' . DS . $backupName . '.php'))
-	{
-		require_once(ROOT . DS . APPLICATION_PATH . DS . 'Models' . DS . $backupName . '.php');
-	}
-	else if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Modules' . DS . $backupName . '.php'))
-	{
-		require_once(ROOT . DS . APPLICATION_PATH . DS . 'Modules' . DS . $backupName . '.php');
-	}
-	else if (file_exists(ROOT . DS . APPLICATION_PATH . DS . 'Strings' . DS . $className . '.php'))
-	{
-		require_once(ROOT . DS . APPLICATION_PATH . DS . 'Strings' . DS . $className . '.php');
-	}
+	if      (file_exists($library_file   )) require_once($library_file   ) ;
+	else if (file_exists($controller_file)) require_once($controller_file) ;
+	else if (file_exists($model_file     )) require_once($model_file     ) ;
+	else if (file_exists($modules_file   )) require_once($modules_file   ) ;
+	else if (file_exists($strings_file   )) require_once($strings_file   ) ;
 }
-spl_autoload_register('autoloader');
 
+
+spl_autoload_register('autoloader');
 
 try {
 
@@ -307,7 +292,7 @@ try {
 	{
 		$filename_parts = explode('.', $file);
 		$ext = strtolower(end($filename_parts));
-		$path = ROOT . DS . APPLICATION_PATH . DS . 'Include' . DS . $file;
+		$path = APPLICATION_PATH . 'Include' . DS . $file;
 		if (file_exists($path) and $ext === 'php')
 		{
 			require_once($path);
@@ -315,7 +300,7 @@ try {
 	}
 
 	//include the file containing the set of actions to carry out before the check of the super global array
-	Hooks::load(ROOT . DS . APPLICATION_PATH . DS . 'Hooks' . DS . 'BeforeChecks.php');
+	Hooks::load(APPLICATION_PATH . 'Hooks' . DS . 'BeforeChecks.php');
 
 	//sanitize super global arrays
 	sanitizeSuperGlobal();

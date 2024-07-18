@@ -68,6 +68,15 @@ After do | scenario |
       puts "DEBUG: page path: #{current_path}"
       puts "DEBUG: page title: '#{page.title.nil?  ? 'nil'   : page.title}'"
       puts "DEBUG: page HTML: '#{ page.html.empty? ? 'empty' : page.html }'"
+    else
+      # always show URL, page title, and error notices upon failure
+      # notice = page.html.match /<div class='alert'><p>(.*)<\/p><\/div>/m
+      notices = (Nokogiri::HTML page.html).css 'div.alert'
+
+      puts "DEBUG: page path: #{current_path}"
+      puts "DEBUG: page title: '#{page.title.nil?  ? 'nil'   : page.title}'"
+      puts "DEBUG: HTML notice: <empty>" if page.html.empty?
+      notices.each { | notice | puts "DEBUG: HTML notice: #{notice.text}" }
     end
   end
 end

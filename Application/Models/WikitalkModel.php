@@ -95,8 +95,9 @@ class WikitalkModel extends BaseModel
 			if (class_exists('EmailOut'))
 				EmailOut::sendWikiTalkNotice($myName , $ffusers , $clean['id_wiki']) ;
 
-			header('Refresh: 0;url='.Url::getRoot()."wiki/talk/".Lang::$current."/".$clean['id_wiki']);
-			exit;
+			$redirect_path = "/wiki/talk/" . Lang::$current . "/" . $clean['id_wiki'] ;
+
+			$this->redirect($_SERVER['REQUEST_URI']) ; // process will exit
 		}
 	}
 	

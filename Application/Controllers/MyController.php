@@ -64,8 +64,10 @@ class MyController extends BaseController
 		$data['title'] = 'password - '.Website::$generalName;
 		
 		$this->s['registered']->check();
-		
-		if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect($this->controller.'/home/'.$this->lang,2,'wrong token..');
+
+		$redirect_path = '/' . $this->controller.'/home/'.$this->lang ;
+		if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+			$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
 		
 		$this->m['UsersModel']->setFields('password:sha1','none');
 
@@ -84,7 +86,7 @@ class MyController extends BaseController
 				if ($this->m['UsersModel']->queryResult)
 				{
 					$this->s['registered']->logout();
-					$this->redirect('home/index/'.$this->lang,2,'logout');
+					$this->redirect('/home/index/' . $this->lang , 2 , 'logout') ; // process will exit
 				}
 			}
 			else
@@ -118,8 +120,10 @@ class MyController extends BaseController
 		$data['title'] = 'email - '.Website::$generalName;
 		
 		$this->s['registered']->check();
-		
-		if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect($this->controller.'/home/'.$this->lang,2,'wrong token..');
+
+		$redirect_path = '/' . $this->controller.'/home/'.$this->lang ;
+		if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+			$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
 		
 		$this->m['UsersModel']->setFields('e_mail','sanitizeAll');
 
@@ -155,9 +159,11 @@ class MyController extends BaseController
 		$data['title'] = 'profile - '.Website::$generalName;
 		
 		$this->s['registered']->check();
-		
-		if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect($this->controller.'/home/'.$this->lang,2,'wrong token..');
-		
+
+		$redirect_path = '/' . $this->controller . '/home/' . $this->lang ;
+		if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+			$this->redirect($redirect_path , 2 , 'wrong token' , $this->headerObj) ; // process will exit
+
 		$this->m['ProfileModel']->setFields('real_name,website,where_you_are,birth_date,fav_distro,projects,publish_mail,send_notification,description','sanitizeAll');
 		
 		$clean['id_user'] = $this->s['registered']->status['id_user'];
@@ -189,8 +195,10 @@ class MyController extends BaseController
 		$this->shift(1);
 		
 		$this->s['registered']->check();
-		
-		if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect($this->controller.'/home/'.$this->lang,2,'wrong token..');
+
+		$redirect_path = '/' . $this->controller . '/home/' . $this->lang ;
+		if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+			$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
 		
 		$clean['id_user'] = $this->s['registered']->status['id_user'];
 		
@@ -201,7 +209,7 @@ class MyController extends BaseController
 			
 			if ($this->m['UsersModel']->queryResult)
 			{
-				$this->redirect('users/notice/'.$this->lang);
+				$this->redirect('/users/notice/' . $this->lang) ; // process will exit
 			}
 
 		}

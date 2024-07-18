@@ -190,8 +190,7 @@ class UsersModel extends Model_Map
 					$username     = $this->values['username'] ;
 					$email        = $this->values['e_mail'] ;
 					$confirm_url  = Url::getRoot() . "users/confirm/$lang/$id_user/$confirm_token" ;
-					$notice_url   = "users/notice/$lang" ;
-					$redirect_url = $notice_url ;
+					$redirect_url = "/users/notice/$lang" ;
 
 					if (! class_exists('EmailOut'))
 						$redirect_url       = $confirm_url ; # automatic self-registration
@@ -201,7 +200,7 @@ class UsersModel extends Model_Map
 					else
 						$_SESSION['status'] = 'regerror';
 
-					(new HeaderObj(DOMAIN_NAME))->redirect($redirect_url) ;
+					(new HeaderObj())->redirect($redirect_url) ; // process will exit
 				}
 			}
 			else
@@ -269,7 +268,7 @@ class UsersModel extends Model_Map
 					$id_user     = $clean['id_user'] ;
 					$username    = $clean['username'] ;
 					$confirm_url = Url::getRoot() . "users/change/$lang/$id_user/$forgot_token" ;
-					$notice_url  = "users/notice/$lang" ;
+					$notice_url  = "/users/notice/$lang" ;
 
 					if (! class_exists('EmailOut'))
 						$_SESSION['status'] = 'sent_new-no-email' ;
@@ -278,8 +277,7 @@ class UsersModel extends Model_Map
 					else
 						$_SESSION['status'] = 'sent_new_error';
 
-					$hed = new HeaderObj(DOMAIN_NAME);
-					$hed->redirect('users/notice/'.Lang::$current,1);
+					(new HeaderObj())->redirect($notice_url) ; // process will exit
 				}
 				else
 				{

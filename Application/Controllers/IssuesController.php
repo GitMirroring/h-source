@@ -57,10 +57,12 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
-				
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
-				
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+					$this->redirect('/home/index/' . $this->lang , 2 , 'wrong token..') ; // process will exit
+
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect('/my/home/' . $this->lang , 2 , 'your account has been blocked..') ; // process will exit
+
 				//set the page to 1 in the viewStatus
 				$this->viewArgs['page'] = 1;
 				$this->buildStatus();
@@ -80,8 +82,9 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
-				
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+					$this->redirect('/home/index/' . $this->lang , 2 , 'wrong token..') ; // process will exit
+
 				$data['preview_message'] = $this->request->post('message','','sanitizeHtml');
 				$this->m['IssuesModel']->result = false;
 			}
@@ -136,9 +139,11 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
-				
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+					$this->redirect('/home/index/' . $this->lang , 2 , 'wrong token..') ; // process will exit
+
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect('/my/home/' . $this->lang , 2 , 'your account has been blocked..') ; // process will exit
 
 				$clean['id_user'] = $this->s['registered']->status['id_user'];
 				
@@ -151,9 +156,7 @@ class IssuesController extends BaseController
 					$this->m['IssuesModel']->values = array('update_date' => date('Y-m-d H:i:s'));
 					$this->m['IssuesModel']->update($clean['id_issue']);
 
-					$domainName = rtrim(Url::getRoot(),"/");
-					header('Refresh: 0;url='.$domainName.$_SERVER['REQUEST_URI']);
-					exit;
+					$this->redirect($_SERVER['REQUEST_URI']) ; // process will exit
 				}
 			}
 		}
@@ -163,8 +166,9 @@ class IssuesController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect('home/index/'.$this->lang,2,'wrong token..');
-				
+				if (!$this->s['registered']->checkCsrf($this->viewArgs['token']))
+					$this->redirect('/home/index/' . $this->lang , 2 , 'wrong token..') ; // process will exit
+
 				$data['preview_message'] = $this->request->post('message','','sanitizeHtml');
 				$this->m['MessagesModel']->result = false;
 			}

@@ -45,11 +45,10 @@
 				</div>				
 			<?php } else { ?>
 			
-			<div class="who_you_are_and_logout">
-				<?php echo gtext("Login form:");?>
-			</div>
 			<!--login form-->
-			<form action="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$currPos.$queryString;?>" method="POST">
+			<?php $login_url = "/users/login/$lang?redirect=/" . $currPos . $queryString ; ?>
+			<div class="who_you_are_and_logout"><?php echo gtext("Login form:");?></div>
+			<form action="<?php echo $login_url ; ?>" method="POST">
 				
 				<div class="login_right_box">
 					<div class="login_right_item">

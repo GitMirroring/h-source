@@ -105,33 +105,31 @@ class Users_CheckAdmin {
 		}
 	}
 
-	public function redirect($val,$time = 3) { #fa il redirect dell'utente
-		if ($val === 'logged') {
-			header('Refresh: '.$time.';url='.$this->_main);
-			if ($time !== 0) echo "You are already logged, ".$this->status['user']."..";
-		} else if ($val === 'accepted') {
-			header('Refresh: '.$time.';url='.$this->_main);
-			if ($time !== 0) echo "Hi ".$this->status['user']."..";
-		} else if ($val === 'login-error') {
-			header('Refresh: '.$time.';url='.$this->_login);
-			if ($time !== 0) echo "Wrong username or password...";
-		} else if ($val === 'not-logged') {
-			header('Refresh: '.$time.';url='.$this->_login);
-			if ($time !== 0) echo "Limited access... sorry";
-		} else if ($val === 'not-authorized') {
-			header('Refresh: '.$time.';url='.$this->_main);
-			if ($time !== 0) echo "Your account doesn't allow you to manage this page.. sorry!";
-		} else if ($val === 'stolen') {
-			header('Refresh: '.$time.';url='.$this->_login);
-			if ($time !== 0) echo "Your session have been probably intercepted! Please login another time.";
-		} else if ($val === 'retype') {
-			header('Refresh: '.$time.';url='.$this->_retype);
-			if ($time !== 0) echo "Your session have been probably intercepted. Please type your password another time.";
-		} else if ($val === 'wait') {
-			header('Refresh: '.$time.';url='.$this->_login);
-			if ($time !== 0) echo "You have to wait ".$this->_params['time_after_failure']." seconds before you can try to login another time";
+	#fa il redirect dell'utente
+	public function redirect($val , $time = 3)
+	{
+		$logged_msg     = sprintf(gtext("You are already logged-in as %s.") , $this->status['user']) ;
+		$accepted_msg   = sprintf(gtext("Hello, %s.") , $this->status['user']) ;
+		$error_msg      = gtext("Wrong username or password.") ;
+		$restricted_msg = gtext("Limited access, sorry!") ;
+		$privilege_msg  = gtext("Your account doesn't allow you to manage this page, sorry!") ;
+		$stolen_msg     = gtext("Your session have been probably intercepted! Please login another time.") ;
+		$retype_msg     = gtext("Your session have been probably intercepted. Please type your password another time.") ;
+		$wait_msg       = sprintf(gtext("You can login again after %s seconds.") , $this->_params['time_after_failure']) ;
+
+		switch ($val)
+		{
+			case 'logged':         $redirect_url = $this->_main   ; $msg = $logged_msg     ; break ;
+			case 'accepted':       $redirect_url = $this->_main   ; $msg = $accepted_msg   ; break ;
+			case 'login-error':    $redirect_url = $this->_login  ; $msg = $error_msg      ; break ;
+			case 'not-logged':     $redirect_url = $this->_login  ; $msg = $restricted_msg ; break ;
+			case 'not-authorized': $redirect_url = $this->_main   ; $msg = $privilege_msg  ; break ;
+			case 'stolen':         $redirect_url = $this->_login  ; $msg = $stolen_msg     ; break ;
+			case 'retype':         $redirect_url = $this->_retype ; $msg = $retype_msg     ; break ;
+			case 'wait':           $redirect_url = $this->_login  ; $msg = $wait_msg       ; break ;
 		}
-		exit;
+
+		(new HeaderObj())->redirect($redirect_url , $time , $msg) ; // process will exit
 	}
 
 	//obtain the group of the user
@@ -167,7 +165,7 @@ class Users_CheckAdmin {
 		$this->checkStatus();
 		if (strcmp($this->status['status'],'not-logged') === 0)
 		{
-			$this->redirect('not-logged',$time);
+			$this->redirect('not-logged' , $time) ; // process will exit
 		}
 		else if (strcmp($this->status['status'],'logged') === 0)
 		{
@@ -178,11 +176,11 @@ class Users_CheckAdmin {
 					if ($this->_params['on_hijacking_event'] === 'forceout')
 					{
 						$this->logout();
-						$this->redirect('stolen',$time);
+						$this->redirect('stolen' , $time) ; // process will exit
 					}
 					else if ($this->_params['on_hijacking_event'] === 'redirect')
 					{
-						$this->redirect('retype',$time);
+						$this->redirect('retype' , $time) ; // process will exit
 					}
 				}
 			}
@@ -190,7 +188,7 @@ class Users_CheckAdmin {
 			if (isset($groups))
 			{
 				$permission = $this->checkAccess($groups);
-				if (!$permission) $this->redirect('not-authorized',$time);
+				if (!$permission) $this->redirect('not-authorized' , $time) ; // process will exit
 			}
 		}
 	}

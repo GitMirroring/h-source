@@ -120,7 +120,7 @@ class UsersModel extends Model_Map
 					else
 						$_SESSION['status'] = 'regerror';
 
-					$hed = new HeaderObj(DOMAIN_NAME);
+					$hed = new HeaderObj();
 					$hed->redirect('users/notice/'.Lang::$current);
 				}
 			}
@@ -192,7 +192,7 @@ class UsersModel extends Model_Map
 					else
 						$_SESSION['status'] = 'sent_new_error';
 
-					$hed = new HeaderObj(DOMAIN_NAME);
+					$hed = new HeaderObj();
 					$hed->redirect('users/notice/'.Lang::$current,1);
 				}
 				else

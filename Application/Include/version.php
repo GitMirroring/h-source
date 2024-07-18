@@ -106,16 +106,10 @@ class Version
 	{
 		if (isset($_GET['version']))
 		{
-			if (strcmp($_GET['version'],'mobile') === 0)
-			{
-				self::setMobile();
-			}
-			else if (strcmp($_GET['version'],'desktop') === 0)
-			{
-				self::setDesktop();
-			}
-			$h = new HeaderObj(DOMAIN_NAME);
-			$h->redirect("home/index/".Lang::$current);
+			if      (strcmp($_GET['version'] , 'mobile' ) === 0) self::setMobile()  ;
+			else if (strcmp($_GET['version'] , 'desktop') === 0) self::setDesktop() ;
+
+			(new HeaderObj())->redirect("/home/index/" . Lang::$current) ; // process will exit
 		}
 	}
 

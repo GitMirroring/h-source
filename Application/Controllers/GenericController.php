@@ -160,7 +160,8 @@ class GenericController extends BaseController
 	{
 		$this->shift(2);
 
-		if ( strcmp($this->_updating,'no') !== 0 ) $this->redirect('users/login/'.$this->lang,0);
+		if ( strcmp($this->_updating,'no') !== 0 )
+			$this->redirect('/users/login/' . $this->lang) ; // process will exit
 
 		$clean['token'] = sanitizeAlphanum($token);
 
@@ -217,7 +218,7 @@ class GenericController extends BaseController
 
 					error_log($this->LogPOST()) ;
 
-					$this->viewRedirect($this->m['HardwareModel']->lastId) ;
+					$this->viewRedirect($this->m['HardwareModel']->lastId) ; // process will exit
 
 					/* unreachable - process has exited */
 				} # end if ($has_model && $has_distro && $has_viddid)
@@ -257,7 +258,9 @@ class GenericController extends BaseController
 		} // 'logged' or Website::$allowAnonymousSubmission
 		else
 		{
-			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
+			$this->redirect("/users/login/" . $this->lang       .
+			                "?redirect=/"   . $this->controller .
+			                "/catalogue/"   . $this->lang       ) ; // process will exit
 		}
 	}
 
@@ -339,15 +342,21 @@ class GenericController extends BaseController
 		{
 			//get the id
 			$clean['id_hard'] = isset($_POST['id_hard']) ? (int)$_POST['id_hard'] : 0;
-				
-			if ($this->s['registered']->status['status'] === 'logged')
-			{			
-				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
-				
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 
-				if ($this->m['HardwareModel']->isCleared($clean['id_hard'])) $this->redirect('generic/cleared/'.$this->lang,0);
-				
+			if ($this->s['registered']->status['status'] === 'logged')
+			{
+				$redirect_path = '/' . $this->controller . '/catalogue/' . $this->lang  ;
+				if (!$this->s['registered']->checkCsrf($clean['token']))
+					$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
+
+				$redirect_path ='/my/home/' . $this->lang ;
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect($redirect_path , 2 , 'your account has been blocked') ; // process will exit
+
+				$redirect_path = '/generic/cleared/' . $this->lang ;
+				if ($this->m['HardwareModel']->isCleared($clean['id_hard']))
+					$this->redirect($redirect_path) ; // process will exit
+
 				$deleted = $this->m['HardwareModel']->select("hardware.deleted")->where(array("id_hard"=>$clean['id_hard']))->limit(1)->toList('deleted')->send();
 				
 				if (strcmp($deleted[0],'no') === 0)
@@ -414,17 +423,22 @@ class GenericController extends BaseController
 				}
 				else
 				{
-					$this->redirect($this->controller.'/catalogue/'.$this->lang,2,'deleted..');
+					$redirect_path = '/' . $this->controller . '/catalogue/' . $this->lang ;
+					$this->redirect($redirect_path , 2 , 'deleted') ; // process will exit
 				}
 			}
 			else
 			{
-				$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/view/".$this->lang."/".$clean['id_hard'],0);
+				$this->redirect("/users/login/" . $this->lang       .
+				                "?redirect=/"   . $this->controller .
+				                "/view/"        . $this->lang       .
+				                "/"             . $clean['id_hard'] ) ; // process will exit
 			}
 		}
 		else
 		{
-			$this->redirect($this->controller.'/catalogue/'.$this->lang);
+			$redirect_path = '/' . $this->controller . '/catalogue/' . $this->lang ;
+			$this->redirect($redirect_path) ; // process will exit
 		}
 	}
 
@@ -534,8 +548,15 @@ class GenericController extends BaseController
 		{
 			if (!isset($_POST['from_client']))
 			{
-				$name = encodeUrl($this->m['HardwareModel']->getTheModelName($clean['id']));
-				$this->redirect($this->controller.'/view/'.$this->lang.'/'.$clean['id'].'/'.$name.$this->viewStatus);
+				$item_name      = encodeUrl($this->m['HardwareModel']->getTheModelName($clean['id']));
+				$controller     = $this->controller ;
+				$lang           = $this->lang ;
+				$id_hard        = $clean['id'] ;
+				$path_segments  = array($controller , 'view' , $lang , $id_hard , $item_name) ;
+				$state_segments = $this->viewStatus ;
+				$redirect_path = Url::createUrl($path_segments) . $state_segments ;
+
+				$this->redirect($redirect_path) ; // process will exit
 			}
 		}
 	}
@@ -668,8 +689,9 @@ class GenericController extends BaseController
 
 		$data['md_javascript'] = "moderator_dialog(\"devicehide\",\"device\");moderator_dialog(\"deviceshow\",\"device\");moderator_dialog(\"deviceapprove\",\"device_app\");moderator_dialog(\"deviceclear\",\"device_cl\");";
 
-		if ($this->m['HardwareModel']->isCleared($clean['id_hard'])) $this->redirect('generic/cleared/'.$this->lang,0);
-		
+		if ($this->m['HardwareModel']->isCleared($clean['id_hard']))
+			$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
+
 		if ($this->mod->checkType($clean['id_hard']))
 		{
 			$this->mod->setWhereQueryClause(array("id_hard" => $clean['id_hard']));
@@ -727,8 +749,9 @@ class GenericController extends BaseController
 
 		$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id']);
 
-		if ($this->m['HardwareModel']->isCleared($clean['id'])) $this->redirect('generic/cleared/'.$this->lang,0);
-		
+		if ($this->m['HardwareModel']->isCleared($clean['id']))
+			$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
+
 		//get the first revision
 		$res = $this->m['RevisionsModel']->db->select('revisions','id_rev','id_hard='.$clean['id'],null,'id_rev',1);
 		if (count($res) > 0)
@@ -782,8 +805,9 @@ class GenericController extends BaseController
 		{
 			$data['id_hard'] = (int)$data['table'][0]['revisions']['id_hard'];
 
-			if ($this->m['HardwareModel']->isCleared($data['id_hard'])) $this->redirect('generic/cleared/'.$this->lang,0);
-			
+			if ($this->m['HardwareModel']->isCleared($data['id_hard']))
+				$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
+
 			$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($data['id_hard']);
 			$data['name'] = encodeUrl($data['ne_name']);
 			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($data['id_hard']) . " &raquo; <span class='last_tree_element'>".gtext("Revision")."</span>";
@@ -817,8 +841,9 @@ class GenericController extends BaseController
 		
 		$diffArray = array();
 
-		if ($this->m['HardwareModel']->isCleared($clean['id_hard'])) $this->redirect('generic/cleared/'.$this->lang,0);
-		
+		if ($this->m['HardwareModel']->isCleared($clean['id_hard']))
+			$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
+
 		if (strcmp($clean['id_hard'],0) !== 0 and strcmp($clean['id_rev'],0) !== 0)
 		{
 			$this->m['RevisionsModel']->setWhereQueryClause(array('id_hard' => $clean['id_hard'],'id_rev' => '<='.$clean['id_rev']));
@@ -884,8 +909,9 @@ class GenericController extends BaseController
 		$clean['id_rev'] = (int)$id_rev;
 		$clean['id_hard'] = (int)$this->m['RevisionsModel']->getIdHard($clean['id_rev']);
 
-		if ($this->m['HardwareModel']->isCleared($clean['id_hard'])) $this->redirect('generic/cleared/'.$this->lang,0);
-		
+		if ($this->m['HardwareModel']->isCleared($clean['id_hard']))
+			$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
+
 		if ($clean['id_hard'] !== 0)
 		{
 			$deleted = $this->m['HardwareModel']->select("hardware.deleted")->where(array("id_hard"=>$clean['id_hard']))->limit(1)->toList('deleted')->send();
@@ -897,23 +923,29 @@ class GenericController extends BaseController
 			$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']);
 			$data['name'] = encodeUrl($data['ne_name']);
 			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($clean['id_hard']) . " &raquo; <span class='last_tree_element'>make current</span>";
-			
+
 			$data['notice'] = null;
 			$this->s['registered']->checkStatus();
-			
+
 			if ($this->s['registered']->status['status'] === 'logged')
-			{	
-				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
+			{
+				$redirect_path = '/' . $this->controller . '/catalogue/' . $this->lang ;
+				if (!$this->s['registered']->checkCsrf($clean['token']))
+					$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
 
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+				$redirect_path = '/my/home/' . $this->lang ;
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect($redirect_path , 2 , 'your account has been blocked') ; // process will exit
 
-				if ($this->m['HardwareModel']->isDeleted($clean['id_hard'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'this device page has been deleted..');
-				
+				$redirect_path = $this->controller.'/catalogue/'.$this->lang ;
+				if ($this->m['HardwareModel']->isDeleted($clean['id_hard']))
+					$this->redirect($redirect_path , 2 , 'this device page has been deleted') ; // process will exit
+
 				if (isset($_POST['confirmAction']))
-				{				
+				{
 					$this->m['HardwareModel']->makeCurrent($clean['id_rev']);
 
-					$this->viewRedirect($this->m['HardwareModel']->lastId);
+					$this->viewRedirect($this->m['HardwareModel']->lastId) ; // process will exit
 
 					$data['notice'] = $this->m['HardwareModel']->notice;
 				}
@@ -923,7 +955,10 @@ class GenericController extends BaseController
 			}
 			else
 			{
-				$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/view/".$this->lang."/".$clean['id_hard'],0);
+				$this->redirect("/users/login/" . $this->lang       .
+				                "?redirect=/"   . $this->controller .
+				                "/view/"        . $this->lang       .
+				                "/"             . $clean['id_hard'] ) ; // process will exit
 			}
 		}
 	}
@@ -945,32 +980,41 @@ class GenericController extends BaseController
 
 		$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id_hard']);
 
-		if ($this->m['HardwareModel']->isCleared($clean['id_hard'])) $this->redirect('generic/cleared/'.$this->lang,0);
-		
+		if ($this->m['HardwareModel']->isCleared($clean['id_hard']))
+			$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
+
 		if (isset($_POST['insertAction']))
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
-				
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+				$redirect_path = '/' . $this->controller . '/catalogue/' . $this->lang ;
+				if (!$this->s['registered']->checkCsrf($clean['token']))
+					$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
 
-				if ($this->m['HardwareModel']->isDeleted($clean['id_hard'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'this device page has been deleted..');
-				
+				$redirect_path = '/my/home/' . $this->lang ;
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect($redirect_path , 2 , 'your account has been blocked') ; // process will exit
+
+				$redirect_path = $this->controller . '/catalogue/' . $this->lang ;
+				if ($this->m['HardwareModel']->isDeleted($clean['id_hard']))
+					$this->redirect($redirect_path , 2 , 'this device page has been deleted') ; // process will exit
+
 				$this->m['TalkModel']->values['created_by'] = $this->s['registered']->status['id_user'];
 				$this->m['TalkModel']->values['id_hard'] = $clean['id_hard'];
-				
+
 				$this->m['TalkModel']->updateTable('insert');
 			}
 		}
-		
+
 		//if preview
 		if (isset($_POST['previewAction']))
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
-				
+				$redirect_path = $this->controller . '/catalogue/' . $this->lang ;
+				if (!$this->s['registered']->checkCsrf($clean['token']))
+					$this->redirect($redirect_path , 2 , 'wrong token') ; // process will exit
+
 				$data['preview_message'] = $this->request->post('message','','sanitizeHtml');
 				$this->m['TalkModel']->result = false;
 			}
@@ -1025,11 +1069,15 @@ class GenericController extends BaseController
 	{
 		if ($this->querySanitized)
 		{
-			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/".$this->action.Url::createUrl($this->_queryString));
+			$this->redirect("/users/login/" . $this->lang       .
+			                "?redirect=/"   . $this->controller .
+			                "/"             . $this->action     .
+			                Url::createUrl($this->_queryString) ) ; // process will exit
 		}
 		else
 		{
-			$this->redirect("users/login/".$this->lang."?redirect=home/index".Url::createUrl($this->_queryString));
+			$this->redirect("/users/login/"         . $this->lang                        .
+			                "?redirect=/home/index" . Url::createUrl($this->_queryString)) ; // process will exit
 		}
 	}
 

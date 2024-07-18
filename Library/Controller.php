@@ -66,7 +66,7 @@ class Controller {
 		$this->baseUrl = $this->theme->baseUrl;
 		$this->baseUrlSrc = $this->theme->baseUrlSrc;
 		
-		$this->headerObj = new HeaderObj(DOMAIN_NAME);
+		$this->headerObj = new HeaderObj();
 		$this->request = new Request();
 	}
 

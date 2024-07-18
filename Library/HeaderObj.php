@@ -27,19 +27,30 @@ class HeaderObj {
 
 	private $domainName; //the base path of the website (domainname)
 
-	public function __construct($domainName)
+	public function __construct($domainName = DOMAIN_NAME)
 	{
 		$this->domainName = $domainName;
 	}
 
+
 	// redirect to $path after the time $time
-	// $string is displayed until the page is redirected
-	public function redirect($path,$time = 0,$string = null)
+	// $path should be a complete URL, or begin with a slash ('/') character
+	// $string is displayed until $time expires and the page is redirected
+	// then current process will exit
+	public function redirect($path , $time = 0 , $string = null)
 	{
-		$completePath = Url::getRoot().$path;
-		header('Refresh: '.$time.';url='.$completePath);
-		if (isset($string)) echo $string;
-		exit;
+		if (! preg_match('/^(\/|https?:\/\/)/' , $path))
+			throw new Exception("invalid redirect path") ;
+
+		$url           = preg_replace('/^\/+/' , Url::getRoot() , $path) ;
+		$tests_payload = '<header-refresh>' ; // test suite expects this payload
+		$string        = ($time == 0) ? $tests_payload : $string ;
+
+		error_log("[HEADER]: redirect: $url") ;
+		header("Refresh: $time;url=$url") ;
+		if (isset($string)) echo $string ;
+
+		exit ;
 	}
 
 }

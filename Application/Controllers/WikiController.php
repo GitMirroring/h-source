@@ -53,8 +53,10 @@ class WikiController extends BaseController
 		
 		if ($this->s['registered']->status['status'] === 'logged')
 		{
-			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
-			
+			$redirect_path = '/my/home/' . $this->lang ;
+			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+				$this->redirect($redirect_path , 2 , 'your account has been blocked..') ; // process will exit
+
 			if (isset($_POST['insertAction']))
 			{
 				//insert the new wiki page
@@ -84,7 +86,9 @@ class WikiController extends BaseController
 		}
 		else
 		{
-			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/insert/".$this->lang,0);
+			$this->redirect("/users/login/" . $this->lang       .
+			                "?redirect=/"   . $this->controller .
+			                "/insert/"      . $this->lang,0     ) ; // process will exit
 		}
 	}
 	
@@ -108,14 +112,19 @@ class WikiController extends BaseController
 			$title = $this->m['WikiModel']->getTheModelName($clean['id_wiki']);
 				
 			if ($this->s['registered']->status['status'] === 'logged')
-			{			
+			{
+				$redirect_path = '/my/home/' . $this->lang ;
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect($redirect_path , 2 ,'your account has been blocked..') ; // process will exit
 
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+				$redirect_path = '/wiki/page/' . $this->lang ;
+				if ($this->m['WikiModel']->isBlocked($clean['id_wiki']))
+					$this->redirect($redirect_path , 2 , 'this page has been blocked..') ; // process will exit
 
-				if ($this->m['WikiModel']->isBlocked($clean['id_wiki'])) $this->redirect('wiki/page/'.$this->lang,2,'this page has been blocked..');
+				$redirect_path = '/wiki/page/' . $this->lang ;
+				if ($this->m['WikiModel']->isDeleted($clean['id_wiki']))
+					$this->redirect($redirect_path , 2 , 'this page has been deleted..') ; // process will exit
 
-				if ($this->m['WikiModel']->isDeleted($clean['id_wiki'])) $this->redirect('wiki/page/'.$this->lang,2,'this page has been deleted..');
-				
 				$deleted = $this->m['WikiModel']->select("wiki.deleted")->where(array("id_wiki"=>$clean['id_wiki']))->limit(1)->toList('wiki.deleted')->send();
 				
 				$data['tree_name'] = $title;
@@ -151,14 +160,15 @@ class WikiController extends BaseController
 			}
 			else
 			{
-				$domainName = rtrim(Url::getRoot(),"/");
-				header('Location: '.$domainName."/users/login/".$this->lang."?redirect=".$this->controller."/page/".$this->lang."/".titleForRedirect($title));
-				die();
+				$this->redirect("/users/login/" . $this->lang             .
+				                "?redirect=/"   . $this->controller       .
+				                "/page/"        . $this->lang             .
+				                "/"             . titleForRedirect($title)) ; // process will exit
 			}
 		}
 		else
 		{
-			$this->redirect($this->controller.'/page/'.$this->lang);
+			$this->redirect('/' , $this->controller.'/page/' . $this->lang) ; // process will exit
 		}
 	}
 	
@@ -228,7 +238,7 @@ class WikiController extends BaseController
 		}
 		else
 		{
-			$this->redirect('wiki/page/'.$this->lang.'/Main-Page');
+			$this->redirect('/wiki/page/' . $this->lang . '/Main-Page') ; // process will exit
 		}
 
 		$data['md_javascript'] = "moderator_dialog(\"pageblock\",\"page\");moderator_dialog(\"pageunblock\",\"page\");moderator_dialog(\"pagehide\",\"page_del\");moderator_dialog(\"pageshow\",\"page_del\");";
@@ -430,12 +440,18 @@ class WikiController extends BaseController
 			$this->s['registered']->checkStatus();
 			
 			if ($this->s['registered']->status['status'] === 'logged')
-			{	
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+			{
+				$redirect_path = '/my/home/'.$this->lang ;
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect($redirect_path , 2 , 'your account has been blocked..') ; // process will exit
 
-				if ($this->m['WikiModel']->isBlocked($clean['id_wiki'])) $this->redirect('wiki/page/'.$this->lang,2,'this page has been blocked..');
+				$redirect_path = '/wiki/page/' . $this->lang ;
+				if ($this->m['WikiModel']->isBlocked($clean['id_wiki']))
+					$this->redirect($redirect_path , 2 , 'this page has been blocked..') ; // process will exit
 
-				if ($this->m['WikiModel']->isDeleted($clean['id_wiki'])) $this->redirect('wiki/page/'.$this->lang,2,'this page has been deleted..');
+				$redirect_path = '/wiki/page/' . $this->lang ;
+				if ($this->m['WikiModel']->isDeleted($clean['id_wiki']))
+					$this->redirect($redirect_path , 2 , 'this page has been deleted..') ; // process will exit
 				
 				if (isset($_POST['confirmAction']))
 				{				
@@ -458,7 +474,10 @@ class WikiController extends BaseController
 			}
 			else
 			{
-				$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/page/".$this->lang."/".encodeUrl($data['tree_name']),0);
+				$this->redirect("/users/login/" . $this->lang                  .
+				                "?redirect="    . $this->controller            .
+				                "/page/"        . $this->lang                  .
+				                "/"             . encodeUrl($data['tree_name'])) ; // process will exit
 			}
 		}
 	}
@@ -483,12 +502,18 @@ class WikiController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
+				$redirect_path = '/my/home/' . $this->lang ;
+				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user']))
+					$this->redirect($redirect_path , 2 , 'your account has been blocked..') ;
 
-				if ($this->m['WikiModel']->isBlocked($clean['id_wiki'])) $this->redirect('wiki/page/'.$this->lang,2,'this page has been blocked..');
+				$redirect_path = '/wiki/page/' . $this->lang ;
+				if ($this->m['WikiModel']->isBlocked($clean['id_wiki']))
+					$this->redirect($redirect_path , 2 , 'this page has been blocked..') ;
 
-				if ($this->m['WikiModel']->isDeleted($clean['id_wiki'])) $this->redirect('wiki/page/'.$this->lang,2,'this page has been deleted..');
-				
+				$redirect_path = '/wiki/page/' . $this->lang  ;
+				if ($this->m['WikiModel']->isDeleted($clean['id_wiki']))
+					$this->redirect($redirect_path , 2 , 'this page has been deleted..') ;
+
 				$this->m['WikitalkModel']->values['created_by'] = $this->s['registered']->status['id_user'];
 				$this->m['WikitalkModel']->values['id_wiki'] = $clean['id_wiki'];
 				
@@ -496,8 +521,7 @@ class WikiController extends BaseController
 
 // 				if ($this->m['WikitalkModel']->queryResult)
 // 				{
-// 					header('Refresh: 0;url='.$_SERVER['REQUEST_URI']);
-// 					die();
+// 					$this->redirect($_SERVER['REQUEST_URI']) ; // process will exit
 // 				}
 			}
 		}

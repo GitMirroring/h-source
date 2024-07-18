@@ -52,11 +52,11 @@ class UsersController extends BaseController
 			$data['notice'] = null;
 			
 			$this->s['registered']->checkStatus();
-				
-			if ($this->s['registered']->status['status']=='logged') { //check if already logged
-				$this->redirect('home/index/'.Lang::$current,3,'You are already logged...');
-				die();
-			}
+
+			//check if already logged
+			if ($this->s['registered']->status['status'] == 'logged')
+				$this->redirect('/home/index/' . Lang::$current , 3 , 'You are already logged-in') ; // process will exit
+
 			if (isset($_POST['username']) and isset($_POST['password']))
 			{
 				$username = ctype_alnum($_POST['username']) ? sanitizeAll($_POST['username']) : '';
@@ -64,19 +64,12 @@ class UsersController extends BaseController
 
 				switch($choice) {
 					case 'logged':
-						$this->redirect('home/index/'.Lang::$current,3,'You are already logged...');
+						$this->redirect('/home/index/' . Lang::$current , 3 , 'You are already logged-in') ; // process will exit
 						break;
 					case 'accepted':
-						if (strcmp($redirect,'') !== 0)
-						{
-							$redirect = html_entity_decode($redirect,ENT_QUOTES,DEFAULT_CHARSET);
-							$domainName = rtrim(Url::getRoot(),"/");
-							header('Location:'.$domainName."/".$redirect);
-						}
-						else
-						{
-							$this->redirect('home/index/'.Lang::$current,0);
-						}
+						$this->redirect((strcmp($redirect , '') !== 0)                             ?
+						                html_entity_decode($redirect , ENT_QUOTES,DEFAULT_CHARSET) :
+						                '/home/index/' . Lang::$current                            ) ; // process will exit
 						break;
 					case 'login-error':
 						$data['notice'] = '<div class="alert">Wrong username or password</div>';
@@ -102,7 +95,7 @@ class UsersController extends BaseController
 		}
 		else if ($res === 'was-logged')
 		{
-			$this->redirect('home/index/'.Lang::$current,0);
+			$this->redirect('/home/index/' . Lang::$current) ; // process will exit
 		}
 		else if ($res === 'error')
 		{
@@ -142,7 +135,7 @@ class UsersController extends BaseController
 			
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				$this->redirect('home/index/'.$this->lang,2,'you are already logged..');
+				$this->redirect('/home/index/' . $this->lang , 2 , 'you are already logged-in') ; // process will exit
 			}
 			else
 			{
@@ -167,19 +160,19 @@ class UsersController extends BaseController
 		}
 		else
 		{
-			$this->redirect('users/login/'.$this->lang,0);
+			$this->redirect('/users/login/' . $this->lang) ; // process will exit
 		}
 	}
 	
 	public function confirm($lang = 'en', $id_user = 0, $confirmation_token = '')
 	{
-		$data['title'] = 'confirm account - '.Website::$generalName;
+		$data['title'] = 'Confirm Account - ' . Website::$generalName ;
 		
 		if ( strcmp($this->_updating,'no') === 0 )
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				$this->redirect('home/index/'.$this->lang,2,'you are already logged..');
+				$this->redirect('/home/index/' . $this->lang , 2 , 'you are already logged-in') ; // process will exit
 			}
 			else
 			{
@@ -220,7 +213,7 @@ class UsersController extends BaseController
 		}
 		else
 		{
-			$this->redirect('users/login/'.$this->lang,0);
+			$this->redirect('/users/login/' . $this->lang ) ; // process will exit
 		}
 	}
 
@@ -234,7 +227,7 @@ class UsersController extends BaseController
 		{
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				$this->redirect('home/index/'.$this->lang,2,'you are already logged..');
+				$this->redirect('/home/index/' . $this->lang , 2 , 'you are already logged-in') ; // process will exit
 			}
 			else
 			{
@@ -263,8 +256,7 @@ class UsersController extends BaseController
 							else
 								$_SESSION['status'] = 'sent_new_password_error';
 
-							$hed = new HeaderObj(DOMAIN_NAME);
-							$hed->redirect('users/notice/'.Lang::$current,1);
+							$this->redirect('/users/notice/' . Lang::$current , 1) ; // process will exit
 						}
 					}
 				}
@@ -276,7 +268,7 @@ class UsersController extends BaseController
 		}
 		else
 		{
-			$this->redirect('users/login/'.$this->lang,0);
+			$this->redirect('/users/login/' . $this->lang) ; // process will exit
 		}
 	}
 
@@ -294,7 +286,7 @@ class UsersController extends BaseController
 			
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				$this->redirect('home/index/'.$this->lang,2,'you are already logged..');
+				$this->redirect('/home/index/' . $this->lang , 2 , 'you are already logged-in') ; // process will exit
 			}
 			else
 			{
@@ -317,7 +309,7 @@ class UsersController extends BaseController
 		}
 		else
 		{
-			$this->redirect('users/login/'.$this->lang,0);
+			$this->redirect('/users/login/' . $this->lang) ; // process will exit
 		}
 	}
 
@@ -330,7 +322,7 @@ class UsersController extends BaseController
 			session_start();
 			if ($this->s['registered']->status['status'] === 'logged')
 			{
-				$this->redirect('home/index/'.$this->lang,2,'you are already logged..');
+				$this->redirect('/home/index/' . $this->lang , 2 , 'you are already logged-in') ; // process will exit
 			}
 			else
 			{
@@ -340,7 +332,7 @@ class UsersController extends BaseController
 		}
 		else
 		{
-			$this->redirect('users/login/'.$this->lang,0);
+			$this->redirect('/users/login/' . $this->lang) ; // process will exit
 		}
 	}
 

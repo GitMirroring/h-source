@@ -69,6 +69,12 @@ end
 
 ## helpers ##
 
+# parse the Refresh redirect header
+def refresh_header       ; page.driver.browser.agent.history.last['refresh'] || '' ; end ;
+def is_header_redirect   ; ! refresh_header.empty?                                 ; end ;
+def header_redirect_url  ; (refresh_header.split 'url=')[1] || ''                  ; end ;
+def header_redirect_mvc  ; (header_redirect_url.split '/')[0] || ''                ; end ;
+
 # strip newlines from returned HTML
 def filter_newlines text ; text.gsub ': ' , ":\n" ; end ;
 
@@ -160,6 +166,9 @@ end
 
 When /^I click the "(.*)" button$/ do | button |
   click_button button
+
+  # header redirect upon POST new device is not handled automatically
+  visit header_redirect_url if is_header_redirect && page.html == RELOAD_RESP
 end
 
 When /^I select the "(.*)" radio button$/ do | button |

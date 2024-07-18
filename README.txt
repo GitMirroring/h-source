@@ -32,6 +32,7 @@ h-admin is a set of tools to carry out administrative actions upon the h-source 
 * php-gd (optional, for captcha)
 * php-mysql
 * php-xml
+* wget (optional, to update vendor IDs)
 
 NOTE: The list or dependencies above is based on the package names of debian-like distros, circa 2021. The list may be significantly different for other systems.
 
@@ -129,21 +130,20 @@ If you would like to change the distributions, modify the SQL file before runnin
 
 After the installation, you should populate the database table containing the USB/PCI vendors IDs.  Note that this corresponds to vendors for each specific hardware's USB/PCI interface, which are not necessarily the vendor/manufacturer of the complete product (laptop, USB dongle, etc) stored in Application/Include/hardware.php. To carry out this task, use the scripts in the scripts sub-directory.
 
-Change into the scripts/vendorid/ directory. Copy the file connect.php.sample to connect.php; and set the following variables with the same values as Config/Config.php:
+Change into the scripts/ directory. Copy the file connect.php.sample to connect.php; and set the following variables with the same values as Config/Config.php:
 
   $host     = '<DOMAIN_NAME>';
   $user     = '<USERNAME>';
   $password = '<PASSWORD>';
   $dbName   = '<DB>';
 
-You will find two files containing the list of vendors: pci.ids and usb.ids. If you want more up-to-date versions of those files then delete them and write the following commands (or download those files from the URLs indicated below):
+You will find two files containing the list of vendors: pci.ids and usb.ids. Be sure you have installed and configured 'php-cli', then write the following command to populate the 'vendors' table:
 
-  wget pciids.sourceforge.net/v2.2/pci.ids -O pci.ids
-  wget http://www.linux-usb.org/usb.ids -O usb.ids
+  $ insert_vendors.php
 
-Be sure you have installed php-cli, then write the following command, to populate the 'vendors' table:
+Pass the -u option (requires 'wget') to also fetch updates of the lists of vendors:
 
-  php insert_vendors.php
+  $ insert_vendors.php -u
 
 === Configure the web server ===
 

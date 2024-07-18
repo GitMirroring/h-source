@@ -5,11 +5,12 @@ h-source
 h-source - web software to collect information about computer hardware components,
            which are known to work without proprietary software/drivers/firmware.
 
-Copyright 2010      Antonio Gallo <tonicucoz@yahoo.com>
-Copyright 2016      Ian Gilfillan <ian@greenman.co.za>
-Copyright 2021      Damien Zammit <damien@zamaudio.com>
-Copyright 2021      Yuchen Pei    <hi@ypei.me>
-Copyright 2022,2024 bill-auger    <bill-auger@gnu.org>
+Copyright 2010      Antonio Gallo  <tonicucoz@yahoo.com>
+Copyright 2012      P.J. McDermott <patrick.mcdermott@libiquity.com>
+Copyright 2016      Ian Gilfillan  <ian@greenman.co.za>
+Copyright 2021      Damien Zammit  <damien@zamaudio.com>
+Copyright 2021      Yuchen Pei     <hi@ypei.me>
+Copyright 2022,2024 bill-auger     <bill-auger@gnu.org>
 
 License: GNU GPL version 3 or later
 

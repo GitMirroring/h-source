@@ -42,6 +42,12 @@ RELOAD_RESP = '<header-refresh>' # per: GenericController::viewRedirect()
 
 ## setup/teardown ##
 
+Before do | scenario |
+  raise CLEANUP_SCRIPT_ERR_MSG unless File.exists? TESTDATA_CLEANUP_SCRIPT
+
+  system TESTDATA_CLEANUP_CMD
+end
+
 After do | scenario |
   Cucumber.wants_to_quit = scenario.failed?
 

@@ -519,29 +519,41 @@ CREATE TABLE IF NOT EXISTS `wiki_users` (
 -- Constraints for table `adminusers_groups`
 --
 ALTER TABLE `adminusers_groups`
-  ADD CONSTRAINT `adminusers_groups_ibfk_1` FOREIGN KEY (`id_group`) REFERENCES `admingroups` (`id_group`),
-  ADD CONSTRAINT `adminusers_groups_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `adminusers` (`id_user`);
+  ADD CONSTRAINT `adminusers_groups_ibfk_1` FOREIGN KEY (`id_group`) REFERENCES `admingroups` (`id_group`) ON DELETE CASCADE,
+  ADD CONSTRAINT `adminusers_groups_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `adminusers` (`id_user`) ON DELETE CASCADE ;
 
 --
 -- Constraints for table `hardware_users`
 --
 ALTER TABLE `hardware_users`
-  ADD CONSTRAINT `hardware_users_ibfk_1` FOREIGN KEY (`id_hard`) REFERENCES `hardware` (`id_hard`),
-  ADD CONSTRAINT `hardware_users_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`);
+  ADD CONSTRAINT `hardware_users_ibfk_1` FOREIGN KEY (`id_hard`) REFERENCES `hardware` (`id_hard`) ON DELETE CASCADE,
+  ADD CONSTRAINT `hardware_users_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
 
 --
 -- Constraints for table `regusers_groups`
 --
 ALTER TABLE `regusers_groups`
-  ADD CONSTRAINT `regusers_groups_ibfk_1` FOREIGN KEY (`id_group`) REFERENCES `reggroups` (`id_group`),
-  ADD CONSTRAINT `regusers_groups_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`);
+  ADD CONSTRAINT `regusers_groups_ibfk_1` FOREIGN KEY (`id_group`) REFERENCES `reggroups` (`id_group`) ON DELETE CASCADE,
+  ADD CONSTRAINT `regusers_groups_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
 
 --
 -- Constraints for table `wiki_users`
 --
 ALTER TABLE `wiki_users`
-  ADD CONSTRAINT `wiki_users_ibfk_1` FOREIGN KEY (`id_wiki`) REFERENCES `wiki` (`id_wiki`),
-  ADD CONSTRAINT `wiki_users_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`);
+  ADD CONSTRAINT `wiki_users_ibfk_1` FOREIGN KEY (`id_wiki`) REFERENCES `wiki` (`id_wiki`) ON DELETE CASCADE,
+  ADD CONSTRAINT `wiki_users_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
+
+--
+-- Constraints for table `regsessions`
+--
+ALTER TABLE `regsessions`
+  ADD CONSTRAINT `regsessions_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
+
+--
+-- Constraints for table `adminsessions`
+--
+ALTER TABLE `regsessions`
+  ADD CONSTRAINT `regsessions_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
 
 
 create table vendors (

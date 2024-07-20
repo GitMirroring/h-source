@@ -59,8 +59,7 @@ class UsersController extends BaseController
 
 			if (isset($_POST['username']) and isset($_POST['password']))
 			{
-				$username = ctype_alnum($_POST['username']) ? sanitizeAll($_POST['username']) : '';
-				$choice = $this->s['registered']->login($username,$_POST['password']);
+				$choice = $this->s['registered']->login($_POST['username'] , $_POST['password']) ;
 
 				switch($choice) {
 					case 'logged':
@@ -120,8 +119,9 @@ class UsersController extends BaseController
 			$this->shift(1);
 			
 			$this->m['UsersModel']->strongConditions['insert'] = array(
-				"checkAlphanum"		=>	"username",
+				"checkUsername"		=>	"username",
 				"checkLength|35"	=>	"username",
+				"checkPassword"		=>	"password",
 				"checkMail"			=>	"e_mail",
 				"+checkLength|60"	=>	"e_mail",
 				"checkEqual"		=>	"password,confirmation",
@@ -141,7 +141,7 @@ class UsersController extends BaseController
 			{
 				$data['notice'] = null;
 				
-				$this->m['UsersModel']->setFields('username:sanitizeAll,e_mail:sanitizeAll,password:sha1','none');
+				$this->m['UsersModel']->setFields('username:sanitizeUsername,e_mail:sanitizeAll,password:sha1','none');
 				
 				$this->m['UsersModel']->updateTable('insert');
 				

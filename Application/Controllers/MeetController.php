@@ -52,7 +52,7 @@ class MeetController extends BaseController
 	//public page of the user
 	public function user($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "meet ".$clean['user']." - ".Website::$generalName;
 		
 		$this->shift(2);
@@ -78,13 +78,12 @@ class MeetController extends BaseController
 			$this->load('moderator_dialog');
 			$this->right();
 		}
-
 	}
 
 	//contributions menu
 	public function contributions($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = $clean['user']." contributions - ".Website::$generalName;
 		
 		$this->shift(2);
@@ -126,7 +125,7 @@ class MeetController extends BaseController
 	//hardware contributions
 	public function hardware($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "hardware contributions - ".Website::$generalName;
 		
 		$this->shift(2);
@@ -152,7 +151,7 @@ class MeetController extends BaseController
 	//issues opened
 	public function issues($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "issues submitted - ".Website::$generalName;
 		
 		$this->shift(2);
@@ -190,7 +189,7 @@ class MeetController extends BaseController
 	//messages submitted
 	public function messages($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "messages submitted - ".Website::$generalName;
 		
 		$this->shift(2);
@@ -227,7 +226,7 @@ class MeetController extends BaseController
 	//messages in the talk page of the devices
 	public function talk($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "talk messages submitted - ".Website::$generalName;
 		
 		$this->shift(2);
@@ -264,7 +263,7 @@ class MeetController extends BaseController
 	//hardware contributions
 	public function wiki($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "wiki contributions - ".Website::$generalName;
 
 		$this->shift(2);
@@ -302,7 +301,7 @@ class MeetController extends BaseController
 	//messages in the talk page of the wiki pages
 	public function wikitalk($lang = 'en', $user = '')
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['user'] = sanitizeUsername($user) ;
 		$data['title'] = "talk messages submitted - ".Website::$generalName;
 
 		$this->shift(2);

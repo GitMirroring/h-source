@@ -32,21 +32,22 @@
 		
 		<?php echo $notice;?>
 		
-		<form  class='formClass' action='<?php echo $this->baseUrl."/users/add/$lang";?>' method='POST'>
-		
+		<form class='formClass' action='<?php echo $this->baseUrl."/users/add/$lang";?>' method='POST'>
+
+			<?php $characters = gtext("characters allowed") . ": 0-9 A-Z a-z - _" ; ?>
 			<div class='formEntry'>
-				<span class='entryLabel'><?php echo gtext("choose the username");?> (<?php echo gtext("characters allowed");?>: a-z A-Z 0-9):</span>
-				<?php echo Html_Form::input('username',$values['username']);?>
+				<span class='entryLabel'><?php echo gtext("choose the username") . ":" ; ?></span>
+				<?php echo Html_Form::textWithPlaceholder('username' , $values['username'] , null , null , '' , $characters) ; ?>
 			</div>
 			
 			<div class='formEntry'>
-				<span class='entryLabel'><?php echo gtext("your e-mail address");?> (<?php echo gtext("necessary to confirm the registration");?>):</span>
+				<span class='entryLabel'><?php echo gtext("your e-mail address") . ":" ; ?></span>
 				<?php echo Html_Form::input('e_mail',$values['e_mail']);?>
 			</div>
 			
 			<div class='formEntry'>
-				<span class='entryLabel'><?php echo gtext("choose the password");?> (<?php echo gtext("characters allowed");?>: a-z A-Z 0-9 - _ !):</span>
-				<?php echo Html_Form::password('password',$values['password']);?>
+				<span class='entryLabel'><?php echo gtext("choose the password") . ":" ; ?></span>
+				<?php echo Html_Form::passwordWithPlaceholder('password' , $values['password'] , null , null , '' , $characters . " !") ; ?>
 			</div>
 			
 			<div class='formEntry'>

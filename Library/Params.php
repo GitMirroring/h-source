@@ -30,7 +30,7 @@ class Params
 	public static $allowedDb = array('Mysql','Mysqli','None');
 
 	//allowed sanitize functions
-	public static $allowedSanitizeFunc = 'sanitizeAll,sanitizeDb,sanitizeHtml,forceInt,forceNat,none,md5,sha1';
+	public static $allowedSanitizeFunc = 'sanitizeAll,sanitizeDb,sanitizeHtml,sanitizeUsername,forceInt,forceNat,none,md5,sha1';
 
 	//allowed hash functions
 	public static $allowedHashFunc = array('md5','sha1');

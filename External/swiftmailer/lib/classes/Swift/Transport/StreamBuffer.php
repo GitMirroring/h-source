@@ -232,10 +232,8 @@ class Swift_Transport_StreamBuffer
     }
     if (!$this->_stream = fsockopen($host, $this->_params['port'], $errno, $errstr, $timeout))
     {
-      throw new Swift_TransportException(
-        'Connection could not be established with host ' . $this->_params['host'] .
-        ' [' . $errstr . ' #' . $errno . ']'
-        );
+      $msg = "Could not connect to e-mail host: '{$host}' [ERROR: ({$errno}) {$errstr}]" ;
+      throw new Swift_TransportException($msg) ;
     }
     if (!empty($this->_params['blocking']))
     {

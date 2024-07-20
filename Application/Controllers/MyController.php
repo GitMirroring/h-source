@@ -89,7 +89,7 @@ class MyController extends BaseController
 			}
 			else
 			{
-				$data['notice'] = "<div class='alert'>The old password is wrong</div>\n";
+				$data['notice'] = "The old password is wrong.";
 			}
 		}
 

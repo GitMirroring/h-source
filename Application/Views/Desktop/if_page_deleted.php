@@ -50,7 +50,7 @@
 
 		<?php } else if ($isDeleted and !$isApproved) {	?>
 
-		<div class="notebooks_viewall">
+		<div id="license-notice" class="notebooks_viewall not_logged_license">
 			<div class="revision_alert">
 				<?php echo gtext('Thanks for your contribution!'); ?><br />
 				<?php echo gtext('The device page has to be approved by an administrator of the website'); ?>

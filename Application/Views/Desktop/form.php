@@ -26,7 +26,13 @@
 		});
 	</script>
 
-	<?php echo $notice;?>
+
+	<?php SubmissionLicenseNotice()   ;
+	      SubmissionAnonymousNotice() ;
+	      SubmissionNotice()          ;
+	      Notice('alert' , $notice)   ;
+        MandatoryFieldsNotice()     ; ?>
+
 
 	<div class="notebooks_insert_form">
 		<form action="<?php echo $this->baseUrl."/".$this->controller."/".$this->action."/$lang/$token".$this->viewStatus;?>" method="POST">
@@ -147,9 +153,7 @@
 				<input type="submit" name="previewAction" value="Preview">
 				<input type="submit" name="<?php echo $submitName;?>" value="Save">
 				
-				<div class="mandatory_fields_notice">
-					<?php echo gtext("Fields marked with <b>*</b> are mandatory");?>
-				</div>
+				<?php MandatoryFieldsNotice() ; ?>
 				
 			</div>
 

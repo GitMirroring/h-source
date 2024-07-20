@@ -21,6 +21,11 @@
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
 if (!defined('EG')) die('Direct access not allowed!');
+if (!defined('DB')) die('Config.php must be sourced before Bootstrap.php!');
+
+if (in_array(DATABASE_TYPE , array('Mysql' , 'Mysqli')) && ! class_exists('mysqli'))
+  echo("ERROR: Failed to load 'mysql' PHP module. Is 'php-mysql' installed?<br />") ;
+
 
 require_once (ROOT . DS . 'Config' . DS . 'Reporting.php');
 require_once (ROOT . DS . 'Config' . DS . 'Restricted.php');
@@ -29,3 +34,15 @@ require_once (ROOT . DS . 'Library' . DS . 'Functions.php');
 require_once (ROOT . DS . 'Library' . DS . 'Strings' . DS . 'Functions.php');
 require_once (ROOT . DS . 'Library' . DS . 'ErrorReporting.php');
 require_once (ROOT . DS . 'Library' . DS . 'Call.php');
+
+
+if (! defined('RUNTIME_CONFIGURATION' )) echo("ERROR: Failed to load Reporting.php.<br />"        ) ;
+if (! defined('PASSWORD_HASH'         )) echo("ERROR: Failed to load Restricted.php.<br />"       ) ;
+if (! class_exists('Autoload'         )) echo("ERROR: Failed to load Autoload.php.<br />"         ) ;
+if (! function_exists('sanitizeHtml'  )) echo("ERROR: Failed to load Functions.php.<br />"        ) ;
+if (! function_exists('eg_strlen'     )) echo("ERROR: Failed to load Strings/Functions.php.<br />") ;
+if (! function_exists('ErrorReporting')) echo("ERROR: Failed to load ErrorReporting.php.<br />"   ) ;
+if (! function_exists('autoloader'    )) echo("ERROR: Failed to load Call.php.<br />"             ) ;
+
+
+if (empty(Hardware::$deviceClasses)) echo("WARNING: Vendors table is empty.<br />") ;

@@ -13,8 +13,12 @@ scripts/vendorid/connect.php
 
 # litter
 *~
+*.kate-swp
 
 # packaging and tools
 vendor
 composer.json
 composer.lock
+
+# helpers
+scripts/monitor-log

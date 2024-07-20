@@ -176,49 +176,57 @@ class GenericController extends BaseController
 		if ($this->s['registered']->status['status'] === 'logged' or Website::$allowAnonymousSubmission === "yes")
 		{
 // 			if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
-			
 // 			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
-			
-			if (isset($_POST['insertAction']))
+
+
+			/* handle POST */
+
+			if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['insertAction']))
 			{
-				if ($this->checkDist())
+				$pci_id         = $this->request->post('pci_id' , '' , 'sanitizeAll') ;
+				$interface      = $this->request->post('interface' , 'not-defined' , 'sanitizeAll') ;
+				$hardware_type  = $this->m['HardwareModel']->type ;
+				$unused_columns = GenericModel::UNUSED_COLUMNS[$hardware_type] ?? array() ;
+				$has_model      = $this->checkModel() ;
+				$has_distro     = $this->checkDist() ;
+				$has_viddid     = $this->checkVendorId($interface) ;
+
+				if ($has_model && $has_distro && $has_viddid)
 				{
-					$pci_id = $this->request->post('pci_id','','sanitizeAll');
-					$interface = $this->request->post('interface','not-defined','sanitizeAll');
-					$hardware_type = $this->m['HardwareModel']->type ;
-					$unused_columns = GenericModel::UNUSED_COLUMNS[$hardware_type] ?? array() ;
-
-					if ($this->checkVendorId($interface))
+					// normalize incoming data to DB schema
+					if (strcmp($hardware_type , 'notebook') !== 0)
 					{
-						// normalize incoming data to DB schema
-						if (strcmp($hardware_type , 'notebook') !== 0)
-						{
-							$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
-
-							$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
-						}
-						foreach ($unused_columns as $column)
-							$this->m['HardwareModel']->values[$column] = 'n/a' ;
-
-						//insert the new device
-						$this->m['HardwareModel']->updateTable('insert');
-
-						if ($this->m['HardwareModel']->queryResult)
-						{
-							if (strcmp($this->controller,'notebooks') === 0)
-							{
-								@session_start();
-								$_SESSION['notebook_inserted'] = 'yes';
-							}
-
-							$data['submission_response'] = 'executed';
-						}
-
-						$this->viewRedirect($this->m['HardwareModel']->lastId);
-
+						$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
+						$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
 					}
-				}
-			}
+					foreach ($unused_columns as $column)
+						$this->m['HardwareModel']->values[$column] = 'n/a' ;
+
+					//insert the new device
+					$this->m['HardwareModel']->updateTable('insert');
+					if ($this->m['HardwareModel']->queryResult)
+					{
+						if (strcmp($this->controller,'notebooks') === 0)
+						{
+							@session_start();
+							$_SESSION['notebook_inserted'] = 'yes';
+						}
+
+						$data['submission_response'] = 'executed';
+					}
+
+					error_log($this->LogPOST()) ;
+
+					$this->viewRedirect($this->m['HardwareModel']->lastId) ;
+
+					/* unreachable - process has exited */
+				} # end if ($has_model && $has_distro && $has_viddid)
+			} # end if ($_SERVER['REQUEST_METHOD'] === 'POST')
+
+			error_log($this->LogGET()) ;
+
+
+			/* handle GET or invalid POST */
 
 			$data['descriptionPreview'] = $this->getPreview();
 
@@ -228,13 +236,14 @@ class GenericController extends BaseController
 			$data['hiddenInput'] = null;
 
 			$data['values'] = $this->m['HardwareModel']->getFormValues('insert','sanitizeHtml');
+
 			$this->append($data);
 
 			// response HTML (web client) or XML (h-client)
 			if (!isset($_POST['from_client']))
 			{
 				$this->load('top_left');
-				$this->load('license_notice');
+				$this->load('notices');
 				$this->load('form');
 				$this->load('bottom_left');
 				$this->right();
@@ -245,7 +254,7 @@ class GenericController extends BaseController
 				$this->clean();
 				$this->load('xml_response');
 			}
-		} // 'logged' and Website::$allowAnonymousSubmission
+		} // 'logged' or Website::$allowAnonymousSubmission
 		else
 		{
 			$this->redirect("users/login/".$this->lang."?redirect=".$this->controller."/catalogue/".$this->lang,0);
@@ -351,29 +360,29 @@ class GenericController extends BaseController
 
 					if (isset($_POST['updateAction']))
 					{
-						if ($this->checkDist())
+						$pci_id     = $this->request->post('pci_id' , '' , 'sanitizeAll') ;
+						$interface  = $this->request->post('interface' , 'not-defined' , 'sanitizeAll') ;
+						$has_model  = $this->checkModel() ;
+						$has_distro = $this->checkDist() ;
+						$has_viddid = $this->checkVendorId($interface) ;
+
+						if ($has_model && $has_distro && $has_viddid)
 						{
-							$pci_id = $this->request->post('pci_id','','sanitizeAll');
-							$interface = $this->request->post('interface','not-defined','sanitizeAll');
-								
-							if ($this->checkVendorId($interface))
+							if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
 							{
-								if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
-								{
-									$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
-									
-									$this->m['HardwareModel']->databaseConditions['update']['+checkUniqueCompl'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
-								}
+								$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
 
-								//carry out the update database action
-								$this->m['HardwareModel']->updateTable('update');
-
-								if ($this->m['HardwareModel']->queryResult)
-								{
-									$data['submission_response'] = 'executed';
-								}
-								$this->viewRedirect($this->m['HardwareModel']->lastId);
+								$this->m['HardwareModel']->databaseConditions['update']['+checkUniqueCompl'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
 							}
+
+							//carry out the update database action
+							$this->m['HardwareModel']->updateTable('update');
+
+							if ($this->m['HardwareModel']->queryResult)
+							{
+								$data['submission_response'] = 'executed';
+							}
+							$this->viewRedirect($this->m['HardwareModel']->lastId);
 						}
 					}
 
@@ -391,7 +400,7 @@ class GenericController extends BaseController
 					if (!isset($_POST['from_client']))
 					{
 						$this->load('top_left');
-						$this->load('license_notice');
+						$this->load('notices');
 						$this->load('form');
 						$this->load('bottom_left');
 						$this->right();
@@ -429,7 +438,52 @@ class GenericController extends BaseController
 		}
 		return null;
 	}
-	
+
+	protected function checkModel()
+	{
+		if (array_key_exists('model',$_POST))
+		{
+			if (strcmp($_POST['model'],"") !== 0)
+				return true;
+			else
+			{
+				$this->m['HardwareModel']->result = false;
+				$this->m['HardwareModel']->notice .= "<p>The model name was not specified.</p>";
+				return false;
+			}
+		}
+		$this->m['HardwareModel']->result = false;
+		return false;
+	}
+
+	protected function checkDist()
+	{
+		if (array_key_exists('distribution',$_POST))
+		{
+			if (strcmp($_POST['distribution'],"") !== 0)
+			{
+				if (Distributions::check($_POST['distribution']))
+				{
+					return true;
+				}
+				else
+				{
+					$this->m['HardwareModel']->result = false;
+					$this->m['HardwareModel']->notice .= "<p>Distribution not allowed.</p>";
+					return false;
+				}
+			}
+			else
+			{
+				$this->m['HardwareModel']->result = false;
+				$this->m['HardwareModel']->notice .= "<p>Distribution not defined.</p>";
+				return false;
+			}
+		}
+		$this->m['HardwareModel']->result = false;
+		return false;
+	}
+
 	protected function checkVendorId($interface)
 	{
 		if (strcmp($this->m['HardwareModel']->type,'notebook') === 0) return true;
@@ -447,55 +501,27 @@ class GenericController extends BaseController
 					else
 					{
 						$this->m['HardwareModel']->result = false;
-						$this->m['HardwareModel']->notice = "<div class='alert'>Your vendor has not been found.<br /><br />Your vendorid code is not present in the list. If it is a USB device, please choose the right interface (USB), otherwise the system will check inside the PCI ID vendors' list. If it is not a USB device, and you are not sure about the right interface, choose not-defined, and it should work fine (the system will check inside the PCI ID vendors' list if you choose an interface other than USB). <br/><br />If your vendor has not been found yet, please open an issue <a href='".$this->baseUrl."/issues/viewall/".Lang::$current."'>here</a> in order to ask the insertion of your vendor.<br /><br />If your vendor has not been found you could also send your PCI ID or USB ID to the PCI ID repository (http://pciids.sourceforge.net/) or to the USB ID repository (http://www.linux-usb.org/usb-ids.html).</div>\n";
+						$this->m['HardwareModel']->notice .= "<p>Your vendor has not been found.<br /><br />Your vendorid code is not present in the list. If it is a USB device, please choose the right interface (USB), otherwise the system will check inside the PCI ID vendors' list. If it is not a USB device, and you are not sure about the right interface, choose not-defined, and it should work fine (the system will check inside the PCI ID vendors' list if you choose an interface other than USB). <br/><br />If your vendor has not been found yet, please open an issue <a href='".$this->baseUrl."/issues/viewall/".Lang::$current."'>here</a> in order to ask the insertion of your vendor.<br /><br />If your vendor has not been found you could also send your PCI ID or USB ID to the PCI ID repository (http://pciids.sourceforge.net/) or to the USB ID repository (http://www.linux-usb.org/usb-ids.html).</p>";
 						return false;
 					}
 				}
 				else
 				{
 					$this->m['HardwareModel']->result = false;
-					$this->m['HardwareModel']->notice = "<div class='alert'><i>VendorID:ProductID</i> has to have the following format: [a-zA-Z0-9]{4}(\:)[a-zA-Z0-9]{4}</div>";
+					$this->m['HardwareModel']->notice .= "<p><i>VendorID:ProductID</i> is not of the proper format. It must be two sets of four letters and numbers, separated by a colon character. E.g. 1234:ABCD.</p>";
 				}
 			}
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice = "<div class='alert'>Vendorid:Productid code not defined..</div>\n";
+				$this->m['HardwareModel']->notice .= "<p>Vendorid:Productid code not defined.</p>";
 				return false;
 			}
 		}
 		$this->m['HardwareModel']->result = false;
 		return false;
 	}
-	
-	protected function checkDist()
-	{
-		if (array_key_exists('distribution',$_POST))
-		{
-			if (strcmp($_POST['distribution'],"") !== 0)
-			{
-				if (Distributions::check($_POST['distribution']))
-				{
-					return true;
-				}
-				else
-				{
-					$this->m['HardwareModel']->result = false;
-					$this->m['HardwareModel']->notice = "<div class='alert'>Distribution not allowed..</div>\n";
-					return false;
-				}
-			}
-			else
-			{
-				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice = "<div class='alert'>Distribution not defined..</div>\n";
-				return false;
-			}
-		}
-		$this->m['HardwareModel']->result = false;
-		return false;
-	}
-	
+
 	protected function viewRedirect($id)
 	{
 		$clean['id'] = (int)$id;
@@ -1003,4 +1029,42 @@ class GenericController extends BaseController
 		}
 	}
 
+	public function LogGET()
+	{
+    return "READ:"                                                         .
+           " user: "  . $this->s['registered']->status['user']             .
+           " viewed " . $this->controller                                  .
+           ": "       . $this->m['HardwareModel']->values['model']         .
+           " (from "  . (isset($_POST['from_client']) ? "hclient" : 'web') .
+           ")"                                                             ;
+	}
+
+	public function LogPOST()
+	{
+    return "CREATE:"                                                                     .
+           " user: "    . $this->s['registered']->status['user']                         .
+           " inserted:" . $this->m['HardwareModel']->values['model']                     .
+           " ("         . $this->m['HardwareModel']->lastId . ")"                        .
+           " into: "    . $this->controller                                              .
+           " ("         . ($this->m['HardwareModel']->queryResult ? 'passed' : 'failed') .
+           " - from "   . (isset($_POST['from_client']) ? "hclient" : 'web')             .
+           ")"                                                                           ;
+	}
+
+
+	// TODO: detect missing keys in a POST from web client
+	//       currently no error is presented to the user, presumably because it is an internel error
+	//       error is presented to the user only when an expected 'NOT NULL' field is present but null
+	//       and is presented as an error page - these and the existing validation notices
+	//       eg for 'notebook' device:
+	//         > Message: Field 'pci_id' doesn't have a default value
+	//       TODO: is POST from h-client better validated? (<div class='alert') could by DRYed in this way
+	//
+	// error_log("GenericController::insert() from_client=" . (isset($_POST['from_client']) ? 'true' : 'false')) ;
+	// error_log("GenericController::insert() data keys=" . print_r($data , true)) ;
+	//
+	//       unfortunately, the code below can not be used to detect an incomplete insert/update
+	//       because 'submission_response' is 'error', on the initial form page-load
+	//       per the LOC above '$data['submission_response'] = 'error';'
+	// if ($data['submission_response'] == 'error') $data['notice'] = "Submission Error<p>Please open a bug report with the following data:</p><pre>" . print_r($data , true) . "</pre>" ;
 }

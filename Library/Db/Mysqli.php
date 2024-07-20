@@ -53,9 +53,11 @@ class Db_Mysqli
 
 	private function __construct($host,$user,$pwd,$db_name)
 	{
-
-		$this->db = new mysqli($host,$user,$pwd,$db_name);
-
+		try { $this->db = new mysqli($host,$user,$pwd,$db_name) ; }
+		catch (Exception $e)
+		{
+			error_log($e) ; error_log(gtext("is the DB service running?")) ;
+		}
 		if (mysqli_connect_error())
 		{
 			die('Connect Error (' . mysqli_connect_errno() . ') ' . mysqli_connect_error());
@@ -282,7 +284,11 @@ class Db_Mysqli
 		$fields = explode(',',$fields);
 		for ($i = 0; $i < count($fields); $i++)
 		{
-			if (!array_key_exists($fields[$i],$temp)) return false;
+			if (!array_key_exists($fields[$i],$temp))
+			{
+				error_log("ERROR: unknown field: '$fields[$i]' is not a DB column") ;
+				return false ;
+			}
 			$types[] = $temp[$fields[$i]];
 		}
 

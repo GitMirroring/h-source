@@ -21,14 +21,11 @@
 ?>
 
 	<script>
-	
 		$(document).ready(function() {
 			$("#bb_code").markItUp(mySettings);
 		});
-		
 	</script>
 
-	<?php echo $notice;?>
 
 	<div class="notebooks_insert_form">
 		<form action="<?php echo $this->baseUrl."/notebooks/".$this->action."/$lang/$token".$this->viewStatus;?>" method="POST">
@@ -145,9 +142,7 @@
 				<input type="submit" name="previewAction" value="Preview">
 				<input type="submit" name="<?php echo $submitName;?>" value="Save">
 				
-				<div class="mandatory_fields_notice">
-					<?php echo gtext("Fields marked with <b>*</b> are mandatory");?>
-				</div>
+				<?php MandatoryFieldsNotice() ; ?>
 				
 			</div>
 

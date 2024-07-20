@@ -301,6 +301,24 @@ So, in the case of the wiki (WikiController.php) controller, all view files are 
 
 The view file that serves the content of this page is Application/Views/Wiki/page.php
 
+=== Helper scripts ===
+
+The script scripts/generate-helpers will create some helper scripts, useful for development and trouble-shooting.
+
+* scripts/monitor-log - tail the apache error log file, with meta-data removed
+                        for readability
+
+=== Debugging ===
+
+By default, h-source will log errors to the default apache log file: /var/log/httpd/error_log. You can drop-in your own debug traces by inserting:
+
+  error_log("interesting variable: '$a_variable'")             # log the value of a variable
+  error_log("interesting array: " . print_r($an_array , true)) # dump an interesting array
+
+The following helper script prints the log in real-time, with meta-data removed for readability:
+
+  $ scripts/monitor-log
+
 
 == License ==
 

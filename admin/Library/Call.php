@@ -333,7 +333,8 @@ try {
 	Factory_Db::disconnect(DATABASE_TYPE);
 
 } catch (Exception $e) {
-
-	echo '<div class="alert">Message: '.$e->getMessage().'</div>';
-
+	if (mysqli_connect_error())
+		error_log("Call.php Connect Error (" . mysqli_connect_errno() . ") " . mysqli_connect_error()) ;
+	else
+		error_log("Call.php " . $e) ;
 }

@@ -393,31 +393,6 @@ a.link_menu
 	margin-left:5px;
 }
 
-
-/*alert string*/
-.alert {
-	clear:left;
-	clear:right;
-	font:bold 12px/1.5 sans-serif,arial;
-	padding:10px;
-	margin:5px 0px 15px 0px;
-/* 	background:TOMATO; */
-	border-top:2px solid MAROON;
-	border-bottom:2px solid MAROON;
-	color:MAROON;
-}
-
-/*executed operation string*/
-.executed {
-	font:bold 12px/1.5 sans-serif,arial;
-	padding:5px;
-	margin:5px 5px 15px 5px;
-	background:#E0FFFF;
-	border-top:2px solid #ADD8E6;
-	border-bottom:2px solid #ADD8E6;
-	color:#4169E1;
-}
-
 .view_page_top_box
 {
 	overflow:hidden;
@@ -983,6 +958,9 @@ ins
 	margin-bottom:15px;
 }
 
+
+/* notices */
+
 .mandatory_fields_notice
 {
 	margin:10px 0px;
@@ -1003,6 +981,7 @@ ins
 	background:#E0FFFF;
 	margin:25px 0px 5px 0px;
 }
+
 .top_licence_notice
 {
 	clear:left;
@@ -1013,6 +992,41 @@ ins
 	margin:25px 0px 5px 0px;
 	text-align:left;
 }
+
+.notice
+{
+	background-color: #E0FFFF ;
+	margin-top: 5px ;
+	padding: 10px ;
+	font-size: 12px ;
+}
+
+/*alert string*/
+.alert
+{
+	clear:left;
+	clear:right;
+	font:bold 12px/1.5 sans-serif,arial;
+	padding:10px;
+	margin:5px 0px 15px 0px;
+/* 	background:TOMATO; */
+	border-top:2px solid MAROON;
+	border-bottom:2px solid MAROON;
+	color:MAROON;
+}
+
+/*executed operation string*/
+.executed
+{
+	font:bold 12px/1.5 sans-serif,arial;
+	padding:5px;
+	margin:5px 5px 15px 5px;
+	background:#E0FFFF;
+	border-top:2px solid #ADD8E6;
+	border-bottom:2px solid #ADD8E6;
+	color:#4169E1;
+}
+
 
 /*.copyright_notice_box
 {
@@ -2041,6 +2055,7 @@ div#description_tabs_content
 	padding:10px;
 	font-size:12px;
 }
+
 .box_module_label a
 {
 	color:#FF4500;

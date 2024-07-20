@@ -1,0 +1,20 @@
+#!/bin/bash
+
+
+# generate helper scripts
+
+readonly SED_RX='s|^\[[^]]*\] \[[^]]*\] \[[^]]*\] \[[^]]*\] (.*), referer: .*|\1| ; s|\\n|\n|g'
+readonly THIS_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+readonly LOG_MONITOR_SCRIPT="${THIS_DIR}"/monitor-log
+
+
+# scripts/monitor-log - tail the apache error log file, with meta-data removed
+#                       for readability
+(
+  echo "#!/bin/bash"
+  echo -e "\n"
+  echo "readonly ERROR_LOG_FILE=/var/log/apache2/error.log # debian-like systems"
+  echo "# readonly ERROR_LOG_FILE=/var/log/httpd/error_log # arch-like systems"
+  echo -e "\n"
+  echo "tail -f \$ERROR_LOG_FILE |& sed -E '$SED_RX'"
+) > "${LOG_MONITOR_SCRIPT}" ; chmod +x "${LOG_MONITOR_SCRIPT}" ;

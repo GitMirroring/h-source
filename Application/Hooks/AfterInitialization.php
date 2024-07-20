@@ -5,6 +5,7 @@
 
 if (!defined('EG')) die('Direct access not allowed!');
 
-//in this file you can write the PHP code that will be executed just after the controller initialization, after super global array have been sanitizied
+define('EG_READY' , true) ;
 
+//in this file you can write the PHP code that will be executed just after the controller initialization, after super global array have been sanitizied
 //you can access the whole set of classes of EasyGiant

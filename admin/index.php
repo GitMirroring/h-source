@@ -13,4 +13,12 @@ define('APPLICATION_PATH','Application'); //name of the folder that contains the
 require_once (ROOT . DS . 'Config' . DS . 'Config.php');
 require_once (ROOT . DS . 'Config' . DS . 'Route.php');
 require_once (ROOT . DS . 'Library' . DS . 'Bootstrap.php');
+
+if (! defined        ('DB'        )) echo("ERROR: Failed to load Config.php.<br />"     ) ;
+if (! class_exists   ('Route'     )) echo("ERROR: Failed to load Route.php.<br />"      ) ;
+if (! function_exists('autoloader')) echo("ERROR: Failed to load Bootstrap.php.<br />"  ) ;
+if (! class_exists   ('Db_Mysqli' )) echo("ERROR: Failed to load Mysqli.php.<br />"     ) ;
+if (mysqli_connect_error()         ) echo("ERROR: Failed to connect to DB.<br />"       ) ;
+if (! defined        ('EG_READY'  )) echo("ERROR: Failed to initialize EasyGiant.<br />") ;
+
 // echo 'It works!';

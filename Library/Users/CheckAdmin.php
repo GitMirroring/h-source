@@ -299,11 +299,13 @@ class Users_CheckAdmin {
 		}
 	}
 
-	public function login($user,$pwd)
+	public function login($username,$password)
 	{
-		$user = sanitizeAll($user);
-		$this->checkStatus();
+		$username = sanitizeUsername($username) ;
+		$password = sanitizePassword($password) ;
+
 		//check if already logged
+		$this->checkStatus();
 		if ($this->status['status'] === 'logged')
 		{
 // 			$this->redirect('logged');
@@ -311,9 +313,9 @@ class Users_CheckAdmin {
 		}
 		else
 		{
-			if ($this->checkLastFailure($user))
+			if ($this->checkLastFailure($username))
 			{
-				$this->checkPassword($user,$pwd);
+				$this->checkPassword($username , $password) ;
 				if ($this->status['status']==='accepted')
 				{
 					$this->uid = md5(randString(10).uniqid(mt_rand(),true));

@@ -106,6 +106,27 @@ class Array_Validate_Base
 	}
 	
 
+	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) conforms to a valid username
+	public function checkUsername($associativeArray,$keyString)
+	{
+		$username                     = $associativeArray['username'] ;
+		$filtered_username            = preg_replace('/[-_]/' , '' , $username) ; # allow '-' , '_'
+		$associativeArray['username'] = $filtered_username ;
+
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotAlphanumericResultString');
+	}
+
+	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) conforms to a valid password
+	public function checkPassword($associativeArray,$keyString)
+	{
+		$password                     = $associativeArray['password'] ;
+		$filtered_password            = preg_replace('/[-_!]/' , '' , $password) ; # allow '-' , '_' , '!'
+		$associativeArray['password'] = $filtered_password ;
+
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotAlphanumericResultString');
+	}
+
+
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) have mail format
 	public function checkMail($associativeArray,$keyString)
 	{

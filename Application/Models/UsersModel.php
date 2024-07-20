@@ -113,13 +113,13 @@ class UsersModel extends Model_Map
 	}
 
 	//check if the user exists
-	public function userExists($user)
+	public function userExists($username)
 	{
-		$clean['user'] = ctype_alnum($user) ? sanitizeAll($user) : '';
+		$clean['username'] = sanitizeUsername($username) ;
 
-		if (strcmp($clean['user'],'') !== 0)
+		if (strcmp($clean['username'],'') !== 0)
 		{
-			$res = $this->where(array("username"=>$clean['user'],"has_confirmed"=>"0","deleted"=>"no"))->send();
+			$res = $this->where(array("username"=>$clean['username'],"has_confirmed"=>"0","deleted"=>"no"))->send();
 // 			$res = $this->db->select('regusers','has_confirmed','username="'.$clean['user'].'" and has_confirmed=0 and deleted="no"');
 
 			if (count($res) > 0)
@@ -133,7 +133,7 @@ class UsersModel extends Model_Map
 	//get the user id from the username
 	public function getUserId($username = '')
 	{
-		$clean['username'] = ctype_alnum($username) ? sanitizeAll($username) : '';
+		$clean['username'] = sanitizeUsername($username) ;
 		
 		$users = $this->select('id_user')->where(array('username'=>$clean['username'],'has_confirmed'=>0,'deleted'=>'no'))->send();
 		if (count($users) > 0)
@@ -248,7 +248,7 @@ class UsersModel extends Model_Map
 
 	public function forgot($username)
 	{
-		$clean['username'] = ctype_alnum($username) ? sanitizeAll($username) : '';
+		$clean['username'] = sanitizeUsername($username) ;
 		
 		if (isset($_POST['captcha']))
 		{

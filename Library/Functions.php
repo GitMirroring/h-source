@@ -171,6 +171,19 @@ function sanitizeAlnum($string)
 	return ctype_alnum($string) ? sanitizeAll($string) : '';
 }
 
+function sanitizeUsername($username)
+{
+	$filtered_username = preg_replace('/[-_]/' , '' , $username) ; # allow '-' , '_'
+
+	return ctype_alnum($filtered_username) ? sanitizeAll($username) : '';
+}
+
+function sanitizePassword($password)
+{
+	$filtered_password = preg_replace('/[-_!]/' , '' , $password) ; # allow '-' , '_' , '!'
+
+	return ctype_alnum($filtered_password) ? sanitizeAll($password) : '';
+}
 
 function sanitizeIp($ip)
 {

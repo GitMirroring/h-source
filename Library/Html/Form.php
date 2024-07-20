@@ -92,6 +92,7 @@ class Html_Form {
 	//$value: the value of the input
 	//$className: the class name of the input
 	//$idName: name of the id
+	//$attributes: additional HTML attributes (string)
 	static public function input($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
@@ -99,6 +100,22 @@ class Html_Form {
 		
 		$returnString ="<input $attributes ".$idStr." $strClass type='text' name='" .$name. "' value = '$value' />\n";
 		return $returnString;
+	}
+
+	//return the HTML of an <input type='text' ...> with placeholder text
+	//$name: the name of the input
+	//$value: the value of the input
+	//$className: the class name of the input
+	//$idName: name of the id
+	//$attributes: additional HTML attributes (string)
+	//$placeholder: the placeholder text of the text input (string)
+	static public function textWithPlaceholder($name , $value , $className = null ,
+	                                           $idName = null , $attributes = ''  ,
+	                                           $placeholder = ''                  )
+	{
+		if ($placeholder != '') $attributes .= " placeholder='$placeholder'" ;
+
+		return Html_Form::input($name , $value , $className , $idName , $attributes) ;
 	}
 
 	//return the HTML of an <input type='file' ...>
@@ -144,12 +161,28 @@ class Html_Form {
 	//$name: name of the password entry (string)
 	//$value: the value of the password entry (string or number)
 	//$idName: name of the id
+	//$attributes: additional HTML attributes (string)
 	static public function password($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
 		$idStr = isset($idName) ? "id='".$idName."'" : null;
 		
 		return "<input $attributes ".$idStr." $strClass type='password' name='" .$name. "' value='$value' />\n";
+	}
+
+	//return the HTML of a password entry with placeholder text
+	//$name: name of the password entry (string)
+	//$value: the value of the password entry (string or number)
+	//$idName: name of the id
+	//$attributes: additional HTML attributes (string)
+	//$placeholder: the placeholder text of the text input (string)
+	static public function passwordWithPlaceholder($name , $value , $className = null ,
+	                                               $idName = null , $attributes = ''  ,
+	                                               $placeholder = ''                  )
+	{
+		if ($placeholder != '') $attributes .= " placeholder='$placeholder'" ;
+
+		return Html_Form::password($name , $value , $className , $idName , $attributes) ;
 	}
 
 	//return the HTML of a textarea

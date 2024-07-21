@@ -24,8 +24,8 @@ Prepare the test suite:
   $ cucumber --init
 
 Next, register two users into the DB of the h-source instance:
-  * testadmin
-  * testuser
+  * htest-moderator
+  * htest-user
 
 Lastly, copy the file test/features/support/config.rb.sample to
 test/features/support/config.rb and change the two 'changeme' values of the

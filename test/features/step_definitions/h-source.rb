@@ -1,133 +1,160 @@
-## sanity checks ##
-
-if (! defined? HOST_URL) || (! defined? PASSWORDS)
-  puts "No can do! Did you forget to configure test/features/support/config/rb?"
-  exit
-end
-
-
 ## constants ##
 
-DUMP_HTML_ON_FAIL    = false # debug logging
-DUMP_HEADERS_ON_FAIL = false # debug logging
+TEST_HARDWARE_NAMES = [ 'PowerPC Notebook' ,
+                        'Olimex Teres'     ,
+                        'PinebookPro'      ,
+                        'Bonobo ThinkTop'  ,
+                        'Libre PCI Wifi'   ,
+                        'Libre USB Wifi'   ,
+                        'NonFree PCI Wifi' ]
+TEST_ISSUE_NAMES    = [ 'A Ticket' ]
+TEST_WIKI_NAMES     = [ 'A Wiki Article'         ,
+                        'Duplicate Wiki Article' ]
 
-NAMES    = { 'laptop'      => 'notebooks'                ,
-             'laptops'     => 'notebooks'                ,
-             'wifi'        => 'wifi cards'               ,
-             'graphics'    => 'video cards'              ,
-             'wiki'        => 'Page not-found'           }
-PATHS    = { 'home'        => '/'                        ,
-             'login'       => '/users/login/en'          ,
-             'hardware'    => '/hardware/catalogue/en/'  ,
-             'search'      => '/search/form/en'          ,
-             'profile'     => '/meet/user/en/'           ,
+PATHS = { 'home'                 => '/'                           ,
+          'hardware'             => '/hardware/catalogue/en/'     ,
 
-             'laptop'      => '/notebooks/catalogue/en/' ,
-             'laptops'     => '/notebooks/catalogue/en/' ,
-             'add laptop'  => '/notebooks/insert/en/'    ,
-             'show laptop' => '/notebooks/view/en/'      ,
+          # login and user
+          'change email'         => '/my/email/en/'               ,
+          'change password'      => '/my/password/en/'            ,
+          'control panel'        => '/my/home/en'                 ,
+          'delete account'       => '/my/goodbye/en/'             ,
+          'edit profile'         => '/my/profile/en/'             ,
+          'login'                => '/users/login/en/'            ,
+          'profile'              => '/meet/user/en/'              ,
 
-             'wifi'        => '/wifi/catalogue/en/'      ,
-             'add wifi'    => '/wifi/insert/en/'         ,
-             'show wifi'   => '/wifi/view/en/'           ,
+          # ethernet
+          'add ethernet'         => '/ethernetcards/catalogue/en' ,
 
-             'wiki'        => '/wiki/page/en/Main-Page'  ,
-             'add wiki'    => '/wiki/insert/en'          }
-URLS     = PATHS.transform_values { | path | HOST_URL + path }
-ELEMENTS = { 'breadcrumbs'    => '.position_tree_box'   ,
-             'description'    => '#bb_code'             ,
-             'license'        => '.not_logged_license'  ,
-             'license notice' => '#license-notice'      ,
-             'login controls' => '.login_table_box'     ,
-             'preview'        => '.description_preview' ,
-             'website stats'  => '.statistics_ext_box'  }
+          # laptops
+          'laptop'               => '/notebooks/catalogue/en/'    ,
+          'laptops'              => '/notebooks/catalogue/en/'    ,
+          'add laptop'           => '/notebooks/insert/en/'       ,
+          'show laptop'          => '/notebooks/view/en/'         ,
+          'laptop talk'          => '/notebooks/talk/en/'         ,
 
-MODELS  = { 'PowerPC Notebook' => { :model => "#{TEST_MODEL_PREFIX}PowerPC Notebook" } ,
-            'Olimex Teres'     => { :model => "#{TEST_MODEL_PREFIX}Olimex Teres"     } ,
-            'PinebookPro'      => { :model => "#{TEST_MODEL_PREFIX}PinebookPro"      } ,
-            'Bonobo ThinkTop'  => { :model => "#{TEST_MODEL_PREFIX}Bonobo ThinkTop"  } ,
-            'Libre PCI'        => { :model => "#{TEST_MODEL_PREFIX}Libre PCI"        } ,
-            'Libre USB'        => { :model => "#{TEST_MODEL_PREFIX}Libre USB"        } ,
-            'NonFree PCI'      => { :model => "#{TEST_MODEL_PREFIX}NonFree PCI"      } }
-VIDDIDS = { 'Libre PCI'   => { :viddid => "#{TEST_VENDOR_ID   }:0001" , :module => 'pci-libre'   } ,
-            'Libre USB'   => { :viddid => "#{TEST_VENDOR_ID   }:0002" , :module => 'usb-libre'   } ,
-            'NonFree PCI' => { :viddid => "#{TEST_VENDOR_ID   }:0003" , :module => 'pci-nonfree' } ,
-            'Unknown'     => { :viddid => "#{UNKNOWN_VENDOR_ID}:0004" , :module => 'unknown'     } }
-LSPCI = { 'Libre PCI' => "Slot:	00:02.0\rClass:	VGA compatible controller [0300]\rVendor:	Intel Corporation [8086]\rDevice:	2nd Generation Core Processor Family Integrated Graphics Controller [0102]" ,
-          'Unknown'   => "Slot:	00:02.0\rClass:	VGA compatible controller [0300]\rVendor:	Intel Corporation [8086]\rDevice:	2nd Generation Core Processor Family Integrated Graphics Controller [0102]" }
+          # wifi
+          'wifi'                 => '/wifi/catalogue/en/'         ,
+          'add wifi'             => '/wifi/insert/en/'            ,
+          'show wifi'            => '/wifi/view/en/'              ,
+          'wifi talk'            => '/wifi/talk/en/'              ,
+
+          # issues
+          'issue'                => '/issues/viewall/en/'         ,
+          'issues'               => '/issues/viewall/en/'         ,
+          'add issue'            => '/issues/viewall/en/'         , # FIXME: needs work
+          'show issue'           => '/issues/view/en/'            , # FIXME: needs work
+
+          # search
+          'search'               => '/search/form/en'             ,
+          'search model results' => '/search/results/en/'         ,
+          'search pciid results' => '/search/bypciid/en'          ,
+          'search lspci results' => '/search/bylspci/en'          ,
+
+          # wiki
+          'wiki'                 => '/wiki/page/en/Main-Page'     ,
+          'add wiki'             => '/wiki/insert/en'             ,
+          'show wiki'            => '/wiki/page/en/'              ,
+
+          # history
+          'hardware history'     => '/special/modifications/en'   }
+URLS  = PATHS.transform_values { | path | HOST_URL + path }
+
+# mappings of MVCs to display strings on the "website statistics" pane
+# WIP: - only those which have tests are handled
+DISPLAY_TOTALS = { 'laptop' => "Notebooks"  ,
+                   'wifi'   => "Wifi cards" ,
+                   'total'  => "TOTAL"      }
+
+# mappings of MVCs to breadcrumb display strings
+# eg: "Home » #{BREADCRUMBS[type]} » #{DISPLAY_NAMES[type]}"
+# though DISPLAY_NAMES are used in several other places
+DISPLAY_NAMES = { 'graphics' => 'video cards'    ,
+                  'laptop'   => 'notebooks'      ,
+                  'laptops'  => 'notebooks'      ,
+                  'wifi'     => 'wifi cards'     ,
+                  'wiki'     => 'Page not-found' }
+TITLES        = { 'issue'  => 'issues'    ,
+                  'laptop' => 'notebooks' ,
+                  'wifi'   => 'wifi'      ,
+                  'wiki'   => 'main page' }
+BREADCRUMBS   = { 'issue'  => 'Issues'   ,
+                  'laptop' => 'Hardware' ,
+                  'wifi'   => 'Hardware' ,
+                  'wiki'   => 'Wiki'     }
+
+# mapping of visible text in fake button images, to the alt text which cucumber can click
+FAKE_BUTTONS = { 'edit'        => 'edit page'                           ,
+                 'history'     => 'history page'                        ,
+                 'new'         => 'Insert a new wiki page'              ,
+                 'talk'        => 'talk page'                           }
+
+ELEMENTS     = { # indexed by element text:
+                 'back'    => '#back-a'     ,
+                 'edit'    => '#edit-input' ,
+                 'history' => '#history-a'  ,
+                 'new'     => '#new-a'      ,
+                 'talk'    => '#talk-a'     ,
+                 # indexed by feature name:
+                 'breadcrumbs'          => '.position_tree_box'              ,
+                 'POST confirmation'    => '.executed'                       ,
+                 'description'          => '.notebook_description_value'     , # FIXME: this is also on the wifi pages
+                 'description input'    => '#bb_code'                        ,
+                 'hardware history'     => '.page_history'                   ,
+                 'issue comment'        => '.message_view_description'       ,
+                 'issue comment author' => '.issues_message_item_user_inner' ,
+                 'issues table'         => '.issues_viewall_table'           ,
+                 'last modifications'   => '.last_modifications'             ,
+                 'license'              => '.not_logged_license'             ,
+                 'license notice'       => '#license-notice'                 ,
+                 'logged in'            => '.login_box_logged'               ,
+                 'login controls'       => '.login_table_box'                ,
+                 'n laptop'             => '#n-notebook-td'                  ,
+                 'n logged-in'          => 'span.user_logged'                ,
+                 'n total'              => '#n-total-td'                     ,
+                 'n wifi'               => '#n-wifi-td'                      ,
+                 'notice'               => 'div.alert'                       ,
+                 'preview'              => '.description_preview'            ,
+                 'website statistics'   => '.statistics_ext_box'             }
+
+VIDDIDS = { 'Libre PCI Wifi'     => { :viddid => "#{TEST_VENDOR_ID   }:0001" , :module => 'libre-wifi' } ,
+            'Libre USB Wifi'     => { :viddid => "#{TEST_VENDOR_ID   }:0002" , :module => 'libre-wifi' } ,
+            'NonFree PCI Wifi'   => { :viddid => "#{TEST_VENDOR_ID   }:0003" , :module => 'nonfree'    } ,
+            'Unknown PCI Device' => { :viddid => "#{UNKNOWN_VENDOR_ID}:9999" , :module => 'unknown'    } }
+LSPCI   = { 'Libre PCI Wifi'     => "Slot: 00:00.0\nClass: Ethernet controller [0200]\nVendor: GNU Uncorporated [#{(VIDDIDS['Libre PCI Wifi'    ][:viddid].split ':')[0]}]\nDevice: Contrived PCI Device [#{(VIDDIDS['Libre PCI Wifi'    ][:viddid].split ':')[1]}]" ,
+            'Unknown PCI Device' => "Slot: 00:00.0\nClass: Ethernet controller [0200]\nVendor: GNU Uncorporated [#{(VIDDIDS['Unknown PCI Device'][:viddid].split ':')[0]}]\nDevice: Contrived PCI Device [#{(VIDDIDS['Unknown PCI Device'][:viddid].split ':')[1]}]" }
 
 REDIRECT_RESP = '<header-refresh>' # per: HeaderObj ::redirect()
 
+CSS_RX  = '[0-9A-Za-z\-_\.# ]*\'*'
+URL_RXS = { 'issue'  => { :prefix => ''                   , :id_rx => '[0-9]+/[0-9]+/[0-9a-f]+' } ,
+            'laptop' => { :prefix => TEST_HARDWARE_PREFIX , :id_rx => '[0-9]+/'                 } ,
+            'wifi'   => { :prefix => TEST_HARDWARE_PREFIX , :id_rx => '[0-9]+/'                 } ,
+            'wiki'   => { :prefix => TEST_WIKI_PREFIX     , :id_rx => ''                        } }
 
-## setup/teardown ##
-
-Before do | scenario |
-  if File.exists? TESTDATA_CLEANUP_SCRIPT
-    # system TESTDATA_CLEANUP_CMD
-    puts (`#{TESTDATA_CLEANUP_SCRIPT}`.gsub /^/ , "    [DB]: ").cltblue
-    # printf "[DB]: %s\n".cltblue , `#{TESTDATA_CLEANUP_SCRIPT}`.cltblue
-    # puts `#{TESTDATA_CLEANUP_SCRIPT}`.map { | line | "[DB]: #{line}\n".cltblue }
-  else
-    raise CLEANUP_SCRIPT_ERR_MSG
-  end
-end
-
-
-LAPTOP_MSG = "Thanks for your contribution! The device page has to be approved by an administrator of the website"
-WIFI_MSG   = "You are not a registered user or you have not logged in. Your contribution won't be published until an administrator approves it. If you want your contributions to be automatically published please log in or create an account."
-
-PASS_SOUND = '/usr/share/sounds/speech-dispatcher/test.wav'
-FAIL_SOUND = '/usr/share/sounds/alsa/Noise.wav'
-# SOUNDS     = [ PASS_SOUND , FAIL_SOUND ]
-# `which aplay && aplay -q FAIL_SOUND || echo "h-source.rb aplay NFG"`
-PLAY_CMD_FMT = "which aplay && aplay -q %s || echo 'h-source.rb aplay NFG'"
-SOUND_VB = true
-def play_cmd sound_file ; printf (sound_file.gsub /[;`&|]*/ , '_') ; end ; # .gsub(/\s+/ , ' ') ; end ;
-
-
-After do | scenario |
-  Cucumber.wants_to_quit = scenario.failed?
-
-
-  # `which aplay && aplay -q #{ (! scenario.failed?) ? PASS_SOUND : FAIL_SOUND }`
-  # `which aplay && aplay -q #{FAIL_SOUND}` if scenario.failed?
-  sound_file = (! scenario.failed?) ? PASS_SOUND : FAIL_SOUND
-  # `#{play_cmd sound_file}` if scenario.failed? || SOUND_VB
-
-#   #{SOUNDS[(scenario.failed?) ? 1 : 0]}`
-
-
-  ## debugging ##
-
-  if scenario.failed?
-    if DUMP_HEADERS_ON_FAIL
-      puts "DEBUG: history=(#{page.driver.browser.agent.history.size})"
-      page.driver.browser.agent.history.each do | page |
-        print "DEBUG: code=#{page.code}"
-        print " filename=#{page.filename}"
-        print " title=#{page.title}"
-        puts  " refresh=#{page.response['refresh']}"
-        puts "DEBUG: body=#{page.body}" if DUMP_HTML_ON_FAIL
-      end
-    elsif DUMP_HTML_ON_FAIL
-      puts "DEBUG: page path: #{current_path}"
-      puts "DEBUG: page title: '#{page.title.nil?  ? 'nil'   : page.title}'"
-      puts "DEBUG: page HTML: '#{ page.html.empty? ? 'empty' : page.html }'"
-    else
-      # always show URL, page title, and error notices upon failure
-      # notice = page.html.match /<div class='alert'><p>(.*)<\/p><\/div>/m
-      notices = (Nokogiri::HTML page.html).css 'div.alert'
-
-      puts "DEBUG: page path: #{current_path}"
-      puts "DEBUG: page title: '#{page.title.nil?  ? 'nil'   : page.title}'"
-      puts "DEBUG: HTML notice: <empty>" if page.html.empty?
-      notices.each { | notice | puts "DEBUG: HTML notice: #{notice.text}" }
-    end
-  end
-end
+ANON_LAPTOP_MSG = "Thanks for your contribution! The device page has to be approved by an administrator of the website"
+ANON_DEVICE_MSG = "You are not a registered user or you have not logged in. Your contribution won't be published until an administrator approves it. If you want your contributions to be automatically published please log in or create an account."
 
 
 ## helpers ##
+
+# locators
+
+def scrape_page_text locator
+  ((Nokogiri::HTML page.html).css locator).text
+end
+
+def is_already_on page ; current_url.start_with? (page.gsub /\/$/ , '') ; end ;
+
+# logging
+def log_db msg          ; msg.gsub! /\n$/ , ''
+                          color = msg =~ /^(PHP Fatal error:|Stack trace:|#[0-9])/ ? 'red' : 'ltblue'
+                          puts "    [DB]: #{    msg}".send color              ; end ;
+def log_server msg      ; puts "    [SERVER]: #{msg}".ltblue                  ; end ;
+def log_pass msg        ; puts "    [PASS]: #{  msg}".green                   ; end ;
+def log_error msg       ; puts "    [ERROR]: #{ msg}".red                     ; end ;
+def log_debug msg       ; puts "[DEBUG]: #{     msg}".yellow                  ; end ;
+def dump_html_file html ; (DUMP_FILE.empty?) ? html : (File.write DUMP_FILE , html) ; end # WIP
 
 # parse the Refresh redirect header #
 
@@ -136,6 +163,10 @@ def refresh_header       ; page.driver.browser.agent.history.last['refresh'] || 
 def is_header_redirect   ; ! refresh_header.empty?                                 ; end ;
 def header_redirect_url  ; (refresh_header.split 'url=')[1] || ''                  ; end ;
 def handle_header_redirect
+  log_error  "FIXME: is_header_redirect without REDIRECT_RESP" if   is_header_redirect && ! (page.html == REDIRECT_RESP)
+  log_error  "FIXME: REDIRECT_RESP without is_header_redirect" if ! is_header_redirect &&   (page.html == REDIRECT_RESP)
+  log_server "redirecting to #{header_redirect_url}"           if   is_header_redirect &&    page.html == REDIRECT_RESP
+
   visit header_redirect_url if is_header_redirect && page.html == REDIRECT_RESP
 end
 
@@ -143,103 +174,232 @@ end
 # pre-process for display, CSS quirks, etc #
 
 # strip irrelevant backslash-escaped whitespace characters from the returned HTML
-def filter_esc_chars text ; html.gsub /[\n\t ]+/ , ' ' ; end ;
+def filter_esc_chars html ; html.gsub /[\n\t]/ , ' ' ; end ;
 
-# transform MODELS names into VIDDIDS
+# collapse all remaining whitespace
+def collapse_whitespace html ; html.gsub /\ +/ , ' ' ; end ;
+
+# transform friendly feature names into VID-DID
 def transform_modelnames text
   prefix = "VendorID:ProductID code of the device: "
-  model  = ((text.match /#{prefix}(.*)$/) || [])[1]
+  model  = ((text.match /#{prefix}(.+)$/) || [])[1]
   text   = text.gsub /#{prefix}.*/ , "#{prefix + VIDDIDS[model][:viddid]}" if model
 
   text
 end
 
 # transform friendly feature names into testdata-prefixed names
-def prefix_modelnames text
-  MODELS.keys.each do | model_name |
-    text = text.gsub model_name , MODELS[model_name][:model]
+def prefix_testdata_names text
+  TEST_HARDWARE_NAMES.each do | name |
+    prefixed_name = TEST_HARDWARE_PREFIX + name
+    text          = (text.include? prefixed_name) ? text : (text.gsub name , prefixed_name)
   end
+  TEST_ISSUE_NAMES.each do | name |
+    prefixed_name = TEST_ISSUE_PREFIX + name
+    text          = (text.include? prefixed_name) ? text : (text.gsub name , prefixed_name)
+  end
+  TEST_WIKI_NAMES.each do | name |
+    prefixed_name = TEST_WIKI_PREFIX + name
+    text          = (text.include? prefixed_name) ? text : (text.gsub name , prefixed_name)
+  end
+
   text
 end
 
 # all of the above
 def normalize_web text , html
-  html = filter_esc_chars html
-  text = transform_modelnames text
-  text = prefix_modelnames text
+  html = filter_esc_chars      html
+  html = collapse_whitespace   html
+  text = transform_modelnames  text
+  text = prefix_testdata_names text
 
   [ text , html ]
+end
+
+# FIXME: implement uniform GUI notices
+def flatten_nested_notices html
+  doc        = Nokogiri::HTML html
+  notices    = doc.search ELEMENTS['notice']
+  notice_css = ELEMENTS['notice'].gsub /.*\./ , ''
+
+  notices.each do | notice |
+    notice.parent.replace notice if notice.parent['class'] == notice_css
+  end
+
+  notices = doc.search ELEMENTS['notice']
+
+  notices.size ? doc.to_html : html
+end
+
+
+## setup/teardown ##
+
+# sanity checks
+if (! defined? HOST_URL) || (! defined? PASSWORDS)
+  log_error "No can do! Did you forget to configure test/features/support/config/rb?"
+  exit
+elsif ! system "curl -s -o /dev/null #{HOST_URL}"
+  log_error "host at HOST_URL not responding"
+  exit
+end
+
+Before do | scenario |
+  if File.exists? TESTDATA_CLEANUP_SCRIPT
+    `#{TESTDATA_CLEANUP_SCRIPT} 2>&1`.each_line { | line | log_db line ; }
+  else
+    raise CLEANUP_SCRIPT_ERR_MSG
+  end
+end
+
+After do | scenario |
+  Cucumber.wants_to_quit = scenario.failed?
+
+  # debugging
+  if scenario.failed?
+    if DUMP_HEADERS_ON_FAIL
+      log_debug "history=(#{page.driver.browser.agent.history.size})"
+      page.driver.browser.agent.history.each do | page |
+        log_debug "last code=#{page.code}"     +
+                  " filename=#{page.filename}" +
+                  " title=#{page.title}"       +
+                  " refresh=#{page.response['refresh']}"
+        log_debug "html=#{page.html}" if DUMP_HTML_ON_FAIL
+      end
+    else
+
+      html  = (page.html.empty? ) ? "<empty>"                  :
+              (DUMP_HTML_ON_FAIL) ? (dump_html_file page.html) : ''
+      title = (page.title.nil?  ) ? 'nil'                      : page.title
+      log_debug "last page html:\n#{html}" unless html.empty?
+      log_debug "last page path: #{current_path}"
+      log_debug "last page title: '#{title}'"
+    end
+
+    # always show URL, page title, and error notices upon failure
+    html    = flatten_nested_notices page.html
+    notices = (Nokogiri::HTML html).css ELEMENTS['notice']
+    notices.each { | notice | log_debug "last notice: #{notice.text.strip}" }
+  end
 end
 
 
 ## Given ##
 
-Given /^a moderator: "([^"]*)" is registered$/ do | login |
-  # false
-  step "a user: \"#{login}\" is registered" # TODO: distinguish moderator from member
+# FIXME: distinguish moderator from member
+Given /^a moderator: "([^"]+)" is registered$/ do | login |
+  step "a user: \"#{login}\" is registered"
 end
 
-Given /^a user: "([^"]*)" is registered$/ do | login |
+Given /^a user: "([^"]+)" is registered$/ do | login |
   visit URLS['profile'] + login
+
+  step "I should be on the profile page for \"#{login}\""
   step "I should see the breadcrumbs: \"Home » meet #{login}\""
   step "I should see the text: \"Public profile of #{login}\""
 end
 
-Given /^the "([^"]*)" "([^"]*)" item is unknown$/ do | model , type |
-# Given /^a "(.*)" item for the "(.*)" does not exist/ do | type , model |
-  # this would be nice; but fine-grained control would need more helper
-  # libs/scripts - in principle, we could test the production instance;
-  # but the URL schema includes the DB ID, making this more difficult.
-  # The only way to find by model name is the search feature;
-  # but that would be cross-cuttng to use as a setup valildation
-  # ('Before', "Background", 'Given').
-  pending # unused
+Given /^a user profile is completed for user: "([^"]+)"$/ do | login |
+  step "I am logged in as: \"#{login}\""
+  step "I visit the control panel page"
+  step "I click on \"Edit your profile\""
+  step "I should be on the edit profile page"
+  step "I fill in the 'real_name' box with: \"Freedo Penguin\""
+  step "I fill in the 'website' box with: \"https://www.fsf.org\""
+  step "I fill in the 'where_you_are' box with: \"Boston\""
+  step "I fill in the 'birth_date' box with: \"September 17, 1991\""
+  step "I fill in the 'fav_distro' box with: \"Parabola\""
+  step "I fill in the 'projects' box with: \"h-source\""
+  step "I select the \"yes\" option for \"publish_mail\""
+  step "I select the \"no\" option for \"send_notification\""
+  step "I fill in the 'description' box with: \"Ima Penguin\""
+  step "I click the \"save\" button"
+  step "I should see the text: \"Operation executed!\" within: 'POST confirmation'"
 end
 
-Given /^a "([^"]*)" item exists for "([^"]*)"$/ do | type , model |
+Given /^an? '([^']+)' item exists for "([^"]+)"$/ do | type , name |
   step "I am logged in as: \"htest-user\""
   step "I visit the add #{type} page"
-  step "I fill in the 'model' box with: \"#{model}\""
-  step "I fill in the 'VendorID:ProductID' box with the VidDid for the \"#{model}\"" if type != 'laptop'
-  step "I click the \"Save\" button"
-  step "I should see the breadcrumbs: \"Home » Hardware » #{NAMES[type]} » #{model}\""
-  step "I should see the text: \"model: #{model}\""
+  if    type == 'issue'
+    breadcrumbs = "Home » Issues"
+    name        = "issues"
+
+    step "I fill in the 'title' box with: \"A Ticket\""
+    step "I fill in the 'message' box with: \"this is a Ticket\""
+    step "I click the \"submit\" button"
+    step "I should see the text: \"Operation executed!\" within: '#{ELEMENTS['POST confirmation']}'"
+  elsif type == 'wiki'
+    breadcrumbs = "Home » Wiki » #{name}"
+
+    step "I fill in the 'title' box with: \"#{name}\""
+    step "I fill in the 'page' box with: \"this is #{name}\""
+    step "I click the \"Save\" button"
+  elsif type == 'laptop'
+    breadcrumbs = "Home » Hardware » #{DISPLAY_NAMES[type]} » #{name}"
+
+    step "I fill in the 'model' box with: \"#{name}\""
+    step "I click the \"Save\" button"
+  else
+    breadcrumbs = "Home » Hardware » #{DISPLAY_NAMES[type]} » #{name}"
+
+    step "I fill in the 'model' box with: \"#{name}\""
+    step "I fill in the 'VendorID:ProductID' box with the VidDid for the \"#{name}\""
+    step "I click the \"Save\" button"
+  end
+  step "I should see the title: \"#{name}\""
+  step "I should see the breadcrumbs: \"#{breadcrumbs}\""
 end
 
-Given /^no "([^"]*)" items exist$/ do | type |
-  category = (type == 'wiki') ? 'Wiki' : 'Hardware'
-  text     = (type == 'wiki') ? " the wiki page has not been found" :
-                                "No #{NAMES[type]} found..."
-
-  visit URLS[type]
-  step "I should see the breadcrumbs: \"Home » #{category} » #{NAMES[type]}\""
-  step "I should see the text: \"#{text}\""
+When /^an? '([^']+)' item is then added for "([^"]+)"$/ do | type , name |
+  step "a '#{type}' item exists for \"#{name}\""
 end
 
-Given /^I am logged in as: "([^"]*)"$/ do | login |
-  step "I visit the home page"
+# this is mainly testing the display when tables are empty
+Given /^no '([^']+)' testing items exist$/ do | type |
+  if IS_REMOTE_HOST
+    log_pass "skipping this test because we are testing against a remote host"
+    true
+  else
+    title       = TITLES[type]
+    breadcrumbs = (type == 'issue') ? "Home » #{BREADCRUMBS[type]}" :
+                                      "Home » #{BREADCRUMBS[type]} » #{DISPLAY_NAMES[type]}"
+    text        = (type == 'wiki' ) ? " the wiki page has not been found" :
+                                      "No #{DISPLAY_NAMES[type]} found..."
+
+    visit URLS[type]
+    step "I should be on the #{type} page"
+    step "I should see the title: \"#{title}\""
+    step "I should see the breadcrumbs: \"#{breadcrumbs}\""
+    step "I should see the text: \"#{text}\""
+    step "I should not see the issues table" if type == 'issue'
+    step "I should not see the text: \"page list:\""
+  end
+end
+
+Given /^I am logged in as: "([^"]+)"$/ do | login |
+  step "I visit the login page"
+  step "I log out" if page.html == "You are already logged..."
   step "I fill in the 'username' box with: \"#{login}\""
   step "I fill in the 'password' box with: \"#{PASSWORDS[login]}\""
   step "I click the \"login\" button"
   step "I should not see the text: \"Login form:\" within: '#{ELEMENTS['login controls']}'"
-  step "I should see the text: \"Hello\" within: '#{          ELEMENTS['login controls']}'"
   step "I should see the text: \"Hello #{login}\" within: '#{ ELEMENTS['login controls']}'"
   step "I should see the text: \"(logout)\" within: '#{       ELEMENTS['login controls']}'"
-  (expect page).to have_css '.login_box_logged'
+  (expect page).to have_css                                   ELEMENTS['logged in']
 end
 
 Given /^I am not logged in$/ do
   step "I visit the home page"
+  step "I click on \"logout\"" if page.has_link? "logout"
   step "I should see the text: \"Login form:\" within: '#{ ELEMENTS['login controls']}'"
   step "I should not see the text: \"Hello\" within: '#{   ELEMENTS['login controls']}'"
   step "I should not see the text: \"(logout)\" within: '#{ELEMENTS['login controls']}'"
-  (expect page).not_to have_css '.login_box_logged'
+  (expect page).not_to have_css                            ELEMENTS['logged in']
 end
 
 
 ## When ##
 
-When /^I log in as: "([^"]*)"$/ do | login |
+When /^I log in as: "([^"]+)"$/ do | login |
   step "I am logged in as: \"#{login}\""
 end
 
@@ -247,141 +407,263 @@ When /^I log out$/ do
   step "I am not logged in"
 end
 
-When /^I visit the (.*) page$/ do | page |
-  visit URLS[page]
+When /^I visit the ([^"']+) page$/ do | page |
+  if URLS[page]
+    visit URLS[page] unless (is_already_on URLS[page]) && page != 'home'
+  else
+    log_error "TODO: no 'PATHS' defined for page: '#{page}'" ; fail ;
+  end
 end
 
-When /^I click on: "([^"]*)"$/ do |link|
-  click_link link
+When /^I visit the profile page for "([^"]+)"$/ do | login |
+  page = URLS['profile'] + login
+
+  visit page unless is_already_on page
+end
+
+When /^I visit the show '([^']+)' page for "([^"]+)"$/ do | type , name |
+  # currently, this works properly only for the wiki - the others are fudged
+  # this would be nice; but fine-grained navigation would need more helper
+  # libs/scripts - in principle, we could test the production instance;
+  # but the URL schema includes the DB ID, making this more difficult.
+  # The only simple way to find by model name is the search feature;
+  # but that would be cross-cutting to use as a setup validation
+  # ('Before', "Background", 'Given').
+  # also: Given /^the "(.+)" "(.+)" item is unknown$/ do | model , type |
+  # also: Given /^a "(.+)" item for the "(.+)" does not exist/ do | type , model |
+  hardware_types = [ 'laptop' , 'wifi' ] # WIP - this handler may already be comprehensive
+  path           = PATHS["show #{type}"]
+
+  if    type == 'issue' # yep, its kinda goofy
+    step "I visit the issues page"
+    step "I click on \"#{TEST_ISSUE_PREFIX + name}\""
+  elsif hardware_types.include? type # yep, its kinda goofy
+    name  = (prefix_testdata_names name).gsub ' ' , '-'
+    id_rx = /.*#{path}[0-9]+\/#{name}\/.*/
+
+    step "I visit the #{type} page"
+    click_link "view the other specifications" , :href => id_rx
+  else
+    log_error "TODO: show page: '#{type}' not handled" ; fail ;
+  end
+end
+
+When /^I click on "([^"]+)"$/ do | link |
+  link = prefix_testdata_names link
+
+  click_link link , match: :first
 
   handle_header_redirect
 end
 
-When /^I click the "([^"]*)" button$/ do | button |
-  click_button button
+When /^I click the "([^"]+)" button$/ do | button |
+  if    FAKE_BUTTONS[button] ; click_link   FAKE_BUTTONS[button]
+  elsif ELEMENTS[button]     ; click_button ELEMENTS[button]
+  else                         click_button button
+  end
 
   handle_header_redirect
 end
 
-When /^I fill in the '([^']*)' box with: "([^"]*)"$/ do | field , value |
-  value = prefix_modelnames value
+When /^I fill in the '([^']+)' box with: "([^"]+)"$/ do | field , value |
+  value = prefix_testdata_names value
 
   fill_in field , :with => value
 end
 
-When /^I fill in the 'VendorID:ProductID' box with the VidDid for the "([^"]*)"$/ do | model |
+When /^I fill in the 'VendorID:ProductID' box with the VidDid for the "([^"]+)"$/ do | model |
   step "I fill in the 'pci_id' box with: \"#{VIDDIDS[model][:viddid]}\""
 end
 
-When /^I fill in the 'lspci' box with the `lspci` output for "([^"]*)"$/ do | model |
-  value = LSPCI[model]
-
-  fill_in 'lspci' , :with => value
+When /^I fill in the 'lspci' box with the `lspci` output for "([^"]+)"$/ do | model |
+  fill_in 'lspci' , :with => LSPCI[model]
 end
 
-When /^I select the "([^"]*)" radio button for "([^"]*)"$/ do | button , radio_set |
+When /^I select the "([^"]+)" radio button for "([^"]+)"$/ do | button , radio_set |
   (find :radio_button , radio_set , with: button).set true
 end
 
-When /^I select the "([^"]*)" option for "([^"]*)"$/ do | option , options_set |
-  # option = { 'yes, but without 3D' => "yes, but without 3D  acceleration" }[option]
+When /^I select the "([^"]+)" option for "([^"]+)"$/ do | option , options_set |
   option += " acceleration" if option == 'yes, but without 3D'
+
   select option , :from => options_set
 end
+
+When /^I note the number of users logged-in$/ do
+  @n_users_logged = (scrape_page_text ELEMENTS['n logged-in']).to_i
+end
+
+When /^I note the number of '([^']+)' items in the DB$/ do | type |
+  if DISPLAY_TOTALS.keys.include? type
+    text    = DISPLAY_TOTALS[type]
+    n_items = (scrape_page_text ELEMENTS["n #{type}"]).to_i
+    instance_variable_set "@n_#{type}_items" , n_items
+
+    step "I should see the text: \"#{text} #{n_items}\" within: '#{ELEMENTS['website statistics']}'"
+  else
+    log_error "TODO: no 'ELEMENTS' defined for hardware type: '#{type}'" ; fail ;
+  end
+end
+
+When /^I do nothing else$/ do true ; end ;
 
 
 ## Then ##
 
-Then /^I should be on the show (.*) page for "([^"]*)"$/ do | page , model |
-  model  = MODELS[model][:model].gsub ' ' , '-'
-  url_rx = /#{PATHS["show #{page}"]}[0-9]+\/#{model}\//
-
-  (expect current_url).to match url_rx
+Then /^I should be on the (.+) page$/ do | page |
+  (expect current_path).to start_with PATHS[page].gsub /\/$/ , ''
 end
 
-Then /^I should be on the (.*) page$/ do | page |
-  url = current_url.gsub /#{URLS[page]}.*/ , URLS[page]
+Then /^I should be on the show '([^']+)' page for "([^"]+)"$/ do | type , name |
+  # FIXME: can not correlate an 'issue' to its URL
+  #        example 'issues' URL: http://localhost/issues/view/en/1/1/6622faafbdff0ea2b3fa426fc2c4c2d5
+  prefix  = URL_RXS[type][:prefix]
+  id_rx   = URL_RXS[type][:id_rx ]
+  name    = prefix + (name.gsub ' ' , '-')
+  name    = '' if type == 'issue'
+  path_rx = /^#{PATHS["show #{type}"]}#{id_rx}#{name}\/?/
 
-  (expect url).to have_text URLS[page]
+  (expect current_path).to match path_rx
 end
 
-Then /^I should still be on the (.*) page$/ do | page |
+Then /^I should be on the profile page for "([^"]+)"$/ do | user |
+  (expect current_path).to eq PATHS['profile'] + user
+end
+
+Then /^I should be on the '([^']+)' talk page for "([^"]+)"$/ do | type , name |
+  talk_path   = PATHS["#{type} talk"]
+  item_path   = PATHS["show #{type}"]
+  back_btn_id = ELEMENTS['back'].gsub /^[#\.]/ , ''
+  item_id     = ((current_path.match /^#{talk_path}([0-9]+)\/.*/) || [])[1]
+  item_rx     = /^#{item_path}#{item_id}\//
+  item_url    = (find_link back_btn_id , :href => item_rx)[:href]
+  item_name   = ((item_url.match /^#{item_path}#{item_id}\/([^\/]+)/) || [])[1]
+  item_name   = (item_name.gsub TEST_HARDWARE_PREFIX , '').gsub '-' , ' '
+
+  (expect item_name).to eq name
+end
+
+Then /^I should still be on the (.+) page$/ do | page |
   step "I should be on the #{page} page"
 end
 
-Then /^I should see the title: "([^"]*)"$/ do | title |
-  expect(page).to have_title title
+Then /^I should still be on the (.+) page for "([^"]+)"$/ do | page , name |
+  step "I should be on the #{page} page for \"#{name}\""
 end
 
-Then /^I should see the breadcrumbs: "([^"]*)"$/ do | breadcrumbs |
-  step "I should see the text: \"#{breadcrumbs}\" within: 'breadcrumbs'"
-end
-
-Then /^I should not see the breadcrumbs: "([^"]*)"$/ do | breadcrumbs |
-  step "I should not see the text: \"#{breadcrumbs}\" within: 'breadcrumbs'"
-end
-
-Then /^I note the number of users logged$/ do
-  @n_users_logged = ((Nokogiri::HTML page.html).css 'span.user_logged').text.to_i
-end
-
-Then /^I should see the users logged has increased by one$/ do
-  # NOTE: 'I note the number of users logged:' must be called first
-  n_users_logged = @n_users_logged + 1 ; @n_users_logged = nil ;
-  step "I should see the text: \"#{n_users_logged}\" within: 'span.user_logged'"
-end
-
-When /^I note the number of hardware items in the DB$/ do
-  @n_hardware_items = ((Nokogiri::HTML page.html).css '.statistics_ext_box').text.to_i
-end
-
-Then /^I should see the number of hardware items in the DB has increased by: (.*)$/ do | n_inc |
-  # NOTE: 'I note the number of hardware items' must be called first
-  n_hardware_items = @n_hardware_items + n_inc.to_i ; @n_hardware_items = nil ;
-
-  step "I should see the text: \"TOTAL #{n_hardware_items}\" within: '.statistics_ext_box'"
-end
-
-Then /^I should see the text: "([^"]*)"$/ do | text |
+Then /^I should see the text: "([^"]+)"$/ do | text |
   if text.include? "within:"
-    puts "ERROR: the within: term is ambiguous - text='#{text}'"
+    log_error "the within: term is ambiguous - text='#{text}'"
     return false
   end
 
+puts "I should see the text=#{text}"
+
   text , html = normalize_web text , page.html
 
-  if (LAPTOP_MSG.include? text) || (WIFI_MSG.include? text)
-    step "I should see the text: \"#{text}\" within: '#{ ELEMENTS['login controls']}'"
+  if (ANON_LAPTOP_MSG.include? text) || (ANON_DEVICE_MSG.include? text)
+    step "I should see the text: \"#{text}\" within: '#{ELEMENTS['login controls']}'"
   else
     (expect html).to have_text text
   end
 end
 
-Then /^I should not see the text: "([^"]*)"$/ do | text |
+Then /^I should not see the text: "([^"]+)"$/ do | text |
   html = filter_esc_chars page.html
 
   (expect html).not_to have_text text
 end
-CSS_RX = '[0-9A-Za-z\-_\.# ]*\'*'                   # WIP
-ELEMENTS['search no-js'] = '#search-model-nojs-div' # WIP
-Then /^I should see the text: "([^"]*)" within: '(#{CSS_RX})'$/ do | text , element |
-# step "I should see the text: \"#{text.gsub /\ within: .*/ , ''}\""
-  text , html = normalize_web text , page.html
 
-  within (ELEMENTS[element] || element) do
-    (expect html).to have_text text
+Then /^I should see the text: "([^"]+)" within: '(#{CSS_RX})'$/ do | text , element |
+  text , html = normalize_web text , page.html
+  html        = flatten_nested_notices html
+
+  if element == 'notice'
+    (expect ((Nokogiri::HTML html).search (ELEMENTS[element] || element))).to have_text text
+  else
+    within (ELEMENTS[element] || element) do
+      (expect html).to have_text text
+    end
   end
 end
 
-Then /^I should not see the text: "([^"]*)" within: '(#{CSS_RX})'$/ do | text , element |
-# step "I should not see the text: \"#{text.gsub /\ within: .*/ , ''}\""
+Then /^I should not see the text: "([^"]+)" within: '(#{CSS_RX})'$/ do | text , element |
   text , html = normalize_web text , page.html
 
-  within (ELEMENTS[element] || element) do
-    (expect html).not_to have_text text
+  if page.has_css? (ELEMENTS[element] || element)
+    within (ELEMENTS[element] || element) do
+      (expect html).not_to have_text text
+    end
   end
 end
 
-Then /^I should see the link: "([^"]*)"$/ do | text |
+Then /^I should see the title: "([^"]+)"$/ do | title |
+  (expect page).to have_title title
+end
+
+Then /^I should see the breadcrumbs: "([^"]+)"$/ do | breadcrumbs |
+  step "I should see the text: \"#{breadcrumbs}\" within: 'breadcrumbs'"
+end
+
+Then /^I should not see the breadcrumbs: "([^"]+)"$/ do | breadcrumbs |
+  step "I should not see the text: \"#{breadcrumbs}\" within: 'breadcrumbs'"
+end
+
+Then /^I should see the notice: "([^"]+)"$/ do | text |
+  step "I should see the text: \"#{text}\" within: '#{ELEMENTS['notice']}'"
+end
+
+Then /^I should see the link: "([^"]+)"$/ do | text |
   (expect page).to have_link text
+end
+
+Then /^I should see the link: "([^"]+)" to the (.+) page$/ do | text , a_page |
+  (expect page).to have_link text , :href => URLS[a_page]
+end
+
+Then /^I should see the button: "([^"]+)"$/ do | target |
+  (expect page).to have_css ELEMENTS[target]
+end
+
+Then /^I should( not)? see the issues table$/ do | should_not |
+  if should_not
+    (expect html).not_to have_css ELEMENTS['issues table']
+  else
+    (expect html).to     have_css ELEMENTS['issues table']
+  end
+end
+
+Then /^I should see that the number of '([^']+)' items in the DB is: ([0-9]+)$/ do | type , n_items |
+  if DISPLAY_TOTALS.keys.include? type
+    text = DISPLAY_TOTALS[type]
+
+    step "I should see the text: \"#{text} #{n_items}\" within: '#{ELEMENTS['website statistics']}'"
+  else
+    log_error "TODO: no 'ELEMENTS' defined for hardware type: '#{type}'" ; fail ;
+  end
+end
+
+Then /^I should see that the number of users logged-in has increased by: ([0-9]+)$/ do | n_inc |
+  # NOTE: 'I note the number of users logged-in' must be called first
+  n_users_logged  = @n_users_logged + n_inc.to_i
+  @n_users_logged = n_users_logged if (scrape_page_text ELEMENTS['n logged-in']).to_i == n_users_logged
+
+  step "I should see the text: \"#{n_users_logged}\" within: '#{ELEMENTS['n logged-in']}'"
+end
+
+Then /^I should see that the number of '([^']+)' items in the DB has increased by: ([0-9]+)$/ do | type , n_inc |
+  # NOTE: 'I note the number of '.*' items in the DB' must be called first
+  if DISPLAY_TOTALS.keys.include? type
+    expected_n_items = (instance_variable_get "@n_#{type}_items") + n_inc.to_i
+    actual_n_items   = (scrape_page_text ELEMENTS["n #{type}"]).to_i
+    instance_variable_set "@n_#{type}_items" , actual_n_items if actual_n_items == expected_n_items
+
+    (expect actual_n_items).to eq expected_n_items
+  else
+    log_error "TODO: no 'ELEMENTS' defined for hardware type: '#{type}'" ; fail ;
+  end
+end
+
+Then /^I should see that the number of '([^']+)' items in the DB has not increased$/ do | type |
+  step "I should see that the number of '#{type}' items in the DB has increased by: 0"
 end

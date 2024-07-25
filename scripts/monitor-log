@@ -1,0 +1,11 @@
+#!/bin/bash
+
+
+# supports arch-like and debian-like systems
+readonly ERROR_LOG_FILE="$(ls -1 /var/log/{apache2/error.log,httpd/error_log} 2> /dev/null | head -n 1)"
+readonly SED_RX='s|^\[[^]]*\] \[[^]]*\] \[[^]]*\] \[[^]]*\] || ; s|, referer: .*|| ; s|\\n|\n|g'
+
+
+[[ -f "${ERROR_LOG_FILE}" ]] || ! echo "could not establish log file" || exit 1
+
+tail -f ${ERROR_LOG_FILE} | sed -E "${SED_RX}"

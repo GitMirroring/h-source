@@ -3,30 +3,61 @@
 
 # generate helper scripts
 
-readonly SED_RX='s|^\[[^]]*\] \[[^]]*\] \[[^]]*\] \[[^]]*\] (.*), referer: .*|\1| ; s|\\n|\n|g'
 readonly THIS_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 readonly LOG_MONITOR_SCRIPT="${THIS_DIR}"/monitor-log
 readonly TEST_RUNNER_SCRIPT="${THIS_DIR}"/../test/cucumber-watch
+readonly PASS_SOUND=/usr/share/sounds/purple/login.wav
+readonly FAIL_SOUND=/usr/share/sounds/purple/logout.wav
 
 
 # scripts/monitor-log - tail the apache error log file, with meta-data removed
 #                       for readability
-(
-  echo "#!/bin/bash"
-  echo -e "\n"
-  echo "readonly ERROR_LOG_FILE=/var/log/apache2/error.log # debian-like systems"
-  echo "# readonly ERROR_LOG_FILE=/var/log/httpd/error_log # arch-like systems"
-  echo -e "\n"
-  echo "tail -f \$ERROR_LOG_FILE |& sed -E '$SED_RX'"
-) > "${LOG_MONITOR_SCRIPT}" ; chmod +x "${LOG_MONITOR_SCRIPT}" ;
+cat > "${LOG_MONITOR_SCRIPT}" << 'EOF'
+#!/bin/bash
+
+# support arch-like and debian-like systems
+readonly ERROR_LOG_FILE="$(ls -1 /var/log/{apache2/error.log,httpd/error_log} 2> /dev/null | head -n 1)"
+
+readonly SED_RX='s|^\[[^]]*\] \[[^]]*\] \[[^]]*\] \[[^]]*\] (.*), referer: .*|\1| ; s|\\n|\n|g'
+
+
+[[ -f "${ERROR_LOG_FILE}" ]] || ! echo "could not establish log file" || exit 1
+
+tail -f ${ERROR_LOG_FILE} | sed -E "${SED_RX}" | sed 's|.*\]||'
+EOF
 
 
 # test/cucumber-watch - run the test suite whenever any file under features/
 #                       is modified -requires 'inotify-tools'
-(
-  echo "#!/bin/bash"
-  echo -e "\n"
-  echo "while true"
-  echo "do    inotifywait -mr -e modify --format '%w%f' ./features/ 2>/dev/null | cucumber"
-  echo "done"
-) > "${TEST_RUNNER_SCRIPT}" ; chmod +x "${TEST_RUNNER_SCRIPT}" ;
+cat > "${TEST_RUNNER_SCRIPT}" << EOF
+#!/bin/bash
+
+readonly PASS_SOUND=${PASS_SOUND}
+readonly FAIL_SOUND=${FAIL_SOUND}
+readonly WATCH_FILES=( \$(ls "${THIS_DIR}"/features/*.feature             \
+                             "${THIS_DIR}"/features/step_definitions/*.rb ) )
+
+
+Watch()
+{
+  local f
+
+  while true
+  do    inotifywait -e modify --format '%w%f' \${WATCH_FILES[*]} 2> /dev/null |
+        (
+          f=\$(cat)
+          if   [[ "\${f}" =~ \.feature$ ]]
+          then cucumber \${f} && aplay -q \${PASS_SOUND} || aplay -q \${FAIL_SOUND}
+          else cucumber       && aplay -q \${PASS_SOUND} || aplay -q \${FAIL_SOUND}
+          fi
+        )
+  done
+}
+
+
+cd "${THIS_DIR}" ; Watch ;
+EOF
+
+
+chmod +x "${LOG_MONITOR_SCRIPT}"
+chmod +x "${TEST_RUNNER_SCRIPT}"

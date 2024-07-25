@@ -31,8 +31,12 @@ function updateIds()
 
 function syncData($ids_file , $bus)
 {
-  $ids_fp = fopen($ids_file , 'r') ;
-  while (($line = fgets($ids_fp)) !== false)
+  $ids_fp = fopen(dirname(__FILE__) . '/' . $ids_file , 'r') ;
+
+  # usb.ids does not have 'ffff  Illegal Vendor ID';
+  # but the test suite expects it, and uses it for test data
+  while (($line = fgets($ids_fp)) !== false ||
+         ($line = 'ffff  Illegal Vendor ID') )
   {
     if (preg_match('/^([0-9a-f]{4})\s+(.*)\s*$/' , $line , $matches) == 1)
     {
@@ -71,6 +75,7 @@ function syncData($ids_file , $bus)
       }
     }
   }
+
   fclose($ids_fp) ;
 }
 

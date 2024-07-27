@@ -163,7 +163,7 @@ class Hardware
   }
 
   //get the type from the controller
-  public static function getTypeFromController($controller): ?array
+  public static function getTypeFromController($controller): ?string
   {
     $temp = array_flip(self::$typeToController);
     if (array_key_exists($controller,$temp))
@@ -173,7 +173,7 @@ class Hardware
     return null;
   }
 
-  public static function getTypeFromClass($class): ?array
+  public static function getTypeFromClass($class): ?string
   {
     if (array_key_exists($class,self::$deviceClasses))
     {

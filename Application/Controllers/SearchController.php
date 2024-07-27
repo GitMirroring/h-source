@@ -99,10 +99,10 @@ class SearchController extends BaseController
 
 	public function pciid($lang = 'en')
 	{
-		if (isset($_POST['pciid']))
+		if (isset($_POST['pci_id']))
 		{
-			$clean['pciid'] = $this->request->post('pciid','','sanitizePciid');
-			$data['table'] = $this->m['HardwareModel']->clear()->select()->where(array('pci_id'=>$clean['pciid']))->send();
+			$clean['pci_id'] = $this->request->post('pci_id','','sanitizePciid');
+			$data['table'] = $this->m['HardwareModel']->clear()->select()->where(array('pci_id'=>$clean['pci_id']))->send();
 			$data['recordNumber'] = 0;
 			
 			$this->append($data);

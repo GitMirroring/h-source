@@ -50,7 +50,12 @@
 		<?php } ?>
 		
 		<div class="meet_contrib_link">
-			<u><?php echo gtext("Public profile of");?> <?php echo $meet_username;?></u>. <?php echo gtext("See all the contributions of");?> <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>"> <b><?php echo $meet_username;?></b></a>
+			<?php echo gtext("Public profile of ") ; ?><?php echo $meet_username ; ?>.
+			<?php echo gtext("See all the contributions of") ; ?>
+			<?php
+				$profile_url = $this->baseUrl . "/meet/contributions/$lang/$meet_username" ;
+				echo "<a href=\"$profile_url\">$meet_username</a>" ;
+			?>
 		</div>
 	
 		<?php foreach ($table as $item) {?>

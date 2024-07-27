@@ -24,7 +24,7 @@
 	
 		$(document).ready(function() {
 			
-			$(".search_form table").append("<tr><td><input id=\"search_action_input\" type=\"submit\" name=\"action\" value=\"<?php echo gtext('Search');?>\"></td></tr>");
+			$(".search_form table").append("<tr><td><input id=\"search_action_input\" type=\"submit\" name=\"action\" value=\"<?php echo gtext('Search by Model Name');?>\"></td></tr>");
 			
 			$("#search_action_input").click(function(){
 
@@ -57,7 +57,7 @@
 				<img class="search_img" src="<?php echo $this->baseUrl;?>/Public/Img/Glaze/viewmag.png"> <span class="span_search_desc"><?php echo gtext("search by");?> <b><?php echo gtext("model name");?></b></span>
 			</div>
 			<noscript>
-				<div class="noscript_notice">
+				<div id="search-model-nojs-div" class="noscript_notice">
 					you need javascript enabled in order to use the form below
 				</div>
 			</noscript>
@@ -83,10 +83,10 @@
 				<table>
 					<tr>
 						<td><?php echo gtext("VendorID:ProductID code of the device");?>:</td>
-						<td><?php echo Html_Form::input('pciid','','input_entry_search');?></td>
+						<td><?php echo Html_Form::input('pci_id','','input_entry_search');?></td>
 					</tr>
 					<tr>
-						<td><input type="submit" name="search_pci" value="<?php echo gtext('Search');?>"></td>
+						<td><input type="submit" name="search_pciid" value="<?php echo gtext('Search by ID');?>"></td>
 					</tr>
 				</table>
 			</form>
@@ -103,7 +103,7 @@
 						<td><?php echo Html_Form::textarea('lspci',gtext('Write here the output of `lspci -vmmnn`'),'textarea_entry_search');?></td>
 					</tr>
 					<tr>
-						<td><input type="submit" name="search_pci" value="<?php echo gtext('Search');?>"></td>
+						<td><input type="submit" name="search_lspci" value="<?php echo gtext('Search by `lspci`');?>"></td>
 					</tr>
 				</table>
 			</form>

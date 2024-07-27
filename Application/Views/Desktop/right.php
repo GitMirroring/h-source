@@ -135,15 +135,21 @@
 			</div>
 			
 			<table width="100%">
-				<?php $total_number=0;foreach ($stat as $type => $number) { $total_number+=$number; $type=displayName($type);?>
-				<tr>
-					<td><?php echo gtext($type);?></td>
-					<td align="right"><?php echo "<b>".$number."</b>";?></td>
-				</tr>
+				<?php
+					$n_total = 0 ;
+					foreach ($stat as $type => $number)
+					{
+						$header   = gtext(displayName($type)) ;
+						$html_id  = "n-$type-td"              ;
+						$n_total += $number                   ; ?>
+					<tr>
+						<td><?php echo $header ; ?></td>
+						<td id="<?php echo $html_id ; ?>" align="right"><?php echo "<b>" . $number . "</b>" ; ?></td>
+					</tr>
 				<?php } ?>
 				<tr>
 					<td><?php echo gtext("<b>TOTAL</b>");?></td>
-					<td align="right"><?php echo "<b>".$total_number."</b>";?></td>
+					<td id="n-total-td" align="right"><?php echo "<b>".$n_total."</b>";?></td>
 				</tr>
 			</table>
 			

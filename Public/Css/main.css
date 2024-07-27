@@ -412,6 +412,7 @@ a.link_menu
 	width:38px;
 	padding:0px;
 }
+.view_page_new_button ,
 .view_page_back_button
 {
 	float:left;
@@ -426,6 +427,7 @@ a.link_menu
 	cursor:pointer;
 }
 /*div that contains the link to the history page*/
+.view_page_talk_button ,
 .view_page_history_button
 {
 	float:right;
@@ -435,6 +437,7 @@ a.link_menu
 /* 	border:1px solid #a4c8f1; */
 /* 	height:30px; */
 }
+.view_page_talk_button a ,
 .view_page_history_button a
 {
 	text-decoration:none;
@@ -1124,11 +1127,6 @@ ins
 	color:red;
 	padding-left:5px;
 	font-size:10px;
-}
-
-.issue_deleted_no span
-{
-	display:none;
 }
 
 .issue_deleted_yes,

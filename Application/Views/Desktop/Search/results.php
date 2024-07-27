@@ -39,7 +39,7 @@
 			
 			<div class="search_result_item">
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("model name");?>:</div> <div class="search_result_item_right"><b><a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($row['hardware']['type'])."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model']);?>"><?php echo $row['hardware']['model'];?></a></b></div>
+					<div class="search_result_item_left"><?php echo gtext("model");?>:</div> <div class="search_result_item_right"><b><a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($row['hardware']['type'])."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model']);?>"><?php echo $row['hardware']['model'];?></a></b></div>
 				</div>
 				<?php if ( strcmp($row['hardware']['other_names'],'') !== 0 ) { ?>
 				<div class="first_level">
@@ -47,10 +47,10 @@
 				</div>
 				<?php } ?>
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("model type");?>: </div> <div class="search_result_item_right"><b><?php echo $row['hardware']['type'];?></b></div>
+					<div class="search_result_item_left"><?php echo gtext("device type");?>:</div> <div class="search_result_item_right"><b><?php echo $row['hardware']['type'];?></b></div>
 				</div>
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("year of commercialization");?>: </div> <div class="search_result_item_right"><b><?php echo $row['hardware']['comm_year'];?></b></div>
+					<div class="search_result_item_left"><?php echo gtext("year of commercialization");?>:</div> <div class="search_result_item_right"><b><?php echo $row['hardware']['comm_year'];?></b></div>
 				</div>
 			</div>
 			
@@ -62,9 +62,10 @@
 					<div class="lspci_item_not_found">
 					<?php echo gtext("There are no devices in the database with the vendorid:productid code specified by you.");?>
 						<div class="lspci_item_not_found_inner"><?php echo gtext("Would you like to add it to the database?");?></div>
+
 						<ul class="insert_suggestion_list">
 							<?php foreach ($stat as $type => $number) { ?>
-								<li><img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($type);?>"> <a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($type)."/insert/$lang/$token";?>"><?php echo plural(Hardware::getControllerFromType($type));?></a></li>
+								<li><img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($type);?>"> <a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($type)."/insert/$lang/$token";?>">Add this device</a></li>
 							<?php } ?>
 						</ul>
 					</div>
@@ -73,6 +74,8 @@
 				<div class="search_result_item">
 					<?php echo gtext("No devices found");?>.
 					</div>
+
+					<div class="search_result_item"><?php echo gtext("No devices found") . '.' ; ?></div>
 				<?php } ?>
 			<?php } ?>
 			

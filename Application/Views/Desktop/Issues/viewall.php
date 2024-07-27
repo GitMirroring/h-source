@@ -36,6 +36,11 @@
 			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("Issues");?>
 		</div>
 
+		<!-- if no issues exist -->
+		<?php if (count($table) === 0) { ?>
+		<div class="viewall_no_items_found"><?php echo gtext("No issues");?></div>
+		<?php } else { ?>
+		<!-- if issues exist -->
 		<div class="issues_external_box">
 			<div class="issues_viewall_title">
 				<?php echo gtext("List of issues");?>:
@@ -53,12 +58,21 @@
 						<th><?php echo gtext("STATUS");?></th>
 					</tr>
 				</thead>
-				
-				<?php foreach ($table as $row) { ?>
 
-				<?php if (strcmp($row['issues']['deleted'],'no') === 0 or $ismoderator) { ?>
+				<?php $hidden_msg = gtext("hidden for those who are not moderators") ; ?>
+
+				<?php foreach ($table as $row) { ?>
+				<?php
+					$is_hidden   = (strcmp($row['issues']['deleted'],'no') !== 0) ? 1 : 0 ;
+					$url         = $this->baseUrl . "/issues/view/$lang/"         .
+					               $row['issues']['id_issue'] . $this->viewStatus ;
+					$title       = $row['issues']['title'] ;
+					$hidden_span = ($is_hidden) "<span>($hidden_msg)</span>" : '' ;
+				?>
+
+				<?php if (! $is_hidden or $ismoderator) { ?>
 				<tr class="issue_deleted_<?php echo $row['issues']['deleted']?>">
-					<td><a href="<?php echo $this->baseUrl."/issues/view/$lang/".$row['issues']['id_issue'].$this->viewStatus;?>"><?php echo $row['issues']['title'];?></a> <span>(<?php echo gtext("hidden for those who are not moderators");?>)</span></td>
+					<td><?php echo "<a href=\"$url\">$title</a>$hidden_span" ; ?></td>
 					<td><?php echo str_replace('-',' ',$row['issues']['topic']);?></td>
 					<td><?php echo getLinkToUser($u->getUser($row['issues']['created_by']));?></td>
 					<td><?php echo smartDate($row['issues']['update_date']);?></td>
@@ -86,6 +100,7 @@
 		<div class="history_page_list">
 			<?php echo gtext("page list");?>: <?php echo $pageList;?>
 		</div>
+		<?php } ?> <!-- if (count($table) === 0) else -->
 		
 		<?php if ($islogged === 'yes') { ?>
 			

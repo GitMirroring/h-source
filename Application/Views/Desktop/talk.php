@@ -46,9 +46,8 @@
 								<a id="<?php echo $message['talk']['id_talk'];?>" class="hide_talk hide_general" href="<?php echo $this->baseUrl."/home/index/$lang";?>"><img src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/button_cancel.png">hide</a>
 							<?php } ?>
 
-							<div class="talk_message_item_title">
-								<?php echo $message['talk']['title'];?>
-							</div>
+							<?php $title = $message['talk']['title'] ; ?>
+							<div class="talk_message_item_title"><?php echo $title ; ?></div>
 
 							<div class="talk_message_item_date">
 								<?php echo gtext("by");?> <?php echo getLinkToUser($u->getUser($message['talk']['created_by']));?>, <?php echo smartDate($message['talk']['creation_date']);?>

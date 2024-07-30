@@ -45,7 +45,7 @@
 			<div class="issues_viewall_title">
 				<?php echo gtext("List of issues");?>:
 			</div>
-			
+
 			<table class="issues_viewall_table">
 				<thead>
 					<tr>
@@ -62,41 +62,37 @@
 				<?php $hidden_msg = gtext("hidden for those who are not moderators") ; ?>
 
 				<?php foreach ($table as $row) { ?>
-				<?php
-					$is_hidden   = (strcmp($row['issues']['deleted'],'no') !== 0) ? 1 : 0 ;
-					$url         = $this->baseUrl . "/issues/view/$lang/"         .
-					               $row['issues']['id_issue'] . $this->viewStatus ;
-					$title       = $row['issues']['title'] ;
-					$hidden_span = ($is_hidden) "<span>($hidden_msg)</span>" : '' ;
-				?>
-
-				<?php if (! $is_hidden or $ismoderator) { ?>
-				<tr class="issue_deleted_<?php echo $row['issues']['deleted']?>">
-					<td><?php echo "<a href=\"$url\">$title</a>$hidden_span" ; ?></td>
-					<td><?php echo str_replace('-',' ',$row['issues']['topic']);?></td>
-					<td><?php echo getLinkToUser($u->getUser($row['issues']['created_by']));?></td>
-					<td><?php echo smartDate($row['issues']['update_date']);?></td>
-					<td>
-					<?php 
-						if (strcmp($row['messages']['message'],'') !== 0)
-						{
-							echo $row['aggregate']['numb_mess'];
-						}
-						else
-						{
-							echo $row['aggregate']['numb_mess']-1;
-						}
+					<?php
+						$is_hidden   = (strcmp($row['issues']['deleted'],'no') !== 0) ? 1 : 0 ;
+						$url         = $this->baseUrl . "/issues/view/$lang/" .
+						               $row['issues']['id_issue'] . $this->viewStatus ;
+						$title       = "<a href=\"$url\">" . $row['issues']['title'] . "</a>" .
+						               (($is_hidden) ? "<span>($hidden_msg)</span>" : ''      ) ;
+						$topic       = str_replace('-' , ' ' , $row['issues']['topic']) ;
+						$user_link   = getLinkToUser($u->getUser($row['issues']['created_by'])) ;
+						$date        = smartDate($row['issues']['update_date']) ;
+						$n_messages  = (strcmp($row['messages']['message'] , '') !== 0) ?
+							             $row['aggregate']['numb_mess']                   :
+							             $row['aggregate']['numb_mess'] - 1               ;
+						$priority    = $row['issues']['priority'] ;
+						$status      = $row['issues']['status'] ;
 					?>
-					</td>
-					<td><?php echo $row['issues']['priority'];?></td>
-					<td><?php echo $row['issues']['status'];?></td>
-				</tr>
-				<?php } ?>
-				
+
+					<?php if (! $is_hidden or $ismoderator) { ?>
+					<tr class="issue_deleted_<?php echo $row['issues']['deleted']?>">
+						<td><?php echo $title      ; ?></td>
+						<td><?php echo $topic      ; ?></td>
+						<td><?php echo $user_link  ; ?></td>
+						<td><?php echo $date       ; ?></td>
+						<td><?php echo $n_messages ; ?></td>
+						<td><?php echo $priority   ; ?></td>
+						<td><?php echo $status     ; ?></td>
+					</tr>
+					<?php } ?>
 				<?php } ?>
 			</table>
 		</div>
-		
+
 		<div class="history_page_list">
 			<?php echo gtext("page list");?>: <?php echo $pageList;?>
 		</div>
@@ -111,7 +107,7 @@
 			
 				<?php echo $notice;?>
 				
-				<!--preiview-->
+				<!-- preview -->
 				<?php if (isset($preview_message)) { ?>
 					<div class="message_preview_notice">
 						<?php echo gtext("preview of the new issue message");?>:

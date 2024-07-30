@@ -81,8 +81,6 @@ class Users_CheckAdmin {
 	# sets the session 'status' dict to reflect the user's logged-in state
 	public function checkStatus()
 	{
-
-
 		$this->acquireCookie(); #ottengo il cookie
 		$this->cleanSessions(); #elimino le sessioni vecchie
 		$row=$this->_db->select($this->_usersTable.','.$this->_sessionsTable,$this->_usersTable.'.id_user,username,token,user_agent',$this->_usersTable.".id_user=".$this->_sessionsTable.".id_user and uid='".$this->uid."'");
@@ -119,21 +117,21 @@ class Users_CheckAdmin {
 
 		switch ($val)
 		{
-			case 'logged':         $redirect_url = $this->_main   ; $msg = $logged_msg     ; break ;
-			case 'accepted':       $redirect_url = $this->_main   ; $msg = $accepted_msg   ; break ;
-			case 'login-error':    $redirect_url = $this->_login  ; $msg = $error_msg      ; break ;
-			case 'not-logged':     $redirect_url = $this->_login  ; $msg = $restricted_msg ; break ;
-			case 'not-authorized': $redirect_url = $this->_main   ; $msg = $privilege_msg  ; break ;
-			case 'stolen':         $redirect_url = $this->_login  ; $msg = $stolen_msg     ; break ;
-			case 'retype':         $redirect_url = $this->_retype ; $msg = $retype_msg     ; break ;
-			case 'wait':           $redirect_url = $this->_login  ; $msg = $wait_msg       ; break ;
+			case 'logged':         $redirect_url = $this->_main   ; $msg = $logged_msg     ; break  ;
+			case 'accepted':       $redirect_url = $this->_main   ; $msg = $accepted_msg   ; break  ;
+			case 'login-error':    $redirect_url = $this->_login  ; $msg = $error_msg      ; break  ;
+			case 'not-logged':     $redirect_url = $this->_login  ; $msg = $restricted_msg ; break  ;
+			case 'not-authorized': $redirect_url = $this->_main   ; $msg = $privilege_msg  ; break  ;
+			case 'stolen':         $redirect_url = $this->_login  ; $msg = $stolen_msg     ; break  ;
+			case 'retype':         $redirect_url = $this->_retype ; $msg = $retype_msg     ; break  ;
+			case 'wait':           $redirect_url = $this->_login  ; $msg = $wait_msg       ; break  ;
 			default:                                                                         return ;
 		}
 
 		(new HeaderObj())->redirect($redirect_url , $time , $msg) ; // process will exit
 	}
 
-	//obtain the group of the user
+	//load the groups of the logged-in user
 	private function obtainGroups()
 	{
 		$tables = $this->_usersTable.','.$this->_groupsTable.','.$this->_manyToManyTable;
@@ -185,7 +183,7 @@ class Users_CheckAdmin {
 					}
 				}
 			}
-// 			$this->obtainGroups();
+
 			if (isset($groups))
 			{
 				$permission = $this->checkAccess($groups);

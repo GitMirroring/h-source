@@ -39,46 +39,56 @@
 			
 			<div class="search_result_item">
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("model");?>:</div> <div class="search_result_item_right"><b><a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($row['hardware']['type'])."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model']);?>"><?php echo $row['hardware']['model'];?></a></b></div>
+					<div class="search_result_item_left"><?php echo gtext("model");?>:</div>
+					<div class="search_result_item_right"><b><a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($row['hardware']['type'])."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model']);?>"><?php echo $row['hardware']['model'];?></a></b></div>
 				</div>
 				<?php if ( strcmp($row['hardware']['other_names'],'') !== 0 ) { ?>
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("possible other names of the device");?>:</div> <div class="search_result_item_right"><b><?php echo nl2br($row['hardware']['other_names']);?></b></div>
+					<div class="search_result_item_left"><?php echo gtext("possible other names of the device");?>:</div>
+					<div class="search_result_item_right"><b><?php echo nl2br($row['hardware']['other_names']);?></b></div>
 				</div>
 				<?php } ?>
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("device type");?>:</div> <div class="search_result_item_right"><b><?php echo $row['hardware']['type'];?></b></div>
+					<div class="search_result_item_left"><?php echo gtext("device type");?>:</div>
+					<div class="search_result_item_right"><b><?php echo $row['hardware']['type'];?></b></div>
 				</div>
 				<div class="first_level">
-					<div class="search_result_item_left"><?php echo gtext("year of commercialization");?>:</div> <div class="search_result_item_right"><b><?php echo $row['hardware']['comm_year'];?></b></div>
+					<div class="search_result_item_left"><?php echo gtext("year of commercialization");?>:</div>
+					<div class="search_result_item_right"><b><?php echo $row['hardware']['comm_year'];?></b></div>
 				</div>
 			</div>
-			
 			<?php } ?>
-			
-			<?php if ($count === 0) { ?>
-				<?php if (strcmp($this->action,'pciid') === 0) { ?>
-				
-					<div class="lspci_item_not_found">
-					<?php echo gtext("There are no devices in the database with the vendorid:productid code specified by you.");?>
-						<div class="lspci_item_not_found_inner"><?php echo gtext("Would you like to add it to the database?");?></div>
 
+			<?php if ($count === 0) { ?>
+				<?php
+					$is_by_pciid = strcmp($this->action , 'pciid') === 0 ;
+					$none_a_msg  = gtext("There are no devices in the database with the vendorid:productid code specified by you.") ;
+					$insert_msg  = gtext("Would you like to add it to the database?") ;
+					$insert_img  = Hardware::getIconFromType($type) ;
+					$none_b_msg  = gtext("No devices found") ;
+				?>
+
+				<?php if ($is_by_pciid) { ?>
+					<div class="lspci_item_not_found">
+					<?php echo $none_a_msg ; ?>
+						<div class="lspci_item_not_found_inner"><?php echo $insert_msg ; ?></div>
 						<ul class="insert_suggestion_list">
 							<?php foreach ($stat as $type => $number) { ?>
-								<li><img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($type);?>"> <a href="<?php echo $this->baseUrl."/".Hardware::getControllerFromType($type)."/insert/$lang/$token";?>">Add this device</a></li>
+								<?php
+									$link_url = $this->baseUrl . "/"                   .
+									            Hardware::getControllerFromType($type) .
+									            "/insert/$lang/$token"                 ;
+
+									echo "<li><img align='top' class='catalogue_item_icon' src='$insert_img'>" ;
+									echo "<a href='$link_url'>Add this device</a></li>" ;
+								?>
 							<?php } ?>
 						</ul>
 					</div>
-
 				<?php } else { ?>
-				<div class="search_result_item">
-					<?php echo gtext("No devices found");?>.
-					</div>
-
-					<div class="search_result_item"><?php echo gtext("No devices found") . '.' ; ?></div>
+					<div class="search_result_item"><?php echo $none_b_msg . '.' ; ?></div>
 				<?php } ?>
 			<?php } ?>
-			
 		</div>
 		
 		<?php if (strcmp($recordNumber,0) !== 0) { ?>

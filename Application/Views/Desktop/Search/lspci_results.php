@@ -48,14 +48,26 @@
 
 				<?php foreach ($table as $row) { ?>
 				<div class="lspci_item_found">
-					<div class="lspci_item_found_model">
-						<img align="top" class="catalogue_item_icon" src="<?php echo Hardware::getIconFromType($row['hardware']['type']);?>"> <span class="search_result_model_name"><?php echo "<b>".$row['hardware']['type']."</b> - <a href='".$this->baseUrl."/".Hardware::getControllerFromType($row['hardware']['type'])."/view/$lang/".$row['hardware']['id_hard']."/".encodeUrl($row['hardware']['model'])."'>".$row['hardware']['model']."</a>";?></span>
-					</div>
-					<div class="lspci_item_found_compat">
 					<?php
-					echo gtext("does it work with free software?"). " <b>".gtext($row['hardware'][Hardware::getWorksFieldFromType($row['hardware']['type'])])."</b>";
+						$device_img  = Hardware::getIconFromType($row['hardware']['type']) ;
+						$device_type = $row['hardware']['type'] ;
+						$device_url  = $this->baseUrl . "/"                               .
+						               Hardware::getControllerFromType($device_type)      .
+						               "/view/$lang/" . $row['hardware']['id_hard'] . "/" .
+						               encodeUrl($row['hardware']['model'])               ;
+						$model       = $row['hardware']['model'] ;
+						$device_msg  = gtext("device type") . ": " ;
+						$works_msg   = gtext("does it work with free software?") . ": " ;
+						$it_works    = gtext($row['hardware'][Hardware::getWorksFieldFromType($device_type)]) ;
 					?>
-					</div>
+					<table id="lspci-item-found">
+						<tr>
+							<td rowspan="3"><img src="<?php echo $device_img ; ?>" /></td>
+							<td>model: <a href="<?php echo $device_url ; ?>"><?php echo $model ; ?></a></td>
+						</tr>
+						<tr><td><?php echo $device_msg . $device_type ; ?></td></tr>
+						<tr><td><?php echo $works_msg  . $it_works    ; ?></td></tr>
+					</table>
 				</div>
 				<?php } ?>
 			</div>

@@ -469,7 +469,7 @@ class HistoryController extends BaseController
 			
 			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) die("your account has been blocked");
 			
-			$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+			$clean['id_user'] = $this->s['registered']->status['id_user'];
 			$clean['id'] = $this->request->post('id',0,'forceInt');
 			$type = $this->request->post('type','','sanitizeAll');
 			$message = $this->request->post('message','');

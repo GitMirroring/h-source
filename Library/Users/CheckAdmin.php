@@ -77,11 +77,16 @@ class Users_CheckAdmin {
 		$this->_db->del($this->_sessionsTable,"creation_date + " . $this->_params['session_expire'] . " <= ".time());
 	}
 
+	#controlla se l'utente è già loggato
+	# sets the session 'status' dict to reflect the user's logged-in state
 	public function checkStatus()
-	{ #controlla se l'utente è già loggato
+	{
+
+
 		$this->acquireCookie(); #ottengo il cookie
 		$this->cleanSessions(); #elimino le sessioni vecchie
 		$row=$this->_db->select($this->_usersTable.','.$this->_sessionsTable,$this->_usersTable.'.id_user,username,token,user_agent',$this->_usersTable.".id_user=".$this->_sessionsTable.".id_user and uid='".$this->uid."'");
+
 		if (count($row) === 1 and $row !== false)
 		{
 			$this->status['user']=$row[0][$this->_usersTable]['username'];
@@ -91,9 +96,9 @@ class Users_CheckAdmin {
 			$this->status['token'] = $row[0][$this->_sessionsTable]['token'];
 			$this->obtainGroups();
 		} else {
-			$this->status['user']='sconosciuto';
+			$this->status['user']='anonymous';
 			$this->status['status']='not-logged';
-			$this->status['id_user']='';
+			$this->status['id_user']=0;
 			$this->status['user_agent']='';
 			$this->status['token'] = '';
 			$this->status['groups'] = array();

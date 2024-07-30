@@ -65,7 +65,7 @@ class IssuesController extends BaseController
 				$this->viewArgs['page'] = 1;
 				$this->buildStatus();
 
-				$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+				$clean['id_user'] = $this->s['registered']->status['id_user'];
 				
 				$this->m['IssuesModel']->values['created_by'] = $clean['id_user'];
 				$this->m['IssuesModel']->values['status'] = 'opened';
@@ -140,7 +140,7 @@ class IssuesController extends BaseController
 				
 				if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 
-				$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+				$clean['id_user'] = $this->s['registered']->status['id_user'];
 				
 				$this->m['MessagesModel']->values['created_by'] = $clean['id_user'];
 				$this->m['MessagesModel']->values['id_issue'] = $clean['id_issue'];

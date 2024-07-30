@@ -47,7 +47,7 @@ class MyController extends BaseController
 		
 		$this->s['registered']->check();
 		
-		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+		$clean['id_user'] = $this->s['registered']->status['id_user'];
 		$data['username'] = $this->m['UsersModel']->getUser($clean['id_user']);
 		
 		$data['userBlocked'] = $this->m['UsersModel']->isBlocked($clean['id_user']);
@@ -73,7 +73,7 @@ class MyController extends BaseController
 		
 		$data['notice'] = null;
 		
-		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+		$clean['id_user'] = $this->s['registered']->status['id_user'];
 		
 		if (isset($_POST['updateAction'])) {
 			$pass = $this->s['registered']->getPassword();
@@ -129,7 +129,7 @@ class MyController extends BaseController
 		
 		$data['notice'] = null;
 		
-		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+		$clean['id_user'] = $this->s['registered']->status['id_user'];
 
 		$this->m['UsersModel']->updateTable('update',$clean['id_user']);
 		$data['notice'] = $this->m['UsersModel']->notice;
@@ -160,7 +160,7 @@ class MyController extends BaseController
 		
 		$this->m['ProfileModel']->setFields('real_name,website,where_you_are,birth_date,fav_distro,projects,publish_mail,send_notification,description','sanitizeAll');
 		
-		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+		$clean['id_user'] = $this->s['registered']->status['id_user'];
 		
 		$res = $this->m['ProfileModel']->db->select('profile','id_prof','created_by='.$clean['id_user']);
 		$clean['id_prof'] = (int)$res[0]['profile']['id_prof'];
@@ -192,7 +192,7 @@ class MyController extends BaseController
 		
 		if (!$this->s['registered']->checkCsrf($this->viewArgs['token'])) $this->redirect($this->controller.'/home/'.$this->lang,2,'wrong token..');
 		
-		$clean['id_user'] = (int)$this->s['registered']->status['id_user'];
+		$clean['id_user'] = $this->s['registered']->status['id_user'];
 		
 		if (isset($_POST['closeAction']))
 		{

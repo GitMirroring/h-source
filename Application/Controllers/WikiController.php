@@ -34,7 +34,7 @@ class WikiController extends BaseController
 		$this->model('WikirevisionsModel');
 		$this->model('WikitalkModel');
 
-		$this->m['WikiModel']->id_user = (int)$this->s['registered']->status['id_user'];
+		$this->m['WikiModel']->id_user = $this->s['registered']->status['id_user'];
 	}
 	
 	public function insert($lang = 'en')

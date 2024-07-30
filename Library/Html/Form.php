@@ -188,7 +188,9 @@ class Html_Form {
 	//return the HTML of a textarea
 	//$name: name of the textarea (string)
 	//$value: the value of the textarea (string or number)
-	//$idName: name of the id
+	//$className: CSS class (string)
+	//$idName: HTML ID (string)
+	//$attributes: additional HTML attributes (string)
 	static public function textarea($name, $value, $className = null, $idName = null, $attributes = null)
 	{
 		$strClass = isset($className) ? "class='".$className."'" : null;
@@ -196,7 +198,23 @@ class Html_Form {
 		
 		return "<textarea $attributes ".$idStr." $strClass name='" .$name. "'>$value</textarea>\n";
 	}
-	
+
+	//return the HTML of a textarea with placeholder text
+	//$name: name of the textarea (string)
+	//$value: the value of the textarea (string or number)
+	//$className: CSS class (string)
+	//$idName: HTML ID (string)
+	//$attributes: additional HTML attributes (string)
+	//$placeholder: the placeholder text of the textarea (string)
+	static public function textareaWithPlaceholder($name , $value , $className = null ,
+	                                               $idName = null , $attributes = ''  ,
+	                                               $placeholder = ''                  )
+	{
+		if ($placeholder != '') $attributes .= " placeholder='$placeholder'" ;
+
+		return Html_Form::textarea($name , $value , $className , $idName , $attributes) ;
+	}
+
 	//return the HTML of a set of radio-buttons
 	//$name: HTML 'name' of the radio-button set
 	//$value: the value of the selected radio-button (set $value equal to null if you don't want to select an option)

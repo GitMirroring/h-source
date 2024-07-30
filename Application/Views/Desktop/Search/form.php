@@ -19,29 +19,6 @@
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
-
-	<script>
-	
-		$(document).ready(function() {
-			
-			$(".search_form table").append("<tr><td><input id=\"search_action_input\" type=\"submit\" name=\"action\" value=\"<?php echo gtext('Search by Model Name');?>\"></td></tr>");
-			
-			$("#search_action_input").click(function(){
-
-				var s_type = $("#search_type_input").attr("value");
-				var s_model = $("#search_model_input").attr("value");
-				var s_action = $("#search_action_input").attr("value");
-			
-				var s_url = "1/search/" + s_type + "/" + s_model;
-
-				location.href="<?php echo $this->baseUrl."/search/results/$lang/";?>"+s_url;
-				return false;
-			});
-			
-		});
-		
-	</script>
-
 	<div id="left">
 		
 		<div class="position_tree_box">
@@ -56,20 +33,18 @@
 			<div class="search_form_label">
 				<img class="search_img" src="<?php echo $this->baseUrl;?>/Public/Img/Glaze/viewmag.png"> <span class="span_search_desc"><?php echo gtext("search by");?> <b><?php echo gtext("model name");?></b></span>
 			</div>
-			<noscript>
-				<div id="search-model-nojs-div" class="noscript_notice">
-					you need javascript enabled in order to use the form below
-				</div>
-			</noscript>
-			<form method="GET">
+			<form action="<?php echo $this->baseUrl . "/search/bymodel/" . Lang::$current ; ?>" method="POST">
 				<table>
 					<tr>
 						<td><?php echo gtext("hardware type");?>:</td>
-						<td><?php echo Html_Form::select('type','',Hardware::getTypes(),"select_entry","search_type_input");?></td>
+						<td><?php echo Html_Form::select('type' , '' , Hardware::getTypes() , "select_entry") ; ?></td>
 					</tr>
 					<tr>
 						<td><?php echo gtext("the model name contains");?>:</td>
-						<td><?php echo Html_Form::input('model','','input_entry_search',"search_model_input");?></td>
+						<td><?php echo Html_Form::input('model' , '' , 'input_entry_search') ; ?></td>
+					</tr>
+					<tr>
+						<td><input type="submit" name="search_model" value="<?php echo gtext('Search by Model Name') ; ?>"></td>
 					</tr>
 				</table>
 			</form>
@@ -79,14 +54,14 @@
 			<div class="search_form_label">
 				<img class="search_img" src="<?php echo $this->baseUrl;?>/Public/Img/Glaze/viewmag.png"> <span class="span_search_desc"><?php echo gtext("search by");?> <b>vendorid:productid</b></span>
 			</div>
-			<form action="<?php echo $this->baseUrl."/search/pciid/".Lang::$current;?>" method="POST">
+			<form action="<?php echo $this->baseUrl."/search/bypciid/".Lang::$current;?>" method="POST">
 				<table>
 					<tr>
 						<td><?php echo gtext("VendorID:ProductID code of the device");?>:</td>
 						<td><?php echo Html_Form::input('pci_id','','input_entry_search');?></td>
 					</tr>
 					<tr>
-						<td><input type="submit" name="search_pciid" value="<?php echo gtext('Search by ID');?>"></td>
+						<td><input type="submit" name="search_pciid" value="<?php echo gtext('Search by ID') ; ?>"></td>
 					</tr>
 				</table>
 			</form>
@@ -96,7 +71,7 @@
 			<div class="search_form_label">
 				<img class="search_img" src="<?php echo $this->baseUrl;?>/Public/Img/Glaze/viewmag.png"> <span class="span_search_desc"><?php echo gtext("Analyze the output of the `lspci` command:");?></span>
 			</div>
-			<form action="<?php echo $this->baseUrl."/search/lspci/".Lang::$current;?>" method="POST">
+			<form action="<?php echo $this->baseUrl."/search/bylspci/".Lang::$current;?>" method="POST">
 				<?php echo gtext("Paste the output of the `lspci` command:");?>:
 				<span class="lspci_notice">lspci -vmmnn</span>
 				<p>

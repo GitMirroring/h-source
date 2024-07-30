@@ -97,7 +97,19 @@ class SearchController extends BaseController
 		
 	}
 
-	public function pciid($lang = 'en')
+	public function bymodel($lang = 'en')
+	{
+		if (isset($_POST['model']))
+		{
+			$clean['model'] = urlencode($this->request->post('model' , '' , 'sanitizeAll')) ;
+			$clean['type']  = urlencode($this->request->post('type'  , '' , 'sanitizeAll')) ;
+			$redirect_path  = "/search/results/$lang/1/search/" . $clean['type'] . "/" . $clean['model'] ;
+
+			$this->redirect($redirect_path , 0) ; // process will exit
+		}
+	}
+
+	public function bypciid($lang = 'en')
 	{
 		if (isset($_POST['pci_id']))
 		{
@@ -111,7 +123,7 @@ class SearchController extends BaseController
 		}
 	}
 
-	public function lspci($lang = 'en')
+	public function bylspci($lang = 'en')
 	{
 		if (isset($_POST['lspci']))
 		{

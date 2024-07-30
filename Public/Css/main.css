@@ -1724,10 +1724,6 @@ td.text_item_date
 	border-bottom:3px solid #8eb5df;
 	border-right:1px solid #8eb5df;
 }
-.lspci_item_found_compat
-{
-	padding-left:37px;
-}
 
 .search_result_model_name
 {
@@ -1739,30 +1735,17 @@ td.text_item_date
 	margin:5px;
 }
 
+#lspci-item-found td { vertical-align: top ; min-width: 36px ; }
+
 .lspci_item_not_found
 {
 	background: #ffe170;
 	border-bottom:3px solid #e8c224;
 	border-right:1px solid #e8c224;
 }
-.lspci_item_found_compat ul li
-{
-	list-style-type:none;
-}
-.lspci_item_found_compat ul
-{
-	margin:10px 20px;
-	padding:0px;
-}
 .found_ext
 {
 	margin-bottom:2em;
-}
-
-.lspci_item_found_compat a
-{
-	text-decoration:none;
-	font:normal 16px/1 sans-serif;
 }
 
 .last_modifications, .wiki_control_box

@@ -21,11 +21,14 @@
 ?>
 
 	<div id="right">
+		<?php
+			$is_update   = strcmp($this->action , 'update' ) === 0 ;
+			$is_by_pciid = strcmp($this->action , 'bypciid') === 0 ;
+			$is_by_lspci = strcmp($this->action , 'bylspci') === 0 ;
+		?>
 
-		<?php if (strcmp($this->action,'update') !== 0 and strcmp($this->action,'pciid') !== 0 and strcmp($this->action,'lspci') !== 0) { ?>
-		<div class="language_links_box">
-			<?php echo $language_links;?>
-		</div>
+		<?php if (! $is_update and ! $is_by_pciid and ! $is_by_lspci) { ?>
+		<div class="language_links_box"><?php echo $language_links ; ?></div>
 		<?php } ?>
 
 		<div class="version_div">

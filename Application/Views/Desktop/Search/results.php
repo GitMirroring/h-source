@@ -61,7 +61,7 @@
 
 			<?php if ($count === 0) { ?>
 				<?php
-					$is_by_pciid = strcmp($this->action , 'pciid') === 0 ;
+					$is_by_pciid = strcmp($this->action , 'bypciid') === 0 ;
 					$none_a_msg  = gtext("There are no devices in the database with the vendorid:productid code specified by you.") ;
 					$insert_msg  = gtext("Would you like to add it to the database?") ;
 					$insert_img  = Hardware::getIconFromType($type) ;

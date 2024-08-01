@@ -127,6 +127,7 @@ class Users_CheckAdmin {
 			case 'stolen':         $redirect_url = $this->_login  ; $msg = $stolen_msg     ; break ;
 			case 'retype':         $redirect_url = $this->_retype ; $msg = $retype_msg     ; break ;
 			case 'wait':           $redirect_url = $this->_login  ; $msg = $wait_msg       ; break ;
+			default:                                                                         return ;
 		}
 
 		(new HeaderObj())->redirect($redirect_url , $time , $msg) ; // process will exit

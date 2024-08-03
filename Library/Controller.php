@@ -200,6 +200,7 @@ class Controller {
 				'cookie_secure'			=> REG_COOKIE_SECURE
 			);
 			$this->s['registered'] = new Users_CheckAdmin($params);
+			$this->s['auth'] = $this->s['registered'] ; # TODO: rename 'registered' to 'auth' (better semantics)
 		}
 	}
 

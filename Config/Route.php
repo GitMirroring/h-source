@@ -35,6 +35,7 @@ class Route
 		'faq,page',
 		'home,index',
 		'image,captcha',
+		'image,badge',
 		'issues,viewall',
 		'issues,view',
 		'my,home',

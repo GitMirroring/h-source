@@ -887,6 +887,18 @@ ins
 	font:normal 14px/1.5 sans-serif,arial;
 }
 
+.users_meet_box
+{
+	margin:25px 30px;
+	padding:5px 20px;
+	background:#f6ea99;
+	border-bottom:1px solid #ed9f4a;
+	border-top:1px solid #ed9f4a;
+}
+#badges-div
+{
+	text-align: right ;
+}
 .meet_item
 {
 	margin:20px 0px;
@@ -916,14 +928,6 @@ ins
 {
 	font-weight:bold;
 	margin-bottom:30px;
-}
-.users_meet_box
-{
-	margin:25px 30px;
-	padding:5px 20px;
-	background:#f6ea99;
-	border-bottom:1px solid #ed9f4a;
-	border-top:1px solid #ed9f4a;
 }
 .delete_account_notice_box
 {

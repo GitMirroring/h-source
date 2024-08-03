@@ -66,11 +66,18 @@ class MeetController extends BaseController
 			
 			$this->whereArray['username'] = $clean['user'];
 			
-			$data['table'] = $this->m['ProfileModel']->select('regusers.e_mail,regusers.username,profile.*')->from('regusers inner join profile')->on('regusers.id_user = profile.created_by')->where($this->whereArray)->send();
-			
+			$data['table'] = $this->m['ProfileModel']                              ->
+			                 select('regusers.e_mail,regusers.username,profile.*') ->
+			                 from('regusers inner join profile')                   ->
+			                 on('regusers.id_user = profile.created_by')           ->
+			                 where($this->whereArray)                              ->
+			                 send()                                                 ;
+
+			$data['groups'] = $this->s['auth']->getGroupsForUser($clean['id_user']) ;
+
 			$data['meet_username'] = $clean['user'];
 			
-// 			javascript for moderator
+			// javascript for moderator
 			$data['md_javascript'] = "moderator_dialog(\"block\",\"user\");moderator_dialog(\"unblock\",\"user\");";
 		
 			$this->append($data);

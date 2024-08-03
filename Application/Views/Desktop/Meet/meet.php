@@ -57,14 +57,22 @@
 				echo "<a href=\"$profile_url\">$meet_username</a>" ;
 			?>
 		</div>
-	
+
 		<?php foreach ($table as $item) {?>
 		<div class="users_meet_box">
+			<div id="badges-div">
+			<?php foreach ($groups as $group) {
+					$group_name = ucfirst($group['reggroups']['name']) ;
+					$alt_text   = "Member of: $group_name" . "s" ;
+					$img_url    = "/image/badge?text=$group_name" ;
+					echo "<img class='badge' alt='$alt_text' src='$img_url' />" ;
+			} ?>
+			</div>
 
 			<div class="meet_item">
 				<div class="meet_item_inner">Username:</div> <?php echo $item['regusers']['username'];?>
 			</div>
-			
+
 			<?php if (strcmp($item['profile']['website'],'') !== 0) { ?>
 			<div class="meet_item">
 				<div class="meet_item_inner"><?php echo gtext("My website");?>:</div> <?php echo vitalizeUrl($item['profile']['website']);?>

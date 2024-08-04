@@ -162,9 +162,9 @@ class Model_Tree extends Model_Base {
 	public function selectId($id,$fields = null) {
 		$tempWhere = $this->where;
 		$this->setWhereQueryClause(array($this->_idFieldsArray[0] => (int)$id));
-		
-		$this->using = null;
-		
+
+		$this->using = array() ;
+
 		if (isset($fields))
 		{
 			$values = $this->getFields($fields,'other');

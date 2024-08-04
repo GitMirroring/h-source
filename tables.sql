@@ -282,15 +282,15 @@ CREATE TABLE IF NOT EXISTS `profile` (
   `id_prof` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `created_by` int(11) NOT NULL,
   `creation_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `update_date` datetime NOT NULL,
-  `real_name` varchar(100) NOT NULL,
-  `where_you_are` varchar(100) NOT NULL,
-  `birth_date` varchar(100) NOT NULL,
-  `fav_distro` varchar(100) NOT NULL,
-  `projects` text NOT NULL,
+  `update_date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `real_name` varchar(100) NOT NULL DEFAULT '',
+  `where_you_are` varchar(100) NOT NULL DEFAULT '',
+  `birth_date` varchar(100) NOT NULL DEFAULT '',
+  `fav_distro` varchar(100) NOT NULL DEFAULT '',
+  `projects` text NOT NULL DEFAULT '',
   `publish_mail` char(4) NOT NULL DEFAULT 'no',
-  `description` text NOT NULL,
-  `website` varchar(100) NOT NULL,
+  `description` text NOT NULL DEFAULT '',
+  `website` varchar(100) NOT NULL DEFAULT '',
   `send_notification` char(4) NOT NULL DEFAULT 'yes',
   PRIMARY KEY (`id_prof`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
@@ -539,9 +539,15 @@ ALTER TABLE `regusers_groups`
 --
 -- Constraints for table `wiki_users`
 --
-ALTER TABLE `wiki_users`
+  ALTER TABLE `wiki_users`
   ADD CONSTRAINT `wiki_users_ibfk_1` FOREIGN KEY (`id_wiki`) REFERENCES `wiki` (`id_wiki`) ON DELETE CASCADE,
   ADD CONSTRAINT `wiki_users_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
+
+--
+-- Constraints for table `profile`
+--
+  ALTER TABLE `profile`
+    ADD CONSTRAINT `profile_ibfk_1` FOREIGN KEY (`id_group`) REFERENCES `group` (`id_group`) ON DELETE CASCADE ;
 
 --
 -- Constraints for table `regsessions`
@@ -555,7 +561,9 @@ ALTER TABLE `regsessions`
 ALTER TABLE `regsessions`
   ADD CONSTRAINT `regsessions_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `regusers` (`id_user`) ON DELETE CASCADE ;
 
-
+--
+-- Vendors
+--
 create table vendors (
 	id_vendor INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	creation_date timestamp default CURRENT_TIMESTAMP,

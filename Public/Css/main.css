@@ -144,9 +144,14 @@ div#right
 	margin:5px 0px;
 	color:#808080;
 }
-.user_logged
+.statistics-table
 {
-	margin-left:55px;
+	width:100%;
+	margin-left:1em;
+}
+.total-td
+{
+	text-align:right;
 	color:black;
 	font-weight:bold;
 }

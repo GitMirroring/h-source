@@ -137,7 +137,7 @@
 				<?php echo gtext("hardware in the database");?>:
 			</div>
 			
-			<table width="100%">
+			<table id="hardware-stats-table" class="statistics-table">
 				<?php
 					$n_total = 0 ;
 					foreach ($stat as $type => $number)
@@ -147,18 +147,33 @@
 						$n_total += $number                   ; ?>
 					<tr>
 						<td><?php echo $header ; ?></td>
-						<td id="<?php echo $html_id ; ?>" align="right"><?php echo "<b>" . $number . "</b>" ; ?></td>
+						<td id="<?php echo $html_id ; ?>" class="total-td"><?php echo $number ; ?></td>
 					</tr>
 				<?php } ?>
 				<tr>
 					<td><?php echo gtext("<b>TOTAL</b>");?></td>
-					<td id="n-total-td" align="right"><?php echo "<b>".$n_total."</b>";?></td>
+					<td id="n-total-hardware-td" class="total-td"><?php echo $n_total ; ?></td>
 				</tr>
 			</table>
-			
+
 			<div class="statistics_hard_title">
-				<?php echo gtext("users logged");?>: <span class="user_logged"><?php echo $numbLogged;?></span>
+				<?php echo gtext("users logged-in") . ":" ; ?>
 			</div>
+			<table id="login-stats-table" class="statistics-table">
+				<tr>
+					<td><?php echo gtext("members")    ; ?></td>
+					<td id="n-regular-td"     class="total-td"><?php echo $n_regular_users_logged    ; ?></td>
+				</tr>
+				<tr>
+					<td><?php echo gtext("moderators") ; ?></td>
+					<td id="n-privileged-td"  class="total-td"><?php echo $n_privileged_users_logged ; ?></td>
+				</tr>
+				<tr>
+					<td><?php echo gtext("<b>TOTAL</b>");?></td>
+					<td id="n-total-users-td" class="total-td"><?php echo $n_regular_users_logged    +
+					                                                      $n_privileged_users_logged ; ?></td>
+				</tr>
+			</table>
 		</div>
 
 		

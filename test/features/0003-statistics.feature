@@ -1,7 +1,8 @@
 Feature: Statistics and History
 
   Background:
-  Given a user: "htest-user" is registered
+  Given a moderator: "htest-moderator" is registered
+  And   a user: "htest-user" is registered
   And   a 'laptop' item exists for "Olimex Teres"
   And   a 'wifi' item exists for "Libre PCI Wifi"
 
@@ -10,17 +11,36 @@ Feature: Statistics and History
   Given I am not logged in
   And   I visit the home page
   Then  I should see the text: "website statistics:"
-  And   I should see the text: "users logged:" within: 'website statistics'
-  And   I note the number of users logged-in
+  And   I should see the text: "users logged-in:" within: 'user statistics'
+  And   I note the number of 'members' logged-in
+  And   I note the number of 'moderators' logged-in
+  And   I note the number of 'users' logged-in
   When  I log in as: "htest-user"
   And   I visit the home page
-  Then  I should see that the number of users logged-in has increased by: 1
+  Then  I should see that the number of 'members' logged-in has increased by: 1
+  And   I should see that the number of 'users' logged-in has increased by: 1
+  But   I should see that the number of 'moderators' logged-in has not increased
+
+  When  I note the number of 'members' logged-in
+  And   I note the number of 'users' logged-in
+  And   I log out
+  Then  I should see that the number of 'members' logged-in has decreased by: 1
+  Then  I should see that the number of 'users' logged-in has decreased by: 1
+
+  When  I note the number of 'members' logged-in
+  And   I note the number of 'moderators' logged-in
+  And   I note the number of 'users' logged-in
+  And   I log in as: "htest-moderator"
+  And   I visit the home page
+  Then  I should see that the number of 'moderators' logged-in has increased by: 1
+  And   I should see that the number of 'users' logged-in has increased by: 1
+  But   I should see that the number of 'members' logged-in has not increased
 
 
   Scenario: Hardware Statistics
   Given I visit the home page
   Then  I should see the text: "website statistics:" within: 'website statistics'
-  And   I should see the text: "hardware in the database:" within: 'website statistics'
+  And   I should see the text: "hardware in the database:" within: 'hardware statistics'
   And   I should see that the number of 'laptop' items in the DB is: 1
   And   I should see that the number of 'wifi' items in the DB is: 1
   And   I should see that the number of 'total' items in the DB is: 2
@@ -37,8 +57,8 @@ Feature: Statistics and History
   Scenario: Hardware Recent History
   Given I visit the home page
   Then  I should see the text: "last modifications" within: 'last modifications'
-  And   I should see the text: "Olimex Teres by htest-user" within: 'website statistics'
-  And   I should see the text: "Libre PCI Wifi by htest-user" within: 'website statistics'
+  And   I should see the text: "Olimex Teres by htest-user" within: 'last modifications'
+  And   I should see the text: "Libre PCI Wifi by htest-user" within: 'last modifications'
 
 
   Scenario: Hardware History

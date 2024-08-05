@@ -131,14 +131,27 @@ class Users_CheckAdmin {
 		(new HeaderObj())->redirect($redirect_url , $time , $msg) ; // process will exit
 	}
 
+	public function getGroupsForUser($id_user)
+	{
+		$users_table  = $this->_usersTable ;
+		$groups_table = $this->_groupsTable ;
+		$join_table   = $this->_manyToManyTable ;
+		$tables       = $users_table . ','.$groups_table . ',' . $join_table ;
+		$fields       = $groups_table . '.name' ;
+		$where        = "$users_table.id_user   = $join_table.id_user  AND " .
+		                "$groups_table.id_group = $join_table.id_group AND " .
+		                "$users_table.id_user   = $id_user"                  ;
+		$groups       = $this->_db->select($tables , $fields , $where) ;
+
+		return $groups ;
+	}
+
 	//load the groups of the logged-in user
 	private function obtainGroups()
 	{
-		$tables = $this->_usersTable.','.$this->_groupsTable.','.$this->_manyToManyTable;
-		$fields = $this->_groupsTable.'.name';
-		$where = $this->_usersTable.'.id_user='.$this->_manyToManyTable.'.id_user and '.$this->_groupsTable.'.id_group='.$this->_manyToManyTable.'.id_group and '.$this->_usersTable.'.id_user='.$this->status['id_user'];
-		$groups = $this->_db->select($tables,$fields,$where);
+		$groups = $this->getGroupsForUser($this->status['id_user']) ;
 		$this->status['groups'] = array();
+
 		foreach ($groups as $group)
 		{
 			$this->status['groups'][] = $group[$this->_groupsTable]['name'];
@@ -222,16 +235,28 @@ class Users_CheckAdmin {
 		return false;
 	}
 
-	//get an array containing all the users currently logged
+	//get an array of arrays containing all the users currently logged
+	//[ $regular_users , $privileged_users ]
 	public function getUsersLogged()
 	{
-		$usersLogged = array();
-		$data=$this->_db->select($this->_usersTable.','.$this->_sessionsTable,'DISTINCT '.$this->_usersTable.'.username',$this->_usersTable.".id_user=".$this->_sessionsTable.".id_user");
-		foreach ($data as $row)
+		$users_table      = $this->_usersTable ;
+		$sessions_table   = $this->_sessionsTable ;
+		$tables           = "$users_table , $sessions_table" ;
+		$fields           = "DISTINCT $users_table.id_user , $users_table.username" ;
+		$where            = "$users_table.id_user = $sessions_table.id_user" ;
+		$result           = $this->_db->select($tables , $fields , $where) ;
+		$privileged_users = array() ;
+		$regular_users    = array() ;
+
+		foreach ($result as $row)
 		{
-			$usersLogged[] = $row[$this->_usersTable]['username'];
+			$groups = $this->getGroupsForUser($row[$users_table]['id_user']) ;
+
+			if (count($groups)) $privileged_users[] = $row[$users_table]['username'] ;
+			else                $regular_users[]    = $row[$users_table]['username'] ;
 		}
-		return $usersLogged;
+
+		return array($regular_users , $privileged_users) ;
 	}
 
 	//get the password of the current user

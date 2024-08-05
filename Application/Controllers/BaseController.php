@@ -224,9 +224,12 @@ class BaseController extends Controller
 		
 		$data['stat'] = $hard->clear()->select('type,count(*) AS numb')->where(array('-deleted'=>'no','cleared'=>'no'))->groupBy('type')->toList('type','aggregate.numb')->send();
 		
-		$logged = $this->s['registered']->getUsersLogged();
-		
-		$data['numbLogged'] = count($logged);
+		$users_logged     = $this->s['registered']->getUsersLogged() ;
+		$regular_users    = $users_logged[0] ;
+		$privileged_users = $users_logged[1] ;
+
+		$data['n_regular_users_logged']    = count($regular_users   ) ;
+		$data['n_privileged_users_logged'] = count($privileged_users) ;
 
 		//render the boxes inside the right column
 		$data['htmlRightBox'] = $this->getModule(array('right_column'));

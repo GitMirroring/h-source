@@ -26,184 +26,144 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class EmailOut
 {
-	static public $useSMTP = true;
-
-	static public $emailServer = "";
-
-	static public $emailLogin = "";
-
-	static public $emailPassword = "";
-
-	static public $emailFrom = "noreply@example.org";
-
-	static public $confirmTime = 3600;
+  public const USE_SMTP       = true ;
+  public const EMAIL_SERVER   = "" ;
+  public const EMAIL_PORT     = 25 ;
+  public const EMAIL_LOGIN    = "" ;
+  public const EMAIL_PASSWORD = "" ;
+  public const EMAIL_FROM     = "noreply@example.org" ;
+  public const CONFIRM_TIME   = 3600 ;
 
 
-	public static function getTransport()
-	{
-		if (EmailOut::$useSMTP)
-		{
-			return Swift_SmtpTransport::newInstance(EmailOut::$emailServer, 25)->setUsername(EmailOut::$emailLogin)->setPassword(EmailOut::$emailPassword);
-		}
-		else
-		{
-			return Swift_MailTransport::newInstance();
-		}
-	}
+  private static function sendMail($recipients , $subject , $body)
+  {
+    $is_batch = (gettype($recipients) == 'array') ? 1 : 0 ;
+    $host     = EmailOut::EMAIL_SERVER ;
+    $port     = EmailOut::EMAIL_PORT ;
+    $from     = EmailOut::EMAIL_FROM ;
+    $to       = ($is_batch) ? $recipients : array($recipients) ;
 
-	static public function confirm($username,$e_mail,$id_user,$token)
-	{
-		require_once (ROOT.'/External/swiftmailer/lib/swift_required.php');
+    # NOTE: this method may throw an exception, eg: if mis-configured
+    #       it will be caught in Call.php, logged, and displayed to the user
+    $transport = (EmailOut::USE_SMTP)                             ?
+                 Swift_SmtpTransport::newInstance($host , $port) ->
+                 setUsername(EmailOut::EMAIL_LOGIN   )           ->
+                 setPassword(EmailOut::EMAIL_PASSWORD)            :
+                 Swift_MailTransport::newInstance()               ;
+    $mailer    = Swift_Mailer::newInstance($transport) ;
+    $message   = Swift_Message::newInstance()       ->
+                 setSubject($subject)               ->
+                 setFrom(array($from => $siteName)) ->
+                 setTo($to)                         ->
+                 setBody($body)                      ;
+    $result = ($is_batch ) ? $mailer->batchSend($message) :
+                             $mailer->send     ($message) ;
 
-		$clean['username'] = sanitizeAll($username);
-		$clean['id_user'] = (int)$id_user;
-		$clean['token'] = sanitizeAll($token);
+    return $result ;
+  }
 
-		$siteName = Website::$generalName;
-		$siteMail = EmailOut::$emailLogin;
 
-		$mess = gtext("Hello,\n\nyou have registered an account at")." $siteName ".gtext("with the following data:\nusername: ").$clean['username']."\n\n".gtext("in order to confirm the registration of the new account please follow the link below")."\n".Url::getRoot()."users/confirm/".Lang::$current."/".$clean['id_user']."/".$clean['token']."\n\n".gtext("If you don't want to confirm the account registration\nthen wait one hour and your username and e-mail will be deleted from the database")."\n\n".gtext("If you received this e-mail for error, please simply disregard this message");
+  static public function confirm($username , $e_mail , $id_user , $confirm_url)
+  {
+    require_once (ROOT . '/External/swiftmailer/lib/swift_required.php') ;
 
-		$message = Swift_Message::newInstance()->setSubject('['.Website::$projectName.'] '.gtext("account registration"))->setFrom(array(EmailOut::$emailFrom => $siteName))->setTo(array($e_mail))->setBody($mess);
+    $clean['username'   ] = sanitizeAll($username) ;
+    $clean['id_user'    ] = (int)$id_user ;
+    $clean['confirm_url'] = sanitizeAll($confirm_url) ;
+    $siteName             = Website::$generalName ;
 
-		//Create the Transport
-		$transport = self::getTransport();
+    $subject  = '[' . Website::$projectName . '] ' . gtext("account registration") ;
+    $body     = gtext("Someone wants to register an account at") . " $siteName "                  .
+                gtext("with the following data:\nusername: ") . $clean['username'] . "\n"         .
+                gtext("email: ") . $e_mail . "\n\n"                                               .
+                gtext("In order to confirm the registration of the new account, "                 .
+                      "please follow the link below") . "\n\n"                                    .
+                $confirm_url . "\n\n"                                                             .
+                gtext("If you don't confirm the account registration within one hour, "           .
+                       "that user-name and e-mail address will not be retained.") . "\n\n"        .
+                gtext("If you received this e-mail erroneously, you may disregard this message.") ;
+    $result  = EmailOut::sendMail($e_mail , $subject , $body) ;
 
-		//Create the Mailer using your created Transport
-		$mailer = Swift_Mailer::newInstance($transport);
+    return (!! $result) ;
+  }
 
-		//Send the message
-		$result = $mailer->send($message);
+  static public function sendnew($username , $e_mail , $id_user , $confirm_url)
+  {
+    require_once (ROOT . '/External/swiftmailer/lib/swift_required.php') ;
 
-		if ($result)
-		{
-			return true;
-		}
-		else
-		{
-			return false;
-		}
-	}
+    $clean['username'   ] = sanitizeAll($username) ;
+    $clean['id_user'    ] = (int)$id_user ;
+    $clean['confirm_url'] = sanitizeAll($confirm_url) ;
+    $siteName             = Website::$generalName ;
 
-	static public function sendnew($username,$e_mail,$id_user,$token)
-	{
-		require_once (ROOT.'/External/swiftmailer/lib/swift_required.php');
+    $subject = '[' . Website::$projectName . '] ' . gtext("request a new password") ;
+    $body    = gtext("You have requested a new password for ") . $siteName          . ".\n"                .
+               gtext("Your user-name is: ") . "\n"             . $clean['username'] . "\n\n"               .
+               gtext("in order to obtain a new password for your account follow the link below:") . "\n\n" .
+               $confirm_url . "\n\n"                                                                       .
+               gtext("If you don't want to change the password, simply discard this message.")             ;
+    $result  = EmailOut::sendMail($e_mail , $subject , $body) ;
 
-		$clean['username'] = sanitizeAll($username);
-		$clean['id_user'] = (int)$id_user;
-		$clean['token'] = sanitizeAll($token);
+    return (!! $result) ;
+  }
 
-		$siteName = Website::$generalName;
-		$siteMail = EmailOut::$emailLogin;
+  static public function sendpassword($username , $e_mail , $password)
+  {
+    require_once (ROOT . '/External/swiftmailer/lib/swift_required.php') ;
 
-		$mess = "Hello,\n\nyou have requested a new password for your account at $siteName.\nYour username is:\n".$clean['username']."\n\nin order to obtain a new password for your account follow the link below\n".Url::getRoot()."users/change/".Lang::$current."/".$clean['id_user']."/".$clean['token']."\n\nIf you don't want to change the password then disregard this mail\n";
+    $clean['username'] = sanitizeAll($username) ;
+    $clean['password'] = sanitizeAll($password) ;
+    $siteName          = Website::$generalName ;
 
-		$message = Swift_Message::newInstance()->setSubject('['.Website::$projectName.'] request a new password')->setFrom(array(EmailOut::$emailFrom => $siteName))->setTo(array($e_mail))->setBody($mess);
+    $subject = '[' . Website::$projectName . '] ' . gtext("get your new password") ;
+    $body    = gtext("You have requested a new password for ") . $siteName          . ".\n" .
+               gtext("Your user-name is: ")   . "\n"           . $clean['username'] . "\n"  .
+               gtext("Your new password is:") . "\n"           . $clean['password'] . "\n"  ;
+    $result  = EmailOut::sendMail($e_mail , $subject , $body) ;
 
-		//Create the Transport
-		$transport = self::getTransport();
+    return (!! $result) ;
+  }
 
-		//Create the Mailer using your created Transport
-		$mailer = Swift_Mailer::newInstance($transport);
+  static public function sendTalkNotice($who , $e_mails , $id_hard)
+  {
+    require_once (ROOT . '/External/swiftmailer/lib/swift_required.php') ;
 
-		//Send the message
-		$result = $mailer->send($message);
+    $who      = sanitizeAll($who) ;
+    $id_hard  = (int)$id_hard ;
+    $siteName = Website::$generalName ;
+    $urls     = getUrlsFromIdHard($id_hard) ;
 
-		if ($result)
-		{
-			return true;
-		}
-		else
-		{
-			return false;
-		}
-	}
+    $subject = "[" . Website::$projectName . "] $who " . gtext("sent a notice to your attention") ;
+    $body    = $who . " " .
+               gtext("has added a message to the talk page of a device, to which you have contributed.") . "\n\n" .
+               gtext("The entire conversation is here:") . "\n\n" . $urls['urlTalk'] . "\n\n" .
+               gtext("The device page is here:")         . "\n\n" . $urls['urlView'] . "\n\n" .
+               gtext("P.S: you can disable these mail notifications in your control panel.")  ;
+    $result  = EmailOut::sendMail($e_mails , $subject , $body) ;
 
-	static public function sendpassword($username,$e_mail,$password)
-	{
-		require_once (ROOT.'/External/swiftmailer/lib/swift_required.php');
+    return (!! $result) ;
+  }
 
-		$clean['username'] = sanitizeAll($username);
-		$clean['password'] = sanitizeAll($password);
+  static public function sendWikiTalkNotice($who , $e_mails , $id_wiki)
+  {
+    require_once (ROOT . '/External/swiftmailer/lib/swift_required.php') ;
 
-		$siteName = Website::$generalName;
-		$siteMail = EmailOut::$emailLogin;
+    $who        = sanitizeAll($who) ;
+    $id_wiki    = (int)$id_wiki ;
+    $siteName   = Website::$generalName ;
+    $wiki       = new WikiModel() ;
+    $pageUrl    = $wiki->toWikiPage($id_wiki) ;
+    $domainName = rtrim(Url::getRoot(),"/") ;
+    $talkUrl    = $domainName . "/wiki/talk/" . Lang::$current . "/$id_wiki" ;
 
-		$mess = "Hello,\n\nyou have requested a new password for your account to $siteName.\nYour username is:\n".$clean['username']."\n\nYour new password is:\n".$clean['password']."\n";
+    $subject = "[" . Website::$projectName . "] $who " . gtext("sent a notice to your attention") ;
+    $body    = $who . " "                                                                                       .
+               gtext("has added a message to the talk page of a wiki, to which you have contributed.") . "\n\n" .
+               gtext("The entire conversation is here:") . "\n\n$talkUrl\n\n"                                   .
+               gtext("The wiki page is here:")           . "\n\n$pageUrl\n\n"                                   .
+               gtext("P.S: you can disable these mail notifications in your control panel.")                    ;
+    $result  = EmailOut::sendMail($e_mails , $subject , $body) ;
 
-		$message = Swift_Message::newInstance()->setSubject('['.Website::$projectName.'] get your new password ')->setFrom(array(EmailOut::$emailFrom => $siteName))->setTo(array($e_mail))->setBody($mess);
-
-		//Create the Transport
-		$transport = self::getTransport();
-
-		//Create the Mailer using your created Transport
-		$mailer = Swift_Mailer::newInstance($transport);
-
-		//Send the message
-		$result = $mailer->send($message);
-
-		if ($result)
-		{
-			return true;
-		}
-		else
-		{
-			return false;
-		}
-	}
-
-	static public function sendTalkNotice($who,$e_mails,$id_hard)
-	{
-		require_once (ROOT.'/External/swiftmailer/lib/swift_required.php');
-
-		$who = sanitizeAll($who);
-		$id_hard = (int)$id_hard;
-
-		$siteName = Website::$generalName;
-		$siteMail = EmailOut::$emailLogin;
-
-		$urls = getUrlsFromIdHard($id_hard);
-
-		$mess = "$who has added a message to the talk page of a device you have contributed to maintain at $siteName\n\nThe whole conversation is here:\n\n".$urls['urlTalk']."\n\nThe device page is here:\n\n".$urls['urlView']."\n\nBest regards\nthe ".Website::$projectName." team\n\nP.S: you can disable the mail notifications in the profile page of your control panel";
-
-		$message = Swift_Message::newInstance()->setSubject("[".Website::$projectName."] $who sent a notice to your attention")->setFrom(array(EmailOut::$emailFrom => $siteName))->setTo($e_mails)->setBody($mess);
-
-		//Create the Transport
-		$transport = self::getTransport();
-
-		//Create the Mailer using your created Transport
-		$mailer = Swift_Mailer::newInstance($transport);
-
-		//Send the message
-		$result = $mailer->batchSend($message);
-	}
-
-	static public function sendWikiTalkNotice($who,$e_mails,$id_wiki)
-	{
-		require_once (ROOT.'/External/swiftmailer/lib/swift_required.php');
-
-		$who = sanitizeAll($who);
-		$id_wiki = (int)$id_wiki;
-
-		$siteName = Website::$generalName;
-		$siteMail = EmailOut::$emailLogin;
-
-		$wiki = new WikiModel();
-		$pageUrl = $wiki->toWikiPage($id_wiki);
-		$domainName = rtrim(Url::getRoot(),"/");
-		$talkUrl = $domainName."/wiki/talk/".Lang::$current."/$id_wiki";
-
-		$mess = "$who has added a message to the talk page of a wiki page you have contributed to maintain at $siteName\n\nThe whole conversation is here:\n\n".$talkUrl."\n\nThe wiki page is here:\n\n".$pageUrl."\n\nBest regards\nthe ".Website::$projectName." team\n\nP.S: you can disable the mail notifications in the profile page of your control panel";
-
-		$message = Swift_Message::newInstance()->setSubject("[".Website::$projectName."] $who sent a notice to your attention")->setFrom(array(EmailOut::$emailFrom => $siteName))->setTo($e_mails)->setBody($mess);
-
-		//Create the Transport
-		$transport = self::getTransport();
-
-		//Create the Mailer using your created Transport
-		$mailer = Swift_Mailer::newInstance($transport);
-
-		//Send the message
-		$result = $mailer->batchSend($message);
-	}
+    return (!! $result) ;
+  }
 }

@@ -60,12 +60,6 @@ PATHS = { 'home'                 => '/'                           ,
           'hardware history'     => '/special/modifications/en'   }
 URLS  = PATHS.transform_values { | path | HOST_URL + path }
 
-# mappings of MVCs to display strings on the "website statistics" pane
-# WIP: - only those which have tests are handled
-DISPLAY_TOTALS = { 'laptop' => "Notebooks"  ,
-                   'wifi'   => "Wifi cards" ,
-                   'total'  => "TOTAL"      }
-
 # mappings of MVCs to breadcrumb display strings
 # eg: "Home » #{BREADCRUMBS[type]} » #{DISPLAY_NAMES[type]}"
 # though DISPLAY_NAMES are used in several other places
@@ -110,11 +104,15 @@ ELEMENTS     = { # indexed by element text:
                  'logged in'            => '.login_box_logged'               ,
                  'login controls'       => '.login_table_box'                ,
                  'n laptop'             => '#n-notebook-td'                  ,
-                 'n logged-in'          => 'span.user_logged'                ,
-                 'n total'              => '#n-total-td'                     ,
+                 'n members'            => '#n-regular-td'                   ,
+                 'n moderators'         => '#n-privileged-td'                ,
+                 'n users'              => '#n-total-users-td'               ,
+                 'n total'              => '#n-total-hardware-td'            ,
                  'n wifi'               => '#n-wifi-td'                      ,
                  'notice'               => 'div.alert'                       ,
                  'preview'              => '.description_preview'            ,
+                 'hardware statistics'  => '#hardware-stats-table'           ,
+                 'user statistics'      => '#login-stats-table'              ,
                  'website statistics'   => '.statistics_ext_box'             }
 
 VIDDIDS = { 'Libre PCI Wifi'     => { :viddid => "#{TEST_VENDOR_ID   }:0001" , :module => 'libre-wifi' } ,
@@ -140,7 +138,7 @@ ANON_DEVICE_MSG = "You are not a registered user or you have not logged in. Your
 
 # locators
 
-def scrape_page_text locator
+def scrape_element_text locator
   ((Nokogiri::HTML page.html).css locator).text
 end
 
@@ -285,9 +283,9 @@ end
 
 ## Given ##
 
-# FIXME: distinguish moderator from member
 Given /^a moderator: "([^"]+)" is registered$/ do | login |
   step "a user: \"#{login}\" is registered"
+  (expect page).to have_css "img[alt='Member of: Moderators']"
 end
 
 Given /^a user: "([^"]+)" is registered$/ do | login |
@@ -489,20 +487,21 @@ When /^I select the "([^"]+)" option for "([^"]+)"$/ do | option , options_set |
   select option , :from => options_set
 end
 
-When /^I note the number of users logged-in$/ do
-  @n_users_logged = (scrape_page_text ELEMENTS['n logged-in']).to_i
+When /^I note the number of '([^']+)'$/ do | type |
+  if ELEMENTS.keys.include? "n #{type}"
+    n_items = (scrape_element_text ELEMENTS["n #{type}"]).to_i
+    instance_variable_set "@n_#{type}" , n_items
+  elsif
+    log_error "TODO: no 'ELEMENTS' defined for #{stats} type: 'n #{type}'" ; fail ;
+  end
+end
+
+When /^I note the number of '([^']+)' logged-in$/ do | type |
+  step "I note the number of '#{type}'"
 end
 
 When /^I note the number of '([^']+)' items in the DB$/ do | type |
-  if DISPLAY_TOTALS.keys.include? type
-    text    = DISPLAY_TOTALS[type]
-    n_items = (scrape_page_text ELEMENTS["n #{type}"]).to_i
-    instance_variable_set "@n_#{type}_items" , n_items
-
-    step "I should see the text: \"#{text} #{n_items}\" within: '#{ELEMENTS['website statistics']}'"
-  else
-    log_error "TODO: no 'ELEMENTS' defined for hardware type: '#{type}'" ; fail ;
-  end
+  step "I note the number of '#{type}'"
 end
 
 When /^I do nothing else$/ do true ; end ;
@@ -541,6 +540,16 @@ Then /^I should be on the '([^']+)' talk page for "([^"]+)"$/ do | type , name |
   item_name   = (item_name.gsub TEST_HARDWARE_PREFIX , '').gsub '-' , ' '
 
   (expect item_name).to eq name
+
+# prev:
+  # initial_path = current_path
+  # dest_path    = PATHS["#{type} talk"]
+  # id_rx        = /.*#{dest_path}([0-9]+)\/.*/
+  #
+  # step "I visit the show '#{type}' page for \"#{name}\""
+  # click_link FAKE_BUTTONS['talk'] , :href => id_rx
+  #
+  # (expect current_path).to eq initial_path
 end
 
 Then /^I should still be on the (.+) page$/ do | page |
@@ -556,8 +565,6 @@ Then /^I should see the text: "([^"]+)"$/ do | text |
     log_error "the within: term is ambiguous - text='#{text}'"
     return false
   end
-
-puts "I should see the text=#{text}"
 
   text , html = normalize_web text , page.html
 
@@ -634,34 +641,43 @@ Then /^I should( not)? see the issues table$/ do | should_not |
 end
 
 Then /^I should see that the number of '([^']+)' items in the DB is: ([0-9]+)$/ do | type , n_items |
-  if DISPLAY_TOTALS.keys.include? type
-    text = DISPLAY_TOTALS[type]
+  if ELEMENTS.keys.include? "n #{type}"
+      actual_n_items = (scrape_element_text ELEMENTS["n #{type}"]).to_i
 
-    step "I should see the text: \"#{text} #{n_items}\" within: '#{ELEMENTS['website statistics']}'"
+      (expect actual_n_items).to eq n_items.to_i
   else
     log_error "TODO: no 'ELEMENTS' defined for hardware type: '#{type}'" ; fail ;
   end
 end
 
-Then /^I should see that the number of users logged-in has increased by: ([0-9]+)$/ do | n_inc |
-  # NOTE: 'I note the number of users logged-in' must be called first
-  n_users_logged  = @n_users_logged + n_inc.to_i
-  @n_users_logged = n_users_logged if (scrape_page_text ELEMENTS['n logged-in']).to_i == n_users_logged
-
-  step "I should see the text: \"#{n_users_logged}\" within: '#{ELEMENTS['n logged-in']}'"
-end
-
-Then /^I should see that the number of '([^']+)' items in the DB has increased by: ([0-9]+)$/ do | type , n_inc |
-  # NOTE: 'I note the number of '.*' items in the DB' must be called first
-  if DISPLAY_TOTALS.keys.include? type
-    expected_n_items = (instance_variable_get "@n_#{type}_items") + n_inc.to_i
-    actual_n_items   = (scrape_page_text ELEMENTS["n #{type}"]).to_i
-    instance_variable_set "@n_#{type}_items" , actual_n_items if actual_n_items == expected_n_items
+Then /^I should see that the number of '([^']+)' has increased by: ([0-9-]+)$/ do | type , n_inc |
+  if ELEMENTS.keys.include? "n #{type}"
+    expected_n_items = (instance_variable_get "@n_#{type}") + n_inc.to_i
+    actual_n_items   = (scrape_element_text ELEMENTS["n #{type}"]).to_i
+    instance_variable_set "@n_#{type}" , actual_n_items if actual_n_items == expected_n_items
 
     (expect actual_n_items).to eq expected_n_items
   else
-    log_error "TODO: no 'ELEMENTS' defined for hardware type: '#{type}'" ; fail ;
+    log_error "TODO: no 'ELEMENTS' defined for 'n #{type}'" ; fail ;
   end
+end
+
+Then /^I should see that the number of '([^']+)' logged-in has increased by: ([0-9-]+)$/ do | type , n_inc |
+  # NOTE: /I note the number of '' logged-in/ must be called first
+  step "I should see that the number of '#{type}' has increased by: #{n_inc}"
+end
+
+Then /^I should see that the number of '([^']+)' items in the DB has increased by: ([0-9]+)$/ do | type , n_inc |
+  # NOTE: /I note the number of '' items in the DB/ must be called first
+  step "I should see that the number of '#{type}' has increased by: #{n_inc}"
+end
+
+Then /^I should see that the number of '([^']+)' logged-in has decreased by: ([0-9]+)$/ do | type , n_inc |
+  step "I should see that the number of '#{type}' logged-in has increased by: #{n_inc.to_i * -1}"
+end
+
+Then /^I should see that the number of '([^']+)' logged-in has not increased$/ do | type |
+  step "I should see that the number of '#{type}' logged-in has increased by: 0"
 end
 
 Then /^I should see that the number of '([^']+)' items in the DB has not increased$/ do | type |

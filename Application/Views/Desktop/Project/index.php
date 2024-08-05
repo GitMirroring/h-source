@@ -25,21 +25,81 @@
   </div>
 
   <div class="credits_external_box">
-    <div class="credits_item_title">
-      Why:
-    </div>
-
+    <div class="credits_item_title">Why:</div>
     <div class="credits_item_description">
       The h-node project has been created to help the free software movement by creating an archive of all the hardware that can work with a <a href="http://www.gnu.org/distros/free-distros.html">fully free operating system</a>.
+      <br/><br/>
+      Also thanks to all of you who have believed in the project since its inception, and to all of you who have contributed or will in the future.
     </div>
 
-    <div class="credits_item_title">
-      Who:
-    </div>
-
+    <div class="credits_item_title">Who (this instance):</div>
     <div class="credits_item_description">
-      Antonio Gallo (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>tonicucoz">tonicucoz</a>), h-node.com source code developer, Giulia Fanin (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>Julia">Julia</a>), designer of the website layout and icons (thanks for your advice and support), Luis Alberto Guzman Garcia (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>Ark74">Ark74</a>), member of the Spanish translation team (thanks for all of your useful ideas and suggestions), Henri (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>Hardisk">Hardisk</a>), member of the French translation team, Joerg Kohne (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>joeko">joeko</a>), member of the German translation team, Benjamin Rochefort (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>oysterboy">oysterboy</a>), member of the French translation team, Kostas Mousafiris (<a href="<?php echo $this->baseUrl."/meet/user/$lang/";?>kosmous">kosmous</a>), member of the Greek translation team.
-      <br />Also thanks to all of you who have believed in the project since it was born and to all of you who gave, give and will give their contribution.
+      <table class="acks-table">
+        <th>Admins:</th>
+        <?php
+          foreach (Website::ADMINS as $name => $login)
+            echo "<tr><td>$name" .
+                 (($login == '') ? '' : " (" . ProfileModel::profile_link($login) . ")") .
+                 "</td></tr>" ;
+        ?>
+      </table><br/>
+      <table class="acks-table">
+        <th>Moderators:</th>
+        <tr><td>
+        <?php
+          foreach (Website::MODERATORS as $login)
+            echo ProfileModel::profile_link($login) . " " ;
+        ?>
+        </td></tr>
+      </table>
+    </div>
+
+    <div class="credits_item_title">Who (upstream):</div>
+    <div class="credits_item_description">
+      <table class="acks-table">
+        <th>Author:</th>
+        <?php
+          foreach (Website::AUTHORS as $name => $login)
+            echo "<tr><td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+      </table><br/>
+      <table class="acks-table">
+        <th>Web Design:</th>
+        <?php
+          foreach (Website::DESIGNERS as $name => $login)
+            echo "<tr><td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+      </table><br/>
+      <table class="acks-table">
+        <th>Translators:</th>
+        <?php
+          foreach (Website::TRANSLATORS_FR as $name => $login)
+            echo "<tr><td>French:</td>" .
+                 "<td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+        <?php
+          foreach (Website::TRANSLATORS_DE as $name => $login)
+            echo "<tr><td>German:</td>" .
+                 "<td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+        <?php
+          foreach (Website::TRANSLATORS_GR as $name => $login)
+            echo "<tr><td>Greek:</td>" .
+                 "<td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+        <?php
+          foreach (Website::TRANSLATORS_ES as $name => $login)
+            echo "<tr><td>Spanish:</td>" .
+                 "<td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+      </table><br/>
+      <table class="acks-table">
+        <th>Maintainers:</th>
+        <?php
+          foreach (Website::MAINTAINERS as $name => $login)
+            echo "<tr><td>$name (" . ProfileModel::profile_link($login) . ")</td></tr>" ;
+        ?>
+      </table>
     </div>
   </div>
 </div>

@@ -9,18 +9,30 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
-// 
+//
 // h-source is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class ProfileModel extends Model_Tree {
+
+class ProfileModel extends Model_Tree
+{
+	public static function profile_link($login = '' , $lang = 'en')
+	{
+		$url = (in_array($login , Website::ADMINS + Website::MODERATORS)) ?
+		       "/meet/user/$lang/$login"                                  :
+		       "https://h-node.org/meet/user/$lang/$login"                ;
+
+		return ($login == '') ? '' : "<a href='" . $url . "'>$login</a>" ;
+	}
+
 
 	public function __construct() {
 		$this->_tables = 'profile';

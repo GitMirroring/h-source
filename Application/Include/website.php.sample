@@ -44,4 +44,54 @@ class Website
 	// folder of the XML configuration file
 	// the constant ROOT contains the path to the root folder of your installaton of h-source
 	static public $xmlConfigFileFolder = ROOT ;
+
+
+  ## Acknowledgements for the About Page ##
+
+	# list of current server admins
+	public const ADMINS = array(
+		# The format is: "Real Name" => 'user-name'
+		# If 'user-name' is an empty string, no profile link will be shown
+	) ;
+
+	# list of current website moderators
+	public const MODERATORS = array(
+		# The format is simply a list of 'user-name' , 'user-name' , ...
+	) ;
+
+	# list of software authors
+	public const AUTHORS = array(
+		"Antonio Gallo" => 'tonicucoz' ,
+	) ;
+
+	# list of website designers, artists, etc
+	public const DESIGNERS = array(
+		"Giulia Fanin" => 'Julia'
+	) ;
+
+	# list of german translators
+	public const TRANSLATORS_DE = array(
+		"Joerg Kohne" => 'joeko'
+	) ;
+
+	# list of french translators
+	public const TRANSLATORS_FR = array(
+		"Henri"              => 'Hardisk'   ,
+		"Benjamin Rochefort" => 'oysterboy'
+	) ;
+
+	# list of greek translators
+	public const TRANSLATORS_GR = array(
+		"Kostas Mousafiris" => 'kosmous'
+	) ;
+
+	# list of spanish translators
+	public const TRANSLATORS_ES = array(
+		"Luis Alberto Guzman Garcia" => 'Ark74'
+	) ;
+
+	# list of current code-base maintainers
+	public const MAINTAINERS = array(
+		"Bill Auger" => 'bill-auger'
+	) ;
 }

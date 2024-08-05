@@ -62,7 +62,7 @@
 			</div>
 
 			<div class="home_objectives_title">
-				Other resources on the net:
+				Other resources on the web:
 			</div>
 			<div class="home_objectives_description">
 				<p>Here is a list of other archives collecting information about hardware working with free software:</p>
@@ -77,7 +77,14 @@
 				About the <?php echo Website::$generalName;?> website:
 			</div>
 			<div class="home_objectives_description">
-				The <?php echo Website::$generalName;?> has to be considered in <b>beta version</b>. It is constantly growing and many features have not been implemented yet (for example new hardware devices have to be inserted in the database). Some problems may occur: if you find out a bug please add an issue <a href="<?php echo $this->baseUrl."/issues/viewall/$lang/1/$token";?>">here</a> with the topic <b>maybe a bug</b>.
+				<?php $tracker_url = $this->baseUrl . "/issues/viewall/$lang/1/$token" ; ?>
+				This website is still under development; and the variety of computing hardware
+				is constantly changing. Many new devices could be supported;
+				and new website features could be implemented
+				(for example: new types of computers and hardware, issues&lt;-&gt;email interoperability).
+				For these reasons, some problems may occur. If you find a bug, please
+				<a href="<?php echo $tracker_url ; ?>">open a bug report</a>
+				with the topic: '<i>maybe a bug</i>'.
 			</div>
 		</div>
 	</div>

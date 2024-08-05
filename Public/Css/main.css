@@ -1096,6 +1096,10 @@ ins
 	overflow:hidden;
 	width:100%;
 }
+.acks-table td:first-child
+{
+	padding-left:1em;
+}
 
 .home_container
 {

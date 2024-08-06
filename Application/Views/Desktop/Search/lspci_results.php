@@ -63,7 +63,7 @@
 					<table id="lspci-item-found">
 						<tr>
 							<td rowspan="3"><img src="<?php echo $device_img ; ?>" /></td>
-							<td>model: <a href="<?php echo $device_url ; ?>"><?php echo $model ; ?></a></td>
+							<?php echo "<td>" . gtext("model") . ": <a href='$device_url'>$model</a></td>" ; ?>
 						</tr>
 						<tr><td><?php echo $device_msg . $device_type ; ?></td></tr>
 						<tr><td><?php echo $works_msg  . $it_works    ; ?></td></tr>

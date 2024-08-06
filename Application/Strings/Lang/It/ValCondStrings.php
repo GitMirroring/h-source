@@ -54,6 +54,18 @@ class Lang_It_ValCondStrings extends Lang_En_ValCondStrings {
 		return "<div class='alert'>".$element." deve essere una stringa di soli numeri decimali</div>\n";
 	}
 
+	//if the element does not conform to a vaild username
+	public function getNotUsernameResultString($element)
+	{
+		return "<div class='alert'>" . $element . " ha caratteri non validi. I caratteri consentiti sono: 0-9 A-Z a-z - _</div>\n" ;
+	}
+
+	//if the element does not conform to a vaild password
+	public function getNotPasswordResultString($element)
+	{
+		return "<div class='alert'>" . $element . " ha caratteri non validi. I caratteri consentiti sono: 0-9 A-Z a-z - _ !</div>\n" ;
+	}
+
 	//if the element has the mail format
 	public function getNotMailFormatResultString($element)
 	{

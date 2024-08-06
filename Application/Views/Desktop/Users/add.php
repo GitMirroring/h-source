@@ -23,11 +23,12 @@
 	<div id="left">
 		
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("create new account");?>
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("Create new account");?>
 		</div>
 		
 		<div class="new_account_title">
-			<?php echo gtext("create new account");?>
+			<?php echo gtext("Create new account");?>
+			<?php echo "- " . gtext("E-mail is required to confirm the registration.") ; ?>
 		</div>
 		
 		<?php echo $notice;?>
@@ -65,7 +66,7 @@
 			</div>
 			
 			<div class='inputEntry'>
-				<input id='insertAction' type='submit' name='insertAction' value='<?php echo gtext("create new account");?>'>
+				<input id='insertAction' type='submit' name='insertAction' value='<?php echo gtext("Create new account");?>'>
 			</div>
 			
 		</form>

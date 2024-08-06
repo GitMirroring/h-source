@@ -96,7 +96,7 @@
 				<?php
 					$is_libre_boolean = (! in_array($this->controller , GenericModel::WIKI_DEVICES)) ? 1 : 0 ;
 					$is_libre_label   = ($is_libre_boolean)                             ?
-					                    gtext("how does it work with free software?")   :
+					                    gtext("does it work with free software?")       :
 					                    gtext("compatibility with free software") . ":" ;
 					$is_libre_value   = gtext(translate($item[$tableName][$worksField])) ;
 					$link_url         = "/wiki/page/$lang/Compatibility-classes#" .

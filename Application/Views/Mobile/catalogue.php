@@ -74,10 +74,8 @@
 					<?php } ?>
 					
 					<p>
-						<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'scanners') === 0 or strcmp($this->controller,'notebooks') === 0) { ?>
+						<?php if (in_array(array( 'printers' , 'scanners' , 'notebooks' ) , $this->controller)) { ?>
 							<?php echo gtext("compatibility with free software");?>:
-						<?php } else if (strcmp($this->controller,'videocards') === 0 ) { ?>
-							<?php echo gtext("how does it work with free software?");?>
 						<?php } else { ?>
 							<?php echo gtext("does it work with free software?");?>
 						<?php } ?>

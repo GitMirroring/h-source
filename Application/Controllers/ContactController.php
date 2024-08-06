@@ -30,7 +30,7 @@ class ContactController extends BaseController
 		
 		parent::__construct($model, $controller, $queryString);
 		
-		$data['title'] = 'contact - '.Website::$generalName;
+		$data['title'] = 'Contact - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

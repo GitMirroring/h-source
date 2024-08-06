@@ -54,10 +54,22 @@ class Lang_En_ValCondStrings {
 		return "<div class='alert'>".$element." has to be a decimal digit</div>\n";
 	}
 
+	//if the element does not conform to a vaild username
+	public function getNotUsernameResultString($element)
+	{
+		return "<div class='alert'>".$element." has invalid characters. Allowed characters are: 0-9 A-Z a-z - _</div>\n";
+	}
+
+	//if the element does not conform to a vaild password
+	public function getNotPasswordResultString($element)
+	{
+		return "<div class='alert'>".$element." has invalid characters. Allowed characters are: 0-9 A-Z a-z - _ !</div>\n";
+	}
+
 	//if the element has the mail format
 	public function getNotMailFormatResultString($element)
 	{
-		return "<div class='alert'>".$element." doesn't seem an e-mail address</div>\n";
+		return "<div class='alert'>" . $element . " doesn't seem to be an e-mail address</div>\n" ;
 	}
 
 	//if the element is numeric

@@ -194,11 +194,16 @@ class GenericController extends BaseController
 
 				if ($has_model && $has_distro && $has_viddid)
 				{
-					// normalize incoming data to DB schema
-					if (strcmp($hardware_type , 'notebook') !== 0)
+					// validate/sanitize/normalize incoming params
+					if (strcmp($device_type , 'notebook') !== 0)
 					{
-						$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
-						$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
+						$vendor_name = $this->m['VendorsModel']->getName($pci_id,$interface) ;
+						$dup_msg     = "<i>" . gtext("VendorID:ProductID") . "</i> "                .
+						               gtext("is already present in the database. See here") . ": " .
+						               $this->getAlreadyExixtsLink($pci_id)                         ;
+
+						$this->m['HardwareModel']->values['vendor'] = sanitizeAll($vendor_name) ;
+						$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|' . $dup_msg ;
 					}
 
 					//insert the new device
@@ -574,8 +579,9 @@ class GenericController extends BaseController
 
 	protected function catalogue($lang = 'en')
 	{
-		$data['title'] = $this->controller.' - '.Website::$generalName;
-		
+		$data['title'] = displayName($this->m['HardwareModel']->type) . ' - ' .
+		                 Website::$generalName                                ;
+
 		Params::$nullQueryValue = 'undef';
 		
 		$data['tree'] = plural($this->controller);
@@ -661,9 +667,8 @@ class GenericController extends BaseController
 
 	public function cleared($lang = 'en')
 	{
-		$data['title'] = 'page permanently deleted - '.Website::$generalName;
-
-		$data['tree'] = "device page permanently deleted";
+		$data['title'] = gtext("Page Permanently Deleted") . " - " . Website::$generalName ;
+		$data['tree']  = gtext("Page Permanently Deleted") ;
 
 		$this->append($data);
 		
@@ -743,7 +748,7 @@ class GenericController extends BaseController
 		$data['name'] = encodeUrl($data['ne_name']);
 		$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($clean['id'],$data['ne_name'])." &raquo; <span class='last_tree_element'>".gtext("History")."</span>";
 		
-		$data['title'] = 'history - '.Website::$generalName;
+		$data['title'] = 'History - ' . Website::$generalName ;
 
 		$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id']);
 
@@ -797,7 +802,7 @@ class GenericController extends BaseController
 		$data['ne_name'] = null;
 		$data['tree'] = null;
 		$data['isDeleted'] = false;
-		$data['title'] = 'revision - '.Website::$generalName;
+		$data['title'] = 'Revision - ' . Website::$generalName ;
 		
 		if (count($data['table']) > 0)
 		{
@@ -824,7 +829,7 @@ class GenericController extends BaseController
 	{
 		$this->shift(3);
 		
-		$data['title'] = 'differences - '.Website::$generalName;
+		$data['title'] = 'Differences - ' . Website::$generalName ;
 		
 		$clean['id_hard'] = (int)$id_hard;
 		$clean['id_rev'] = (int)$id_rev;
@@ -899,9 +904,9 @@ class GenericController extends BaseController
 	protected function climb($lang = 'en', $id_rev = 0, $token = '')
 	{
 		$this->shift(3);
-		
-		$data['title'] = 'make current - '.Website::$generalName;
-		
+
+		$data['title'] = gtext("Revert Changes") . " - " . Website::$generalName ;
+
 		$clean['token'] = sanitizeAlphanum($token);
 		
 		$clean['id_rev'] = (int)$id_rev;
@@ -920,7 +925,7 @@ class GenericController extends BaseController
 			$data['id_hard'] = $clean['id_hard'];
 			$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']);
 			$data['name'] = encodeUrl($data['ne_name']);
-			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($clean['id_hard']) . " &raquo; <span class='last_tree_element'>make current</span>";
+			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($clean['id_hard']) . " &raquo; <span class='last_tree_element'>" . gtext("Revert Changes") . "</span>";
 
 			$data['notice'] = null;
 			$this->s['registered']->checkStatus();
@@ -962,12 +967,12 @@ class GenericController extends BaseController
 	}
 
 	protected function talk($lang = 'en', $id_hard = 0, $token = 'token')
-	{		
+	{
 		$this->shift(3);
 		
 		$this->m['TalkModel']->setFields('title,message','sanitizeAll');
 		
-		$data['title'] = 'talk - '.Website::$generalName;
+		$data['title'] = 'Talk - ' . Website::$generalName ;
 		
 		$clean['token'] = sanitizeAlphanum($token);
 		$clean['id_hard'] = (int)$id_hard;

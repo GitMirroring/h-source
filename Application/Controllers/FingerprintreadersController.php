@@ -60,7 +60,7 @@ class FingerprintreadersController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'Fingerprint reader';
+		$data['title'] = 'Fingerprint Reader' ;
 
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;

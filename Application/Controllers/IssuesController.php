@@ -41,7 +41,7 @@ class IssuesController extends BaseController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'issues - '.Website::$generalName;
+		$data['title'] = 'Issues - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

@@ -45,7 +45,7 @@ class MeetController extends BaseController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'meet - '.Website::$generalName;
+		$data['title'] = 'Meet - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	
@@ -53,7 +53,7 @@ class MeetController extends BaseController
 	public function user($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "meet ".$clean['user']." - ".Website::$generalName;
+		$data['title'] = "Meet " . $clean['user'] . " - " . Website::$generalName ;
 		
 		$this->shift(2);
 		
@@ -91,7 +91,7 @@ class MeetController extends BaseController
 	public function contributions($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = $clean['user']." contributions - ".Website::$generalName;
+		$data['title'] = $clean['user'] . " Contributions - " . Website::$generalName ;
 		
 		$this->shift(2);
 		
@@ -133,7 +133,7 @@ class MeetController extends BaseController
 	public function hardware($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "hardware contributions - ".Website::$generalName;
+		$data['title'] = "Hardware Contributions - " . Website::$generalName ;
 		
 		$this->shift(2);
 		
@@ -159,7 +159,7 @@ class MeetController extends BaseController
 	public function issues($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "issues submitted - ".Website::$generalName;
+		$data['title'] = "Issues Submitted - " . Website::$generalName ;
 		
 		$this->shift(2);
 		
@@ -197,7 +197,7 @@ class MeetController extends BaseController
 	public function messages($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "messages submitted - ".Website::$generalName;
+		$data['title'] = "Messages Submitted - " . Website::$generalName ;
 		
 		$this->shift(2);
 		
@@ -234,7 +234,7 @@ class MeetController extends BaseController
 	public function talk($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "talk messages submitted - ".Website::$generalName;
+		$data['title'] = "Talk Messages Submitted - " . Website::$generalName ;
 		
 		$this->shift(2);
 		
@@ -271,7 +271,7 @@ class MeetController extends BaseController
 	public function wiki($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "wiki contributions - ".Website::$generalName;
+		$data['title'] = "Wiki Contributions - " . Website::$generalName ;
 
 		$this->shift(2);
 
@@ -309,7 +309,7 @@ class MeetController extends BaseController
 	public function wikitalk($lang = 'en', $user = '')
 	{
 		$clean['user'] = sanitizeUsername($user) ;
-		$data['title'] = "talk messages submitted - ".Website::$generalName;
+		$data['title'] = "Wiki Talk Messages Submitted - " . Website::$generalName ;
 
 		$this->shift(2);
 

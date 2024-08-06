@@ -27,7 +27,7 @@ class RssController extends SpecialController
 	{
 		parent::__construct($model, $controller, $queryString);
 		
-		$data['title'] = 'RSS - '.Website::$generalName;
+		$data['title'] = 'RSS Feeds - ' . Website::$generalName ;
 		$this->append($data);
 	}
 

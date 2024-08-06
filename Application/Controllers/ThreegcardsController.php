@@ -56,14 +56,14 @@ class ThreegcardsController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = '3G card';
+		$data['title'] = '3G Card' ;
 		
 		$data['intefaceOptions'] = Wifi::$interface;
 		$data['worksOptions'] = Wifi::$wifiSelect;
 		$data['worksField'] = 'wifi_works';
 
-		$data['notFoundString'] = "No 3G cards found";
-		
+		$data['notFoundString'] = gtext("No 3G Cards found") ;
+
 		$this->append($data);
 	}
 	
@@ -82,6 +82,8 @@ class ThreegcardsController extends GenericController
 		$this->mod->setWhereQueryClause($whereArray);
 		
 		parent::catalogue($lang);
+
+		// $data['title'] = '3G Cards' ;
 	}
 
 	public function view($lang = 'en', $id = 0, $name = null)

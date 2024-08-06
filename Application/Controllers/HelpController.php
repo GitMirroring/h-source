@@ -33,7 +33,7 @@ class HelpController extends WikiController
 		
 		$data['tm'] = $this->_topMenuClasses;
 		
-		$data['title'] = 'help page - '.Website::$generalName;
+		$data['title'] = 'Help - ' . Website::$generalName ;
 		
 		$this->append($data);
 	}

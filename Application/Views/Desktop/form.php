@@ -45,7 +45,14 @@
 				</div>
 
 				<div class="form_entry">
-					<div class="entry_label"><?php echo gtext("possible other names of the device");?>:<br /><span class="entry_label_small"><?php echo gtext("Add here the device name as written on the device itself or on the device box. Add it only if it is different from the <i>model name</i> already inserted inside the above entry. Add the new name in such a way that there is one name per row.");?></span></div>
+					<?php
+						$names_label = gtext("possible other names of the device") ;
+						$names_note  = gtext("Add here the device name as written on the device itself or on the device box. ")                     .
+						               gtext("Add it only if it is different from the <i>model name</i> already inserted inside the above entry. ") .
+						               gtext("Add names, each on a separate line below.")                                                           ;
+					?>
+					<div class="entry_label"><?php echo $names_label ; ?>:<br />
+						<span class="entry_label_small"><?php echo $names_note ; ?></span></div>
 					<?php echo Html_Form::textarea('other_names',$values['other_names'],'device_textarea_entry');?>
 				</div>
 

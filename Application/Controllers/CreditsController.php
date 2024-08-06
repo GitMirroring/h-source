@@ -30,7 +30,7 @@ class CreditsController extends BaseController
 		
 		parent::__construct($model, $controller, $queryString);
 		
-		$data['title'] = 'credits - '.Website::$generalName;
+		$data['title'] = 'Credits - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

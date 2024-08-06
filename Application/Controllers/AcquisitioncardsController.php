@@ -60,13 +60,13 @@ class AcquisitioncardsController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'Acquisition cards';
+		$data['title'] = 'Acquisition Card' ;
 
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
 
-		$data['notFoundString'] = "No acquisition card found";
+		$data['notFoundString'] = "No acquisition cards found" ;
 		
 		$this->append($data);
 	}

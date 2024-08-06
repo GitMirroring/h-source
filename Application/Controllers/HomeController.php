@@ -30,7 +30,7 @@ class HomeController extends BaseController
 		
 		parent::__construct($model, $controller, $queryString);
 		
-		$data['title'] = 'home - '.Website::$generalName;
+		$data['title'] = 'Home - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

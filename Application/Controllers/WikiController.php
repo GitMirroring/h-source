@@ -43,7 +43,7 @@ class WikiController extends BaseController
 
 		$data['pagePreview'] = null;
 		
-		$data['title'] = 'insert a wiki page - '.Website::$generalName;
+		$data['title'] = 'Insert a Wiki Page - ' . Website::$generalName ;
 		
 		$this->m['WikiModel']->setFields('title,page','sanitizeAll');
 
@@ -98,7 +98,7 @@ class WikiController extends BaseController
 
 		$data['pagePreview'] = null;
 		
-		$data['title'] = 'update a wiki page - '.Website::$generalName;
+		$data['title'] = 'Update a Wiki Page - ' . Website::$generalName ;
 		
 		$this->m['WikiModel']->setFields('title,page','sanitizeAll');
 		
@@ -187,7 +187,7 @@ class WikiController extends BaseController
 	{
 		$this->shift(2);
 
-		$data['title'] = 'main page - '.Website::$generalName;
+		$data['title'] = 'Main Page - ' . Website::$generalName ;
 		$clean['title_clean'] = sanitizeAll($title_clean);
 
 		$data['isDeleted'] = false;
@@ -266,7 +266,7 @@ class WikiController extends BaseController
 		$data['isBlocked'] = $this->m['WikiModel']->isBlocked($clean['id']);
 		$data['isDeleted'] = $this->m['WikiModel']->isDeleted($clean['id']);
 		
-		$data['title'] = 'history - '.Website::$generalName;
+		$data['title'] = 'History - ' . Website::$generalName ;
 		
 		//get the first revision
 		$res = $this->m['WikirevisionsModel']->db->select('revisions','id_rev','id_wiki='.$clean['id'],null,'id_rev',1);
@@ -308,18 +308,19 @@ class WikiController extends BaseController
 		$this->setArgKeys($argKeys);
 		$this->shift(2);
 
+		$title = gtext('Revision') ;
 		$clean['id_rev'] = (int)$id_rev;
-		
+
 		$this->m['WikirevisionsModel']->setWhereQueryClause(array("id_rev" => $clean['id_rev']));
 		$data['table'] = $this->m['WikirevisionsModel']->getAll();
-		
+
 		$data['id_wiki'] = 0;
 		$data['created_by'] = null;
 		$data['update_date'] = null;
 		$data['tree_name'] = null;
 		$data['tree'] = null;
 		$data['tree'] = null;
-		$data['title'] = 'revision - '.Website::$generalName;
+		$data['title'] = "$title - " . Website::$generalName ;
 		$data['isDeleted'] = false;
 		
 		if (count($data['table']) > 0)
@@ -342,8 +343,9 @@ class WikiController extends BaseController
 	public function differences($lang = 'en', $id_wiki = 0, $id_rev = 0)
 	{
 		$this->shift(3);
-		
-		$data['title'] = 'differences - '.Website::$generalName;
+
+		$title = gtext('Differences') ;
+		$data['title'] = "$title - " . Website::$generalName ;
 		
 		$clean['id_wiki'] = (int)$id_wiki;
 		$clean['id_rev'] = (int)$id_rev;
@@ -420,22 +422,26 @@ class WikiController extends BaseController
 
 		$this->m['WikiModel']->setFields('title,page','sanitizeAll');
 		
-		$data['title'] = 'make current - '.Website::$generalName;
+		$data['title'] = 'Make Current - ' . Website::$generalName ;
 		
 		$clean['id_rev'] = (int)$id_rev;
 		$clean['id_wiki'] = (int)$this->m['WikirevisionsModel']->getIdPage($clean['id_rev']);
 		
 		if ($clean['id_wiki'] !== 0)
 		{
+			$wiki_url     = $this->m['WikiModel']->toWikiPage($clean['id_wiki']) ;
+			$history_link = $this->getHistoryLink($clean['id_wiki']) ;
 
 			$data['isDeleted'] = $this->m['WikiModel']->isDeleted($clean['id_wiki']);
-			
+
 			$data['id_rev'] = $clean['id_rev'];
 			$data['id_wiki'] = $clean['id_wiki'];
 			$data['tree_name'] = $this->m['WikiModel']->getTheModelName($clean['id_wiki']);
 			$data['name'] = $data['tree_name'];
-			$data['tree'] = $this->getSpecPageLink() . " &raquo;  " . "<a href='".$this->m['WikiModel']->toWikiPage($clean['id_wiki'])."'>".$data['tree_name']."</a>"." &raquo; " . $this->getHistoryLink($clean['id_wiki']) . " &raquo; " . gtext('Make current');
-			
+			$data['tree'] = $this->getSpecPageLink() . " &raquo;  "                            .
+			                "<a href='$wiki_url'>" . $data['tree_name'] . "</a>"               .
+			                " &raquo;$history_link&raquo; " . gtext("Revert to this revision") ;
+
 			$data['notice'] = null;
 			$this->s['registered']->checkStatus();
 			
@@ -487,8 +493,9 @@ class WikiController extends BaseController
 		$this->shift(2);
 		
 		$this->m['WikitalkModel']->setFields('title,message','sanitizeAll');
-		
-		$data['title'] = 'talk - '.Website::$generalName;
+
+		$title = gtext('Talk') ;
+		$data['title'] = "$title - " . Website::$generalName ;
 
 		$clean['id_wiki'] = (int)$id_wiki;
 		$data['id_wiki'] = $clean['id_wiki'];
@@ -544,7 +551,7 @@ class WikiController extends BaseController
 	public function pages($lang = 'en')
 	{
 		$data['topString'] = 'list of pages';
-		$data['title'] = gtext('list of pages').' - '.Website::$generalName;
+		$data['title'] = gtext('List of Pages') . ' - ' . Website::$generalName ;
 
 		$this->setArgKeys(array('page:forceNat'=>1));
 
@@ -576,12 +583,12 @@ class WikiController extends BaseController
 		{
 			case 'deleted':
 				$data['topString'] = 'list of deleted pages';
-				$data['title'] = gtext('list of deleted pages').' - '.Website::$generalName;
+				$data['title'] = gtext('List of Deleted Pages').' - ' . Website::$generalName ;
 				$whereClause = '-deleted';
 				break;
 			case 'blocked':
 				$data['topString'] = 'list of blocked pages';
-				$data['title'] = gtext('list of blocked pages').' - '.Website::$generalName;
+				$data['title'] = gtext('List of Blocked Pages').' - ' . Website::$generalName ;
 				$whereClause = 'blocked';
 				break;
 		}
@@ -621,7 +628,7 @@ class WikiController extends BaseController
 	//print all the modifications to the wiki
 	public function modifications($lang = 'en')
 	{
-		$data['title'] = gtext('last modifications').' - '.Website::$generalName;
+		$data['title'] = gtext('Last Modifications') . ' - ' . Website::$generalName ;
 
 		$this->setArgKeys(array('page:forceNat'=>1));
 

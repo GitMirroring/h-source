@@ -492,13 +492,13 @@
 					<en>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ please read the <a href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">guidelines on how to compile a hardware device page</a> ]]></text>
+							<text><![CDATA[ Please read the guidelines on <a href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">how to compile a hardware device page</a>. ]]></text>
 						</mod>
 					</en>
 					<it>
 						<mod>
 							<type>raw</type>
-							<text><![CDATA[ per favore leggi la <a href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">guida su come compilare una pagina di hardware</a> ]]></text>
+							<text><![CDATA[ Per favore leggi la guida su <a href="/wiki/page/en/guidelines-on-how-to-compile-a-hardware-device-page">come compilare una pagina di hardware</a>. ]]></text>
 						</mod>
 					</it>
 				</how_to_compile>

@@ -20,17 +20,23 @@
 // You should have received a copy of the GNU General Public License
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class Lang_It_ModelStrings extends Lang_ResultStrings {
-	
-	public $string = array(
-		"error" => "<div class='alert'>Errore nella query: contatta l'amministratore!</div>\n",
-		"executed" => "<div class='executed'>operazione eseguita!</div>\n",
-		"associate" => "<div class='alert'>Problema di integrit&agrave referenziale: il record &egrave associato ad un record di una tabella figlia. Devi prima rompere l'associazione.</div>\n",
-		"no-id" => "<div class='alert'>Non &egrave definito alcun id della query</div>\n",
-		"not-linked" => "<div class='alert'>Il record non &egrave associato, non puoi dissociarlo</div>",
-		"linked" => "<div class='alert'>Il record &egrave gi&agrave associato, non puoi associarlo un'altra volta</div>"
-	);
-	
+
+class Lang_It_ModelStrings extends Lang_ResultStrings
+{
+  protected $lang          = 'it' ;
+  protected $br_msg_head   = "Per favore" ;
+  protected $br_msg_link   = "aprire una segnalazione di bug" ;
+  protected $br_msg_tail   = "in merito." ;
+  protected $no_string_msg = "result string not defined" ;
+  protected $strings       = array(
+    'error'      => "<div class='alert'>Errore nella query.</div>\n",
+    'executed'   => "<div class='executed'>operazione successo</div></div>\n",
+    'associate'  => "<div class='alert'>Il record &egrave associato ad un record di una tabella figlia. Devi prima rompere l'associazione.</div>\n",
+    'no-id'      => "<div class='alert'>Non &egrave definito alcun id della query.</div>\n",
+    'not-linked' => "<div class='alert'>Il record non &egrave associato, non puoi dissociarlo.</div>\n",
+    'linked'     => "<div class='alert'>Il record &egrave gi&agrave associato, non puoi associarlo un'altra volta.</div>\n"
+  ) ;
 }

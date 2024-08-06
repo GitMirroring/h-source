@@ -30,7 +30,7 @@ class HardwareController extends BaseController
    
 		parent::__construct($model, $controller, $queryString);
 		
-		$data['title'] = 'hardware - '.Website::$generalName;
+		$data['title'] = 'Hardware - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

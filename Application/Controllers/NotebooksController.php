@@ -93,7 +93,7 @@ class NotebooksController extends GenericController
 		
 		$data['notFoundString'] = "No notebooks found";
 		
-		$data['title'] = 'Notebooks';
+		$data['title'] = 'Notebook' ;
 		$this->append($data);
 	}
 	

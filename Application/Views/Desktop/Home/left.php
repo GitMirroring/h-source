@@ -38,7 +38,8 @@
 				Contribute:
 			</div>
 			<div class="home_objectives_description">
-				You can contribute by creating an account at <?php echo Website::$generalName;?> and editing its user-generated contents. All your modification will be saved in the history of the product you are editing/adding. Each revision (the current one or the old ones) will be marked by the name of the user who created it.<br />You can also contribute by <b>suggesting new hardware</b> that should be added to the database or <b>features that should be implemented</b>.
+				You can contribute by creating an account at <?php echo Website::$generalName;?> and editing its user-generated contents. All your modification will be saved in the history of the product you are editing/adding. Each revision (the current one or the old ones) will be marked by the name of the user who created it.<br /><br />
+				You can also contribute by <b>suggesting new hardware</b> that should be added to the database or <b>features that should be implemented</b>.
 			</div>
 
 			<div class="home_objectives_title">
@@ -65,7 +66,7 @@
 				Other resources on the web:
 			</div>
 			<div class="home_objectives_description">
-				<p>Here is a list of other archives collecting information about hardware working with free software:</p>
+				Here is a list of other archives collecting information about hardware working with free software:
 				<ul>
 					<!--<li><a href="http://www.fsf.org/resources/hw">Free Software Foundation archive</a></li>-->
 					<li><a href="http://libreplanet.org/wiki/Hardware/Freest">LibrePlanet Freest Hardware Page</a></li>

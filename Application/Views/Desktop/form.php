@@ -27,11 +27,11 @@
 	</script>
 
 
-	<?php SubmissionLicenseNotice()   ;
-	      SubmissionAnonymousNotice() ;
-	      SubmissionNotice()          ;
-	      Notice('alert' , $notice)   ;
-        MandatoryFieldsNotice()     ; ?>
+	<?php
+		Notice::SubmissionNotice($howToCompileLabel) ;
+		Notice::Notice($notice , 'alert') ;
+		Notice::MandatoryFieldsNotice() ;
+	?>
 
 
 	<div class="notebooks_insert_form">
@@ -156,10 +156,14 @@
 				
 				<?php echo $hiddenInput;?>
 
+				<?php
+					Notice::MandatoryFieldsNotice() ;
+					Notice::SubmissionLicenseNotice() ;
+					Notice::SubmissionAnonymousNotice() ;
+				?>
+
 				<input type="submit" name="previewAction" value="Preview">
 				<input type="submit" name="<?php echo $submitName;?>" value="Save">
-				
-				<?php MandatoryFieldsNotice() ; ?>
 				
 			</div>
 

@@ -2,8 +2,8 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
-// See COPYRIGHT.txt and LICENSE.txt.
+// Copyright (C) 2009-2011 Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024      bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of EasyGiant
 //
@@ -20,17 +20,18 @@
 // You should have received a copy of the GNU General Public License
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class Lang_En_ModelStrings extends Lang_ResultStrings {
-	
-	public $string = array(
-		"error" => "<div class='alert'>Query error: Contact the administrator!</div>\n",
-		"executed" => "<div class='executed'>Operation executed!</div>\n",
-		"associate" => "<div class='alert'>Referential integrity problem: record associated to some other record in a child table. Break the association before.</div>\n",
-		"no-id" => "<div class='alert'>Alert: record identifier not defined!</div>\n",
-		"not-linked" => "<div class='alert'>The Item is not associated : you can't dissociate it</div>",
-		"linked" => "<div class='alert'>The Item is already associated: you can't associate it another time</div>"
-	);
-	
+
+class Lang_En_ModelStrings extends Lang_ResultStrings
+{
+  protected $strings = array(
+    'error'      => "Internal query error.\n"                                   ,
+    'executed'   => "<div class='executed'>Operation successful</div>\n"        ,
+    'associate'  => "Record is associated. Break the association before.\n"     ,
+    'no-id'      => "Record identifier not defined.\n"                          ,
+    'not-linked' => "The Item is not associated. You can't disassociate it.\n"  ,
+    'linked'     => "The Item is already associated. You can't associate it.\n"
+  ) ;
 }

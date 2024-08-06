@@ -49,12 +49,8 @@
 		</div>
 
 		<?php } else if ($isDeleted and !$isApproved) {	?>
-
-		<div id="license-notice" class="notebooks_viewall not_logged_license">
-			<div class="revision_alert">
-				<?php echo gtext('Thanks for your contribution!'); ?><br />
-				<?php echo gtext('The device page has to be approved by an administrator of the website'); ?>
-			</div>
-		</div>
-		
+			<?php Notice::SubmissionPendingNotice() ; ?>
+<!-- 		<div id="license-notice" class="notebooks_viewall not_logged_license"> -->
+			<?php //SubmissionPendingNotice() ; ?>
+<!-- 		</div> -->
 		<?php } ?>

@@ -24,7 +24,7 @@
 			Hejmo
 		</div>
 
-		<?php echo $htmlNewsBox;?>
+		<?php Notice::Notice($news) ; ?>
 
 		<div class="home_container">
 			<div class="home_objectives_title">

@@ -71,10 +71,10 @@ class UsersController extends BaseController
 						                '/home/index/' . Lang::$current                            ) ; // process will exit
 						break;
 					case 'login-error':
-						$data['notice'] = '<div class="alert">Wrong username or password</div>';
+						$data['notice'] = gtext("Wrong username or password") ;
 						break;
 					case 'wait':
-						$data['notice'] = '<div class="alert">You have to wait 5 seconds before you can try to login another time</div>';
+						$data['notice'] = gtext("You have to wait 5 seconds before you can login again") ;
 						break;
 				}
 			}
@@ -153,7 +153,6 @@ class UsersController extends BaseController
 				$data['values'] = $values;
 
 				$this->append($data);
-				
 				$this->load('add');
 				$this->right();
 			}

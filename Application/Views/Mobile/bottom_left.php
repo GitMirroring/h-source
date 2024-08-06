@@ -22,7 +22,7 @@
 
 	<?php if (strcmp($this->action,'talk') !== 0) { ?>
 	<div class="bottom_licence_notice">
-		<?php echo License::getBottom();?>
+		<?php echo Notice::getBottom() ; ?>
 	</div>
 	<?php } ?>
 	

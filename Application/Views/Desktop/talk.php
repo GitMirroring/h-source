@@ -150,13 +150,9 @@
 					</form>
 				</div>
 			</div>
+		<?php } else {
+			$msg = gtext("in order to add a message") ;
 
-		<?php } else { ?>
-
-			<div class="talk_login_notice">
-				<a name="form"><?php echo gtext("You have to");?> <a href="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$currPos.$queryString;?>">login</a> <?php echo gtext("in order to add a message");?></a>
-			</div>
-
-		<?php } ?>
-		
+			Notice::MandatoryLoginNotice($currPos . $queryString , $msg , $lang) ;
+		} ?>
 	<?php } ?>

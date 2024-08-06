@@ -27,6 +27,11 @@
 	</script>
 
 
+	<?php
+		Notice::Notice($notice , 'alert') ;
+		Notice::MandatoryFieldsNotice(true) ;
+	?>
+
 	<div class="notebooks_insert_form">
 		<form action="<?php echo $this->baseUrl."/notebooks/".$this->action."/$lang/$token".$this->viewStatus;?>" method="POST">
 		
@@ -139,12 +144,14 @@
 				
 				<?php echo $hiddenInput;?>
 
+				<?php
+					Notice::MandatoryFieldsNotice() ;
+					Notice::SubmissionLicenseNotice() ;
+					Notice::SubmissionAnonymousNotice() ;
+				?>
+
 				<input type="submit" name="previewAction" value="Preview">
 				<input type="submit" name="<?php echo $submitName;?>" value="Save">
-				
-				<?php MandatoryFieldsNotice() ; ?>
-				
 			</div>
-
 		</form>
 	</div>

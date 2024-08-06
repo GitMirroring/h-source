@@ -25,9 +25,9 @@
 		<div class="position_tree_box">
 			Home
 		</div>
-		
-		<?php echo $htmlNewsBox;?>
-		
+
+		<?php Notice::Notice($news) ; ?>
+
 		<div class="home_container">
 			<div class="home_objectives_title">
 				Objectifs:

@@ -57,19 +57,19 @@ class Lang_En_ValCondStrings {
 	//if the element does not conform to a vaild username
 	public function getNotUsernameResultString($element)
 	{
-		return "<div class='alert'>".$element." has invalid characters. Allowed characters are: 0-9 A-Z a-z - _</div>\n";
+		return "$element " . gtext("has invalid characters. Allowed characters are: 0-9 A-Z a-z - _") ;
 	}
 
 	//if the element does not conform to a vaild password
 	public function getNotPasswordResultString($element)
 	{
-		return "<div class='alert'>".$element." has invalid characters. Allowed characters are: 0-9 A-Z a-z - _ !</div>\n";
+		return "$element " . gtext("has invalid characters. Allowed characters are: 0-9 A-Z a-z - _ !") ;
 	}
 
 	//if the element has the mail format
 	public function getNotMailFormatResultString($element)
 	{
-		return "<div class='alert'>" . $element . " doesn't seem to be an e-mail address</div>\n" ;
+		return "$element " . gtext("doesn't seem to be an e-mail address") ;
 	}
 
 	//if the element is numeric

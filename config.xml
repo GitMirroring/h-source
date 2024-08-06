@@ -80,10 +80,7 @@
 			<mod>
 				<type>raw</type>
 				<text><![CDATA[
-
-				<div style="padding:0.5em;background:#FFA07A;margin:0.5em;border-top:1px solid #FF4500;border-bottom:1px solid #FF4500;color:#DC143C;font-size:16px;">If you insert a new printer to h-node, please try to verify if the printer tracks users (see <a href="https://www.eff.org/issues/printers">here</a>) and fill the entry named "<i>does it adopt any techniques to track users?</i>"
-				</div>
-
+					If you insert a new printer to h-node, please try to verify if the printer tracks users (see <a href="https://www.eff.org/issues/printers">here</a>) and fill the entry named "<i>does it adopt any techniques to track users?</i>"
 				]]></text>
 			</mod>
 		</en>
@@ -91,10 +88,7 @@
 			<mod>
 				<type>raw</type>
 				<text><![CDATA[
-
-				<div style="padding:0.5em;background:#FFA07A;margin:0.5em;border-top:1px solid #FF4500;border-bottom:1px solid #FF4500;color:#DC143C;font-size:16px;">Se inserite una nuova stampante nel database di h-node per favore provate a controllare se traccia gli utenti (leggete <a href="https://www.eff.org/issues/printers">qui</a>) e riempite il campo denominato "<i>adotta qualche tecnica per tracciare gli utenti?</i>"
-				</div>
-
+					Se inserite una nuova stampante nel database di h-node per favore provate a controllare se traccia gli utenti (leggete <a href="https://www.eff.org/issues/printers">qui</a>) e riempite il campo denominato "<i>adotta qualche tecnica per tracciare gli utenti?</i>"
 				]]></text>
 			</mod>
 		</it>
@@ -102,10 +96,7 @@
 			<mod>
 				<type>raw</type>
 				<text><![CDATA[
-
-				<div style="padding:0.5em;background:#FFA07A;margin:0.5em;border-top:1px solid #FF4500;border-bottom:1px solid #FF4500;color:#DC143C;font-size:16px;">Si inserta una nueva impresora a h-node, por favor verifique si la impresora rastrea a los usuarios (vea <a href="https://www.eff.org/issues/printers">aquí</a>) y llene la entrada "¿adopta alguna técnica para rastrear a los usuarios?"
-				</div>
-
+					Si inserta una nueva impresora a h-node, por favor verifique si la impresora rastrea a los usuarios (vea <a href="https://www.eff.org/issues/printers">aquí</a>) y llene la entrada "¿adopta alguna técnica para rastrear a los usuarios?"
 				]]></text>
 			</mod>
 		</es>
@@ -113,10 +104,7 @@
 			<mod>
 				<type>raw</type>
 				<text><![CDATA[
-
-				<div style="padding:0.5em;background:#FFA07A;margin:0.5em;border-top:1px solid #FF4500;border-bottom:1px solid #FF4500;color:#DC143C;font-size:16px;">Si vous ajoutez une nouvelle imprimante à h-node, veuillez essayer de vérifier si l'imprimante surveille les utilisateurs (voir <a href="https://www.eff.org/issues/printers">ici</a>) et remplir l'entrée intitulée "utilise-t-elle des techniques pour surveiller les utilisateurs ?"
-				</div>
-
+					Si vous ajoutez une nouvelle imprimante à h-node, veuillez essayer de vérifier si l'imprimante surveille les utilisateurs (voir <a href="https://www.eff.org/issues/printers">ici</a>) et remplir l'entrée intitulée "utilise-t-elle des techniques pour surveiller les utilisateurs ?"
 				]]></text>
 			</mod>
 		</fr>

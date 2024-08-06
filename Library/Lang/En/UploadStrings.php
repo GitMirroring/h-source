@@ -2,8 +2,8 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
-// See COPYRIGHT.txt and LICENSE.txt.
+// Copyright (C) 2009-2011 Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024      bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of EasyGiant
 //
@@ -20,26 +20,27 @@
 // You should have received a copy of the GNU General Public License
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class Lang_En_UploadStrings extends Lang_ResultStrings {
-	
-	public $string = array(
-		"error" => "<div class='alert'>Error: verify the permissions of the file/directory</div>\n",
-		"executed" => "<div class='executed'>Operation executed!</div>\n",
-		"not-child" => "<div class='alert'>The selected directory is not a child of the base directory</div>\n",
-		"not-dir" => "<div class='alert'>The selected directory is not a directory</div>\n",
-		"not-empty" => "<div class='alert'>The selected directory is not empty</div>\n",
-		"no-folder-specified" => "<div class='alert'>No folder has been specified</div>\n",
-		"no-file-specified" => "<div class='alert'>No file has been specified</div>\n",
-		"not-writable" => "<div class='alert'>The folder is not writable</div>\n",
-		"not-writable-file" => "<div class='alert'>The file is not writable</div>\n",
-		"dir-exists" => "<div class='alert'>The directory is already present in the current folder</div>\n",
-		"no-upload-file" => "<div class='alert'>There is no file to upload</div>\n",
-		"size-over" => "<div class='alert'>The size of the file is too big</div>\n",
-		"not-allowed-ext" => "<div class='alert'>The extension of the file you want to upload is not allowed</div>\n",
-		"not-allowed-mime-type" => "<div class='alert'>The MIME type of the file you want to upload is not allowed</div>\n",
-		"file-exists" => "<div class='alert'>The file is already present in the current folder</div>\n"
-	);
-	
+
+class Lang_En_UploadStrings extends Lang_ResultStrings
+{
+  protected $strings = array(
+    'error'                 => "Error: verify the permissions of the file/directory\n",
+    'executed'              => "<div class='executed'>Operation successful</div>\n",
+    'not-child'             => "The selected directory is not a child of the base directory\n",
+    'not-dir'               => "The selected directory is not a directory\n",
+    'not-empty'             => "The selected directory is not empty\n",
+    'no-folder-specified'   => "No folder has been specified\n",
+    'no-file-specified'     => "No file has been specified\n",
+    'not-writable'          => "The folder is not writable\n",
+    'not-writable-file'     => "The file is not writable\n",
+    'dir-exists'            => "The directory is already present in the current folder\n",
+    'no-upload-file'        => "There is no file to upload\n",
+    'size-over'             => "The size of the file is too big\n",
+    'not-allowed-ext'       => "The extension of the file you want to upload is not allowed\n",
+    'not-allowed-mime-type' => "The MIME type of the file you want to upload is not allowed\n",
+    'file-exists'           => "The file is already present in the current folder\n"
+  ) ;
 }

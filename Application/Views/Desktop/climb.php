@@ -32,8 +32,8 @@
     $confirm_msg = gtext("YES, I want this revision to be the current revision") ;
     $confirm_btn = gtext("confirm") ;
 
-    echo $notice ;
-    echo $warning_msg ;
+    echo Notice::Notice($notice , 'alert') ;
+    echo Notice::Notice($warning_msg     ) ;
   ?>
 
   <div class="climb_form_ext_box">

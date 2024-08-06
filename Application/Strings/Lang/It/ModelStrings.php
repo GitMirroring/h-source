@@ -2,8 +2,8 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
-// See COPYRIGHT.txt and LICENSE.txt.
+// Copyright (C) 2009-2011 Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024      bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of EasyGiant
 //
@@ -32,11 +32,11 @@ class Lang_It_ModelStrings extends Lang_ResultStrings
   protected $br_msg_tail   = "in merito." ;
   protected $no_string_msg = "result string not defined" ;
   protected $strings       = array(
-    'error'      => "<div class='alert'>Errore nella query.</div>\n",
-    'executed'   => "<div class='executed'>operazione successo</div></div>\n",
-    'associate'  => "<div class='alert'>Il record &egrave associato ad un record di una tabella figlia. Devi prima rompere l'associazione.</div>\n",
-    'no-id'      => "<div class='alert'>Non &egrave definito alcun id della query.</div>\n",
-    'not-linked' => "<div class='alert'>Il record non &egrave associato, non puoi dissociarlo.</div>\n",
-    'linked'     => "<div class='alert'>Il record &egrave gi&agrave associato, non puoi associarlo un'altra volta.</div>\n"
+    'error'      => "Errore nella query.\n",
+    'executed'   => "<div class='executed'>operazione successo!</div>\n",
+    'associate'  => "Il record &egrave associato ad un record di una tabella figlia. Devi prima rompere l'associazione.\n",
+    'no-id'      => "Non &egrave definito alcun id della query.\n",
+    'not-linked' => "Il record non &egrave associato, non puoi dissociarlo.\n",
+    'linked'     => "Il record &egrave gi&agrave associato, non puoi associarlo un'altra volta.\n"
   ) ;
 }

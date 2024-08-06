@@ -29,9 +29,9 @@
 		<div class="new_account_title">
 			<?php echo gtext("Request new password");?>
 		</div>
-		
-		<?php echo $notice;?>
-		
+
+		<?php Notice::Notice($notice , 'alert') ; ?>
+
 		<form  class='formClass' action='<?php echo $this->currPage."/$lang";?>' method='POST'>
 		
 			<div class='formEntry'>

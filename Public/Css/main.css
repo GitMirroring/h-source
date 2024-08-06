@@ -50,9 +50,9 @@ div#top_menu_external
 {
 	text-align:center;
 	background:#015512;
-	margin-bottom:50px;
-/* 	border-top:1px solid #4169E1; */
-/* 	border-bottom:1px solid #4169E1; */
+	margin-bottom:0.5em;
+	border-top:1px solid #4169E1;
+	border-bottom:1px solid #4169E1;
 }
 
 div#top_menu
@@ -477,12 +477,12 @@ a.link_menu
 
 .revision_alert
 {
-	background:#f1d8d8;
+	background:#f1f1d8;
 	padding:8px;
 	margin:5px;
 	margin-bottom:20px;
-	border-bottom:1px solid #d26262;
-	border-top:1px solid #d26262;
+	border-bottom:1px solid #d2d262;
+	border-top:1px solid #d2d262;
 	clear:both;
 }
 
@@ -973,25 +973,22 @@ ins
 
 /* notices */
 
-.mandatory_fields_notice
+.mandatory_fields_notice        ,
+.mandatory_fields_notice_padded
 {
-	margin:10px 0px;
+	margin-bottom: 0.5em ;
+	clear:left ;
+}
+
+.mandatory_fields_notice_padded
+{
+	margin-left: 0.75em ;
 }
 
 .help_tables_of_contents
 {
 	margin:10px;
 	padding:10px;
-}
-
-.bottom_licence_notice
-{
-	clear:left;
-	clear:right;
-	font:normal 12px/1.2 sans-serif,arial;
-	padding:10px;
-	background:#E0FFFF;
-	margin:25px 0px 5px 0px;
 }
 
 .top_licence_notice
@@ -1005,9 +1002,40 @@ ins
 	text-align:left;
 }
 
+#submission_license_notice ,
+.not_logged_license        ,
+.bottom_licence_notice
+{
+/* 	clear:left; */
+/* 	clear:right; */
+	font:normal 12px/1.2 sans-serif,arial;
+/* 	padding:10px; */
+	padding: 0.5em ;
+	background:#E0FFFF;
+	margin-bottom: 1em  ;
+/* 	margin: 0.5em ; */
+}
+
+.not_logged_license
+{
+/* 	padding:10px; */
+	background-color: #FFFFE0 ;
+/* 	font-size:12px; */
+}
+
+#news-div
+{
+	padding: 0.5em ;
+	background: #FFA07A ;
+	margin: 0.5em ;
+	border-top: 1px solid #FF4500 ;
+	border-bottom: 1px solid #FF4500 ;
+	color: #DC143C ; font-size: 16px ;
+}
+
 .notice
 {
-	background-color: #E0FFFF ;
+	background-color: #FFFFE0 ;
 	margin-top: 5px ;
 	padding: 10px ;
 	font-size: 12px ;
@@ -1017,14 +1045,15 @@ ins
 .alert
 {
 	clear:left;
-	clear:right;
+/* 	clear:right; */
 	font:bold 12px/1.5 sans-serif,arial;
-	padding:10px;
-	margin:5px 0px 15px 0px;
+	padding-left: 10px ;
+	margin-bottom: 1em ;
 /* 	background:TOMATO; */
 	border-top:2px solid MAROON;
 	border-bottom:2px solid MAROON;
 	color:MAROON;
+	background-color: #FFE0E0 ;
 }
 
 /*executed operation string*/
@@ -1912,12 +1941,6 @@ td.text_item_date
 	margin-top:5px;
 }
 
-.not_logged_license
-{
-	padding:10px;
-	background-color:#F1D8D8;
-	font-size:12px;
-}
 .rss_right_box
 {
 	text-align:center;
@@ -2044,8 +2067,8 @@ div#description_tabs_content
 {
 /* 	height:30px; */
 	background-color:#F0E68C;
-/* 	clear:left; */
-	margin-top:5px;
+	clear:left;
+	margin-bottom:1em;
 	padding:10px;
 	font-size:12px;
 }

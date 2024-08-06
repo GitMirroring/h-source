@@ -49,12 +49,5 @@
 		</div>
 
 		<?php } else if ($isDeleted and !$isApproved) {	?>
-
-		<div class="notebooks_viewall">
-			<div class="revision_alert">
-				<?php echo gtext('Thanks for your contribution!'); ?><br />
-				<?php echo gtext('The device page has to be approved by an administrator of the website'); ?>
-			</div>
-		</div>
-		
+		<div class="notebooks_viewall"><?php SubmissionPendingNotice() ; ?></div>
 		<?php } ?>

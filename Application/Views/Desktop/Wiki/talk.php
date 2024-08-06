@@ -129,7 +129,7 @@
 							<a name="form"><?php echo gtext("Add a message");?></a>
 						</div>
 
-						<?php echo $notice;?>
+						<?php Notice::Notice($notice , 'alert') ; ?>
 
 						<div class="notebooks_insert_form">
 							<form action="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_wiki";?>#form" method="POST">
@@ -159,7 +159,9 @@
 					<div class="talk_login_notice">
 						<a name="form"><?php echo gtext("You have to");?> <a href="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$currPos.$queryString;?>">login</a> <?php echo gtext("in order to add a message");?></a>
 					</div>
+									$msg = gtext("in order to add a message") ;
 
+									Notice::MandatoryLoginNotice($currPos . $queryString , $msg, $lang) ;
 				<?php } ?>
 
 			<?php } else { ?>

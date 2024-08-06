@@ -62,12 +62,7 @@
 		
 		<?php } ?>
 
-		<div class="top_licence_notice">
-			<div><b><?php echo gtext("License information");?>:</b></div>
-			<?php echo License::getSubmissionNotice();?>
-		</div>
-		
-		<?php echo $notice;?>
+		<?php Notice::Notice($notice , 'alert') ; ?>
 
 		<div class="notebooks_insert_form">
 
@@ -94,6 +89,8 @@
 					</div>
 
 					<?php echo $hiddenInput;?>
+
+					<?php Notice::SubmissionLicenseNotice() ; ?>
 
 					<input type="submit" name="previewAction" value="<?php echo gtext("Preview");?>">
 					<input type="submit" name="<?php echo $submitName;?>" value="<?php echo gtext("Save");?>">

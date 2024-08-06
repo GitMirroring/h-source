@@ -18,9 +18,11 @@
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class License
+
+class Notice
 {
 
 	//license notice that does appear at the bottom of each hardware and wiki page
@@ -40,7 +42,7 @@ class License
 	);
 
 	//license notice that does appear before the submission of each hardware and wiki page
-	public static $submissionNotice = array(
+	public static $submissionLicenseNotice = array(
 		'en'	=>	"Any text submitted by you will be put in the Public Domain (see the <a href='http://creativecommons.org/publicdomain/zero/1.0/'>CC0 page</a> for detailed information).",
 		'it'	=>	"Ogni testo da te inviato diventerà di Pubblico Dominio. (leggi la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.it'>pagina CC0</a> per informazioni dettagliate).",
 		'es'	=>	"Cualquier texto agregado por usted será colocado en el Dominio Público (vea la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.es_ES'>página CC0</a> para información detallada).",
@@ -74,12 +76,12 @@ class License
 	}
 
 	//get the submission notice
-	public static function getSubmissionNotice()
+	public static function getSubmissionLicenseNotice()
 	{
-		return self::getNotice(self::$submissionNotice);
+		return self::getNotice(self::$submissionLicenseNotice);
 	}
 
-	//get the license notice insidethe xml download page
+	//get the license notice inside the xml download page
 	public static function getInsideXml()
 	{
 		return self::getNotice(self::$insideXml);
@@ -90,4 +92,90 @@ class License
 	{
 		return self::getNotice(self::$submissionNoticeClient);
 	}
+
+
+  public static function Notice($msgs , $css = 'notice')
+  {
+    if ($msgs != '')
+    {
+      # TODO: this implemetation is a kludge to compensate
+      #       for notices which are still accumulated as a single $notice string
+      // echo "<div class='$css'>" ;
+      // echo "* " . preg_replace("/\n/" , "<br/>* " , trim($msgs)) ;
+      // echo "</div>" ;
+
+
+      # TODO: this implemetation is a kludge to compensate
+      #       for notices which are still accumulated as a single $notice string
+      #       and for many notices which still have emebdded HTML/CSS
+      foreach (explode("\n" , $msgs) as $msg)
+      {
+        $msg = trim($msg) ;
+
+        if (preg_match("/^<div class=['\"]([^'\"]+)['\"]>/" , $msg , $matches))
+        {
+          $css = $matches[1] ;
+          preg_match("/^<div[^>]+>(.+)<\/div>$/" , $msg , $matches) ;
+          $msg = $matches[1] ;
+        }
+
+        if ($msg != '') echo "<div class='$css'>* $msg<br/></div>" ;
+      }
+    }
+  }
+
+  public static function News($msgs)
+  {
+    // FIXME: these texts are wrapped in an explicit div per ModBase::wrapDiv()
+    foreach (explode('\n' , $msgs) as $msg)
+      echo preg_replace("/<div class='box_module'>/" , "<div class='notice'>* " , $msg) ;
+  }
+
+  public static function SubmissionLicenseNotice()
+  {
+    echo "<div id='submission_license_notice'>"              .
+         "<b>" . gtext("License information") . "</b>:<br/>" .
+         Notice::getSubmissionLicenseNotice()                .
+         "</div>"                                            ;
+  }
+
+  public static function SubmissionAnonymousNotice()
+  {
+    $anonymous_msg = gtext("You are not a registered user or you have not logged in. "                                         .
+                           "Your contribution won't be published until an administrator approves it. "                         .
+                           "If you want your contributions to be automatically published please log in or create an account.") ;
+
+    echo "<div class='not_logged_license'>$anonymous_msg</div>" ;
+  }
+
+  public static function SubmissionNotice($msg)
+  {
+    echo "<div class='box_module_how_to_compile'>$msg</div>" ;
+  }
+
+  public static function SubmissionPendingNotice()
+  {
+    echo "<div class='revision_alert'>" ;
+    echo gtext('Thanks for your contribution!') . "<br />" ;
+    echo gtext('The device page has to be approved by an administrator of the website') ;
+    echo "</div>" ;
+  }
+
+  public static function MandatoryLoginNotice($redirect_path , $msg , $lang = 'en')
+  {
+    $login_path = "/users/login/$lang?redirect=/$redirect_path" ;
+
+    echo "<div class='talk_login_notice'>"                                 .
+         "<a name='form'>"        . gtext("You have to") . " "             .
+         "<a href='$login_path'>" . gtext("login"      ) . "</a> $msg</a>" .
+         "</div>"                                                          ;
+  }
+
+  public static function MandatoryFieldsNotice($should_pad = false)
+  {
+    $mandatory_msg = gtext("Fields marked with <b>*</b> are mandatory") ;
+
+    echo "<div class='mandatory_fields_notice" . ($should_pad ? '_padded' : '') . "'>" .
+         "$mandatory_msg</div>"                                                        ;
+  }
 }

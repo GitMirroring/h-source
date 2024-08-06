@@ -193,8 +193,10 @@ class UsersModel extends Model_Map
 					$redirect_url = "/users/notice/$lang" ;
 
 					if (! class_exists('EmailOut'))
+					{
 						$redirect_url       = $confirm_url ; # automatic self-registration
-						$_SESSION['status'] = 'sent-no-email';
+						$_SESSION['status'] = 'sent-no-email' ;
+					}
 					elseif (EmailOut::confirm($username , $email , $id_user , $confirm_url))
 						$_SESSION['status'] = 'sent';
 					else
@@ -207,7 +209,7 @@ class UsersModel extends Model_Map
 			{
 				$this->result = false;
 				$this->queryResult = false;
-				$this->notice = "<div class='alert'>Wrong captcha code...</div>\n";
+				$this->notice = "Wrong captcha code" ;
 			}
 		}
 	}
@@ -280,15 +282,13 @@ class UsersModel extends Model_Map
 					(new HeaderObj())->redirect($notice_url) ; // process will exit
 				}
 				else
-				{
-					$this->notice = "<div class='alert'>the user does not exist</div>\n";
-				}
+					$this->notice = "the user does not exist" ;
 			}
 			else
 			{
 				$this->result = false;
 				$this->queryResult = false;
-				$this->notice = "<div class='alert'>Wrong captcha code...</div>\n";
+				$this->notice = "Wrong captcha code" ;
 			}
 		}
 	}

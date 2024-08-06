@@ -30,9 +30,9 @@
 			<?php echo gtext("Create new account");?>
 			<?php echo "- " . gtext("E-mail is required to confirm the registration.") ; ?>
 		</div>
-		
-		<?php echo $notice;?>
-		
+
+		<?php Notice::Notice($notice , 'alert') ; ?>
+
 		<form class='formClass' action='<?php echo $this->baseUrl."/users/add/$lang";?>' method='POST'>
 
 			<?php $characters = gtext("characters allowed") . ": 0-9 A-Z a-z - _" ; ?>

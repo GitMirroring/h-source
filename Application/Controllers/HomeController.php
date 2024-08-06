@@ -36,8 +36,8 @@ class HomeController extends BaseController
 	
 	public function index($lang = 'en')
 	{
-// 		get the news container
-		$data['htmlNewsBox'] = $this->getModule(array('top_news'));
+		//get the news text
+		$data['news'] = $this->getModule(array('top_news'));
 
 		$this->append($data);
 		$this->cleverLoad('left');

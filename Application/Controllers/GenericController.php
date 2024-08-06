@@ -22,10 +22,56 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class GenericController extends BaseController
 {
+  ## class methods ##
+
+  private static function LogRequest($that)
+  {
+    error_log((($_SERVER['REQUEST_METHOD'] === 'GET') ? "[GET]:    " : "[POST]:   to ") .
+              $that->m['HardwareModel']->type                                           .
+              " from '" . $that->s['registered']->status['user'] . "'"                ) ;
+  }
+
+  private static function LogGET($that , $params = array())
+  {
+    error_log("READ:    "                                                                    .
+              " user: "  . $that->s['registered']->status['user']                            .
+              " viewed " . $that->controller                                                 .
+              ": "       . (isset($params['ne_name']   ) ? $params['ne_name'] : ''   )       .
+              " (from "  . (isset($_POST['from_client']) ? "hclient"          : 'web') . ")" .
+              " <"       . (isset($_GET['url']         ) ? $_GET['url']       : ''   ) . ">" ) ;
+  }
+
+  private static function LogPOST($that )
+  {
+    $device_type  = $that->m['HardwareModel']->type ;
+    $post_params  = var_export($_POST                            , true) ;
+    $model_params = var_export($that->m['HardwareModel']->values , true) ;
+    $null_fields  = implode(',' , GenericModel::UnusedFields($device_type)) ;
+    $params_msg   = $that->m['HardwareModel']->queryResult ? ''  :
+                    "\nCREATE:   POST params:  " . $post_params  .
+                    "\nCREATE:   model params: " . $model_params ;
+
+    error_log("CREATE:   "                                                                 .
+              " user: "   . $that->s['registered']->status['user']                         .
+              " insert: " . $that->m['HardwareModel']->values['model']                     .
+              " ("        . $that->m['HardwareModel']->lastId . ")"                        .
+              " into: "   . $that->controller                                              .
+              " ("        . ($that->m['HardwareModel']->queryResult ? 'passed' : 'failed') .
+              " - from "  . ((isset($_POST['from_client']) ? "hclient" : 'web'))           .
+              ")\n"                                                                        .
+              "CREATE:   supplied dummy data for null '$device_type' fields: $null_fields" .
+              $params_msg                                                                  ) ;
+  }
+
+
+  ## instance variables ##
 
 	protected $_controllerName = null; //as in the URL
 	
 	public $orderPopup;
+
+
+  ## instance methods ##
 
 	public function __construct($model, $controller, $queryString) {
 
@@ -176,6 +222,12 @@ class GenericController extends BaseController
 		
 		if ($this->s['registered']->status['status'] === 'logged' or Website::$allowAnonymousSubmission === "yes")
 		{
+			GenericController::LogRequest($this) ;
+
+			// TODO: why is the CSRF token not checked as the other handlers do?
+			//       for the sake of simplicity for tests,
+			//       the search results "Add this device" links do not pass $token
+			//       AFAICT, it is simply the literal string 'token' anyways
 // 			if (!$this->s['registered']->checkCsrf($clean['token'])) $this->redirect($this->controller.'/catalogue/'.$this->lang,2,'wrong token..');
 // 			if ($this->m['UsersModel']->isBlocked($this->s['registered']->status['id_user'])) $this->redirect('my/home/'.$this->lang,2,'your account has been blocked..');
 
@@ -184,13 +236,12 @@ class GenericController extends BaseController
 
 			if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['insertAction']))
 			{
-				$pci_id         = $this->request->post('pci_id' , '' , 'sanitizeAll') ;
-				$interface      = $this->request->post('interface' , 'not-defined' , 'sanitizeAll') ;
-				$hardware_type  = $this->m['HardwareModel']->type ;
-				$unused_columns = GenericModel::UNUSED_COLUMNS[$hardware_type] ?? array() ;
-				$has_model      = $this->checkModel() ;
-				$has_distro     = $this->checkDist() ;
-				$has_viddid     = $this->checkVendorId($interface) ;
+				$pci_id      = $this->request->post('pci_id' , '' , 'sanitizeAll') ;
+				$interface   = $this->request->post('interface' , 'not-defined' , 'sanitizeAll') ;
+				$device_type = $this->m['HardwareModel']->type ;
+				$has_model   = $this->checkModel() ;
+				$has_distro  = $this->checkDist() ;
+				$has_viddid  = $this->checkVendorId($interface) ;
 
 				if ($has_model && $has_distro && $has_viddid)
 				{
@@ -219,7 +270,7 @@ class GenericController extends BaseController
 						$data['submission_response'] = 'executed';
 					}
 
-					error_log($this->LogPOST()) ;
+					GenericController::LogPOST($this) ;
 
 					$this->viewRedirect($this->m['HardwareModel']->lastId) ; // process will exit
 
@@ -227,7 +278,7 @@ class GenericController extends BaseController
 				} # end if ($has_model && $has_distro && $has_viddid)
 			} # end if ($_SERVER['REQUEST_METHOD'] === 'POST')
 
-			error_log($this->LogGET()) ;
+			GenericController::LogGET($this) ;
 
 
 			/* handle GET or invalid POST */
@@ -247,7 +298,6 @@ class GenericController extends BaseController
 			if (!isset($_POST['from_client']))
 			{
 				$this->load('top_left');
-				$this->load('notices');
 				$this->load('form');
 				$this->load('bottom_left');
 				$this->right();
@@ -313,17 +363,17 @@ class GenericController extends BaseController
 						{
 							$hard->db->update('hardware','ask_for_del',array('yes'),'id_hard='.$clean['id_hard']);
 						}
-						echo "operation executed";
+						$data['notice'] = "<div class='executed'>" . gtext("Operation successful") . "</div>\n" ;
 					}
 					else
 					{
-						echo "one error occurred, please try later";
+						$data['notice'] = gtext("An error has occurred, please try later") . "\n" ;
 					}
 				}
 			}
 			else
 			{
-				echo "you have already asked for the deletion of this device";
+				$data['notice'] = gtext("You have already asked for the deletion of this device") . "\n" ;
 			}
 		}
 	}
@@ -372,19 +422,20 @@ class GenericController extends BaseController
 
 					if (isset($_POST['updateAction']))
 					{
-						$pci_id     = $this->request->post('pci_id' , '' , 'sanitizeAll') ;
-						$interface  = $this->request->post('interface' , 'not-defined' , 'sanitizeAll') ;
-						$has_model  = $this->checkModel() ;
-						$has_distro = $this->checkDist() ;
-						$has_viddid = $this->checkVendorId($interface) ;
+						$pci_id      = $this->request->post('pci_id' , '' , 'sanitizeAll') ;
+						$interface   = $this->request->post('interface' , 'not-defined' , 'sanitizeAll') ;
+						$device_type = $this->m['HardwareModel']->type ;
+						$has_model   = $this->checkModel() ;
+						$has_distro  = $this->checkDist() ;
+						$has_viddid  = $this->checkVendorId($interface) ;
 
 						if ($has_model && $has_distro && $has_viddid)
 						{
-							if (strcmp($this->m['HardwareModel']->type,'notebook') !== 0)
+							// validate/sanitize/normalize incoming params
+							if (strcmp($device_type , 'notebook') !== 0)
 							{
 								$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
-
-								$this->m['HardwareModel']->databaseConditions['update']['+checkUniqueCompl'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
+								$this->m['HardwareModel']->databaseConditions['update']['+checkUniqueCompl'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. See here: ' . $this->getAlreadyExixtsLink($pci_id) ;
 							}
 
 							//carry out the update database action
@@ -394,7 +445,10 @@ class GenericController extends BaseController
 							{
 								$data['submission_response'] = 'executed';
 							}
-							$this->viewRedirect($this->m['HardwareModel']->lastId);
+
+							GenericController::LogPOST($this) ;
+
+							$this->viewRedirect($this->m['HardwareModel']->lastId) ; // process will exit
 						}
 					}
 
@@ -412,7 +466,6 @@ class GenericController extends BaseController
 					if (!isset($_POST['from_client']))
 					{
 						$this->load('top_left');
-						$this->load('notices');
 						$this->load('form');
 						$this->load('bottom_left');
 						$this->right();
@@ -465,7 +518,7 @@ class GenericController extends BaseController
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice .= "<p>" . gtext("The model name was not specified.") . "</p>";
+				$this->m['HardwareModel']->notice .= gtext("The model name was not specified") . "\n" ;
 				return false;
 			}
 		}
@@ -486,14 +539,14 @@ class GenericController extends BaseController
 				else
 				{
 					$this->m['HardwareModel']->result = false;
-					$this->m['HardwareModel']->notice .= "<p>" . gtext("The specified OS Distribution is invalid.") . "</p>" ;
+					$this->m['HardwareModel']->notice .= gtext("The specified OS Distribution is invalid.") . "\n" ;
 					return false;
 				}
 			}
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice .= "<p>" . gtext("The OS Distribution was not specified.") . "</p>" ;
+				$this->m['HardwareModel']->notice .= gtext("The OS Distribution was not specified.") . "\n" ;
 				return false;
 			}
 		}
@@ -517,26 +570,27 @@ class GenericController extends BaseController
 					}
 					else
 					{
-						$notice_html = "<p>" . gtext("The specified vendor/device ID is not in our database.") . "</p>" .
+						$notice_html = "<p>" . gtext("The specified vendor/device ID is not in our database.") . "</p>"                                                                                  .
 						               "<p>" . gtext("Please ensure that you have selected the appropriate interface (USB, PCI, etc). If you are not sure which to select, try 'not-defined'.") . "</p>" .
-						               "<p>" . gtext("If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor. ") .
-						               "<a href='" . $this->baseUrl . "/issues/viewall/" . Lang::$current . "'>" . gtext("Open an issue ticket.") . "</a></p>" ;
-						$this->m['HardwareModel']->result = false;
+						               "<p>" . gtext("If you see this message again, the vendor is still not found. Please open an issue ticket, asking to add your vendor. ")                           .
+						               "<a href='" . $this->baseUrl . "/issues/viewall/" . Lang::$current . "'>" . gtext("Open an issue ticket.") . "</a></p>\n"                                         ;
+						$this->m['HardwareModel']->result  = false ;
 						$this->m['HardwareModel']->notice .= $notice_html ;
-						return false;
+						return false ;
 					}
 				}
 				else
 				{
 					$this->m['HardwareModel']->result = false;
-					$this->m['HardwareModel']->notice .= "<p>" . gtext("The VendorID:ProductID is not of the proper format. It must be two sets of four letters and numbers, separated by a colon character (e.g. 1234:ABCD).") . "</p>" ;
+					$this->m['HardwareModel']->notice .= gtext("The VendorID:ProductID is not of the proper format. It must be two sets of four letters and numbers, separated by a colon character (e.g. 1234:ABCD).") . "\n" ;
+					return false ;
 				}
 			}
 			else
 			{
 				$this->m['HardwareModel']->result = false;
-				$this->m['HardwareModel']->notice .= "<p>" . gtext("The VendorID:ProductID code was not specified.") . "</p>" ;
-				return false;
+				$this->m['HardwareModel']->notice .= gtext("The VendorID:ProductID code was not specified.") . "\n" ;
+				return false ;
 			}
 		}
 		$this->m['HardwareModel']->result = false;
@@ -677,6 +731,8 @@ class GenericController extends BaseController
 
 	protected function view($lang = 'en', $id_hard = 0, $name = null)
 	{
+		GenericController::LogRequest($this) ;
+
 		$this->shift(3);
 		
 		//set the history_page to 1 in the viewStatus
@@ -717,7 +773,9 @@ class GenericController extends BaseController
 				
 				$this->passWhoAskedForDeletion($clean['id_hard']);
 			}
-			
+
+			GenericController::LogGET($this , $data) ;
+
 			$this->append($data);
 			
 			@session_start();
@@ -1083,43 +1141,4 @@ class GenericController extends BaseController
 			                "?redirect=/home/index" . Url::createUrl($this->_queryString)) ; // process will exit
 		}
 	}
-
-	public function LogGET()
-	{
-    return "READ:"                                                         .
-           " user: "  . $this->s['registered']->status['user']             .
-           " viewed " . $this->controller                                  .
-           ": "       . $this->m['HardwareModel']->values['model']         .
-           " (from "  . (isset($_POST['from_client']) ? "hclient" : 'web') .
-           ")"                                                             ;
-	}
-
-	public function LogPOST()
-	{
-    return "CREATE:"                                                                     .
-           " user: "    . $this->s['registered']->status['user']                         .
-           " inserted:" . $this->m['HardwareModel']->values['model']                     .
-           " ("         . $this->m['HardwareModel']->lastId . ")"                        .
-           " into: "    . $this->controller                                              .
-           " ("         . ($this->m['HardwareModel']->queryResult ? 'passed' : 'failed') .
-           " - from "   . (isset($_POST['from_client']) ? "hclient" : 'web')             .
-           ")"                                                                           ;
-	}
-
-
-	// TODO: detect missing keys in a POST from web client
-	//       currently no error is presented to the user, presumably because it is an internel error
-	//       error is presented to the user only when an expected 'NOT NULL' field is present but null
-	//       and is presented as an error page - these and the existing validation notices
-	//       eg for 'notebook' device:
-	//         > Message: Field 'pci_id' doesn't have a default value
-	//       TODO: is POST from h-client better validated? (<div class='alert') could by DRYed in this way
-	//
-	// error_log("GenericController::insert() from_client=" . (isset($_POST['from_client']) ? 'true' : 'false')) ;
-	// error_log("GenericController::insert() data keys=" . print_r($data , true)) ;
-	//
-	//       unfortunately, the code below can not be used to detect an incomplete insert/update
-	//       because 'submission_response' is 'error', on the initial form page-load
-	//       per the LOC above '$data['submission_response'] = 'error';'
-	// if ($data['submission_response'] == 'error') $data['notice'] = "Submission Error<p>Please open a bug report with the following data:</p><pre>" . print_r($data , true) . "</pre>" ;
 }

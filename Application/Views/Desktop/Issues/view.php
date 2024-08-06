@@ -231,15 +231,11 @@
 
 					<?php echo $form;?>
 				</div>
+			<?php } else {
+				$msg = gtext("in order to submit a message to this issue") ;
 
-			<?php } else { ?>
-
-				<div class="talk_login_notice">
-					<a name="form"><?php echo gtext("You have to");?> <a href="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$currPos.$queryString;?>"><?php echo gtext("login");?></a> <?php echo gtext("in order to submit a message to this issue");?></a>
-				</div>
-
-			<?php } ?>
-
+				Notice::MandatoryLoginNotice($currPos . $queryString , $msg , $lang) ;
+			} ?>
 		<?php } else { ?>
 
 		<div style="margin:10px;"><?php echo gtext("This issue has been deleted"); ?></div>

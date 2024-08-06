@@ -29,12 +29,17 @@
 		});
 		
 	</script>
-	
+
+
 	<div id="left">
-		
+
 		<div class="position_tree_box">
 			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("Issues");?>
 		</div>
+
+		<!-- TODO: this is the result for the submission form
+	             ideally, the form should be a separate page  -->
+		<?php echo Notice::Notice($notice) ;?>
 
 		<!-- if no issues exist -->
 		<?php if (count($table) === 0) { ?>
@@ -104,9 +109,7 @@
 				<div class="add_issue_form_title">
 					<a name="form"><?php echo gtext("Add a new issue");?></a>
 				</div>
-			
-				<?php echo $notice;?>
-				
+
 				<!-- preview -->
 				<?php if (isset($preview_message)) { ?>
 					<div class="message_preview_notice">
@@ -121,13 +124,9 @@
 				
 				<?php echo $form;?>
 			</div>
-			
-		<?php } else { ?>
-		
-			<div class="talk_login_notice">
-				<a name="form"><?php echo gtext("You have to");?> <a href="<?php echo $this->baseUrl."/users/login/$lang?redirect=".$currPos.$queryString;?>"><?php echo gtext("login");?></a> <?php echo gtext("in order to submit an issue");?></a>
-			</div>
-			
-		<?php } ?>
-		
+			<?php } else {
+				$msg = gtext("in order to submit an issue") ;
+
+				Notice::MandatoryLoginNotice($currPos . $queryString , $msg , $lang) ;
+			} ?>
 	</div>

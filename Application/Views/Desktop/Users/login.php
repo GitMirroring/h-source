@@ -28,7 +28,7 @@
 		</div>
 		<?php } ?>
 
-		<?php echo $notice; ?>
+		<?php Notice::Notice($notice , 'alert') ; ?>
 
 		<div class="login_box">
 			<form action = '<?php echo $action;?>' method = 'POST'>

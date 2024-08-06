@@ -56,7 +56,7 @@ class ScannersController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'scanners';
+		$data['title'] = 'Scanner' ;
 
 		$data['intefaceOptions'] = Printer::$interface;
 		$data['worksOptions'] = Printer::$compatibility;

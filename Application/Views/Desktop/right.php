@@ -40,7 +40,12 @@
 			<?php if ($islogged === 'yes') { ?>
 				<div class="login_box_logged">
 					<div class="who_you_are_and_logout">
-						<?php echo gtext("Hello");?> <b><?php echo $username; ?></b> (<a href="<?php echo $this->baseUrl."/users/logout/$lang?redirect=".$currPos.$queryString;?>">logout</a>)
+						<?php
+							$logout_url = "/users/logout/$lang?redirect=/" . $currPos . $queryString ;
+
+							echo gtext("Hello") . ", <b>$username</b> " .
+							     "(<a href='$logout_url'>" . gtext("logout") . "</a>)" ;
+						?>
 					</div>
 					<div class="your_panel_link">
 						<?php echo gtext("Your");?> <a href="<?php echo $this->baseUrl."/my/home/$lang";?>"><?php echo gtext("control panel");?></a>
@@ -77,11 +82,11 @@
 			</form>
 			
 			<div class="manage_account_link_box">
-				<a href="<?php echo $this->baseUrl."/users/add/$lang";?>"><?php echo gtext("create new account");?></a>
+				<a href="<?php echo $this->baseUrl."/users/add/$lang";?>"><?php echo gtext("Create new account");?></a>
 			</div>
 			
 			<div class="manage_account_link_box">
-				<a href="<?php echo $this->baseUrl."/users/forgot/$lang";?>"><?php echo gtext("request new password");?></a>
+				<a href="<?php echo $this->baseUrl."/users/forgot/$lang";?>"><?php echo gtext("Request new password");?></a>
 			</div>
 			
 			<?php } ?>

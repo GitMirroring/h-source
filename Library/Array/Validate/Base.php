@@ -113,7 +113,7 @@ class Array_Validate_Base
 		$filtered_username            = preg_replace('/[-_]/' , '' , $username) ; # allow '-' , '_'
 		$associativeArray['username'] = $filtered_username ;
 
-		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotAlphanumericResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotUsernameResultString');
 	}
 
 	//verify that the values of the associative array ($associativeArray) indicated by the key string ($keyString) conforms to a valid password
@@ -123,7 +123,7 @@ class Array_Validate_Base
 		$filtered_password            = preg_replace('/[-_!]/' , '' , $password) ; # allow '-' , '_' , '!'
 		$associativeArray['password'] = $filtered_password ;
 
-		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotAlphanumericResultString');
+		return $this->checkGeneric($associativeArray,$keyString,'ctype_alnum','getNotPasswordResultString');
 	}
 
 

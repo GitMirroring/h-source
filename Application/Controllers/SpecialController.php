@@ -30,7 +30,7 @@ class SpecialController extends BaseController
 		$this->model('HistoryModel');
 		$this->model('HardwareModel');
 		
-		$data['title'] = gtext('last modifications').' - '.Website::$generalName;
+		$data['title'] = gtext('Last Modifications') . ' - ' . Website::$generalName ;
 		$this->append($data);
 		
 		Params::$nullQueryValue = 'undef';
@@ -43,8 +43,8 @@ class SpecialController extends BaseController
 		switch ($action)
 		{
 			case 'modactions':
-				$data['title'] = 'last moderations - '.Website::$generalName;
-				$data['viewTitle'] = 'List of actions carried out by moderators';
+				$data['title'] = gtext("Last Moderator Actions") . " - " . Website::$generalName ;
+				$data['viewTitle'] = gtext("List of actions carried out by moderators") ;
 				$data['user_status'] = 'MODERATOR';
 				
 				$whereClauseArray = array(
@@ -55,8 +55,8 @@ class SpecialController extends BaseController
 				
 				break;
 			case 'adminactions':
-				$data['title'] = 'last admin actions - '.Website::$generalName;
-				$data['viewTitle'] = 'List of actions carried out by administrators';
+				$data['title'] = gtext("Last Admin Actions") . " - " . Website::$generalName ;
+				$data['viewTitle'] = gtext("List of actions carried out by administrators") ;
 				$data['user_status'] = 'ADMINISTRATOR';
 				
 				$whereClauseArray = array(
@@ -68,8 +68,8 @@ class SpecialController extends BaseController
 				break;
 
 			case 'usersactions':
-				$data['title'] = 'last registered users actions - '.Website::$generalName;
-				$data['viewTitle'] = 'List of actions carried out by registered users';
+				$data['title'] = gtext("Last Member Actions") . " - " . Website::$generalName ;
+				$data['viewTitle'] = gtext("List of actions carried out by members") ;
 				$data['user_status'] = 'USER';
 
 				$whereClauseArray = array(
@@ -109,7 +109,7 @@ class SpecialController extends BaseController
 	{
 		$this->shift(1);
 
-		$data['title'] = 'last modifications - '.Website::$generalName;
+		$data['title'] = gtext("Last Modifications") . ' - ' . Website::$generalName ;
 
 		$whereClauseArray = array(
 			'gr'	=>	'registered',

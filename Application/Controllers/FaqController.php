@@ -33,7 +33,7 @@ class FaqController extends WikiController
 		
 		$data['tm'] = $this->_topMenuClasses;
 		
-		$data['title'] = 'FAQ page - '.Website::$generalName;
+		$data['title'] = 'FAQs - ' . Website::$generalName ;
 		
 		$this->append($data);
 	}

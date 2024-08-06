@@ -33,7 +33,7 @@ class VideocardsModel extends BaseModel
 		'interface'		=>	'interface',
 		'distribution' 	=>	'distribution used',
 		'kernel'		=>	'kernel libre version',
-		'video_card_works'	=>	'how does it work with free software?',
+		'video_card_works'	=>	'does it work with free software?',
 		'description'	=>	'model description',
 	);
 	

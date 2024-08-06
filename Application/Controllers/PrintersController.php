@@ -81,7 +81,7 @@ class PrintersController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'printers';
+		$data['title'] = 'Printer' ;
 
 		$data['intefaceOptions'] = Printer::$interface;
 		$data['worksOptions'] = Printer::$compatibility;

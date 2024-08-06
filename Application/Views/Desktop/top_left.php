@@ -20,6 +20,13 @@
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 ?>
 
+
+	<?php
+		$controller_singular = ucwords(singular($this->controller)) ;
+		$controller_plural   = ucwords(plural  ($this->controller)) ;
+	?>
+
+
 	<div id="left">
 	
 		<div class="position_tree_box">
@@ -71,7 +78,7 @@
 			<?php } ?>
 			
 			<div class="notebook_view_title">
-				<?php echo singular($this->controller);?> <b><?php echo $ne_name;?></b>
+				<?php echo $controller_singular . " <b>$ne_name</b>" ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
@@ -99,7 +106,12 @@
 
 			<?php if (!$isDeleted) { ?>
 			<div class="talk_numb_ext">
-				<a id="talk-n-a" href="<?php echo $this->baseUrl."/".$this->controller."/talk/$lang/$id_hard/$token".$this->viewStatus;?>"><?php echo gtext("talk messages");?>: <?php echo $talk_number;?></a>
+			<?php
+				$link_url  = "/" . $this->controller . "/talk/$lang/$id_hard/$token" . $this->viewStatus ;
+				$link_text = gtext("talk messages") . ": $talk_number" ;
+
+				echo "<a id='talk-n-a' href='$link_url'>$link_text</a>" ;
+			?>
 			</div>
 			<?php } ?>
 		
@@ -110,7 +122,13 @@
 			</div>
 		
 			<div class="notebook_insert_link">
-				<a id="new-a" title="Insert a new <?php echo singular($this->controller);?>" href="<?php echo $this->baseUrl."/".$this->controller."/insert/$lang/$token".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/new-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/insert/$lang/$token" . $this->viewStatus ;
+					$img_url  = "/Public/Img/new-60.png" ;
+
+					echo "<a id='new-a' title='Insert a new $controller_singular' href='$link_url'>" .
+				       "<img class='top_left_images' src='$img_url'></a>"                          ;
+				?>
 			</div>
 
 			<?php echo $topNotice;?>
@@ -118,73 +136,129 @@
 		<?php } else if (strcmp($this->action,'history') === 0) { ?>
 		
 			<div class="notebook_view_title">
-				<?php echo gtext("History");?> - <?php echo singular($this->controller).' <b>'.$ne_name.'</b>';?>
+				<?php echo gtext("History") . " - $controller_singular <b>$ne_name</b>" ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the specifications of the <?php echo singular($this->controller).' '.$name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/$id/$name".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/view/$lang/$id/$name" . $this->viewStatus ;
+					$img_url  = "/Public/Img/back-60.png" ;
+
+					echo "<a id='back-a' href='$link_url' "                                      .
+					     "title='Back to the specifications of the $controller_singular $name'>" .
+					     "<img class='top_left_images' src='$img_url'></a>"                      ;
+				?>
 			</div>
 		
 		<?php } else if (strcmp($this->action,'differences') === 0) { ?>
 
 			<?php if ($showDiff === true) { ?>
 			<div class="notebook_view_title">
-				<?php echo gtext("Differences between the revision of");?> <b><?php echo smartDate($update_new);?></b>, <?php echo gtext("created by");?> <b><?php echo getLinkToUser($u->getUser($updated_by));?></b>, <?php echo gtext("and the revision of");?> <b><?php echo smartDate($update_old);?></b>
+			<?php
+				echo gtext("Differences between the revision of")                     .
+				     " <b>" . smartDate($update_new) . "</b> (" . gtext("created by") .
+				     " <b>" . getLinkToUser($u->getUser($updated_by)) . "</b>) "      .
+				     gtext("and the revision of")                                     .
+				     " <b>" . smartDate($update_old) . "</b> "                        ;
+			?>
 			</div>
 			<?php } ?>
 		
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the history of the <?php echo singular($this->controller);?> <?php echo $name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/$id_hard".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+			<?php
+				$link_title = "Back to the history of the $controller_singular" ;
+				$link_url   = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
+				$img_url    = "/Public/Img/back-60.png" ;
+
+				echo "<a id='back-a' title='$link_title $name' href='$link_url'>" .
+				     "<img class='top_left_images' src='$img_url'></a>"           ;
+			?>
 			</div>
 	
 		<?php } else if (strcmp($this->action,'climb') === 0) { ?>
 
 			<div class="notebook_view_title">
-				Make current this revision of the <?php echo singular($this->controller).' <b>'.$ne_name.'</b>';?>
+				<?php echo gtext("Restore this revision of the") . " " .
+				           $controller_singular . "<b>$ne_name</b>"    ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the history of the <?php echo singular($this->controller);?> <?php echo $name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/$id_hard".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
+					$img_url  = "/Public/Img/back-60.png" ;
+
+					echo "<a id='back-a' href='$link_url' "                               .
+					     "title='Back to the history of the $controller_singular $name'>" .
+					     "<img class='top_left_images' src='$img_url'></a>"               ;
+				?>
 			</div>
-	
+
 		<?php } else if (strcmp($this->action,'revision') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Revision");?> - <?php echo singular($this->controller).' <b>'.$ne_name.'</b>';?>
+				<?php echo gtext("Revision") . " - $controller_singular <b>$ne_name</b>" ; ?>
 			</div>
-			
+
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the history of the <?php echo singular($this->controller);?> <?php echo $name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/$id_hard".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
+					$img_url  = "/Public/Img/back-60.png" ;
+
+					echo "<a id='back-a' href='$link_url' "                               .
+					     "title='Back to the history of the $controller_singular $name'>" .
+					     "<img class='top_left_images' src='$img_url'></a>"               ;
+				?>
 			</div>
 		
 		<?php } else if (strcmp($this->action,'insert') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Insert");?> - <?php echo singular($this->controller);?>
+				<?php echo gtext("Insert") . " - $controller_singular" ; ?>
 			</div>
 
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the list of <?php echo plural($this->controller);?>" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/catalogue/$lang" . $this->viewStatus ;
+					$img_url  = "/Public/Img/back-60.png" ;
+
+					echo "<a id='back-a' href='' "                          .
+					     "title='Back to the list of $controller_plural'>"  .
+					     "<img class='top_left_images' src='$img_url'></a>" ;
+				?>
 			</div>
 		
 		<?php } else if (strcmp($this->action,'update') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Edit");?> - <?php echo singular($this->controller).' <b>'.$ne_name.'</b>';?>
+				<?php echo gtext("Edit") . " - $controller_singular <b>$ne_name</b>" ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the <?php echo singular($this->controller);?> specifications" href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/".$id_hard."/$name".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/view/$lang/$id_hard/$name" . $this->viewStatus ;
+					$img_url  = "/Public/Img/back-60.png" ;
+
+					echo "<a id='back-a' href='$link_url' "                         .
+					     "title='Back to the $controller_singular specifications>'" .
+					     "<img class='top_left_images' src='$img_url'></a>"         ;
+				?>
 			</div>
-		
+
 		<?php } else if (strcmp($this->action,'talk') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Talk page");?> - <?php echo singular($this->controller).' <b>'.$ne_name.'</b>';?>
+				<?php echo gtext("Talk") . " - $controller_singular <b>$ne_name</b>" ; ?>
 			</div>
 
 			<div class="notebook_insert_link">
-				<a id="back-a" title="Back to the <?php echo singular($this->controller);?> specifications" href="<?php echo $this->baseUrl."/".$this->controller."/view/$lang/".$id_hard."/$name".$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+				<?php
+					$link_url = "/" . $this->controller . "/view/$lang/$id_hard/$name" . $this->viewStatus ;
+					$img_url  = "/Public/Img/back-60.png" ;
+
+					echo "<a id='back-a' href='$link_url'"                         .
+					     "title='Back to the $controller_singular specifications'" .
+					     "<img class='top_left_images' src='$img_url'></a>"        ;
+				?>
 			</div>
 			
 		<?php } ?>

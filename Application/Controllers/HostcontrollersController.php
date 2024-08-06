@@ -64,13 +64,13 @@ class HostcontrollersController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'Host controller';
+		$data['title'] = 'Host Controller' ;
 
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
 
-		$data['notFoundString'] = "No Host Controller found";
+		$data['notFoundString'] = "No host controllers found";
 		
 		$data['subtypeHelpLabel'] = "PCMCIA, USB, Firewire, HECI";
 		

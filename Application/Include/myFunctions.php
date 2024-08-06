@@ -487,56 +487,27 @@ function getTranslationFunction($fieldName)
 }
 
 //Map db type names to display names
-function displayName($name) { 
-	switch ($name) {
-		case '3G-card':
-			$name = '3G cards';
-			break;
-		case 'bluetooth':
-			$name = 'Bluetooth';
-			break;
-		case 'ethernet-card':
-			$name = 'Ethernet cards';
-			break;
-		case 'fingerprint-reader':
-			$name = 'Fingerprint readers';
-			break;
-		case 'host-controller':
-			$name = 'Host Controllers';
-			break;
-		case 'modem':
-			$name = 'Modems';
-			break;
-		case 'notebook':
-			$name = 'Notebooks';
-			break;
-		case 'printer':
-			$name = 'Printers';
-			break;
-		case 'RAID-adapter';
-			$name = 'RAID adapters';
-			break;
-		case 'scanner':
-			$name = 'Scanners';
-			break;
-		case 'sd-card-reader':
-			$name = 'SD card readers';
-			break;
-		case 'soundcard':
-			$name = 'Sound cards';
-			break;
-		case 'videocard':
-			$name = 'Video cards';
-			break;
-		case 'webcam':
-			$name = 'Webcams';
-			break;
-		case 'wifi':
-			$name = 'Wifi cards';
-			break;
-		case 'acquisition-card':
-			$name = 'Acquisition cards';
-			break;
-	}
-	return $name;
+function displayName($name)
+{
+  switch ($name)
+  {
+    case '3G-card'           : $name = '3G Cards'            ; break ;
+    case 'bluetooth'         : $name = 'Bluetooth'           ; break ;
+    case 'ethernet-card'     : $name = 'Ethernet Cards'      ; break ;
+    case 'fingerprint-reader': $name = 'Fingerprint Readers' ; break ;
+    case 'host-controller'   : $name = 'Host Controllers'    ; break ;
+    case 'modem'             : $name = 'Modems'              ; break ;
+    case 'notebook'          : $name = 'Notebooks'           ; break ;
+    case 'printer'           : $name = 'Printers'            ; break ;
+    case 'RAID-adapter'      : $name = 'RAID Adapters'       ; break ;
+    case 'scanner'           : $name = 'Scanners'            ; break ;
+    case 'sd-card-reader'    : $name = 'SD Card Readers'     ; break ;
+    case 'soundcard'         : $name = 'Sound Cards'         ; break ;
+    case 'videocard'         : $name = 'Video Cards'         ; break ;
+    case 'webcam'            : $name = 'Webcams'             ; break ;
+    case 'wifi'              : $name = 'Wifi Cards'          ; break ;
+    case 'acquisition-card'  : $name = 'Acquisition Cards'   ; break ;
+  }
+
+  return $name ;
 }

@@ -55,7 +55,7 @@ class VideocardsModel extends GenericModel
 			'interface'		=>	gtext("interface"),
 			'distribution' 	=>	gtext('OS distribution used for the test'),
 			'kernel'		=>	gtext('tested with the following kernel libre'),
-			'video_card_works'	=>	gtext("how does it work with free software?"),
+			'video_card_works'	=>	gtext("does it work with free software?"),
 			'driver'		=>	gtext("free driver used"),
 			'description'	=>	gtext('Description'),
 		);

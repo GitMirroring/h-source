@@ -52,7 +52,7 @@
 		<!--if no notebooks found-->
 		<?php if (strcmp($recordNumber,0) === 0) { ?>
 		<div class="viewall_no_items_found">
-			<?php echo gtext($notFoundString);?>...
+			<?php echo gtext($notFoundString) ; ?>
 		</div>
 		<?php } ?>
 		
@@ -103,7 +103,7 @@
 				<?php
 					$is_libre_boolean = (! in_array($this->controller , GenericModel::COMPOUND_DEVICES)) ? 1 : 0 ;
 					$is_libre_label   = ($is_libre_boolean)                             ?
-					                    gtext("how does it work with free software?")   :
+					                    gtext("does it work with free software?")       :
 					                    gtext("compatibility with free software") . ":" ;
 					$is_libre_value   = gtext(translate($item['hardware'][$worksField])) ;
 

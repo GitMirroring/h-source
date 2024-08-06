@@ -32,7 +32,7 @@ class DownloadController extends BaseController
 		
 		$this->model('HardwareModel');
 		
-		$data['title'] = 'download - '.Website::$generalName;
+		$data['title'] = 'Download - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

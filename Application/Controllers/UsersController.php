@@ -107,7 +107,7 @@ class UsersController extends BaseController
 
 	public function add($lang = 'en')
 	{
-		$data['title'] = 'create account - '.Website::$generalName;
+		$data['title'] = 'Create Account - ' . Website::$generalName ;
 		
 		if ( strcmp($this->_updating,'no') === 0 )
 		{
@@ -221,7 +221,7 @@ class UsersController extends BaseController
 	{
 		session_start();
 		
-		$data['title'] = 'change password - '.Website::$generalName;
+		$data['title'] = 'Change Password - ' . Website::$generalName ;
 		
 		if ( strcmp($this->_updating,'no') === 0 )
 		{
@@ -274,7 +274,7 @@ class UsersController extends BaseController
 
 	public function forgot($lang = 'en')
 	{
-		$data['title'] = 'request password - '.Website::$generalName;
+		$data['title'] = 'Request Password Reset - ' . Website::$generalName ;
 		
 		if ( strcmp($this->_updating,'no') === 0 )
 		{
@@ -315,7 +315,7 @@ class UsersController extends BaseController
 
 	public function notice($lang = 'en')
 	{
-		$data['title'] = 'notice - '.Website::$generalName;
+		$data['title'] = 'Notice - ' . Website::$generalName ;
 		
 		if ( strcmp($this->_updating,'no') === 0 )
 		{

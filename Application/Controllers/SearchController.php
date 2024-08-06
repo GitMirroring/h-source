@@ -32,7 +32,7 @@ class SearchController extends BaseController
 		
 		$this->model('HardwareModel');
 		
-		$data['title'] = 'search - '.Website::$generalName;
+		$data['title'] = 'Search - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

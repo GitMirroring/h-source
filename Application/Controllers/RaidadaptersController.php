@@ -60,13 +60,13 @@ class RaidadaptersController extends GenericController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'Acquisition cards';
+		$data['title'] = 'RAID Adapter' ;
 
 		$data['intefaceOptions'] = $interfaceOptions;
 		$data['worksOptions'] = $worksOptions;
 		$data['worksField'] = $worksField;
 
-		$data['notFoundString'] = "No RAID adapter found";
+		$data['notFoundString'] = "No RAID adapters found" ;
 		
 		$this->append($data);
 	}

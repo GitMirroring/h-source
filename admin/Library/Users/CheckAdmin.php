@@ -86,7 +86,7 @@ class Users_CheckAdmin {
 	public function redirect($val,$time = 3) { #fa il redirect dell'utente
 		if ($val === 'logged') {
 			header('Refresh: '.$time.';url='.$this->_main);
-			if ($time !== 0) echo "You are already logged, ".$this->status['user']."..";
+			if ($time !== 0) echo "You are already logged-in".$this->status['user']."..";
 		} else if ($val === 'accepted') {
 			header('Refresh: '.$time.';url='.$this->_main);
 			if ($time !== 0) echo "Hi ".$this->status['user']."..";

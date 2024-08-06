@@ -23,11 +23,11 @@
 	<div id="left">
 	
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("request new password");?>
+			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo gtext("Request new password");?>
 		</div>
 		
 		<div class="new_account_title">
-			<?php echo gtext("request new password");?>
+			<?php echo gtext("Request new password");?>
 		</div>
 		
 		<?php echo $notice;?>
@@ -49,7 +49,7 @@
 			</div>
 			
 			<div class='inputEntry'>
-				<input id='insertAction' type='submit' name='forgotAction' value='<?php echo gtext("request new password");?>'>
+				<input id='insertAction' type='submit' name='forgotAction' value='<?php echo gtext("Request new password");?>'>
 			</div>
 			
 		</form>

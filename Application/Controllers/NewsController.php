@@ -32,7 +32,7 @@ class NewsController extends BaseController
 		
 		$this->model('NewsModel');
 		
-		$data['title'] = 'news - '.Website::$generalName;
+		$data['title'] = 'News - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

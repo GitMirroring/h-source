@@ -29,7 +29,7 @@ class ProjectController extends BaseController
 		
 		parent::__construct($model, $controller, $queryString);
 		
-		$data['title'] = 'project - '.Website::$generalName;
+		$data['title'] = 'Project - ' . Website::$generalName ;
 		$this->append($data);
 	}
 	

@@ -35,7 +35,7 @@ class MyController extends BaseController
 
 		$this->setArgKeys($argKeys);
 		
-		$data['title'] = 'my panel';
+		$data['title'] = 'My Panel' ;
 		$this->append($data);
 	}
 	
@@ -43,7 +43,7 @@ class MyController extends BaseController
 	{
 		$this->shift(1);
 		
-		$data['title'] = 'my panel - '.Website::$generalName;
+		$data['title'] = 'My Panel - ' . Website::$generalName ;
 		
 		$this->s['registered']->check();
 		
@@ -61,7 +61,7 @@ class MyController extends BaseController
 	{
 		$this->shift(1);
 		
-		$data['title'] = 'password - '.Website::$generalName;
+		$data['title'] = 'Password - ' . Website::$generalName ;
 		
 		$this->s['registered']->check();
 
@@ -117,7 +117,7 @@ class MyController extends BaseController
 	{
 		$this->shift(1);
 		
-		$data['title'] = 'email - '.Website::$generalName;
+		$data['title'] = 'Email - ' . Website::$generalName ;
 		
 		$this->s['registered']->check();
 
@@ -156,7 +156,7 @@ class MyController extends BaseController
 	{
 		$this->shift(1);
 		
-		$data['title'] = 'profile - '.Website::$generalName;
+		$data['title'] = 'Profile - ' . Website::$generalName ;
 		
 		$this->s['registered']->check();
 
@@ -188,7 +188,7 @@ class MyController extends BaseController
 	
 	public function goodbye($lang = 'en')
 	{
-		$data['title'] = 'delete - '.Website::$generalName;
+		$data['title'] = 'Delete - ' . Website::$generalName ;
 		
 		session_start();
 		

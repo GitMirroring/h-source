@@ -33,19 +33,18 @@ function translate_and_gtext($string)
 
 class Hardware
 {
-
   public static $translations = array(
-    "amd64"   =>  'x86-64/amd64',
-    "PC-Card" =>  'PCMCIA/PC-Card',
-    "works_with_3D"   =>  "works with 3D acceleration",
-    "works_without_3D"  =>  "works, but without 3D acceleration",
-    "does_not_work"   =>  "it does not work",
-    "can-be-installed"  =>  "can be installed",
-    "pcmcia-controller" => "PCMCIA Controller",
-    "usb-controller"  => "USB Controller",
-    "firewire-controller" => "Firewire Controller",
-    "heci-controller" => "HECI Controller",
-  );
+    'amd64'               => "x86-64/amd64"                ,
+    'PC-Card'             => "PCMCIA/PC-Card"              ,
+    'works_with_3D'       => "yes, with 3D acceleration"  ,
+    'works_without_3D'    => "yes, but no 3D acceleration" ,
+    'does_not_work'       => "no"                          ,
+    'can-be-installed'    => "can be installed"            ,
+    'pcmcia-controller'   => "PCMCIA Controller"            ,
+    'usb-controller'      => "USB Controller"               ,
+    'firewire-controller' => "Firewire Controller"          ,
+    'heci-controller'     => "HECI Controller"
+  ) ;
 
   public static $regExpressions = array(
     "kernel"  =>  "/^[a-zA-Z0-9\-\_\.\+\s\(\)\,]+$/",
@@ -272,18 +271,17 @@ class Wifi extends Hardware
 
 class Videocard extends Hardware
 {
-
   public static $videoSelect = array(
-    "works with 3D acceleration"        =>  "works_with_3D",
-    "works, but without 3D acceleration"    =>  "works_without_3D",
-    "it does not work"              =>  "does_not_work",
-  );
+    "yes, with 3D acceleration"   => 'works_with_3D'    ,
+    "yes, but no 3D acceleration" => 'works_without_3D' ,
+    "no"                          => 'does_not_work'
+  ) ;
 
   public static $videoReverse = array(
-    "works_with_3D"   =>  "works with 3D acceleration",
-    "works_without_3D"  =>  "works, but without 3D acceleration",
-    "does_not_work"   =>  "it does not work",
-  );
+    'works_with_3D'    => "yes, with 3D acceleration"   ,
+    'works_without_3D' => "yes, but no 3D acceleration" ,
+    'does_not_work'    => "no"
+  ) ;
 
   public static $interface = "not-specified,PCI,AGP,PCI-E,ISA,MCA,VLB,USB";
 
@@ -389,19 +387,19 @@ class Notebooks extends Hardware
   //  public static $installableSelect = 'not-specified,no,yes';
 
   public static $videoSelect = array(
-    "not specified"             =>  'not-specified',
-    "yes, with 3D acceleration"       =>  "yes_with_3D",
-    "yes, but without 3D acceleration"    =>  "yes_without_3D",
-    "it does not work"            =>  "no",
-  );
+    "not specified"               => 'not-specified'  ,
+    "yes, with 3D acceleration"   => 'yes_with_3D'    ,
+    "yes, but no 3D acceleration" => 'yes_without_3D' ,
+    "it does not work"            => 'no'
+  ) ;
 
   public static $videoReverse = array(
-    "yes_with_3D"   =>  "works with 3D acceleration",
-    "yes_without_3D"  =>  "works, but without 3D acceleration",
-    "no"        =>  "it does not work",
-    'not-specified'   =>  "not specified how it works",
-    ""          =>  ""
-  );
+    'yes_with_3D'    => "yes, with 3D acceleration"   ,
+    'yes_without_3D' => "yes, but no 3D acceleration" ,
+    'no'             => "it does not work"            ,
+    'not-specified'  => "not specified how it works"  ,
+    ''               => ""
+  ) ;
 
   public static $wifiSelect = array(
     "not specified"     =>  'not-specified',

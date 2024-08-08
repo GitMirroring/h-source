@@ -6,7 +6,7 @@ Feature: Search
 
   Scenario: View Search
   Given I visit the search page
-  Then I should see the title: "search"
+  Then I should see the title: "Search"
   And  I should see the breadcrumbs: "Home » Search form"
   And  I should see the text: "Search one device in the archive:"
 
@@ -32,7 +32,7 @@ Feature: Search
   When I fill in the 'VendorID:ProductID' box with the VidDid for the "Libre PCI Wifi"
   And  I click the "Search by ID" button
   Then I should be on the search pciid results page
-  And  I should see the title: "search"
+  And  I should see the title: "Search"
   And  I should see the breadcrumbs: "Home » Search form » Results of the search"
   And  I should see the text: "model: Libre PCI Wifi"
   And  I should see the text: "device type: wifi"
@@ -41,7 +41,7 @@ Feature: Search
 
   Scenario: Search by VID:DID - Not Found
   When I visit the search page
-  And  I fill in the 'VendorID:ProductID' box with the VidDid for the "Libre USB Wifi"
+  And  I fill in the 'VendorID:ProductID' box with the VidDid for the "NonFree PCI Wifi"
   And  I click the "Search by ID" button
   Then I should be on the search pciid results page
   And  I should see the text: "There are no devices in the database"
@@ -63,7 +63,7 @@ Feature: Search
   And  I fill in the 'lspci' box with the `lspci` output for "Libre PCI Wifi"
   And  I click the "Search by `lspci`" button
   Then I should be on the search lspci results page
-  And  I should see the title: "search"
+  And  I should see the title: "Search"
   And  I should see the breadcrumbs: "Home » Search form » Results of the search"
   And  I should see the text: "model: Libre PCI Wifi"
   And  I should see the text: "device type: wifi"
@@ -71,7 +71,7 @@ Feature: Search
 
   When I click on "Libre PCI Wifi"
   Then I should be on the show 'wifi' page for "Libre PCI Wifi"
-  And  I should see the text: "wifi card Libre PCI Wifi"
+  And  I should see the text: "Wifi Card Libre PCI Wifi"
   And  I should see the text: "model: Libre PCI Wifi"
   And  I should see the text: "VendorID:ProductID code of the device: Libre PCI Wifi"
 
@@ -86,7 +86,7 @@ Feature: Search
   And  I should see the text: "device type: Ethernet controller"
   And  I should see the text: "vendor: GNU Uncorporated"
   And  I should see the text: "VendorID:ProductID code of the device: Unknown PCI Device"
-  And  I should see the link: "Add this device" to the add ethernet page
+  And  I should see the link: "Add this device" to the add ethernetcard page
 
 
   Scenario: Search by `lspci` - Invalid Input

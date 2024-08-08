@@ -10,14 +10,14 @@ Feature: Profile
   Given a user: "htest-moderator" is registered
   And   a user: "htest-user" is registered
   And   a user profile is completed for user: "htest-moderator"
-  And   a 'laptop' item exists for "Olimex Teres"
+  And   a 'notebook' item exists for "Olimex Teres"
 
 
   Scenario: Control Panel
   Given I am logged in as: "htest-user"
   When  I visit the home page
   And   I click on "control panel"
-  Then  I should see the title: "my panel"
+  Then  I should see the title: "My Panel"
   And   I should see the breadcrumbs: "Home » control panel"
   And   I should see the text: "View your public profile"
   And   I should see the text: "Edit your profile"
@@ -31,7 +31,7 @@ Feature: Profile
   And   I visit the control panel page
   And   I click on "Edit your profile"
   Then  I should be on the edit profile page
-  And   I should see the title: "profile"
+  And   I should see the title: "Profile"
   And   I should see the breadcrumbs: "Home » panel » profile"
   And   I should see the text: "Your real name"
   And   I should see the text: "Your website address (add http://)"
@@ -54,7 +54,7 @@ Feature: Profile
   And   I fill in the 'description' box with: "Ima nother Penguin"
   And   I click the "save" button
   Then  I should still be on the edit profile page
-  And   I should see the text: "Operation executed!" within: 'POST confirmation'
+  And   I should see the text: "Operation successful" within: 'POST confirmation'
 
   When  I visit the profile page for "htest-user"
   And   I should see the text: "See all the contributions of htest-user"
@@ -71,7 +71,7 @@ Feature: Profile
 
   Scenario: View an Incomplete Member Profile
   When I visit the profile page for "htest-user"
-  Then I should see the title: "meet htest-user"
+  Then I should see the title: "Meet htest-user"
   And  I should see the breadcrumbs: "Home » meet htest-user"
   And  I should see the text: "Public profile of htest-user"
   And  I should see the text: "See all the contributions of htest-user"
@@ -80,7 +80,7 @@ Feature: Profile
 
   Scenario: View a Complete Member Profile
   When I visit the profile page for "htest-moderator"
-  Then I should see the title: "meet htest-moderator"
+  Then I should see the title: "Meet htest-moderator"
   And  I should see the breadcrumbs: "Home » meet htest-moderator"
   And  I should see the text: "Public profile of htest-moderator"
   And  I should see the text: "See all the contributions of htest-moderator"

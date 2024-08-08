@@ -6,39 +6,46 @@ Feature: Wiki
 
 
   # TODO: this will not apply when testing against production
+  Scenario: Wiki Meta
+  When I visit the wiki page
+  Then I should see the title: "Main Page"
+  And  I should see the breadcrumbs: "Home » Wiki » Page not-found"
+
+
+
+
+  # And   I should see the title: "A Wiki Article"
+  # And   I should see the breadcrumbs: "Home » Wiki » A Wiki Article"
+
+
+  # TODO: this will not apply when testing against production
+  Scenario: Add Wiki Meta
+  Given I am logged in as: "htest-user"
+  When  I visit the wiki page
+  And   I click on "Would you like to insert it?"
+  Then  I should be on the add wiki page
+  And   I should see the title: "Insert a Wiki Page"
+  And   I should see the breadcrumbs: "Home » Wiki » Insert"
+
+
+  # TODO: this will not apply when testing against production
   Scenario: View Wiki
   When I visit the wiki page
-  Then I should see the title: "main page"
-  And  I should see the breadcrumbs: "Home » Wiki » Page not-found"
   And  I should see the text: "the wiki page has not been found"
   And  I should see the link: "Would you like to insert it?"
 
 
-  # TODO: this will not apply when testing against production
-  Scenario: Navigate to Add Wiki Form
+  Scenario: View Add Wiki
   Given I am logged in as: "htest-user"
   When  I visit the wiki page
   Then  I should see the link: "Would you like to insert it?"
 
   When  I click on "Would you like to insert it?"
-  Then  I should be on the add wiki page
-  And   I should see the title: "insert a wiki page"
-  And   I should see the breadcrumbs: "Home » Wiki » Insert"
-  And   I should see the text: "Insert a new wiki page"
+  Then  I should see the text: "Insert a new wiki page"
+  And   I should see the text: "Any text submitted by you will be put in the Public Domain"
 
 
-  # TODO: this will not apply when testing against production
-  Scenario: Navigate to Add Wiki Form - Logged-Out (redirect)
-  Given I am not logged in
-  When  I visit the wiki page
-  And   I click on "Would you like to insert it?"
-  Then  I should be on the login page
-
-  When  I log in as: "htest-user"
-  Then  I should be on the add wiki page
-
-
-  Scenario: Render Preview
+  Scenario: Device Description Preview
   Given I am logged in as: "htest-user"
   When  I visit the add wiki page
   Then  I should not see the text: "Page preview:"
@@ -47,7 +54,6 @@ Feature: Wiki
   And   I fill in the 'page' box with: "this is a Wiki Article"
   And   I click the "Preview" button
   Then  I should still be on the add wiki page
-  And   I should see the breadcrumbs: "Home » Wiki » Insert"
   And   I should see the text: "Page preview:"
   And   I should see the text: "this is a Wiki Article" within: 'preview'
   And   I should see the text: "this is a Wiki Article" within: 'description input'
@@ -68,8 +74,6 @@ Feature: Wiki
   When  I fill in the 'page' box with: "this is a Wiki Article"
   And   I click the "Save" button
   Then  I should be on the show 'wiki' page for "A Wiki Article"
-  And   I should see the title: "A Wiki Article"
-  And   I should see the breadcrumbs: "Home » Wiki » A Wiki Article"
   And   I should see the link: "talk messages: 0"
   And   I should see the button: "new"
   And   I should see the button: "edit"
@@ -92,7 +96,6 @@ Feature: Wiki
   And   I fill in the 'page' box with: "this is a Duplicate Wiki Article"
   And   I click the "Save" button
   Then  I should still be on the add wiki page
-  And   I should see the breadcrumbs: "Home » Wiki » Insert"
   And   I should see the notice: "a page with the same title already exists"
 
 

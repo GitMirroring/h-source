@@ -3,22 +3,122 @@ Feature: Navigation
   Scenario: Navigate to Hardware Index
   When I visit the home page
   And  I click on "Hardware"
-  Then I should see the title: "hardware"
+  Then I should see the title: "Hardware"
   And  I should see the breadcrumbs: "Home » Hardware"
   And  I should see the text: "Notebooks, netbooks, tablet PC"
   And  I should see the text: "Wifi cards"
+  And  I should see the text: "Video cards"
+  And  I should see the text: "Printers and multifunction"
+  And  I should see the text: "Scanners"
+  And  I should see the text: "3G cards"
+  And  I should see the text: "Sound cards"
+  And  I should see the text: "Webcams"
+  And  I should see the text: "Bluetooth devices"
+  And  I should see the text: "TV/Video/FM acquisition cards"
+  And  I should see the text: "Fingerprint readers"
+  And  I should see the text: "Ethernet cards"
+  And  I should see the text: "SD card readers"
+  And  I should see the text: "Modems and ADSL cards"
+  And  I should see the text: "RAID adapters"
+  And  I should see the text: "Host Controllers"
 
 
-  Scenario: Navigate to Notebooks Index
+  Scenario Outline: Navigate to Device Index
   When I visit the hardware page
-  And  I click on "Notebooks, netbooks, tablet PC"
-  Then I should be on the laptops page
+  And  I click on <link_text>
+  Then I should be on the <type> page
+  Examples:
+    | type               | link_text                        |
+    | notebooks          | "Notebooks, netbooks, tablet PC" |
+    | wifis              | "Wifi cards"                     |
+    | videocards         | "Video cards"                    |
+    | printers           | "Printers and multifunction"     |
+    | scanners           | "Scanners"                       |
+    | threegcards        | "3G cards"                       |
+    | soundcards         | "Sound cards"                    |
+    | webcams            | "Webcams"                        |
+    | bluetooth          | "Bluetooth devices"              |
+    | acquisitioncards   | "TV/Video/FM acquisition cards"  |
+    | fingerprintreaders | "Fingerprint readers"            |
+    | ethernetcards      | "Ethernet cards"                 |
+    | sdcardreaders      | "SD card readers"                |
+    | modems             | "Modems and ADSL cards"          |
+    | raidadapters       | "RAID adapters"                  |
+    | hostcontrollers    | "Host Controllers"               |
 
 
-  Scenario: Navigate to Wifi Index
-  When I visit the hardware page
-  And  I click on "Wifi cards"
-  Then I should be on the wifi page
+  Scenario Outline: Navigate to Device
+  Given a '<type>' item exists for <model_name>
+  When  I visit the <type>s page
+  And   I click on <model_name>
+  Then  I should be on the show '<type>' page for <model_name>
+  Examples:
+    | type              | model_name                    |
+    | notebook          | "Olimex Teres"                |
+    | wifi              | "Libre PCI Wifi"              |
+    | videocard         | "Libre PCI Videocard"         |
+    | printer           | "Libre PCI Printer"           |
+    | scanner           | "Libre PCI Scanner"           |
+    | threegcard        | "Libre PCI Threegcard"        |
+    | soundcard         | "Libre PCI Soundcard"         |
+    | webcam            | "Libre PCI Webcam"            |
+    | bluetooth         | "Libre PCI Bluetooth"         |
+    | acquisitioncard   | "Libre PCI Acquisitioncard"   |
+    | fingerprintreader | "Libre PCI Fingerprintreader" |
+    | ethernetcard      | "Libre PCI Ethernetcard"      |
+    | sdcardreader      | "Libre PCI Sdcardreader"      |
+    | modem             | "Libre PCI Modem"             |
+    | raidadapter       | "Libre PCI Raidadapter"       |
+    | hostcontroller    | "Libre PCI Hostcontroller"    |
+
+
+  Scenario Outline: Navigate to Add Device
+  When I visit the <type> page
+  And  I click on <link_text>
+  When I should be on the add <type> page
+  Examples:
+    | type              | link_text                         |
+    | notebook          | "Insert a new Notebook"           |
+    | wifi              | "Insert a new Wifi Card"          |
+    | videocard         | "Insert a new Video Card"         |
+    | printer           | "Insert a new Printer"            |
+    | scanner           | "Insert a new Scanner"            |
+    | threegcard        | "Insert a new 3G-card"            |
+    | soundcard         | "Insert a new Sound Card"         |
+    | webcam            | "Insert a new Webcam"             |
+    | bluetooth         | "Insert a new Bluetooth Device"   |
+    | acquisitioncard   | "Insert a new Acquisition Card"   |
+    | fingerprintreader | "Insert a new Fingerprint Reader" |
+    | ethernetcard      | "Insert a new Ethernet Card"      |
+    | sdcardreader      | "Insert a new SD Card Reader"     |
+    | modem             | "Insert a new Modem"              |
+    | raidadapter       | "Insert a new RAID Adapter"       |
+    | hostcontroller    | "Insert a new Host Controller"    |
+
+
+  Scenario: Navigate to Device Talk
+  Given a '<device_type>' item exists for <model_name>
+  And   I am logged in as: "htest-user"
+  When  I visit the show '<device_type>' page for <model_name>
+  And   I click the "talk" button
+  Then  I should be on the '<device_type>' talk page for <model_name>
+  Examples:
+  | device_type       | model_name                    |
+  | wifi              | "Libre PCI Wifi"              |
+  | videocard         | "Libre PCI Videocard"         |
+  | printer           | "Libre PCI Printer"           |
+  | scanner           | "Libre PCI Scanner"           |
+  | threegcard        | "Libre PCI Threegcard"        |
+  | soundcard         | "Libre PCI Soundcard"         |
+  | webcam            | "Libre PCI Webcam"            |
+  | bluetooth         | "Libre PCI Bluetooth"         |
+  | acquisitioncard   | "Libre PCI Acquisitioncard"   |
+  | fingerprintreader | "Libre PCI Fingerprintreader" |
+  | ethernetcard      | "Libre PCI Ethernetcard"      |
+  | sdcardreader      | "Libre PCI Sdcardreader"      |
+  | modem             | "Libre PCI Modem"             |
+  | raidadapter       | "Libre PCI Raidadapter"       |
+  | hostcontroller    | "Libre PCI Hostcontroller"    |
 
 
   Scenario: Navigate to Issues Index
@@ -47,6 +147,24 @@ Feature: Navigation
   Then I should be on the wiki page
 
 
+  Scenario: Navigate to Add Wiki
+  Given I am logged in as: "htest-user"
+  When  I visit the wiki page
+  And   I click on "Would you like to insert it?"
+  Then  I should be on the add wiki page
+
+
+  # TODO: this will not apply when testing against production
+  Scenario: Navigate to Add Wiki - Logged-Out (redirect)
+  Given I am not logged in
+  When  I visit the wiki page
+  And   I click on "Would you like to insert it?"
+  Then  I should be on the login page
+
+  When  I log in as: "htest-user"
+  Then  I should be on the add wiki page
+
+
   Scenario: Navigate to Hardware History
   When I visit the home page
   And  I click on "watch all modifications"
@@ -56,7 +174,7 @@ Feature: Navigation
   Scenario: Navigate to a Member Profile
   Given a user: "htest-user" is registered
   And   a user profile is completed for user: "htest-user"
-  And   a 'laptop' item exists for "Olimex Teres"
+  And   a 'notebook' item exists for "Olimex Teres"
   When  I visit the home page
   And   I click on "htest-user"
   Then  I should be on the profile page for "htest-user"

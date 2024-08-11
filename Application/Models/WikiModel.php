@@ -121,8 +121,8 @@ class WikiModel extends Model_Map {
 		//save the old fields in the revisions table
 		$this->setWhereQueryClause(array('id_wiki'	=>	$clean['id']));
 		$oldStruct = $this->getFields($this->fields.',title_clean,created_by,update_date,id_wiki');
-		
-		if (count($oldStruct > 0))
+
+		if (count($oldStruct) > 0)
 		{
 			$oldValues = $oldStruct[0]['wiki'];
 
@@ -171,8 +171,8 @@ class WikiModel extends Model_Map {
 		//save the old fields in the revisions table
 		$this->where(array('id_wiki'=>$clean['id_wiki']));
 		$oldStruct = $this->getFields($this->fields.',title_clean,created_by,update_date,id_wiki');
-		
-		if (count($oldStruct > 0))
+
+		if (count($oldStruct) > 0)
 		{
 			//get the values of the revision
 			$revisions->where(array('id_rev'=>$clean['id_rev']));

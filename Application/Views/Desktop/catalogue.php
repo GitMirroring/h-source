@@ -98,16 +98,18 @@
 				<div class="inner_value"><b><?php echo gtext(translate($item['hardware']['interface']));?></b></div>
 			</div>
 			<?php } ?>
-			
-			<div class="notebook_kernel">
-				<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'scanners') === 0 or strcmp($this->controller,'notebooks') === 0) { ?>
-				<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
-				<?php } else if (strcmp($this->controller,'videocards') === 0 ) { ?>
-				<div class="inner_label"><?php echo gtext("how does it work with free software?");?></div>
-				<?php } else { ?>
-				<div class="inner_label"><?php echo gtext("does it work with free software?");?></div>
-				<?php } ?>
-				<div class="inner_value"><b><?php echo gtext(translate($item['hardware'][$worksField]));?></b></div>
+
+			<div class="notebook_compatibility">
+				<?php
+					$is_libre_boolean = (! in_array($this->controller , GenericModel::COMPOUND_DEVICES)) ? 1 : 0 ;
+					$is_libre_label   = ($is_libre_boolean)                             ?
+					                    gtext("how does it work with free software?")   :
+					                    gtext("compatibility with free software") . ":" ;
+					$is_libre_value   = gtext(translate($item['hardware'][$worksField])) ;
+
+					echo "<div class='inner_label'>$is_libre_label</div>"        .
+					     "<div class='inner_value'><b>$is_libre_value</b></div>" ;
+				?>
 			</div>
 
 			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>

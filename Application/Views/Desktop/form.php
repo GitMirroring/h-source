@@ -92,31 +92,30 @@
 				<div class="form_entry">
 					<div class="entry_label hidden_x_explorer">
 						<?php
-						if (strcmp($this->controller,'printers') === 0  or strcmp($this->controller,'scanners') === 0 )
-						{
-							echo gtext("compatibility with free software").":";
-						}
-						else
-						{
-							echo gtext("does it work with free software?");
-						}
-						?>
+							$is_libre_boolean = (! in_array($this->controller , GenericModel::COMPOUND_DEVICES)) ? 1 : 0 ;
+							$is_libre_label   = ($is_libre_boolean)                                        ?
+					                        gtext("does it work with free software?")                  :
+					                        ( in_array($this->controller , array('notebooks'))         ?
+					                          gtext("over-all compatibility with free software") . ":" :
+					                          gtext("compatibility with free software"         ) . ":" ) ;
+
+							echo $is_libre_label ; ?>
 					</div>
 					<?php echo Html_Form::select($worksField,$values[$worksField],$worksOptions,"select_entry hidden_x_explorer");?>
-					<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'scanners') === 0) {
-						switch ($this->controller)
+					<?php
+						if (! $is_libre_boolean)
 						{
-							case 'printers':
-								$fragment = 'Printers';
-								break;
-							case 'scanners':
-								$fragment = 'Scanners';
-								break;
+							// NOTE: only the h-node.org instance has this article
+							$hnode_url = "https://h-node.org/issues/viewall" ;
+							$link_url  = "$hnode_url/wiki/page/$lang/Compatibility-classes#" .
+							             ucfirst($this->controller)                          ;
+							$img_url   = "/Public/Img/Acun/help_hint.png" ;
+
+							echo "<a class='open_help_window' title='compatibility help page' .
+							         target='blank' href='$link_url'>"                        ;
+							echo "<img class='top_left_images_help' src='$img_url'></a>" ;
 						}
 					?>
-					<!--if it is a printer-->
-					<a class="open_help_window" title="compatibility help page" target="blank" href="<?php echo $this->baseUrl."/wiki/page/$lang/Compatibility-classes#$fragment";?>"><img class="top_left_images_help" src="<?php echo $this->baseUrl;?>/Public/Img/Acun/help_hint.png"></a>
-					<?php } ?>
 				</div>
 
 				<?php if (strcmp($this->controller,'printers') === 0 ) { ?>

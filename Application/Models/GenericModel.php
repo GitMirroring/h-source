@@ -18,22 +18,96 @@
 // You should have received a copy of the GNU General Public License
 // along with h-source.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class GenericModel extends Model_Tree {
 
-  // default values for NOT NULL columns, to avoid disabling STRICT_TRANS_TABLES
-  public const UNUSED_COLUMNS = array(
-    'notebook' => array( 'driver' , 'other_names' , 'pci_id' ) ,
-    'wifi'     => array( 'compatibility' , 'video_card_type' , 'video_card_works' ,
-                         'webcam_type' , 'wifi_type'                                              )
+class GenericModel extends Model_Tree
+{
+  ## class constants ##
+
+  // look-up tables for view switches
+  // COMPOUND_DEVICES: Those which accept complex values for the 'compatibility' field;
+  //                   where the others' 'compatibility' field is effectively a boolean.
+  //                   COMPOUND_DEVICES each have a 'Compatibility-classes' wiki entry.
+  //                   Also determines the user-facing string for the $typeToWorksField (hardware.php).
+  //                   FWIW: bad UX - only the h-node.org instance has that article
+  //                   Also, the $typeToWorksField schema is a wonky design (see note below).
+  // SUBTYPE_DEVICES: those which accept the 'subtype' field
+  public const COMPOUND_DEVICES = array( 'notebooks' , 'printers' , 'scanners'        ) ;
+  public const SUBTYPE_DEVICES  = array( 'notebooks' , 'printers' , 'hostcontrollers' ) ;
+  // public const COMPOSITE_DEVICES = GenericModel::COMPOUND_DEVICES                   +
+  //                                  array( 'acquisition-card' , 'modem'          ,
+  //                                         'RAID-adapter' , 'host-controllers'   ) ;
+
+  // default values for NOT NULL columns, to avoid disabling STRICT_TRANS_TABLES.
+  // TODO: handle this with DEFAULT values in the DB schema
+  // this is funky, but the union operator ('+') unions keys, not values
+  // array_merge() appends values, but does not work for class constants.
+  // it is also funky, because only wifi_works, video_card_works, and webcam_type need this special treatment
+  // the others all have a DEFAULT values in the DB schema of 'not-specified'
+  // though the views appear to handle all of the cases, such that they would never invoke.
+  // and for added funk, all of these named columns are per the "does it work libre?" question
+  // UNUSED_FIELDS_MOST_DEVICES use dedicated fields for that, relevant only to that device
+  // COMPOUND_DEVICES above hold use the 'compatibility' field to store one of multiple options
+  // UNUSED_FIELDS_SOME_DEVICES use the 'compatibility' strings field, but as a (effectively) boolean value
+  // all of those fields are strings. even those effectively store boolean value
+  public const UNUSED_FIELDS_COMPUTERS         = array( 'driver'           => ''         ,
+                                                        'other_names'      => ''         ,
+                                                        'pci_id'           => ''         ) ;
+  private const UNUSED_FIELDS_ALL_DEVICES      = array( 'video_card_type'  => ''         ,
+                                                        'webcam_type'      => ''         ,
+                                                        'wifi_type'        => ''         ) ;
+  private const UNUSED_FIELDS_MOST_DEVICES     = GenericModel::UNUSED_FIELDS_ALL_DEVICES +
+                                                 array( 'compatibility'    => ''         ,
+                                                        'video_card_works' => ''         ,
+                                                        'wifi_works'       => ''         ) ;
+  private const UNUSED_FIELDS_SOME_DEVICES     = GenericModel::UNUSED_FIELDS_ALL_DEVICES +
+                                                 array( 'video_card_works' => ''         ,
+                                                        'wifi_works'       => ''         ) ;
+  private const UNUSED_FIELDS_WIFI_DEVICES     = GenericModel::UNUSED_FIELDS_ALL_DEVICES +
+                                                 array( 'compatibility'    => ''         ,
+                                                        'video_card_works' => ''         ) ;
+  private const UNUSED_FIELDS_GRAPHICS_DEVICES = GenericModel::UNUSED_FIELDS_ALL_DEVICES +
+                                                 array( 'compatibility'    => ''         ,
+                                                        'wifi_works'       => ''         ) ;
+  private const UNUSED_FIELDS = array(
+    'notebook'           => GenericModel::UNUSED_FIELDS_COMPUTERS        ,
+    'wifi'               => GenericModel::UNUSED_FIELDS_WIFI_DEVICES     ,
+    'videocard'          => GenericModel::UNUSED_FIELDS_GRAPHICS_DEVICES ,
+    'printer'            => GenericModel::UNUSED_FIELDS_SOME_DEVICES     ,
+    'scanner'            => GenericModel::UNUSED_FIELDS_SOME_DEVICES     ,
+    '3G-card'            => GenericModel::UNUSED_FIELDS_WIFI_DEVICES     ,
+    'soundcard'          => GenericModel::UNUSED_FIELDS_MOST_DEVICES     ,
+    'webcam'             => GenericModel::UNUSED_FIELDS_MOST_DEVICES     ,
+    'bluetooth'          => GenericModel::UNUSED_FIELDS_MOST_DEVICES     ,
+    'acquisition-card'   => GenericModel::UNUSED_FIELDS_SOME_DEVICES     ,
+    'fingerprint-reader' => GenericModel::UNUSED_FIELDS_MOST_DEVICES     ,
+    'ethernet-card'      => GenericModel::UNUSED_FIELDS_MOST_DEVICES     ,
+    'sd-card-reader'     => GenericModel::UNUSED_FIELDS_MOST_DEVICES     ,
+    'modem'              => GenericModel::UNUSED_FIELDS_SOME_DEVICES     ,
+    'RAID-adapter'       => GenericModel::UNUSED_FIELDS_SOME_DEVICES     ,
+    'host-controller'    => GenericModel::UNUSED_FIELDS_SOME_DEVICES
   ) ;
 
+
+  ## class methods ##
+
+  public static function UnusedFields($device_type)
+  {
+    return array_keys(self::UNUSED_FIELDS[$device_type] ?? array()) ;
+  }
+
+
+  ## instance variables ##
 
 	public $type = ''; //device type
 	public $diffFields = array();
 	public $fieldsWithBreaks = array();
-	
+
+
+  ## instance methods ##
+
 	public function __construct() {
 		$this->_tables = 'hardware';
 		$this->_idFields = 'id_hard';

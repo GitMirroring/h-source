@@ -447,6 +447,10 @@ abstract class Model_Base
 	//method to set the properties $this->fields and $this->values
 	public function setFields($fields,$func = 'sanitizeAll')
 	{
+		// kludge for NOT NULL columns with STRICT_TRANS_TABLES (see note in GenericModel.php)
+		$unused_fields = GenericModel::UnusedFields($this->type ?? '') ;
+		$fields       .= count($unused_fields) ? ',' . implode(',' , $unused_fields) : '' ;
+
 		$this->values = $this->arrayExt->subset($_POST,$fields,$func);
 		$this->fields = $this->extractFields($fields);
 		

@@ -60,7 +60,7 @@
 				<div class="inner_value"><b><?php echo betterVendor($item[$tableName]['vendor']);?></b></div>
 			</div>
 
-			<?php if (strcmp($this->controller,'printers') === 0 or strcmp($this->controller,'hostcontrollers') === 0) { ?>
+			<?php if (in_array($this->controller , GenericModel::SUBTYPE_DEVICES)) { ?>
 			<div class="notebook_vendor">
 				<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo $subtypeHelpLabel;?>):</div>
 				<div class="inner_value"><b><?php echo translate_and_gtext($item[$tableName]['subtype']);?></b></div>
@@ -92,30 +92,25 @@
 				<div class="inner_value"><b><?php echo implode("<br />",explode(',',$item[$tableName]['kernel']));?></b></div>
 			</div>
 			
-			<div class="notebook_kernel">
-			
-				<?php if (strcmp($this->controller,'videocards') === 0 ) { ?>
-				
-					<div class="inner_label"><?php echo gtext("how does it work with free software?");?></div>
-					<div class="inner_value"><b><?php echo gtext(translate($item[$tableName][$worksField]));?></b></div>
-					
-				<?php } else if (strcmp($this->controller,'printers') === 0 ) { ?>
-				
-					<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
-					<div class="inner_value"><b><?php echo gtext(translate($item[$tableName]['compatibility']));?></b> <a class="open_help_window" target="blank" title="compatibility help page" href="<?php echo $this->baseUrl."/wiki/page/$lang/Compatibility-classes#Printers";?>"><img class="top_left_images_help" src="<?php echo $this->baseUrl;?>/Public/Img/Acun/help_hint.png"></a></div>
-					
-				<?php } else if (strcmp($this->controller,'scanners') === 0 ) { ?>
-				
-					<div class="inner_label"><?php echo gtext("compatibility with free software");?>:</div>
-					<div class="inner_value"><b><?php echo gtext(translate($item[$tableName]['compatibility']));?></b> <a class="open_help_window" target="blank" title="compatibility help page" href="<?php echo $this->baseUrl."/wiki/page/$lang/Compatibility-classes#Scanners";?>"><img class="top_left_images_help" src="<?php echo $this->baseUrl;?>/Public/Img/Acun/help_hint.png"></a></div>
-					
-				<?php } else { ?>
-				
-					<div class="inner_label"><?php echo gtext("does it work with free software?");?></div>
-					<div class="inner_value"><b><?php echo gtext($item[$tableName][$worksField]);?></b></div>
-					
-				<?php } ?>
-				
+			<div class="notebook_compatibility">
+				<?php
+					$is_libre_boolean = (! in_array($this->controller , GenericModel::WIKI_DEVICES)) ? 1 : 0 ;
+					$is_libre_label   = ($is_libre_boolean)                             ?
+					                    gtext("how does it work with free software?")   :
+					                    gtext("compatibility with free software") . ":" ;
+					$is_libre_value   = gtext(translate($item[$tableName][$worksField])) ;
+					$link_url         = "/wiki/page/$lang/Compatibility-classes#" .
+					                    ucfirst($this->controller)                ;
+					$img_url          = "//Public/Img/Acun/help_hint.png" ;
+
+					echo "<div class='inner_label'>$is_libre_label</div>"   .
+					     "<div class='inner_value'> <b>$is_libre_value</b>" ;
+					if (! $is_libre_boolean)
+						echo "<a class='open_help_window' href='$link_url' "           .
+						     "target='blank' title='compatibility help page'> "        .
+						     "<img class='top_left_images_help' src='$img_url' /></a>" ;
+					echo "</div>" ;
+				?>
 			</div>
 
 			<?php if (strcmp($this->controller,'printers') === 0 ) { ?>

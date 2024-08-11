@@ -200,8 +200,6 @@ class GenericController extends BaseController
 						$this->m['HardwareModel']->values['vendor'] = sanitizeAll($this->m['VendorsModel']->getName($pci_id,$interface));
 						$this->m['HardwareModel']->databaseConditions['insert']['+checkUnique'] = 'pci_id|<i>VendorID:ProductID</i> is already present in the database. This means that the device you are trying to insert is already in the database. See here: '.$this->getAlreadyExixtsLink($pci_id);
 					}
-					foreach ($unused_columns as $column)
-						$this->m['HardwareModel']->values[$column] = 'n/a' ;
 
 					//insert the new device
 					$this->m['HardwareModel']->updateTable('insert');

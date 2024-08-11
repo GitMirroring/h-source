@@ -1,7 +1,9 @@
 <?php
 
 // h-source, a web software to build a community of people that want to share their hardware information.
-// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+//
+// Copyright (C) 2010  Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024  bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of h-source
 //
@@ -24,7 +26,6 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class Notice
 {
-
 	//license notice that does appear at the bottom of each hardware and wiki page
 	public static $bottom = array(
 		'en'	=>	"The contents of this page are in the Public Domain. (see the <a href='http://creativecommons.org/publicdomain/zero/1.0/'>CC0 page</a> for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.",

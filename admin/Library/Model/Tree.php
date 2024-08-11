@@ -106,7 +106,7 @@ class Model_Tree extends Model_Base {
 
 	//method to get the values of the selected fields
 	//it walks the tree by means of a join query
-	//$fields: the fields that have to be excracted from the tableName
+	//$fields: the fields that have to be extracted from the tableName
 	public function getFields($fields = '',$choice = 'all')
 	{
 		$elements = $this->treeQueryElements($this->_tablesArray[0],$choice);

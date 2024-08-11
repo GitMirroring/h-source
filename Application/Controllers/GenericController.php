@@ -1,7 +1,9 @@
 <?php 
 
 // h-source, a web software to build a community of people that want to share their hardware information.
-// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+//
+// Copyright (C) 2010  Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024  bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of h-source
 //
@@ -779,16 +781,12 @@ class GenericController extends BaseController
 			$this->append($data);
 			
 			@session_start();
+			$viewFilesList = 'dialog,page,if_page_deleted,moderator_dialog' ;
 			if ( isset($_SESSION['notebook_inserted']) and strcmp($this->controller,'notebooks') === 0 )
 			{
-				$viewFilesList = 'suggest_dialog,dialog,page,if_page_deleted,moderator_dialog';
+				$viewFilesList = 'suggest_dialog,' . $viewFilesList ;
 				unset($_SESSION['notebook_inserted']);
 			}
-			else
-			{
-				$viewFilesList = 'dialog,page,if_page_deleted,moderator_dialog';
-			}
-			
 			$this->loadViewAll($viewFilesList);
 		}
 		else
@@ -1086,7 +1084,7 @@ class GenericController extends BaseController
 		$data['values'] = $this->m['TalkModel']->getFormValues('insert','sanitizeHtml');
 		$data['notice'] = $this->m['TalkModel']->notice;
 		
-// 		javascript for moderator
+		// javascript for moderator
 		$data['md_javascript'] = "moderator_dialog(\"hide\",\"talk\");moderator_dialog(\"show\",\"talk\");";
 		$data['go_to'] = $this->currPage."/".$this->lang."/".$clean['id_hard'];
 

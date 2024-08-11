@@ -56,8 +56,7 @@
 		</div>
 		<?php } ?>
 		
-		<!--loop-->
-		<?php foreach ($table as $item) {?>
+		<?php foreach ($table as $item) { ?>
 		<div class="model_viewall">
 
 			<div class="notebook_model">
@@ -70,8 +69,10 @@
 				<div class="inner_value"><?php echo nl2br($item['hardware']['other_names']);?></div>
 			</div>
 			<?php } ?>
-			
-			<?php if (strcmp($this->controller,'notebooks') === 0 or strcmp($this->controller,'hostcontrollers') === 0) { ?>
+
+			<?php $has_subtype = (in_array($this->controller , GenericModel::SUBTYPE_DEVICES)) ? 1 : 0 ; ?>
+
+			<?php if ($has_subtype) { ?>
 			<div class="notebook_vendor">
 				<?php if (strcmp($this->controller,'notebooks') === 0) { ?>
 				<div class="inner_label"><?php echo gtext("subtype");?> (<?php echo gtext("notebook");?>, <?php echo gtext("netbook");?>, <?php echo gtext("motherboard");?>, <?php echo gtext("tablet");?>):</div>

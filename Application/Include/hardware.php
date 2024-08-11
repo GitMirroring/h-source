@@ -120,23 +120,23 @@ class Hardware
   );
 
   public static $typeToWorksField = array(
-    'notebook'        =>  'compatibility',
-    'wifi'          =>  'wifi_works',
-    'videocard'       =>  'video_card_works',
-    'printer'       =>  'compatibility',
-    'scanner'       =>  'compatibility',
-    '3G-card'       =>  'wifi_works',
-    'soundcard'       =>  'sound_card_works',
-    'webcam'        =>  'webcam_works',
-    'bluetooth'       =>  'bluetooth_works',
-    'acquisition-card'    =>  'compatibility',
-    'fingerprint-reader'  =>  'fingerprint_works',
-    'ethernet-card'     =>  'ethernet_card_works',
-    'sd-card-reader'    =>  'sd_card_works',
-    'modem'         =>  'compatibility',
-    'RAID-adapter'      =>  'compatibility',
-    'host-controller'   =>  'compatibility',
-  );
+    'notebook'           => 'compatibility'       ,
+    'wifi'               => 'wifi_works'          ,
+    'videocard'          => 'video_card_works'    ,
+    'printer'            => 'compatibility'       ,
+    'scanner'            => 'compatibility'       ,
+    '3G-card'            => 'wifi_works'          ,
+    'soundcard'          => 'sound_card_works'    ,
+    'webcam'             => 'webcam_works'        ,
+    'bluetooth'          => 'bluetooth_works'     ,
+    'acquisition-card'   => 'compatibility'       ,
+    'fingerprint-reader' => 'fingerprint_works'   ,
+    'ethernet-card'      => 'ethernet_card_works' ,
+    'sd-card-reader'     => 'sd_card_works'       ,
+    'modem'              => 'compatibility'       ,
+    'RAID-adapter'       => 'compatibility'       ,
+    'host-controller'    => 'compatibility'
+  ) ;
 
   public static function getTypes(): string
   {
@@ -150,6 +150,15 @@ class Hardware
       return self::$typeToController[$type];
     }
     return null;
+  }
+
+  public static function getControllerFromClass($class): ?string
+  {
+    $type = self::getTypeFromClass($class) ;
+
+    return (array_key_exists($type , self::$typeToController)) ?
+           self::$typeToController[$type]                      :
+           null                                                ;
   }
 
   public static function getWorksFieldFromType($type): ?string

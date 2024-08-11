@@ -59,9 +59,9 @@ class UsersController extends BaseController
 
 			if (isset($_POST['username']) and isset($_POST['password']))
 			{
-				$choice = $this->s['registered']->login($_POST['username'] , $_POST['password']) ;
+				$result = $this->s['registered']->login($_POST['username'] , $_POST['password']) ;
 
-				switch($choice) {
+				switch($result) {
 					case 'logged':
 						$this->redirect('/home/index/' . Lang::$current , 3 , 'You are already logged-in') ; // process will exit
 						break;

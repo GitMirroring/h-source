@@ -78,13 +78,14 @@
 				About the <?php echo Website::$generalName;?> website:
 			</div>
 			<div class="home_objectives_description">
-				<?php $tracker_url = $this->baseUrl . "/issues/viewall/$lang/1/$token" ; ?>
 				This website is still under development; and the variety of computing hardware
 				is constantly changing. Many new devices could be supported;
 				and new website features could be implemented
 				(for example: new types of computers and hardware, issues&lt;-&gt;email interoperability).
 				For these reasons, some problems may occur. If you find a bug, please
-				<a href="<?php echo $tracker_url ; ?>">open a bug report</a>
+				<a href="<?php echo Website::TrackerUrl($lang) ; ?>">open a bug report</a>
+<!-- TODO: consolidate BR message (somehow) with Lang_ResultStrings (requires instance) -->
+<!-- 				< ? php echo Lang_ResultStrings::bugReportLink($lang) ; ?> -->
 				with the topic: '<i>maybe a bug</i>'.
 			</div>
 		</div>

@@ -2,8 +2,8 @@
 
 // EasyGiant is a PHP framework for creating and managing dynamic content
 //
-// Copyright (C) 2009 - 2011  Antonio Gallo
-// See COPYRIGHT.txt and LICENSE.txt.
+// Copyright (C) 2009-2011 Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024      bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of EasyGiant
 //
@@ -20,23 +20,43 @@
 // You should have received a copy of the GNU General Public License
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-class Lang_ResultStrings {
 
-	public $string = array();
-	
-	//method to get the string $stringName
-	public function getString($stringName)
-	{
-		if (isset($this->string[$stringName]))
-		{
-			return $this->string[$stringName];
-		}
-		else
-		{
-			return 'result string not defined!';
-		}
-	}
+class Lang_ResultStrings
+{
+  # sub-classes should over-ride these vars
+  protected $lang          = 'en' ;
+  protected $br_msg_head   = "Please" ;
+  protected $br_msg_link   = "open a bug report" ;
+  protected $br_msg_tail   = "about this." ;
+  protected $no_string_msg = "result string not defined" ;
+  protected $strings       = array() ;
 
+
+  public function trackerUrl() { return "/issues/viewall/$this->lang/1/" ; }
+
+  public function bugReportLink()
+  {
+    return "<a href='" . $this->trackerUrl() . "'>" . $this->br_msg_link . "</a> " ;
+  }
+
+  public function bugReportMsg()
+  {
+    return $this->br_msg_head . " " . $this->bugReportLink() . $this->br_msg_tail . " " ;
+  }
+
+  public function getString($id)
+  {
+    $msg    = (isset($this->strings[$id])) ? $this->strings[$id] : '' ;
+    $br_msg = preg_replace("/\n$/" , ' ' . $this->bugReportMsg() . "\n" , $msg) ;
+
+    // select translation string for notice,
+    // appending bug report message to all internal failure notices
+    if ($msg != '') $msg = ($id == 'executed') ? $msg : $br_msg ;
+    else            $msg = $this->no_string_msg ;
+
+    return $msg ;
+  }
 }

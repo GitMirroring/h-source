@@ -538,7 +538,7 @@ class WikiController extends BaseController
 		$data['values'] = $this->m['WikitalkModel']->getFormValues('insert','sanitizeHtml');
 		$data['notice'] = $this->m['WikitalkModel']->notice;
 		
-// 		javascript for moderator
+		// javascript for moderator
 		$data['md_javascript'] = "moderator_dialog(\"hide\",\"wiki_talk\");moderator_dialog(\"show\",\"wiki_talk\");";
 		$data['go_to'] = $this->currPage."/".$this->lang."/".$clean['id_wiki'];
 		

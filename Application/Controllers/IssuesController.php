@@ -189,7 +189,7 @@ class IssuesController extends BaseController
 		//retrieve the values from the table
 		$data['table'] = $this->m['IssuesModel']->select()->where(array('id_issue'=>$clean['id_issue']))->send();
 		
-// 		javascript for moderator
+		// javascript for moderator
 		$data['md_javascript'] = "moderator_dialog(\"hide\",\"message\");moderator_dialog(\"show\",\"message\");moderator_dialog(\"open\",\"issue\");moderator_dialog(\"close\",\"issue\");moderator_dialog(\"issuehide\",\"issue_del\");moderator_dialog(\"issueshow\",\"issue_del\");";
 		$data['go_to'] = $this->currPage."/".$this->lang."/".$clean['id_issue'];
 		

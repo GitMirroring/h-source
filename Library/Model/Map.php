@@ -116,7 +116,7 @@ class Model_Map extends Model_Base {
 	}
 	
 	//method to get the values of the selected fields
-	//$fields: the fields that have to be excracted from the tableName
+	//$fields: the fields that have to be extracted from the tableName
 	public function getFields($fields = '',$element = 'Items')
 	{
 		//get all Item or Boxes

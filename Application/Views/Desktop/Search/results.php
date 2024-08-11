@@ -64,7 +64,6 @@
 					$is_by_pciid = strcmp($this->action , 'bypciid') === 0 ;
 					$none_a_msg  = gtext("There are no devices in the database with the vendorid:productid code specified by you.") ;
 					$insert_msg  = gtext("Would you like to add it to the database?") ;
-					$insert_img  = Hardware::getIconFromType($type) ;
 					$none_b_msg  = gtext("No devices found") ;
 				?>
 
@@ -75,11 +74,11 @@
 						<ul class="insert_suggestion_list">
 							<?php foreach ($stat as $type => $number) { ?>
 								<?php
-									$link_url = $this->baseUrl . "/"                   .
-									            Hardware::getControllerFromType($type) .
-									            "/insert/$lang/$token"                 ;
+									$img_url  = Hardware::getIconFromType($type) ;
+									$link_url = "/" . Hardware::getControllerFromType($type) .
+									            "/insert/$lang/"                             ;
 
-									echo "<li><img align='top' class='catalogue_item_icon' src='$insert_img'>" ;
+									echo "<li><img align='top' class='catalogue_item_icon' src='$img_url'>" ;
 									echo "<a href='$link_url'>Add this device</a></li>" ;
 								?>
 							<?php } ?>

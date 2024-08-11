@@ -51,10 +51,9 @@
 					<?php
 						$device_img  = Hardware::getIconFromType($row['hardware']['type']) ;
 						$device_type = $row['hardware']['type'] ;
-						$device_url  = $this->baseUrl . "/"                               .
-						               Hardware::getControllerFromType($device_type)      .
-						               "/view/$lang/" . $row['hardware']['id_hard'] . "/" .
-						               encodeUrl($row['hardware']['model'])               ;
+						$device_url  = "/" . Hardware::getControllerFromType($device_type) .
+						               "/view/$lang/" . $row['hardware']['id_hard'] . "/"  .
+						               encodeUrl($row['hardware']['model'])                ;
 						$model       = $row['hardware']['model'] ;
 						$device_msg  = gtext("device type") . ": " ;
 						$works_msg   = gtext("does it work with free software?") . ": " ;
@@ -90,7 +89,14 @@
 								<li><b><?php echo gtext("vendor");?>:</b><?php echo $device['vendorName'];?></li>
 								<li><b><?php echo gtext("VendorID:ProductID code of the device");?></b>: <?php echo $device['vendorId'].":".$device['deviceId'];?></li>
 							</ul>
-							<a href="<?php echo Go::toHardwareType(Hardware::getTypeFromClass($device['classId']));?>"><img align="top" src="<?php echo $this->baseUrl;?>/Public/Img/Crystal/agt_forward.png">Add this device</a>
+							<?php
+								$class_id = $device['classId'] ;
+								$link_url = "/" . Hardware::getControllerFromClass($class_id) .
+								            "/insert/$lang/"                                  ;
+								$img_url  = Hardware::getIconFromClass($class_id) ;
+
+								echo "<a href='$link_url'><img align='top' src='$img_url'>Add this device</a>" ;
+							?>
 						</div>
 					</div>
 				</div>

@@ -99,7 +99,7 @@
 		</div>
 
 		<div class="history_page_list">
-			<?php echo gtext("page list");?>: <?php echo $pageList;?>
+			<?php echo gtext("page list") . ": $pageList" ; ?>
 		</div>
 		<?php } ?> <!-- if (count($table) === 0) else -->
 		

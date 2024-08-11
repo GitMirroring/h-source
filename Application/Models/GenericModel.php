@@ -1,7 +1,9 @@
 <?php
 
 // h-source, a web software to build a community of people that want to share their hardware information.
-// Copyright (C) 2010  Antonio Gallo (h-source-copyright.txt)
+//
+// Copyright (C) 2010  Antonio Gallo <tonicucoz@yahoo.com>
+// Copyright (C) 2024  bill-auger    <bill-auger@programmer.net>
 //
 // This file is part of h-source
 //

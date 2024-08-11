@@ -180,8 +180,8 @@ class HardwareModel extends Model_Map {
 		//save the old fields in the revisions table
 		$this->setWhereQueryClause(array('id_hard'	=>	$clean['id']));
 		$oldStruct = $this->getFields($this->fields.',vendor,created_by,updated_by,update_date,type,id_hard');
-		
-		if (count($oldStruct > 0))
+
+		if (count($oldStruct) > 0)
 		{
 			if (strcmp($oldStruct[0]['hardware']['type'],$this->type) === 0)
 			{
@@ -222,8 +222,8 @@ class HardwareModel extends Model_Map {
 		//save the old fields in the revisions table
 		$this->setWhereQueryClause(array('id_hard'=>$clean['id_hard']));
 		$oldStruct = $this->getFields($this->fields.',vendor,created_by,updated_by,update_date,type,id_hard');
-		
-		if (count($oldStruct > 0))
+
+		if (count($oldStruct) > 0)
 		{
 			if (strcmp($oldStruct[0]['hardware']['type'],$this->type) === 0)
 			{

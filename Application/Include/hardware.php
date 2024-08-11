@@ -231,12 +231,10 @@ class Hardware
   }
 
   public static $trackSelect = 'not-specified,no,yes';
-
 }
 
 class Printer extends Hardware
 {
-
   public static $compatibility = array(
     "A-Full"    =>  "A-Full",
     "B-Partial"   =>  "B-Partial",
@@ -251,12 +249,10 @@ class Printer extends Hardware
   {
     return implode(',',array_values(self::$compatibility));
   }
-
 }
 
 class Wifi extends Hardware
 {
-
   public static $interface = array(
     "not-specified"   =>  "not-specified",
     "USB"       =>  "USB",
@@ -303,7 +299,6 @@ class Videocard extends Hardware
 
 class Notebooks extends Hardware
 {
-
   public static $vendors = array(
     "Acer"          =>  "Acer",
     "Apple"         =>  "Apple",
@@ -487,81 +482,63 @@ class Notebooks extends Hardware
 
 class ThreeGcards extends Wifi
 {
-
   public static $select = 'yes,no';
-
-
 }
 
 class Soundcards extends Hardware
 {
-
   public static $audioSelect = 'yes,no';
 
   public static $interface = "not-specified,PCI,ISA,USB,Firewire,Parallel,PCI-E,PCMCIA";
-
 }
 
 class Webcams extends Hardware
 {
-
   public static $select = 'yes,no';
 
   public static $interface = "not-specified,USB,Firewire,Parallel,Wifi,Serial";
-
 }
 
 class Bluetooth extends Hardware
 {
-
   public static $select = 'yes,no';
 
   public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card";
-
 }
 
 class Acquisitioncards extends Hardware
 {
-
   public static $select = 'yes,no';
 
   public static $interface = "not-specified,USB,PCI,PCI-E,mini-PCI,mini-PCI-E,ExpressCard,PC-Card,Firewire,Parallel,Serial";
-
 }
 
 class Fingerprintreaders extends Acquisitioncards
 {
-
 }
 
 class Ethernetcards extends Acquisitioncards
 {
-
 }
 
 class Sdcardreaders extends Acquisitioncards
 {
-
 }
 
 class Modems extends Acquisitioncards
 {
-
 }
 
 class Raidadapters extends Acquisitioncards
 {
-
 }
 
 class PCMCIAControllers extends Acquisitioncards
 {
-
 }
 
 class Hostcontrollers extends Acquisitioncards
 {
-
   public static $subtype = array(
     "PCMCIA Controller" => "pcmcia-controller",
     "USB Controller"  => "usb-controller",
@@ -573,5 +550,4 @@ class Hostcontrollers extends Acquisitioncards
   {
     return implode(',',array_values(self::$subtype));
   }
-
 }

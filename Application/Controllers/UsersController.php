@@ -117,7 +117,7 @@ class UsersController extends BaseController
 			if ( isset($_SESSION['status']) ) unset($_SESSION['status']);
 			
 			$this->shift(1);
-			
+
 			$this->m['UsersModel']->strongConditions['insert'] = array(
 				"checkUsername"		=>	"username",
 				"checkLength|35"	=>	"username",

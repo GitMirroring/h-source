@@ -460,7 +460,7 @@ class WikiController extends BaseController
 					$this->redirect($redirect_path , 2 , 'this page has been deleted..') ; // process will exit
 				
 				if (isset($_POST['confirmAction']))
-				{				
+				{
 					$this->m['WikiModel']->makeCurrent($clean['id_rev']);
 
 					if ($this->m['WikiModel']->queryResult)
@@ -489,7 +489,7 @@ class WikiController extends BaseController
 	}
 
 	public function talk($lang = 'en', $id_wiki = 0)
-	{		
+	{
 		$this->shift(2);
 		
 		$this->m['WikitalkModel']->setFields('title,message','sanitizeAll');

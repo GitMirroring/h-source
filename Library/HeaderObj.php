@@ -20,37 +20,39 @@
 // You should have received a copy of the GNU General Public License
 // along with EasyGiant.  If not, see <http://www.gnu.org/licenses/>.
 
+
 if (!defined('EG')) die('Direct access not allowed!');
 
-//manage the header
-class HeaderObj {
 
-	private $domainName; //the base path of the website (domainname)
-
-	public function __construct($domainName = DOMAIN_NAME)
-	{
-		$this->domainName = $domainName;
-	}
+// manage the out-bound HTTP header
+class HeaderObj
+{
+  private $domainName; //the base path of the website (domainname)
 
 
-	// redirect to $path after the time $time
-	// $path should be a complete URL, or begin with a slash ('/') character
-	// $string is displayed until $time expires and the page is redirected
-	// then current process will exit
-	public function redirect($path , $time = 0 , $string = null)
-	{
-		if (! preg_match('/^(\/|https?:\/\/)/' , $path))
-			throw new Exception("invalid redirect path") ;
+  public function __construct($domainName = DOMAIN_NAME)
+  {
+    $this->domainName = $domainName;
+  }
 
-		$url           = preg_replace('/^\/+/' , Url::getRoot() , $path) ;
-		$tests_payload = '<header-refresh>' ; // test suite expects this payload
-		$string        = ($time == 0) ? $tests_payload : $string ;
 
-		error_log("[HEADER]: redirect: $url") ;
-		header("Refresh: $time;url=$url") ;
-		if (isset($string)) echo $string ;
+  // redirect to $path after the time $time
+  // $path should be a complete URL, or begin with a slash ('/') character
+  // $string is displayed until $time expires and the page is redirected
+  // then current process will exit
+  public function redirect($path , $time = 0 , $string = null)
+  {
+    if (! preg_match('/^(\/|https?:\/\/)/' , $path))
+      throw new Exception("invalid redirect path") ;
 
-		exit ;
-	}
+    $url           = preg_replace('/^\/+/' , Url::getRoot() , $path) ;
+    $tests_payload = '<header-refresh>' ; // test suite expects this payload
+    $string        = ($time == 0) ? $tests_payload : $string ;
 
+    error_log("[HEADER]: redirect: $url") ;
+    header("Refresh: $time;url=$url") ;
+    if (isset($string)) echo $string ;
+
+    exit ;
+  }
 }

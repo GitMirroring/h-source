@@ -78,9 +78,9 @@ class ThreegcardsController extends GenericController
 			'wifi_works'	=>	$this->viewArgs['wifi_works'],
 			'interface'		=>	$this->viewArgs['interface'],
 		);
-		
+
 		$this->mod->setWhereQueryClause($whereArray);
-		
+
 		parent::catalogue($lang);
 
 		// $data['title'] = '3G Cards' ;

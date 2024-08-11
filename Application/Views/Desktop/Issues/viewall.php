@@ -39,7 +39,7 @@
 
 		<!-- TODO: this is the result for the submission form
 	             ideally, the form should be a separate page  -->
-		<?php echo Notice::Notice($notice) ;?>
+		<?php echo Notice::Notice($notice) ; ?>
 
 		<!-- if no issues exist -->
 		<?php if (count($table) === 0) { ?>
@@ -68,19 +68,19 @@
 
 				<?php foreach ($table as $row) { ?>
 					<?php
-						$is_hidden   = (strcmp($row['issues']['deleted'],'no') !== 0) ? 1 : 0 ;
-						$url         = $this->baseUrl . "/issues/view/$lang/" .
-						               $row['issues']['id_issue'] . $this->viewStatus ;
-						$title       = "<a href=\"$url\">" . $row['issues']['title'] . "</a>" .
-						               (($is_hidden) ? "<span>($hidden_msg)</span>" : ''      ) ;
-						$topic       = str_replace('-' , ' ' , $row['issues']['topic']) ;
-						$user_link   = getLinkToUser($u->getUser($row['issues']['created_by'])) ;
-						$date        = smartDate($row['issues']['update_date']) ;
-						$n_messages  = (strcmp($row['messages']['message'] , '') !== 0) ?
-							             $row['aggregate']['numb_mess']                   :
-							             $row['aggregate']['numb_mess'] - 1               ;
-						$priority    = $row['issues']['priority'] ;
-						$status      = $row['issues']['status'] ;
+						$is_hidden  = (strcmp($row['issues']['deleted'],'no') !== 0) ? 1 : 0 ;
+						$url        = $this->baseUrl . "/issues/view/$lang/" .
+						              $row['issues']['id_issue'] . $this->viewStatus ;
+						$title      = "<a href=\"$url\">" . $row['issues']['title'] . "</a>" .
+						              (($is_hidden) ? "<span>($hidden_msg)</span>" : ''      ) ;
+						$topic      = str_replace('-' , ' ' , $row['issues']['topic']) ;
+						$user_link  = getLinkToUser($u->getUser($row['issues']['created_by'])) ;
+						$date       = smartDate($row['issues']['update_date']) ;
+						$n_messages = (strcmp($row['messages']['message'] , '') !== 0) ?
+						              $row['aggregate']['numb_mess']                   :
+						              $row['aggregate']['numb_mess'] - 1               ;
+						$priority   = $row['issues']['priority'] ;
+						$status     = $row['issues']['status'] ;
 					?>
 
 					<?php if (! $is_hidden or $ismoderator) { ?>

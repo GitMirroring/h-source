@@ -26,7 +26,6 @@
 		$controller_plural   = ucwords(plural  ($this->controller)) ;
 	?>
 
-
 	<div id="left">
 	
 		<div class="position_tree_box">

@@ -814,13 +814,14 @@ class GenericController extends BaseController
 			$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
 
 		//get the first revision
-		$res = $this->m['RevisionsModel']->db->select('revisions','id_rev','id_hard='.$clean['id'],null,'id_rev',1);
-		if (count($res) > 0)
+		$first_rev = $this->m['RevisionsModel']->db->select('revisions','id_rev','id_hard='.$clean['id'],null,'id_rev',1);
+		if (count($first_rev) > 0)
 		{
-			$data['firstRev'] = $res[0]['revisions']['id_rev'];
+			$data['firstRevId'] = $first_rev[0]['revisions']['id_rev'];
 		}
-		
-		$res1 = $this->m['HardwareModel']->db->select('hardware','update_date,updated_by','id_hard='.$clean['id']);
+
+		//get the current revision
+		$current_rev = $this->m['HardwareModel']->db->select('hardware','update_date,updated_by','id_hard='.$clean['id']);
 		
 		$this->m['RevisionsModel']->setWhereQueryClause(array('id_hard' => $clean['id']));
 		
@@ -831,13 +832,13 @@ class GenericController extends BaseController
 		$page = $this->viewArgs['history_page'];
 		//set the limit clause
 		$this->m['RevisionsModel']->limit = $this->h['Pages']->getLimit($page,$recordNumber,20);
-		$res2 = $this->m['RevisionsModel']->getFields('update_date,updated_by,id_rev');
+
+		//get the previous revisions
+		$prev_revs = $this->m['RevisionsModel']->getFields('update_date,updated_by,id_rev');
 		
 		$data['pageList'] = $this->h['Pages']->render($page-3,7);
-		
-		
-		$data['rev1'] = $res1;
-		$data['rev2'] = $res2;
+		$data['current_rev'] = $current_rev;
+		$data['prev_revs'] = $prev_revs;
 
 		$this->passWhoAskedForDeletion($clean['id']);
 		
@@ -909,11 +910,11 @@ class GenericController extends BaseController
 		{
 			$this->m['RevisionsModel']->setWhereQueryClause(array('id_hard' => $clean['id_hard'],'id_rev' => '<='.$clean['id_rev']));
 			$this->m['RevisionsModel']->limit = 2;
-			$res = $this->m['RevisionsModel']->getAll();
-			if (count($res) > 1)
+			$revs = $this->m['RevisionsModel']->getAll();
+			if (count($first_rev) > 1)
 			{
-				$newArray = $res[0]['revisions'];
-				$oldArray = $res[1]['revisions'];
+				$newArray = $revs[0]['revisions'];
+				$oldArray = $revs[1]['revisions'];
 				
 				$data['update_new'] = $newArray['update_date'];
 				$data['update_old'] = $oldArray['update_date'];

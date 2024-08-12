@@ -269,13 +269,14 @@ class WikiController extends BaseController
 		$data['title'] = 'History - ' . Website::$generalName ;
 		
 		//get the first revision
-		$res = $this->m['WikirevisionsModel']->db->select('revisions','id_rev','id_wiki='.$clean['id'],null,'id_rev',1);
-		if (count($res) > 0)
+		$first_rev = $this->m['WikirevisionsModel']->db->select('revisions','id_rev','id_wiki='.$clean['id'],null,'id_rev',1);
+		if (count($first_rev) > 0)
 		{
-			$data['firstRev'] = $res[0]['wiki_revisions']['id_rev'];
+			$data['firstRevId'] = $first_rev[0]['wiki_revisions']['id_rev'];
 		}
-		
-		$res1 = $this->m['WikiModel']->db->select('wiki','update_date,created_by','id_wiki='.$clean['id']);
+
+		//get the current revision
+		$current_rev = $this->m['WikiModel']->db->select('wiki','update_date,created_by','id_wiki='.$clean['id']);
 		
 		$this->m['WikirevisionsModel']->setWhereQueryClause(array('id_wiki' => $clean['id']));
 		
@@ -286,12 +287,13 @@ class WikiController extends BaseController
 		$page = $this->viewArgs['page'];
 		//set the limit clause
 		$this->m['WikirevisionsModel']->limit = $this->h['Pages']->getLimit($page,$recordNumber,20);
-		$res2 = $this->m['WikirevisionsModel']->getFields('update_date,created_by,id_rev');
+
+		//get the previous revisions
+		$prev_revs = $this->m['WikirevisionsModel']->getFields('update_date,created_by,id_rev');
 		
 		$data['pageList'] = $this->h['Pages']->render($page-3,7);
-
-		$data['rev1'] = $res1;
-		$data['rev2'] = $res2;
+		$data['current_rev'] = $current_rev ;
+		$data['prev_revs'] = $prev_revs ;
 
 		$this->append($data);
 		$this->load('history');

@@ -32,9 +32,9 @@
 				<a rel="external" href="<?php echo $this->baseUrl."/".$this->controller."/catalogue/$lang".$this->viewStatus;?>" data-inline="true" data-icon="arrow-l" data-iconpos="left" data-theme="b" data-role="button"><?php echo gtext('back');?></a>
 			</div>
 
-			<!--<div class="device_view_title">
-				<?php echo singular($this->controller);?> <b><?php echo $ne_name;?></b>
-			</div>-->
+			<div class="device_view_title">
+				<?php echo singular($this->controller) . "<b>$raw_name</b>" ; ?>
+			</div>
 		
 		<?php } else if (strcmp($this->action,'catalogue') === 0) { ?>
 

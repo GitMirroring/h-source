@@ -37,12 +37,12 @@ class GenericController extends BaseController
 
   private static function LogGET($that , $params = array())
   {
-    error_log("READ:    "                                                                    .
-              " user: "  . $that->s['registered']->status['user']                            .
-              " viewed " . $that->controller                                                 .
-              ": "       . (isset($params['ne_name']   ) ? $params['ne_name'] : ''   )       .
-              " (from "  . (isset($_POST['from_client']) ? "hclient"          : 'web') . ")" .
-              " <"       . (isset($_GET['url']         ) ? $_GET['url']       : ''   ) . ">" ) ;
+    error_log("READ:    "                                                                     .
+              " user: "  . $that->s['registered']->status['user']                             .
+              " viewed " . $that->controller                                                  .
+              ": "       . (isset($params['raw_name']  ) ? $params['raw_name'] : ''   )       .
+              " (from "  . (isset($_POST['from_client']) ? "hclient"           : 'web') . ")" .
+              " <"       . (isset($_GET['url']         ) ? $_GET['url']        : ''   ) . ">" ) ;
   }
 
   private static function LogPOST($that )
@@ -418,11 +418,12 @@ class GenericController extends BaseController
 				
 				if (strcmp($deleted[0],'no') === 0)
 				{
-					$ne_name = $this->m['HardwareModel']->getTheModelName($clean['id_hard']);
-					$name = encodeUrl($ne_name);
-					$data['name'] = $name;
-					$data['ne_name'] = $ne_name;
-					$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($clean['id_hard'],$ne_name) . " &raquo; <span class='last_tree_element'>".gtext("Edit")."</span>";
+					$data['raw_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']) ;
+					$data['name']     = encodeUrl($data['raw_name']) ;
+					$spec_link        = $this->getSpecHardLink() ;
+					$view_link        = $this->getViewLink($clean['id_hard'] , $data['raw_name']) ;
+					$data['tree']     = "$spec_link &raquo; $view_link &raquo; "                       .
+					                    "<span class='last_tree_element'>" . gtext("Edit") . "</span>" ;
 
 					if (isset($_POST['updateAction']))
 					{
@@ -745,7 +746,7 @@ class GenericController extends BaseController
 		
 		$clean['id_hard'] = (int)$id_hard;
 		$data['id_hard'] = $clean['id_hard'];
-		$data['ne_name'] = null;
+		$data['raw_name'] = null ;
 		$data['name'] = null;
 		$data['tree'] = null;
 		$data['isDeleted'] = false;
@@ -762,13 +763,13 @@ class GenericController extends BaseController
 			
 			if (count($data['table']) > 0)
 			{
-				
 				$data['talk_number'] = $this->m['TalkModel']->select('count(*) as numb,id_hard')->where(array('id_hard'=>$clean['id_hard'],'deleted'=>'no'))->rowNumber();
 				
-				$data['ne_name'] = $data['table'][0]['hardware']['model'];
-				$data['name'] =  encodeUrl($data['ne_name']);
-				$data['title'] = $data['ne_name'].' - '.Website::$generalName;
-				$data['tree'] = $this->getSpecHardLink() . " &raquo; <span class='last_tree_element'>".$data['ne_name']."</span>";
+				$data['raw_name'] = $data['table'][0]['hardware']['model'] ;
+				$data['name'] =  encodeUrl($data['raw_name']);
+				$data['title'] = $data['raw_name'] . " - " . Website::$generalName ;
+				$data['tree'] = $this->getSpecHardLink() . " &raquo; "                             .
+				                "<span class='last_tree_element'>" . $data['raw_name'] . "</span>" ;
 				$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id_hard']);
 				$data['isApproved'] = strcmp($data['table'][0]['hardware']['approved'],'yes') === 0 ? true : false;
 
@@ -800,11 +801,15 @@ class GenericController extends BaseController
 	protected function history($lang = 'en', $id = 0)
 	{
 		$this->shift(2);
-		$clean['id'] = (int)$id;
-		$data['id'] = $clean['id'];
-		$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($clean['id']);
-		$data['name'] = encodeUrl($data['ne_name']);
-		$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($clean['id'],$data['ne_name'])." &raquo; <span class='last_tree_element'>".gtext("History")."</span>";
+
+		$clean['id']      = (int)$id ;
+		$data['id']       = $clean['id'] ;
+		$data['raw_name'] = $this->m['HardwareModel']->getTheModelName($clean['id']) ;
+		$data['name']     = encodeUrl($data['raw_name']) ;
+		$spec_link        = $this->getSpecHardLink() ;
+		$view_link        = $this->getViewLink($clean['id'] , $data['raw_name']) ;
+		$data['tree']     = "$spec_link &raquo; $view_link &raquo; "                          .
+		                    "<span class='last_tree_element'>" . gtext("History") . "</span>" ;
 		
 		$data['title'] = 'History - ' . Website::$generalName ;
 
@@ -858,7 +863,7 @@ class GenericController extends BaseController
 		$data['updated_by'] = null;
 		$data['update_date'] = null;
 		$data['name'] = null;
-		$data['ne_name'] = null;
+		$data['raw_name'] = null ;
 		$data['tree'] = null;
 		$data['isDeleted'] = false;
 		$data['title'] = 'Revision - ' . Website::$generalName ;
@@ -870,10 +875,14 @@ class GenericController extends BaseController
 			if ($this->m['HardwareModel']->isCleared($data['id_hard']))
 				$this->redirect('/generic/cleared/' . $this->lang) ; // process will exit
 
-			$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($data['id_hard']);
-			$data['name'] = encodeUrl($data['ne_name']);
-			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($data['id_hard']) . " &raquo; <span class='last_tree_element'>".gtext("Revision")."</span>";
-			
+			$data['raw_name'] = $this->m['HardwareModel']->getTheModelName($data['id_hard']) ;
+			$data['name']     = encodeUrl($data['raw_name']) ;
+			$spec_link        = $this->getSpecHardLink() ;
+			$view_link        = $this->getViewLink($data['id_hard'] , $data['raw_name']) ;
+			$hist_link        = $this->getHistoryLink($data['id_hard']) ;
+			$data['tree']     = "$spec_link &raquo; $view_link &raquo; $hist_link &raquo; "        .
+			                    "<span class='last_tree_element'>" . gtext("Revision") . "</span>" ;
+
 			$data['updated_by'] = $data['table'][0]['revisions']['updated_by'];
 			$data['update_date'] = $data['table'][0]['revisions']['update_date'];
 
@@ -894,9 +903,13 @@ class GenericController extends BaseController
 		$clean['id_rev'] = (int)$id_rev;
 		
 		$data['id_hard'] = $clean['id_hard'];
-		$ne_name = $this->m['HardwareModel']->getTheModelName((int)$data['id_hard']);
-		$data['name'] = encodeUrl($ne_name);
-		$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$ne_name)." &raquo; " . $this->getHistoryLink($clean['id_hard']) . " &raquo; <span class='last_tree_element'>".gtext("Differences")."</span>";
+		$raw_name        = $this->m['HardwareModel']->getTheModelName((int)$data['id_hard']);
+		$data['name']    = encodeUrl($raw_name) ;
+		$spec_link       = $this->getSpecHardLink() ;
+		$view_link       = $this->getViewLink($data['id_hard'] , $raw_name) ;
+		$hist_link       = $this->getHistoryLink($clean['id_hard']) ;
+		$data['tree']    = "$spec_link &raquo; $view_link &raquo; $hist_link &raquo; "           .
+		                   "<span class='last_tree_element'>" . gtext("Differences") . "</span>" ;
 
 		$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id_hard']);
 		$data['showDiff'] = false;
@@ -980,11 +993,15 @@ class GenericController extends BaseController
 			
 			$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id_hard']);
 			
-			$data['id_rev'] = $clean['id_rev'];
-			$data['id_hard'] = $clean['id_hard'];
-			$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']);
-			$data['name'] = encodeUrl($data['ne_name']);
-			$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($data['id_hard'],$data['ne_name'])." &raquo; " . $this->getHistoryLink($clean['id_hard']) . " &raquo; <span class='last_tree_element'>" . gtext("Revert Changes") . "</span>";
+			$data['id_rev']   = $clean['id_rev'] ;
+			$data['id_hard']  = $clean['id_hard'] ;
+			$data['raw_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']) ;
+			$data['name']     = encodeUrl($data['raw_name']) ;
+			$spec_link        = $this->getSpecHardLink() ;
+			$view_link        = $this->getViewLink($data['id_hard'],$data['raw_name']) ;
+			$hist_link        = $this->getHistoryLink($clean['id_hard']) ;
+			$data['tree']     = "$spec_link &raquo; $view_link &raquo; $hist_link &raquo; "              .
+			                    "<span class='last_tree_element'>" . gtext("Revert Changes") . "</span>" ;
 
 			$data['notice'] = null;
 			$this->s['registered']->checkStatus();
@@ -1033,12 +1050,15 @@ class GenericController extends BaseController
 		
 		$data['title'] = 'Talk - ' . Website::$generalName ;
 		
-		$clean['token'] = sanitizeAlphanum($token);
-		$clean['id_hard'] = (int)$id_hard;
-		$data['id_hard'] = $clean['id_hard'];
-		$data['ne_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']);
-		$data['name'] = encodeUrl($data['ne_name']);
-		$data['tree'] = $this->getSpecHardLink() . " &raquo;  " . $this->getViewLink($clean['id_hard'],$data['ne_name'])." &raquo; <span class='last_tree_element'>".gtext("Talk")."</span>";
+		$clean['token']   = sanitizeAlphanum($token) ;
+		$clean['id_hard'] = (int)$id_hard ;
+		$data['id_hard']  = $clean['id_hard'] ;
+		$data['raw_name'] = $this->m['HardwareModel']->getTheModelName($clean['id_hard']) ;
+		$data['name']     = encodeUrl($data['raw_name']) ;
+		$spec_link        = $this->getSpecHardLink() ;
+		$view_link        = $this->getViewLink($clean['id_hard'] , $data['raw_name']) ;
+		$data['tree']     = "$spec_link &raquo; $view_link &raquo; "                       .
+		                    "<span class='last_tree_element'>" . gtext("Talk") . "</span>" ;
 
 		$data['isDeleted'] = $this->m['HardwareModel']->isDeleted($clean['id_hard']);
 
@@ -1110,11 +1130,13 @@ class GenericController extends BaseController
 		return '';
 	}
 
-	protected function getViewLink($id,$ne_name,$controller = null)
+	protected function getViewLink($id , $raw_name , $controller = null)
 	{
-		$contr = isset($controller) ? $controller : $this->controller;
+		$controller   = $controller ?? $this->controller ;
+		$encoded_name = encodeUrl($raw_name) ;
+		$view_url     = "/$controller/view/" . $this->lang . "/$id/$encoded_name" . $this->viewStatus ;
 
-		return "<a href='".$this->baseUrl.'/'.$contr.'/view/'.$this->lang.'/'.$id.'/'.encodeUrl($ne_name).$this->viewStatus."'>".$ne_name."</a>";
+		return "<a href='$view_url'>$raw_name</a>" ;
 	}
 
 	protected function getHistoryLink($id)

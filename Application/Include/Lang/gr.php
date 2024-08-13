@@ -340,7 +340,7 @@
   /*0338*/"free boot firmware?" => "" ,
   /*0339*/"can be installed" => "" ,
   /*0340*/"does it have a free boot firmware (BIOS,UEFI,...) ?" => "" ,
-  /*0341*/"Someone wants to register an account at"=>"Ciao,\n\nhai richiesto l'attivazione di un account al sito",
+  /*0341*/"Someone wants to register an account at" => "",
   /*0342*/"with the following data:\nusername: " => "" ,
   /*0343*/"In order to confirm the registration of the new account, please follow the link below" => "" ,
   /*0344*/"If you don't confirm the account registration within one hour, that user-name and e-mail address will not be retained." => "" ,
@@ -411,5 +411,7 @@
   /*0409*/"wiki contributions" => "" ,
   /*0410*/"wiki contributions of" => "" ,
   /*0411*/"talk messages (wiki) submitted by" => "" ,
+  /*0412*/"All hardware information is published under the CC0 license. Anyone is free to copy, modify, publish, use, sell, or distribute the data for any purpose." => "Όλες οι πληροφορίες υλικού δημοσιεύονται με την άδεια CC0. Ο καθένας είναι ελεύθερος να αντιγράψει, να τροποποιήσει, να δημοσιεύσει, να χρησιμοποιήσει, να πουλήσει ή να διανείμει τα δεδομένα για οποιονδήποτε σκοπό." ,
+  /*0413*/"Any data submitted by you will be published under the CC0 license, so that it may be freely shared. Do not submit anything if you can not or will not comply with this requirement." => "Οποιαδήποτε δεδομένα που υποβάλλονται από εσάς θα δημοσιευθούν με την άδεια CC0, έτσι ώστε να μπορούν να μοιραστούν ελεύθερα. Μην υποβάλλετε τίποτα εάν δεν μπορείτε ή δεν θα συμμορφωθείτε με αυτήν την απαίτηση." ,
 
 ) ; ?>

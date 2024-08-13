@@ -60,7 +60,7 @@
 				License:
 			</div>
 			<div class="home_objectives_description">
-				Any text submitted by you will be put in the Public Domain (see the <a href="http://creativecommons.org/publicdomain/zero/1.0/">CC0 page</a> for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text you have submitted to h-node.org, for any purpose, commercial or non-commercial, and by any means.
+				<?php echo Notice::LicenseNotice('web') ; ?>
 			</div>
 
 			<div class="home_objectives_title">

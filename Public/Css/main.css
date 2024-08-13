@@ -1847,7 +1847,8 @@ td.text_item_date
 	clear:both;
 	clear:right;
 }
-.wiki_page_title
+
+#wiki-article-title
 {
 	font:bold 18px/1 sans-serif,arial;
 	color:gray;
@@ -1855,7 +1856,8 @@ td.text_item_date
 	padding-bottom:4px;
 	border-bottom:1px solid #000;
 }
-.wiki_page_content
+
+#wiki-article-body
 {
 	margin:2em 0px;
 }

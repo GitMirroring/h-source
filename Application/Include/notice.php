@@ -26,75 +26,7 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 class Notice
 {
-	//license notice that does appear at the bottom of each hardware and wiki page
-	public static $bottom = array(
-		'en'	=>	"The contents of this page are in the Public Domain. (see the <a href='http://creativecommons.org/publicdomain/zero/1.0/'>CC0 page</a> for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.",
-		'it'	=>	"I contenuti di questa pagina sono di Pubblico Dominio. (leggi la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.it'>pagina CC0</a> per informazioni dettagliate). Chiunque è libero di copiare, modificare, pubblicare, usare, vendere, o distribuire tale contenuto per qualsiasi fine, commerciale o non commerciale, e con ogni mezzo.",
-		'es'	=>	"El contenido de esta página está en Dominio Público. (vea la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.es_ES'>página CC0</a> para información detallada). Cualquiera es libre de copiar, modificar, publicar, usar, vender o distribuir el texto para cualquier propósito, comercial o no comercial, y por cualquier medio.",
-		'fr'	=>	"Le contenu de cette page est dans le Domaine Public (voir la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.fr'>page CC0</a> pour plus d'informations). Quiquonque est libre de copier, modifier, publier, utiliser, vendre ou distribuer le texte , quelques soit le but et le moyen.",
-	);
-
-	//license notice that does appear inside the xml download page
-	public static $insideXml = array(
-		'en'	=>	"The contents of this page are in the Public Domain. (see the CC0 page at http://creativecommons.org/publicdomain/zero/1.0/ for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.",
-		'it'	=>	"I contenuti di questa pagina sono di Pubblico Dominio. (leggi la pagina CC0 all'indirizzo http://creativecommons.org/publicdomain/zero/1.0/deed.it per informazioni dettagliate). Chiunque è libero di copiare, modificare, pubblicare, usare, vendere, o distribuire tale contenuto per qualsiasi fine, commerciale o non commerciale, e con ogni mezzo.",
-		'es'	=>	"El contenido de esta página está en Dominio Público. (vea la página CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.es_ES para información detallada). Cualquiera es libre de copiar, modificar, publicar, usar, vender o distribuir el texto para cualquier propósito, comercial o no comercial, y por cualquier medio.",
-		'fr'	=>	"Le contenu de cette page est dans le Domaine Public (voir la page CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.fr pour plus d'informations). Quiquonque est libre de copier, modifier, publier, utiliser, vendre ou distribuer le texte , quelques soit le but et le moyen.",
-	);
-
-	//license notice that does appear before the submission of each hardware and wiki page
-	public static $submissionLicenseNotice = array(
-		'en'	=>	"Any text submitted by you will be put in the Public Domain (see the <a href='http://creativecommons.org/publicdomain/zero/1.0/'>CC0 page</a> for detailed information).",
-		'it'	=>	"Ogni testo da te inviato diventerà di Pubblico Dominio. (leggi la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.it'>pagina CC0</a> per informazioni dettagliate).",
-		'es'	=>	"Cualquier texto agregado por usted será colocado en el Dominio Público (vea la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.es_ES'>página CC0</a> para información detallada).",
-		'fr'	=>	"Chaque texte que vous soumettrez seront placés dans le Domaine Public (voir la <a href='http://creativecommons.org/publicdomain/zero/1.0/deed.fr'>page CC0</a> pour plus d'informations)"
-	);
-
-	//license notice that does appear before the submission of each hardware page from the h-node client (h-client)
-	public static $submissionNoticeClient = array(
-		'en'	=>	"Any text submitted by you will be put in the Public Domain (see the CC0 page at \nhttp://creativecommons.org/publicdomain/zero/1.0/ for detailed information).",
-		'it'	=>	"Ogni testo da te inviato diventerà di Pubblico Dominio. (leggi la pagina CC0 all'indirizzo \nhttp://creativecommons.org/publicdomain/zero/1.0/deed.it per informazioni dettagliate).",
-		'es'	=>	"Cualquier texto agregado por usted será colocado en el Dominio Público (vea la página CC0 \nhttp://creativecommons.org/publicdomain/zero/1.0/deed.es_ES para información detallada).",
-		'fr'	=>	"Chaque texte que vous soumettrez seront placés dans le Domaine Public (voir la page CC0 \nhttp://creativecommons.org/publicdomain/zero/1.0/deed.fr pour plus d'informations)"
-	);
-
-	public static function getNotice($noticeArray)
-	{
-		if (array_key_exists(Lang::$current,$noticeArray))
-		{
-			return $noticeArray[Lang::$current];
-		}
-		else
-		{
-			return $noticeArray['en'];
-		}
-	}
-	
-	//get the bottom notice
-	public static function getBottom()
-	{
-		return self::getNotice(self::$bottom);
-	}
-
-	//get the submission notice
-	public static function getSubmissionLicenseNotice()
-	{
-		return self::getNotice(self::$submissionLicenseNotice);
-	}
-
-	//get the license notice inside the xml download page
-	public static function getInsideXml()
-	{
-		return self::getNotice(self::$insideXml);
-	}
-
-	//get the notice for the client
-	public static function getClientNotice()
-	{
-		return self::getNotice(self::$submissionNoticeClient);
-	}
-
-
+  # generic notice
   public static function Notice($msgs , $css = 'notice')
   {
     if ($msgs != '')
@@ -125,6 +57,7 @@ class Notice
     }
   }
 
+  # static news per Config.xml
   public static function News($msgs)
   {
     // FIXME: these texts are wrapped in an explicit div per ModBase::wrapDiv()
@@ -132,14 +65,32 @@ class Notice
       echo preg_replace("/<div class='box_module'>/" , "<div class='notice'>* " , $msg) ;
   }
 
-  public static function SubmissionLicenseNotice()
+  // license notice for hardware and wiki pages and the XML dump file
+  public static function LicenseNotice($format = 'web')
   {
-    echo "<div id='submission_license_notice'>"              .
-         "<b>" . gtext("License information") . "</b>:<br/>" .
-         Notice::getSubmissionLicenseNotice()                .
-         "</div>"                                            ;
+    $raw_notice = gtext("All hardware information is published under the CC0 license. Anyone is free to copy, modify, publish, use, sell, or distribute the data for any purpose.") ;
+    $web_notice = preg_replace('/CC0/' , "<a href='/Public/CC0_1.0_Universal.txt'>CC0 1.0 Universal</a>" , $raw_notice) ;
+
+    if ($format == 'web') echo   $web_notice ;
+    else                  return $raw_notice ;
   }
 
+  // license notice for hardware and wiki submission forms and for the h-client
+  public static function SubmissionLicenseNotice($format = 'notice')
+  {
+    $raw_notice    = gtext("Any data submitted by you will be published under the CC0 license, so that is may be freely shared. Do not send any if you can not or will not comply with this requirement.") ;
+    $web_notice    = preg_replace('/CC0/' , "<a href='/Public/CC0_1.0_Universal.txt'>CC0 1.0 Universal</a>" , $raw_notice) ;
+    $pretty_notice = "<div id='submission_license_notice'>"              .
+                     "<b>" . gtext("License information") . "</b>:<br/>" .
+                     $web_notice                                         .
+                     "</div>"                                            ;
+
+    if     ($format == 'notice') echo   $pretty_notice ;
+    elseif ($format == 'web'   ) echo   $web_notice ;
+    else                         return $raw_notice ;
+  }
+
+  // license notice for hardware and wiki submission forms for anonymous visitors
   public static function SubmissionAnonymousNotice()
   {
     $anonymous_msg = gtext("You are not a registered user or you have not logged in. "                                         .

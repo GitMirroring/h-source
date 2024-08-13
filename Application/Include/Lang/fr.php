@@ -340,7 +340,7 @@
   /*0338*/"free boot firmware?" => "Micrologiciel de démarrage libre ?",
   /*0339*/"can be installed" => "peut être installé",
   /*0340*/"does it have a free boot firmware (BIOS,UEFI,...) ?" => "a un micrologiciel de démarrage (BIOS, UEFI,..) libre?",
-  /*0341*/"Someone wants to register an account at"=>"Bonjour,\n\nvous avez créé un compte à",
+  /*0341*/"Someone wants to register an account at" => "Bonjour,\n\nvous avez créé un compte à",
   /*0342*/"with the following data:\nusername: " => "avec les données suivantes :\nnom d'utilisateur : ",
   /*0343*/"In order to confirm the registration of the new account, please follow the link below" => "pour confirmer la création du nouveau compte, veuillez suivre le lien ci-dessous",
   /*0344*/"If you don't confirm the account registration within one hour, that user-name and e-mail address will not be retained." => "Si vous ne voulez pas confirmer la création du compte\nattendez une heure et votre nom d'utilisateur et courriel seront supprimés de la base",
@@ -411,5 +411,7 @@
   /*0409*/"wiki contributions" => "" ,
   /*0410*/"wiki contributions of" => "" ,
   /*0411*/"talk messages (wiki) submitted by" => "" ,
+  /*0412*/"All hardware information is published under the CC0 license. Anyone is free to copy, modify, publish, use, sell, or distribute the data for any purpose." => "Toutes les informations sur le matériel sont publiées sous la licence CC0. N'importe qui est libre de copier, de modifier, de publier, d'utiliser, de vendre ou de distribuer les données à quelque fin que ce soit." ,
+  /*0413*/"Any data submitted by you will be published under the CC0 license, so that it may be freely shared. Do not submit anything if you can not or will not comply with this requirement." => "Toutes les données soumises par vous seront publiées sous la licence CC0, afin qu'elle puisse être librement partagée. Ne soumettez rien si vous ne pouvez pas ou ne respecte pas cette exigence." ,
 
 ) ; ?>

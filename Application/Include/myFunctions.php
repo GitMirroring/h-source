@@ -267,14 +267,12 @@ function getMotivation($row,$controller)
 	}
 }
 
-//get the text in the right language
+// get the translated text for the client's language
 function gtext($string)
 {
-	if (isset(Lang::$i18n[Lang::$current][$string]))
-	{
-		return Lang::$i18n[Lang::$current][$string];
-	}
-	return $string;
+	$translation = Lang::$i18n[Lang::$current][$string] ?? '' ;
+
+	return ($translation != '') ? $translation : $string ;
 }
 
 function singular($string)

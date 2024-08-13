@@ -659,9 +659,12 @@ class WikiController extends BaseController
 		$this->right();
 	}
 	
-	protected function getViewLink($ne_name)
+	protected function getViewLink($raw_name)
 	{
-		return "<a href='".$this->baseUrl.'/'.$this->controller.'/page/'.$this->lang.'/'.encodeUrl($ne_name)."'>".$ne_name."</a>";
+		$encoded_name = encodeUrl($raw_name) ;
+		$view_url     = "/" . $this->controler . "/page/" . $this->lang . "/$encoded_name" ;
+
+		return "<a href='$view_url'>$raw_name</a>" ;
 	}
 
 	protected function getHistoryLink($id)

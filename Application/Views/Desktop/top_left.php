@@ -77,7 +77,7 @@
 			<?php } ?>
 			
 			<div class="notebook_view_title">
-				<?php echo $controller_singular . " <b>$ne_name</b>" ; ?>
+				<?php echo $controller_singular . " <b>$raw_name</b>" ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
@@ -135,7 +135,7 @@
 		<?php } else if (strcmp($this->action,'history') === 0) { ?>
 		
 			<div class="notebook_view_title">
-				<?php echo gtext("History") . " - $controller_singular <b>$ne_name</b>" ; ?>
+				<?php echo gtext("History") . " - $controller_singular <b>$raw_name</b>" ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
@@ -178,7 +178,7 @@
 
 			<div class="notebook_view_title">
 				<?php echo gtext("Restore this revision of the") . " " .
-				           $controller_singular . "<b>$ne_name</b>"    ; ?>
+				           $controller_singular . "<b>$raw_name</b>"   ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
@@ -195,7 +195,7 @@
 		<?php } else if (strcmp($this->action,'revision') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Revision") . " - $controller_singular <b>$ne_name</b>" ; ?>
+				<?php echo gtext("Revision") . " - $controller_singular <b>$raw_name</b>" ; ?>
 			</div>
 
 			<div class="notebook_insert_link">
@@ -229,7 +229,7 @@
 		<?php } else if (strcmp($this->action,'update') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Edit") . " - $controller_singular <b>$ne_name</b>" ; ?>
+				<?php echo gtext("Edit") . " - $controller_singular <b>$raw_name</b>" ; ?>
 			</div>
 			
 			<div class="notebook_insert_link">
@@ -246,7 +246,7 @@
 		<?php } else if (strcmp($this->action,'talk') === 0) { ?>
 
 			<div class="notebook_view_title">
-				<?php echo gtext("Talk") . " - $controller_singular <b>$ne_name</b>" ; ?>
+				<?php echo gtext("Talk") . " - $controller_singular <b>$raw_name</b>" ; ?>
 			</div>
 
 			<div class="notebook_insert_link">

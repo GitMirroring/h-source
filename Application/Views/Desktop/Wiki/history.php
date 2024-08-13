@@ -25,15 +25,28 @@
 <div id="left">
 <?php if (!$isDeleted) { ?>
   <div class="position_tree_box">
-    <a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/wiki/page/$lang";?>">Wiki</a> &raquo; <a href="<?php echo $wiki->toWikiPage($id);?>"><?php echo $tree_name;?></a> &raquo; <?php echo gtext('History');?>
+		<?php
+			$home_link    = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+			$wiki_link    = "<a href='/wiki/page/$lang'>"  . gtext("Wiki") . "</a>" ;
+			$article_link = "<a href='" . $wiki->toWikiPage($id) . "'>$page_title</a>" ;
+
+			echo "$home_link &raquo; $wiki_link &raquo; $article_link &raquo; " . gtext('History') ;
+		?>
   </div>
 
   <div class="notebook_view_title">
-    <?php echo gtext('History of the wiki page'); ?> <b><?php echo $tree_name;?></b>
+    <?php echo gtext('History of the wiki page'); ?> <b><?php echo $page_title ; ?></b>
   </div>
 
   <div class="notebook_insert_link">
-    <a title="Back to the page <?php echo $tree_name;?>" href="<?php echo $wiki->toWikiPage($id);?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+    <?php
+      $link_title = gtext("Back to the page") . " $page_title" ;
+      $back_url   = "/" . $wiki->toWikiPage($id) ;
+      $img_url    = "/Public/Img/back-60.png" ;
+
+      echo "<a id='back-a' title='$link_title' href='$back_url'>" .
+            "<img class='top_left_images' src='$img_url' /></a>"  ;
+    ?>
   </div>
 
   <div class="wiki_external_box">

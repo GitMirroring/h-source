@@ -127,7 +127,7 @@ class WikiController extends BaseController
 
 				$deleted = $this->m['WikiModel']->select("wiki.deleted")->where(array("id_wiki"=>$clean['id_wiki']))->limit(1)->toList('wiki.deleted')->send();
 				
-				$data['tree_name'] = $title;
+				$data['page_title'] = $title ;
 
 				if (isset($_POST['updateAction']))
 				{
@@ -200,7 +200,7 @@ class WikiController extends BaseController
 			if ( count($res) > 0 )
 			{
 				$data['table'] = $res;
-				$data['tree_name'] = $res[0]['wiki']['title'];
+				$data['page_title'] = $res[0]['wiki']['title'] ;
 				$data['title'] = $res[0]['wiki']['title'] . ' - ' . Website::$generalName;
 				$data['isDeleted'] = $this->m['WikiModel']->isDeleted($res[0]['wiki']['id_wiki']);
 				$data['isBlocked'] = $this->m['WikiModel']->isBlocked($res[0]['wiki']['id_wiki']);
@@ -262,7 +262,7 @@ class WikiController extends BaseController
 		
 		$clean['id'] = (int)$id;
 		$data['id'] = $clean['id'];
-		$data['tree_name'] = $this->m['WikiModel']->getTheModelName($clean['id']);
+		$data['page_title'] = $this->m['WikiModel']->getTheModelName($clean['id']) ;
 		$data['isBlocked'] = $this->m['WikiModel']->isBlocked($clean['id']);
 		$data['isDeleted'] = $this->m['WikiModel']->isDeleted($clean['id']);
 		
@@ -319,23 +319,25 @@ class WikiController extends BaseController
 		$data['id_wiki'] = 0;
 		$data['created_by'] = null;
 		$data['update_date'] = null;
-		$data['tree_name'] = null;
-		$data['tree'] = null;
-		$data['tree'] = null;
+		$data['page_title']  = null ;
+		$data['breadcrumbs'] = null ;
 		$data['title'] = "$title - " . Website::$generalName ;
 		$data['isDeleted'] = false;
 		
 		if (count($data['table']) > 0)
 		{
-			$data['id_wiki'] = (int)$data['table'][0]['wiki_revisions']['id_wiki'];
-			$data['isDeleted'] = $this->m['WikiModel']->isDeleted($data['id_wiki']);
-			$data['tree_name'] = $this->m['WikiModel']->getTheModelName($data['id_wiki']);
-			$data['tree'] = $this->getSpecPageLink() . " &raquo;  " . "<a href='".$this->m['WikiModel']->toWikiPage($data['id_wiki'])."'>".$data['tree_name']."</a>"." &raquo; " . $this->getHistoryLink($data['id_wiki']) . " &raquo; ".gtext('Revision');
-			
-			$data['created_by'] = $data['table'][0]['wiki_revisions']['created_by'];
-			$data['update_date'] = $data['table'][0]['wiki_revisions']['update_date'];
+			$data['id_wiki']     = (int)$data['table'][0]['wiki_revisions']['id_wiki'] ;
+			$data['created_by']  = $data['table'][0]['wiki_revisions']['created_by'] ;
+			$data['update_date'] = $data['table'][0]['wiki_revisions']['update_date'] ;
+			$data['isDeleted']   = $this->m['WikiModel']->isDeleted($data['id_wiki']) ;
+			$data['page_title']  = $this->m['WikiModel']->getTheModelName($data['id_wiki']) ;
+			$spec_link           = $this->getSpecPageLink() ;
+			$wiki_url            = $this->m['WikiModel']->toWikiPage($data['id_wiki']) ;
+			$wiki_link           = "<a href='$wiki_url'>" . $data['page_title'] . "</a>" ;
+			$hist_link           = $this->getHistoryLink($data['id_wiki']) ;
+			$data['breadcrumbs'] = "$spec_link &raquo; $wiki_link &raquo; $hist_link &raquo; $title" ;
 		}
-		
+
 		$this->append($data);
 		$this->load('wiki_page');
 		$this->load('bottom_left');
@@ -352,10 +354,13 @@ class WikiController extends BaseController
 		$clean['id_wiki'] = (int)$id_wiki;
 		$clean['id_rev'] = (int)$id_rev;
 		
-		$data['id_wiki'] = $clean['id_wiki'];
-		$tree_name = $this->m['WikiModel']->getTheModelName((int)$clean['id_wiki']);
-		$data['tree_name'] = $tree_name;
-		$data['tree'] = $this->getSpecPageLink() . " &raquo;  " . "<a href='".$this->m['WikiModel']->toWikiPage($clean['id_wiki'])."'>".$data['tree_name']."</a>" ." &raquo; " . $this->getHistoryLink($data['id_wiki']) . " &raquo; ".gtext('Differences');
+		$data['id_wiki']     = $clean['id_wiki'] ;
+		$data['page_title']  = $this->m['WikiModel']->getTheModelName((int)$clean['id_wiki']) ;
+		$spec_link           = $this->getSpecPageLink() ;
+		$wiki_url            = $this->m['WikiModel']->toWikiPage($clean['id_wiki']) ;
+		$wiki_link           = "<a href='$wiki_url'>" . $data['page_title'] . "</a>" ;
+		$hist_link           = $this->getHistoryLink($data['id_wiki']) ;
+		$data['breadcrumbs'] = "$spec_link &raquo; $wiki_link &raquo; $hist_link &raquo; $title" ;
 
 		$data['isDeleted'] = $this->m['WikiModel']->isDeleted($clean['id_wiki']);
 		$data['showDiff'] = false;
@@ -438,11 +443,11 @@ class WikiController extends BaseController
 
 			$data['id_rev'] = $clean['id_rev'];
 			$data['id_wiki'] = $clean['id_wiki'];
-			$data['tree_name'] = $this->m['WikiModel']->getTheModelName($clean['id_wiki']);
-			$data['name'] = $data['tree_name'];
-			$data['tree'] = $this->getSpecPageLink() . " &raquo;  "                            .
-			                "<a href='$wiki_url'>" . $data['tree_name'] . "</a>"               .
-			                " &raquo;$history_link&raquo; " . gtext("Revert to this revision") ;
+			$data['page_title'] = $this->m['WikiModel']->getTheModelName($clean['id_wiki']) ;
+			$data['name'] = $data['page_title'] ;
+			$data['breadcrumbs'] = $this->getSpecPageLink() . " &raquo;  "                            .
+			                       "<a href='$wiki_url'>" . $data['page_title'] . "</a>"              .
+			                       " &raquo;$history_link&raquo; " . gtext("Revert to this revision") ;
 
 			$data['notice'] = null;
 			$this->s['registered']->checkStatus();
@@ -482,10 +487,10 @@ class WikiController extends BaseController
 			}
 			else
 			{
-				$this->redirect("/users/login/" . $this->lang                  .
-				                "?redirect="    . $this->controller            .
-				                "/page/"        . $this->lang                  .
-				                "/"             . encodeUrl($data['tree_name'])) ; // process will exit
+				$this->redirect("/users/login/" . $this->lang                   .
+				                "?redirect="    . $this->controller             .
+				                "/page/"        . $this->lang                   .
+				                "/"             . encodeUrl($data['page_title'])) ; // process will exit
 			}
 		}
 	}
@@ -501,11 +506,14 @@ class WikiController extends BaseController
 
 		$clean['id_wiki'] = (int)$id_wiki;
 		$data['id_wiki'] = $clean['id_wiki'];
-		$data['tree_name'] = $this->m['WikiModel']->getTheModelName($clean['id_wiki']);
+		$data['page_title'] = $this->m['WikiModel']->getTheModelName($clean['id_wiki']) ;
 		$data['isBlocked'] = $this->m['WikiModel']->isBlocked($clean['id_wiki']);
 		$data['isDeleted'] = $this->m['WikiModel']->isDeleted($clean['id_wiki']);
-		
-		$data['tree'] = $this->getSpecPageLink() . " &raquo;  " . "<a href='".$this->m['WikiModel']->toWikiPage($clean['id_wiki'])."'>".$data['tree_name']."</a>"." &raquo; ".gtext('Talk');
+
+		$spec_link           = $this->getSpecPageLink() ;
+		$wiki_url            = $this->m['WikiModel']->toWikiPage($clean['id_wiki']) ;
+		$wiki_link           = "<a href='$wiki_url'>" . $data['page_title'] . "</a>" ;
+		$data['breadcrumbs'] = "$spec_link &raquo; $wiki_link &raquo; $title" ;
 		
 		if (isset($_POST['insertAction']))
 		{

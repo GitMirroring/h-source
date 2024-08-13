@@ -23,7 +23,13 @@
 	<div id="left">
 	
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/meet/user/$lang/$meet_username";?>">meet <b><?php echo $meet_username;?></b></a> &raquo; <a href="<?php echo $this->baseUrl."/meet/contributions/$lang/$meet_username";?>">contributions</a> &raquo; <?php echo $tree_last_string;?>
+		<?php
+			$home_link     = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+			$meet_link     = "<a href='/meet/user/$lang/$meet_username'>meet <b>$meet_username</b></a>" ;
+			$contribs_link = "<a href='/meet/contributions/$lang/$meet_username'>" . gtext("Contributions") . "</a>" ;
+
+			echo "$home_link &raquo; $meet_link &raquo; $contribs_link &raquo; $breadcrumb" ;
+		?>
 		</div>
 		
 		<div class="contrib_explain_box">

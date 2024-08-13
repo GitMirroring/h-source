@@ -49,15 +49,28 @@
 		<?php } else if ( strcmp($this->action,'update') === 0 ) { ?>
 
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/wiki/page/$lang/Main-Page";?>">Wiki</a> &raquo; <a href="<?php echo $this->baseUrl."/wiki/page/$lang/".encodeUrl($tree_name);?>"><?php echo $tree_name;?></a> &raquo; <?php echo gtext('Update'); ?>
+			<?php
+				$home_link    = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+				$wiki_link    = "<a href='/wiki/page/$lang/Main-Page'>" . gtext("Wiki") . "</a>" ;
+				$article_link = "<a href='/wiki/page/$lang/" . encodeUrl($page_title) . "'>$page_title</a>" ;
+
+				echo "$home_link &raquo; $wiki_link &raquo; $article_link &raquo; " . gtext('Update') ;
+			?>
 		</div>
 
 		<div class="notebook_view_title">
-			<?php echo gtext('Edit the wiki page'); ?> <b><?php echo $tree_name;?></b>
+			<?php echo gtext('Edit the wiki page'); ?> <b><?php echo $page_title ; ?></b>
 		</div>
 			
 		<div class="notebook_insert_link">
-			<a id="back-a" title="Back to the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/page/$lang/".encodeUrl($tree_name);?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+			<?php
+				$link_title = gtext("Back to the page") . " $page_title" ;
+				$hist_url   = "/" . $this->controller . "/page/$lang/" . encodeUrl($page_title) ;
+				$img_url    = "/Public/Img/back-60.png" ;
+
+				echo "<a id='back-a' title='$link_title' href='$hist_url'>" .
+				     "<img class='top_left_images' src='$img_url' /></a>"   ;
+			?>
 		</div>
 		
 		<?php } ?>

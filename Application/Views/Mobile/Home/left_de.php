@@ -63,7 +63,7 @@
 				Lizenz:
 			</div>
 			<div class="home_objectives_description">
-				Jeder von Ihnen übermittelte Text wird in die Gemeinfreiheit („Public Domain“) entlassen (siehe <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0 Universell (CC0 1.0)</a> für detaillierte Informationen). Jede Person darf das Werk/den Inhalt, den Sie an h-node.org übermittelt haben, kopieren, verändern, verbreiten und aufführen, sogar zu kommerziellen Zwecken, ohne um weitere Erlaubnis bitten zu müssen und auf jedem Medium.
+				<?php echo Notice::SubmissionLicenseNotice('web') ; ?>
 			</div>
 
 			<div class="home_objectives_title">

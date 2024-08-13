@@ -1,7 +1,7 @@
 <?php if (!defined('EG')) die('Direct access not allowed!'); ?>
 <?php echo $xml; ?>
 <xml>
-	<license_info><![CDATA[<?php echo Notice::getClientNotice();?>]]></license_info>
+	<license_info><![CDATA[<?php echo Notice::SubmissionLicenseNotice('raw') ; ?>]]></license_info>
 </xml>
 
 <?php

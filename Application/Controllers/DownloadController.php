@@ -52,7 +52,7 @@ class DownloadController extends BaseController
 		$xml .= "\t\t<credits>h-node project</credits>\n";
 		$xml .= "\t\t<link>".Website::$generalName."</link>\n";
 		$xml .= "\t\t<date>".date("Y-m-d H:i:s")."</date>\n";
-		$xml .= "\t\t<license>".Notice::getInsideXml()."</license>\n";
+		$xml .= "\t\t<license>" . Notice::LicenseNotice('raw') . "</license>\n" ;
 		$xml .= "\t</general_information>\n";
 		
 		foreach ($res as $row)

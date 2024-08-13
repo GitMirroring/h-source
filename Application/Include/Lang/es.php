@@ -340,7 +340,7 @@
   /*0338*/"free boot firmware?" => "¿firmware boot libre?",
   /*0339*/"can be installed" => "puede ser instalado",
   /*0340*/"does it have a free boot firmware (BIOS,UEFI,...) ?" => "¿tiene un firmware boot (BIOS, UEFI,..) libre?",
-  /*0341*/"Someone wants to register an account at"=>"Hola,\n\nha registrado una cuenta en el sitio",
+  /*0341*/"Someone wants to register an account at" => "Hola,\n\nha registrado una cuenta en el sitio",
   /*0342*/"with the following data:\nusername: " => "con la siguiente información:\nusername: ",
   /*0343*/"In order to confirm the registration of the new account, please follow the link below" => "para poder confirmar el registro de la nueva cuenta por favor siga el siguiente enlace",
   /*0344*/"If you don't confirm the account registration within one hour, that user-name and e-mail address will not be retained." => "Si no quiere confirmar el registro de la cuenta\nentonces espere una hora, su usuario y correo electrónico serán borrados de la base de datos",
@@ -411,5 +411,7 @@
   /*0409*/"wiki contributions" => "" ,
   /*0410*/"wiki contributions of" => "" ,
   /*0411*/"talk messages (wiki) submitted by" => "" ,
+  /*0412*/"All hardware information is published under the CC0 license. Anyone is free to copy, modify, publish, use, sell, or distribute the data for any purpose." => "Toda la información de hardware se publica bajo la licencia CC0. Cualquiera es libre de copiar, modificar, publicar, usar, vender o distribuir los datos para cualquier propósito." ,
+  /*0413*/"Any data submitted by you will be published under the CC0 license, so that it may be freely shared. Do not submit anything if you can not or will not comply with this requirement." => "Cualquier datos enviados por usted se publicará bajo la licencia CC0, para que pueda compartirse libremente. No envíe nada si no puede o no cumplirá con este requisito." ,
 
 ) ; ?>

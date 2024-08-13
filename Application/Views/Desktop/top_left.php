@@ -29,7 +29,12 @@
 	<div id="left">
 	
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/hardware/catalogue/$lang";?>">Hardware</a> &raquo; <?php echo $tree;?>
+		<?php
+			$home_link    = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+			$catalog_link = "<a href='/hardware/catalogue/$lang'>" . gtext("Hardware") . "</a>" ;
+
+			echo "$home_link &raquo; $catalog_link &raquo; $breadcrumbs" ;
+		?>
 		</div>
 	
 		<?php if (strcmp($this->action,'view') === 0) { ?>
@@ -165,11 +170,11 @@
 		
 			<div class="notebook_insert_link">
 			<?php
-				$link_title = "Back to the history of the $controller_singular" ;
+				$back_title = gtext("Back to the history of the") . " $controller_singular" ;
 				$link_url   = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
 				$img_url    = "/Public/Img/back-60.png" ;
 
-				echo "<a id='back-a' title='$link_title $name' href='$link_url'>" .
+				echo "<a id='back-a' title='$link_title $name' href='$back_url'>" .
 				     "<img class='top_left_images' src='$img_url'></a>"           ;
 			?>
 			</div>
@@ -183,12 +188,12 @@
 			
 			<div class="notebook_insert_link">
 				<?php
-					$link_url = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
-					$img_url  = "/Public/Img/back-60.png" ;
+					$back_title = gtext("Back to the history of the") . " $controller_singular $name" ;
+					$back_url   = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
+					$img_url    = "/Public/Img/back-60.png" ;
 
-					echo "<a id='back-a' href='$link_url' "                               .
-					     "title='Back to the history of the $controller_singular $name'>" .
-					     "<img class='top_left_images' src='$img_url'></a>"               ;
+					echo "<a id='back-a' title='$back_title' href='$back_url'>" .
+					     "<img class='top_left_images' src='$img_url'></a>"     ;
 				?>
 			</div>
 
@@ -200,12 +205,12 @@
 
 			<div class="notebook_insert_link">
 				<?php
-					$link_url = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
-					$img_url  = "/Public/Img/back-60.png" ;
+					$link_title = text("Back to the history of the") . " $controller_singular $name" ;
+					$back_url   = "/" . $this->controller . "/history/$lang/$id_hard" . $this->viewStatus ;
+					$img_url    = "/Public/Img/back-60.png" ;
 
-					echo "<a id='back-a' href='$link_url' "                               .
-					     "title='Back to the history of the $controller_singular $name'>" .
-					     "<img class='top_left_images' src='$img_url'></a>"               ;
+					echo "<a id='back-a' title='$link_title' href='$back_url'>" .
+					     "<img class='top_left_images' src='$img_url'></a>"     ;
 				?>
 			</div>
 		

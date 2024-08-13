@@ -23,7 +23,12 @@
 	<div data-role="content">
 	
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/hardware/catalogue/$lang";?>">Hardware</a> &raquo; <?php echo $tree;?>
+		<?php
+			$home_link    = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+			$catalog_link = "<a href='/hardware/catalogue/$lang'>" . gtext("Hardware") . "</a>" ;
+
+			echo "$home_link &raquo; $catalog_link &raquo; $breadcrumbs" ;
+		?>
 		</div>
 	
 		<?php if (strcmp($this->action,'view') === 0) { ?>

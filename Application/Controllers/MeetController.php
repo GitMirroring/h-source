@@ -145,8 +145,8 @@ class MeetController extends BaseController
 			
 			$data['meet_username'] = $clean['user'];
 
-			$data['tree_last_string'] = "hardware contributions";
-			$data['page_explanation_title'] = "hardware contributions of";
+			$data['breadcrumb']             = gtext("hardware contributions"   ) ;
+			$data['page_explanation_title'] = gtext("hardware contributions of") ;
 			
 			$this->append($data);
 			$this->load('list_template');
@@ -183,8 +183,8 @@ class MeetController extends BaseController
 			
 			$data['meet_username'] = $clean['user'];
 
-			$data['tree_last_string'] = "issues opened";
-			$data['page_explanation_title'] = "issues opened by";
+			$data['breadcrumb']        = gtext("issues opened"   ) ;
+			$data['page_explanation_title'] = gtext("issues opened by") ;
 			
 			$this->append($data);
 			$this->load('list_template');
@@ -219,8 +219,8 @@ class MeetController extends BaseController
 			
 			$data['meet_username'] = $clean['user'];
 
-			$data['tree_last_string'] = "messages submitted";
-			$data['page_explanation_title'] = "messages submitted by";
+			$data['breadcrumb']             = gtext("messages submitted"   ) ;
+			$data['page_explanation_title'] = gtext("messages submitted by") ;
 			
 			$data['pageList'] = $this->h['Pages']->render($page-3,7);
 			
@@ -256,8 +256,8 @@ class MeetController extends BaseController
 			
 			$data['meet_username'] = $clean['user'];
 
-			$data['tree_last_string'] = "talk messages (hardware pages)";
-			$data['page_explanation_title'] = "talk messages (hardware pages) submitted by";
+			$data['breadcrumb']             = gtext("talk messages (hardware)"             ) ;
+			$data['page_explanation_title'] = gtext("talk messages (hardware) submitted by") ;
 			
 			$data['pageList'] = $this->h['Pages']->render($page-3,7);
 			
@@ -293,8 +293,8 @@ class MeetController extends BaseController
 			
 			$data['meet_username'] = $clean['user'];
 
-			$data['tree_last_string'] = "wiki contributions";
-			$data['page_explanation_title'] = "wiki contributions of";
+			$data['breadcrumb']             = gtext("wiki contributions"   ) ;
+			$data['page_explanation_title'] = gtext("wiki contributions of") ;
 			
 			$data['pageList'] = $this->h['Pages']->render($page-5,11);
 			
@@ -331,8 +331,8 @@ class MeetController extends BaseController
 
 			$data['meet_username'] = $clean['user'];
 
-			$data['tree_last_string'] = "talk messages (wiki pages)";
-			$data['page_explanation_title'] = "talk messages (wiki pages) submitted by";
+			$data['breadcrumb']             = gtext("talk messages (wiki)"             ) ;
+			$data['page_explanation_title'] = gtext("talk messages (wiki) submitted by") ;
 
 			$data['pageList'] = $this->h['Pages']->render($page-3,7);
 

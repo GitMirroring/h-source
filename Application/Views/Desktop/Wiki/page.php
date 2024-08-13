@@ -30,7 +30,13 @@
 		<?php if ( strcmp($this->action,'page') === 0 ) { ?>
 
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <a href="<?php echo $this->baseUrl."/wiki/page/$lang/Main-Page";?>">Wiki</a> &raquo; <?php echo $tree_name;?>
+		<?php
+			$home_link    = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+			$wiki_link    = "<a href='/wiki/page/$lang'>"  . gtext("Wiki") . "</a>" ;
+			$article_link = "<a href='" . $wiki->toWikiPage($id) . "'>$page_title</a>" ;
+
+			echo "$home_link &raquo; $wiki_link &raquo; $page_title" ;
+		?>
 		</div>
 
 		<!--block the page-->
@@ -105,15 +111,26 @@
 		<?php } else if ( strcmp($this->action,'revision') === 0 ) { ?>
 
 		<div class="position_tree_box">
-			<a href="<?php echo $this->baseUrl."/home/index/$lang";?>">Home</a> &raquo; <?php echo $tree; ?>
+		<?php
+			$home_link = "<a href='/home/index/$lang'>" . gtext("Home") . "</a>" ;
+
+			echo "$home_link &raquo; $breadcrumbs" ;
+		?>
 		</div>
 
 		<div class="notebook_view_title">
-			<?php echo gtext("Revision of the wiki page");?> <b><?php echo $tree_name;?></b>
+			<?php echo gtext("Revision of the wiki page");?> <b><?php echo $page_title ; ?></b>
 		</div>
 			
 		<div class="notebook_insert_link">
-			<a id="back-a" title="Back to the history of the page <?php echo $tree_name;?>" href="<?php echo $this->baseUrl."/".$this->controller."/history/$lang/".$id_wiki.$this->viewStatus;?>"><img class="top_left_images" src="<?php echo $this->baseUrl;?>/Public/Img/back-60.png"></a>
+		<?php
+			$link_title = gtext("Back to the history of the") . " $page_title" ;
+			$back_url   = "/" . $this->controller . "/history/$lang/$id_wiki" . $this->viewStatus ;
+			$img_url    = "/Public/Img/back-60.png" ;
+
+			echo "<a id='back-a' title='$link_title' href='$back_url'>" .
+			     "<img class='top_left_images' src='$img_url'></a>"     ;
+		?>
 		</div>
 
 		<?php } ?>
@@ -125,7 +142,16 @@
 				<!--if revision-->
 				<?php if (strcmp($this->action,'revision') === 0) { ?>
 				<div class="revision_alert">
-					<?php echo gtext("This is an old revision of this page, as edited by");?> <b><?php echo $u->getLinkToUserFromId($created_by);?></b> <?php echo gtext('at');?> <b><?php echo smartDate($update_date); ?></b>. <?php echo gtext("It may differ significantly from the");?> <a href="<?php echo $this->baseUrl."/wiki/page/$lang/".encodeUrl($tree_name);?>"><?php echo gtext("Current revision");?></a></a>.
+				<?php
+					$user_link   = $u->getLinkToUserFromId($created_by) ;
+					$article_url = "/wiki/page/$lang/" . encodeUrl($page_title) ;
+
+					echo gtext("This is an old revision of this page, as edited by")      .
+					     " <b>$user_link</b> " . gtext('at')                              .
+					     " <b>" . smartDate($update_date) . "</b>. "                      .
+					     gtext("It may differ significantly from the")                    .
+					     " <a href='$article_url'>" . gtext("Current revision") . "</a>." ;
+				?>
 				</div>
 				<?php } ?>
 

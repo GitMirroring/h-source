@@ -141,7 +141,7 @@
   /*0139*/"watch all modifications" => "Δείτε όλες τις τροποποιήσεις",
   /*0140*/"the title" => "ο τίτλος",
   /*0141*/"the text of the wiki page" => "Το κείμενο της σελίδας του wiki",
-  /*0142*/"the wiki page has not been found" => "Η σελίδα του wiki δεν βρέθηκε",
+  /*0142*/"The wiki page has not been found." => "Η σελίδα του wiki δεν βρέθηκε.",
   /*0143*/"Page not-found" => "Η σελίδα δεν βρέθηκε",
   /*0144*/"Insert" => "Εισαγωγή",
   /*0145*/"Update" => "Τροποποίηση",

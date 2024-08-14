@@ -141,7 +141,7 @@
   /*0139*/"watch all modifications" => "ver todas las modificaciones",
   /*0140*/"the title" => "el titulo",
   /*0141*/"the text of the wiki page" => "el texto de la página",
-  /*0142*/"the wiki page has not been found" => "la página del wiki no ha sido encontrada",
+  /*0142*/"The wiki page has not been found." => "La página del wiki no ha sido encontrada.",
   /*0143*/"Page not-found" => "Página no encontrada",
   /*0144*/"Insert" => "Agregar",
   /*0145*/"Update" => "Actualizar",

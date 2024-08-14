@@ -27,8 +27,8 @@
 		</div>
 
 		<div class="wiki_external_box">
-			<div>
-				<?php echo gtext('the wiki page has not been found');?>. <a href="<?php echo $this->baseUrl."/wiki/insert/$lang";?>"><?php echo gtext('Would you like to insert it?');?></a>
+			<div id="wiki-article-body">
+				<?php echo gtext('The wiki page has not been found.');?>. <a href="<?php echo $this->baseUrl."/wiki/insert/$lang";?>"><?php echo gtext('Would you like to insert it?');?></a>
 			</div>
 		</div>
 

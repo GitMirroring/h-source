@@ -5,20 +5,21 @@ Feature: Wiki
   And   no 'wiki' testing items exist
 
 
-  # TODO: this will not apply when testing against production
+  @local-only
   Scenario: Wiki Meta
   When I visit the wiki page
   Then I should see the title: "Main Page"
   And  I should see the breadcrumbs: "Home » Wiki » Page not-found"
 
 
+  @remote-only
+  Scenario: Wiki Meta
+  When I visit the wiki page
+  Then I should see the title: "Main Page"
+  And  I should see the breadcrumbs: "Main Page"
 
 
-  # And   I should see the title: "A Wiki Article"
-  # And   I should see the breadcrumbs: "Home » Wiki » A Wiki Article"
-
-
-  # TODO: this will not apply when testing against production
+  @local-only
   Scenario: Add Wiki Meta
   Given I am logged in as: "htest-user"
   When  I visit the wiki page
@@ -28,11 +29,33 @@ Feature: Wiki
   And   I should see the breadcrumbs: "Home » Wiki » Insert"
 
 
-  # TODO: this will not apply when testing against production
+  Scenario: Wiki Article Meta
+  Given a 'wiki' item exists for "Testing Wiki Article"
+  When  I visit the show 'wiki' page for "Testing Wiki Article"
+  Then  I should see the title: "Testing Wiki Article"
+  And   I should see the breadcrumbs: "Home » Wiki » Testing Wiki Article"
+
+
+  @local-only
   Scenario: View Wiki
   When I visit the wiki page
-  And  I should see the text: "the wiki page has not been found"
-  And  I should see the link: "Would you like to insert it?"
+  And  I should see the text: "The wiki page has not been found" within: 'wiki article body'
+  And  I should see the link: "Would you like to insert it?" within: 'wiki article body'
+
+
+  @remote-only
+  Scenario: View Wiki
+  When I visit the wiki page
+  Then I should see the text: "Main Page" within: 'wiki article header'
+  And  I should see the text: "This is h-node.org's wiki" within: 'wiki article body'
+  And  I should not see the link: "Would you like to insert it?"
+
+
+  Scenario: View Wiki Article
+  Given a 'wiki' item exists for "Testing Wiki Article"
+  When  I visit the show 'wiki' page for "Testing Wiki Article"
+  Then  I should see the text: "Testing Wiki Article" within: 'wiki article header'
+  And   I should see the text: "this is Testing Wiki Article" within: 'wiki article body'
 
 
   Scenario: View Add Wiki
@@ -42,7 +65,7 @@ Feature: Wiki
 
   When  I click on "Would you like to insert it?"
   Then  I should see the text: "Insert a new wiki page"
-  And   I should see the text: "Any text submitted by you will be put in the Public Domain"
+  And   I should see the text: "Any data submitted by you will be published under the CC0 1.0 Universal license"
 
 
   Scenario: Device Description Preview
@@ -50,13 +73,13 @@ Feature: Wiki
   When  I visit the add wiki page
   Then  I should not see the text: "Page preview:"
 
-  When  I fill in the 'title' box with: "A Wiki Article"
-  And   I fill in the 'page' box with: "this is a Wiki Article"
+  When  I fill in the 'title' box with: "Testing Wiki Article"
+  And   I fill in the 'page' box with: "this is the Testing Wiki Article"
   And   I click the "Preview" button
   Then  I should still be on the add wiki page
   And   I should see the text: "Page preview:"
-  And   I should see the text: "this is a Wiki Article" within: 'preview'
-  And   I should see the text: "this is a Wiki Article" within: 'description input'
+  And   I should see the text: "this is the Testing Wiki Article" within: 'preview'
+  And   I should see the text: "this is the Testing Wiki Article" within: 'description input'
 
 
   Scenario: Add Wiki Article
@@ -66,21 +89,21 @@ Feature: Wiki
   Then  I should still be on the add wiki page
   And   I should see the notice: "title not defined!"
 
-  When  I fill in the 'title' box with: "A Wiki Article"
+  When  I fill in the 'title' box with: "Testing Wiki Article"
   And   I click the "Save" button
   Then  I should still be on the add wiki page
   And   I should see the notice: "page not defined!"
 
-  When  I fill in the 'page' box with: "this is a Wiki Article"
+  When  I fill in the 'page' box with: "this is the Testing Wiki Article"
   And   I click the "Save" button
-  Then  I should be on the show 'wiki' page for "A Wiki Article"
+  Then  I should be on the show 'wiki' page for "Testing Wiki Article"
   And   I should see the link: "talk messages: 0"
   And   I should see the button: "new"
   And   I should see the button: "edit"
   And   I should see the button: "history"
   And   I should see the button: "talk"
-  And   I should see the text: "A Wiki Article" within: '.wiki_page_title'
-  And   I should see the text: "this is a Wiki Article" within: '.wiki_page_content'
+  And   I should see the text: "Testing Wiki Article" within: 'wiki article header'
+  And   I should see the text: "this is the Testing Wiki Article" within: 'wiki article body'
 
 
   Scenario: Add Duplicate Wiki Article
@@ -101,19 +124,19 @@ Feature: Wiki
 
   # Scenario: Edit Wiki Article # FIXME: requires JS
   # Given I am logged in as: "htest-user"
-  # And   a 'wiki' item exists for "A Wiki Article"
-  # When  I visit the show 'wiki' page for "A Wiki Article"
+  # And   a 'wiki' item exists for "Testing Wiki Article"
+  # When  I visit the show 'wiki' page for "Testing Wiki Article"
   # And   I click the "edit" button
-  # Then  I should be on the edit wiki page for "A Wiki Article"
-  # And   I should see the title: "A Wiki Article"
-  # And   I should see the breadcrumbs: "Home » Wiki » A Wiki Article » Update"
-  # And   I should see the text: "Edit the wiki page A Wiki Article"
+  # Then  I should be on the edit wiki page for "Testing Wiki Article"
+  # And   I should see the title: "Testing Wiki Article"
+  # And   I should see the breadcrumbs: "Home » Wiki » Testing Wiki Article » Update"
+  # And   I should see the text: "Edit the wiki page Testing Wiki Article"
 
 
   # Scenario: Moderation # FIXME: requires JS
   # Given I am logged in as: "htest-user"
-  # And   a 'wiki' item exists for "A Wiki Article"
-  # When  I visit the show 'wiki' page for "A Wiki Article"
+  # And   a 'wiki' item exists for "Testing Wiki Article"
+  # When  I visit the show 'wiki' page for "Testing Wiki Article"
   # And   I should see the link: "view details"
   # And   I should see the button: "block the wiki page"
   # And   I should see the button: "delete the wiki page"

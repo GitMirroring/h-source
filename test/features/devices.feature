@@ -103,7 +103,7 @@ Feature: Devices
   When  I visit the <device_type> page
   Then  I should see the text: <heading>
   And   I should see the text: <result>
-  And   I should see the text: "The contents of this page are in the Public Domain"
+  And   I should see the text: "All hardware information is published under the CC0 1.0 Universal license"
   Examples:
   | device_type       | heading                       | result                         |
   | wifi              | "List of wifi"                | "No wifi cards found"          |
@@ -126,9 +126,9 @@ Feature: Devices
   Scenario Outline: View Add Device
   When  I visit the add <device_type> page
   Then  I should see the text: <heading>
-  And   I should see the text: "Any text submitted by you will be put in the Public Domain"
+  And   I should see the text: "Any data submitted by you will be published under the CC0 1.0 Universal license"
   And   I should see the text: "Your contribution won't be published"
-  And   I should see the text: "The contents of this page are in the Public Domain"
+  And   I should see the text: "All hardware information is published under the CC0 1.0 Universal license"
   And   I should see the text: "Please read the guidelines on how to compile"
   Examples:
   | device_type       | heading                       |
@@ -169,7 +169,6 @@ Feature: Devices
   | videocard         | "Libre PCI Videocard"         | "this is a Libre PCI Videocard"         | "Home » Hardware » video cards » Insert"         |
   | printer           | "Libre PCI Printer"           | "this is a Libre PCI Printer"           | "Home » Hardware » printers » Insert"            |
   | scanner           | "Libre PCI Scanner"           | "this is a Libre PCI Scanner"           | "Home » Hardware » scanners » Insert"            |
-  # | threegcard        | "Libre PCI 3G-card"           | "this is a Libre PCI 3G-card"           | "Home » Hardware » 3G-cards » Insert"            |
   | threegcard        | "Libre PCI Threegcard"        | "this is a Libre PCI 3G-card"           | "Home » Hardware » 3G-cards » Insert"            |
   | soundcard         | "Libre PCI Soundcard"         | "this is a Libre PCI Soundcard"         | "Home » Hardware » sound cards » Insert"         |
   | webcam            | "Libre PCI Webcam"            | "this is a Libre PCI Webcam"            | "Home » Hardware » webcams » Insert"             |
@@ -212,7 +211,7 @@ Feature: Devices
   And   I should see the text: "interface: not-specified"
   And   I should see the text: "tested on: Other"
   And   I should see the text: <works_text>
-  And   I should see the text: "The contents of this page are in the Public Domain"
+  And   I should see the text: "All hardware information is published under the CC0 1.0 Universal license"
   But   I should not see the text: "The model name was not specified"
   And   I should not see the text: "The VendorID:ProductID code was not specified"
   And   I should not see the text: "The device page has to be approved"

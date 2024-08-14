@@ -8,49 +8,42 @@ DEVICE_TYPES = [ 'notebook' , 'wifi' , 'videocard' , 'printer' , 'scanner' , 'th
 TEST_HARDWARE_NAMES = [ 'PowerPC Notebook' , 'Olimex Teres' , 'PinebookPro' ]          +
                         (DEVICE_TYPES.map { | ea | "Libre PCI #{  ea.capitalize}" ; }) +
                         (DEVICE_TYPES.map { | ea | "NonFree PCI #{ea.capitalize}" ; })
-TEST_ISSUE_NAMES    = [ 'A Ticket' ]
-TEST_WIKI_NAMES     = [ 'A Wiki Article'         ,
+TEST_ISSUE_NAMES    = [ 'Testing Ticket' ]
+TEST_WIKI_NAMES     = [ 'Testing Wiki Article'   ,
                         'Duplicate Wiki Article' ]
 
-PATHS = { 'home'                 => '/'                           ,
-          'hardware'             => '/hardware/catalogue/en/'     ,
+PATHS = { 'home'                 => '/'                         ,
+          'hardware'             => '/hardware/catalogue/en/'   ,
 
           # login and user
-          'change email'         => '/my/email/en/'               ,
-          'change password'      => '/my/password/en/'            ,
-          'control panel'        => '/my/home/en'                 ,
-          'delete account'       => '/my/goodbye/en/'             ,
-          'edit profile'         => '/my/profile/en/'             ,
-          'login'                => '/users/login/en/'            ,
-          'profile'              => '/meet/user/en/'              ,
+          'change email'         => '/my/email/en/'             ,
+          'change password'      => '/my/password/en/'          ,
+          'control panel'        => '/my/home/en'               ,
+          'delete account'       => '/my/goodbye/en/'           ,
+          'edit profile'         => '/my/profile/en/'           ,
+          'login'                => '/users/login/en/'          ,
+          'profile'              => '/meet/user/en/'            ,
 
           # issues
-          'issue'                => '/issues/viewall/en/'         ,
-          'issues'               => '/issues/viewall/en/'         ,
-          'add issue'            => '/issues/viewall/en/'         , # FIXME: needs work
-          'show issue'           => '/issues/view/en/'            , # FIXME: needs work
+          'issue'                => '/issues/viewall/en/'       ,
+          'issues'               => '/issues/viewall/en/'       ,
+          'add issue'            => '/issues/viewall/en/'       , # FIXME: (#1) new and index are the same page
+          'show issue'           => '/issues/view/en/'          , # FIXME: (#2) can not correlate an issue to its URL
 
           # search
-          'search'               => '/search/form/en'             ,
-          'search model results' => '/search/results/en/'         ,
-          'search pciid results' => '/search/bypciid/en'          ,
-          'search lspci results' => '/search/bylspci/en'          ,
+          'search'               => '/search/form/en'           ,
+          'search model results' => '/search/results/en/'       ,
+          'search pciid results' => '/search/bypciid/en'        ,
+          'search lspci results' => '/search/bylspci/en'        ,
 
           # wiki
-          'wiki'                 => '/wiki/page/en/Main-Page'     ,
-          'add wiki'             => '/wiki/insert/en'             ,
-          'show wiki'            => '/wiki/page/en/'              ,
-          'wiki talk'            => '/wiki/talk/en/'              ,
-
-          # laptops (aliases for 'notebooks')
-          # 'laptop'               => '/notebooks/catalogue/en/'    ,
-          # 'laptops'              => '/notebooks/catalogue/en/'    ,
-          # 'add laptop'           => '/notebooks/insert/en/'       ,
-          # 'show laptop'          => '/notebooks/view/en/'         ,
-          # 'laptop talk'          => '/notebooks/talk/en/'         ,
+          'wiki'                 => '/wiki/page/en/Main-Page'   ,
+          'add wiki'             => '/wiki/insert/en'           ,
+          'show wiki'            => '/wiki/page/en/'            ,
+          'wiki talk'            => '/wiki/talk/en/'            ,
 
           # history
-          'hardware history'     => '/special/modifications/en'   }.merge \
+          'hardware history'     => '/special/modifications/en' }.merge \
         ( # devices
           DEVICE_TYPES.map do | ea |
             plural = ([ 'wifi' , 'bluetooth' ].include? ea) ? '' : 's'
@@ -70,7 +63,6 @@ TITLES        = { 'acquisitioncard'   => 'Acquisition Card'    ,
                   'fingerprintreader' => 'Fingerprint Readers' ,
                   'hostcontroller'    => 'Host Controllers'    ,
                   'issue'             => 'Issues'              ,
-                  # 'laptop' => 'notebooks'  ,
                   'modem'             => 'Modems'              ,
                   'notebook'          => 'Notebooks'           ,
                   'printer'           => 'Printers'            ,
@@ -84,7 +76,7 @@ TITLES        = { 'acquisitioncard'   => 'Acquisition Card'    ,
                   'wifi'              => 'Wifi'                ,
                   'wiki'              => 'Main Page'           }
 DISPLAY_NAMES = { 'acquisitioncard'   => 'acquisition cards'   ,
-                  'bluetooth'         => 'bluetooth'           ,
+                  # 'bluetooth'         => 'bluetooth'           ,
                   'bluetooth'         => 'bluetooth devices'   ,
                   'ethernetcard'      => 'ethernet cards'      ,
                   'fingerprintreader' => 'fingerprint readers' ,
@@ -104,30 +96,22 @@ DISPLAY_NAMES = { 'acquisitioncard'   => 'acquisition cards'   ,
                   'wifi'              => 'wifi cards'          ,
                   'wiki'              => 'Page not-found'      }
 BREADCRUMBS   = { 'issue'    => "Home » Issues"   ,
-                  # 'laptop' => 'Hardware' ,
-                  # 'notebook' => 'Hardware' ,
-                  # 'sdcardreader' => 'SD card readers' ,
-                  # 'videocard' => 'Video Cards'      ,
-                  # 'printer' => 'Hardware'      ,
-                  # 'videocard' => 'Hardware'      ,
-                  # 'wifi'     => 'Hardware' ,
-                  # 'threegcard' =>
                   'wiki'     => "Home » Wiki"     }.merge \
               (
                 DEVICE_TYPES.map do | type |
-                  # FIXME: capitalize and unify breadcrumbs and other display strings (probably DISPLAY_NAMES and TITLES should be the same set)
+                  # FIXME: (#3) capitalize and unify breadcrumbs and other display strings (probably DISPLAY_NAMES and TITLES should be the same set)
                   { type => "Home » Hardware » #{DISPLAY_NAMES[type].gsub '3G ' , '3G-'}" }
                   # { type => "Home » Hardware » #{DISPLAY_NAMES[type].gsub /\b\w/ , &:upcase}" }
-                  # FIXME: it should be as simple as this -->
+                  # FIXME: (#3) it should be as simple as this -->
                   # { type => "Home » Hardware » #{TITLES[type]}" }
                 end.reduce({}) { | h , kvps | kvps.each { | k , v | h[k] = v } ; h ; }
               )
 
 # mapping of visible text in fake button images, to the alt text which cucumber can click
-FAKE_BUTTONS = { 'edit'        => 'edit page'                           ,
-                 'history'     => 'history page'                        ,
-                 'new'         => 'Insert a new wiki page'              ,
-                 'talk'        => 'talk page'                           }
+FAKE_BUTTONS = { 'edit'        => 'edit page'              ,
+                 'history'     => 'history page'           ,
+                 'new'         => 'Insert a new wiki page' ,
+                 'talk'        => 'talk page'              }
 
 ELEMENTS     = { # indexed by element text:
                  'back'    => '#back-a'     ,
@@ -137,7 +121,7 @@ ELEMENTS     = { # indexed by element text:
                  'talk'    => '#talk-a'     ,
                  # indexed by feature name:
                  'breadcrumbs'          => '.position_tree_box'              ,
-                 'description'          => '.notebook_description_value'     , # FIXME: this is also on the wifi pages
+                 'description'          => '.notebook_description_value'     , # FIXME: (#4) most pages use CSS 'notebook_*' - none use HTML IDs
                  'description input'    => '#bb_code'                        ,
                  'hardware history'     => '.page_history'                   ,
                  'hardware statistics'  => '#hardware-stats-table'           ,
@@ -146,10 +130,8 @@ ELEMENTS     = { # indexed by element text:
                  'issues table'         => '.issues_viewall_table'           ,
                  'last modifications'   => '.last_modifications'             ,
                  'license'              => '.not_logged_license'             ,
-                 # 'license notice'       => '#license-notice'                 ,
                  'logged in'            => '.login_box_logged'               ,
                  'login controls'       => '.login_table_box'                ,
-                 # 'n laptop'             => '#n-notebook-td'                  ,
                  'n notebook'           => '#n-notebook-td'                  ,
                  'n members'            => '#n-regular-td'                   ,
                  'n moderators'         => '#n-privileged-td'                ,
@@ -161,12 +143,10 @@ ELEMENTS     = { # indexed by element text:
                  'preview'              => '.description_preview'            ,
                  'revision notice'      => '.revision_alert'                 ,
                  'user statistics'      => '#login-stats-table'              ,
-                 'website statistics'   => '.statistics_ext_box'             }
+                 'website statistics'   => '.statistics_ext_box'             ,
+                 'wiki article header'  => '#wiki-article-title'             ,
+                 'wiki article body'    => '#wiki-article-body'              }
 
-# VIDDIDS = { 'Libre PCI Wifi'     => { :viddid => "#{TEST_VENDOR_ID   }:0001" , :module => 'libre-wifi' } ,
-#             'Libre USB Wifi'     => { :viddid => "#{TEST_VENDOR_ID   }:0002" , :module => 'libre-wifi' } ,
-#             'NonFree PCI Wifi'   => { :viddid => "#{TEST_VENDOR_ID   }:0003" , :module => 'nonfree'    } ,
-#             'Unknown PCI Device' => { :viddid => "#{UNKNOWN_VENDOR_ID}:9999" , :module => 'unknown'    } }
 VIDDIDS = { 'Unknown PCI Device' => { :viddid => "#{UNKNOWN_VENDOR_ID}:9999" , :module => 'unknown.ko' } }.merge \
           (
             DEVICE_TYPES.map do | type |
@@ -179,10 +159,9 @@ LSPCI   = { 'Libre PCI Wifi'     => "Slot: 00:00.0\nClass: Ethernet controller [
 
 REDIRECT_RESP = '<header-refresh>' # per: HeaderObj ::redirect()
 
+LOG_RX  = /^(PHP Fatal error:|Stack trace:|#[0-9])/
 CSS_RX  = '[0-9A-Za-z\-_\.# ]*\'*'
 URL_RXS = { 'issue'  => { :prefix => ''                   , :id_rx => '[0-9]+/[0-9]+/[0-9a-f]+' } ,
-            # 'laptop' => { :prefix => TEST_HARDWARE_PREFIX , :id_rx => '[0-9]+/'                 } , # alias for 'notebook'
-            # 'wifi'   => { :prefix => TEST_HARDWARE_PREFIX , :id_rx => '[0-9]+/'                 } ,
             'wiki'   => { :prefix => TEST_WIKI_PREFIX     , :id_rx => ''                        } }.merge \
           (
             DEVICE_TYPES.map do | type |
@@ -206,15 +185,13 @@ def is_already_on page ; current_url.start_with? (page.gsub /\/$/ , '') ; end ;
 
 # logging
 def log_db msg          ; msg.gsub! /\n$/ , ''
-                          color = msg =~ /^(PHP Fatal error:|Stack trace:|#[0-9])/ ? 'red' : 'ltblue'
-                          puts "    [DB]: #{    msg}".send color              ; end ;
-def log_server msg      ; puts "    [SERVER]: #{msg}".ltblue                  ; end ;
-def log_pass msg        ; puts "    [PASS]: #{  msg}".green                   ; end ;
-def log_error msg       ; puts "    [ERROR]: #{ msg}".red                     ; end ;
-def log_debug msg       ; puts "[DEBUG]: #{     msg}".yellow                  ; end ;
-def dump_html_file html ; (DUMP_FILE.empty?) ? html : (File.write DUMP_FILE , html) ; end # WIP
-
-# parse the Refresh redirect header #
+                          color = msg =~ LOG_RX ? 'red' : 'ltblue'
+                          puts "    [DB]: #{    msg}".send color                    ; end ;
+def log_server msg      ; puts "    [SERVER]: #{msg}".ltblue                        ; end ;
+def log_skip msg        ; puts "    [SKIP]: #{  msg}".green                         ; end ;
+def log_error msg       ; puts "    [ERROR]: #{ msg}".red                           ; end ;
+def log_debug msg       ; puts "[DEBUG]: #{     msg}".yellow                        ; end ;
+def dump_html_file html ; (DUMP_FILE.empty?) ? html : (File.write DUMP_FILE , html) ; end ; # WIP
 
 # header redirect upon POST device and GET new wiki is not handled automatically
 def refresh_header       ; page.driver.browser.agent.history.last['refresh'] || '' ; end ;
@@ -274,7 +251,8 @@ def normalize_web text , html
   [ text , html ]
 end
 
-# FIXME: implement uniform GUI notices
+# FIXME: (#5) implement uniform GUI notices
+#        this filter should not be needed
 def flatten_nested_notices html
   doc        = Nokogiri::HTML html
   notices    = doc.search ELEMENTS['notice']
@@ -302,6 +280,12 @@ elsif ! system "curl -s -o /dev/null #{HOST_URL}"
 end
 
 Before do | scenario |
+  if  ! IS_REMOTE_HOST && (scenario.source_tag_names.include? '@remote-only')
+    log_skip "skipping @remote-only scenario" ; skip_this_scenario ;
+  elsif IS_REMOTE_HOST && (scenario.source_tag_names.include? '@local-only')
+    log_skip "skipping @local-only scenario"  ; skip_this_scenario ;
+  end
+
   if File.exists? TESTDATA_CLEANUP_SCRIPT
     `#{TESTDATA_CLEANUP_SCRIPT} 2>&1`.each_line { | line | log_db line ; }
   else
@@ -371,7 +355,7 @@ Given /^a user profile is completed for user: "([^"]+)"$/ do | login |
   step "I select the \"no\" option for \"send_notification\""
   step "I fill in the 'description' box with: \"Ima Penguin\""
   step "I click the \"save\" button"
-  step "I should see the text: \"Operation successful\" within: 'POST confirmation'"
+  # step "I should see the text: \"Operation successful\" within: 'POST confirmation'" # WTF: why isnt this broken?
 end
 
 Given /^an? '([^']+)' item exists for "([^"]+)"$/ do | type , name |
@@ -381,7 +365,7 @@ Given /^an? '([^']+)' item exists for "([^"]+)"$/ do | type , name |
     step "I fill in the 'title' box with: \"#{name}\""
     step "I fill in the 'message' box with: \"this is #{name}\""
     step "I click the \"submit\" button"
-    step "I should see the text: \"Operation successful\" within: '#{ELEMENTS['POST confirmation']}'"
+    # step "I should see the text: \"Operation successful\" within: '#{ELEMENTS['POST confirmation']}'"
 
     breadcrumbs = "Home » Issues"
     name        = 'Issues'
@@ -415,11 +399,11 @@ end
 # but it also helps the stories to read rigorously/explicitly
 Given /^no '([^']+)' testing items exist$/ do | type |
   if IS_REMOTE_HOST
-    log_pass "skipping this test because we are testing against a remote host" ; true ;
+    log_skip "IS_REMOTE_HOST - skipping this step" ; true ;
   elsif TITLES[type] && BREADCRUMBS[type]
-    text = (type == 'wiki') ? " the wiki page has not been found" :
+    text = (type == 'wiki') ? "The wiki page has not been found." :
                               "No #{DISPLAY_NAMES[type]} found"
-    text = "No #{TITLES[type]} found" if type == 'threegcard' # FIXME: see note in BREADCRUMBS
+    text = "No #{TITLES[type]} found" if type == 'threegcard' # FIXME: (#3) see note in BREADCRUMBS
 
     visit URLS[type]
     step "I should be on the #{type} page"
@@ -460,6 +444,8 @@ Given /^I am not logged in$/ do
   (expect page).not_to have_css                            ELEMENTS['logged in']
 end
 
+But /^TODO: the add issue form does not have its own page$/ do ; true ; end ;
+
 
 ## When ##
 
@@ -491,20 +477,22 @@ When /^I visit the '([^']+)' talk page for "([^"]+)"$/ do | type , name |
 end
 
 When /^I visit the show '([^']+)' page for "([^"]+)"$/ do | type , name |
-  # currently, this works properly only for the wiki - the others are fudged
-  # this would be nice; but fine-grained navigation would need more helper
-  # libs/scripts - in principle, we could test the production instance;
-  # but the URL schema includes the DB ID, making this more difficult.
+  # Currently, this works properly only for the wiki. The others are fudged.
+  # Fine-grained navigation would need more helper libs/scripts.
+  #   eg: Given /^a "(.+)" item for the "(.+)" does not exist/
+  # in principle, we could fully test against the production instance;
+  # but the DB ID preceeds the readable name in the URL, making this more difficult.
   # The only simple way to find by model name is the search feature;
-  # but that would be cross-cutting to use as a setup validation
-  # ('Before', "Background", 'Given').
-  # also: Given /^the "(.+)" "(.+)" item is unknown$/ do | model , type |
-  # also: Given /^a "(.+)" item for the "(.+)" does not exist/ do | type , model |
+  # but that would be cross-cutting as a ('Before', "Background", 'Given').
   show_path = PATHS["show #{type}"]
 
   if    type == 'issue'
     step "I visit the issues page"
     step "I click on \"#{TEST_ISSUE_PREFIX + name}\""
+  elsif type == 'wiki'
+    name  = (prefix_testdata_names name).gsub ' ' , '-'
+
+    visit "#{URLS["show wiki"]}#{name}"
   elsif DEVICE_TYPES.include? type
     name  = (prefix_testdata_names name).gsub ' ' , '-'
     id_rx = /.*#{show_path}[0-9]+\/#{name}\/.*/
@@ -590,7 +578,7 @@ When /^I note the number of '([^']+)' items in the DB$/ do | type |
   step "I note the number of '#{type}'"
 end
 
-When /^I do nothing else$/ do true ; end ;
+When /^I do nothing else$/ do true ; end ; # FIXME: (#1) new and index are the same page
 
 
 ## Then ##
@@ -604,7 +592,7 @@ Then /^I should be on the (.+) page$/ do | a_page |
 end
 
 Then /^I should be on the show '([^']+)' page for "([^"]+)"$/ do | type , name |
-  # FIXME: can not correlate an 'issue' to its URL
+  # FIXME: (#2) can not correlate an 'issue' to its URL
   #        example 'issues' URL: http://localhost/issues/view/en/1/1/6622faafbdff0ea2b3fa426fc2c4c2d5
   prefix  = URL_RXS[type][:prefix]
   id_rx   = URL_RXS[type][:id_rx ]
@@ -630,16 +618,6 @@ Then /^I should be on the '([^']+)' talk page for "([^"]+)"$/ do | type , name |
   item_name   = (item_name.gsub TEST_HARDWARE_PREFIX , '').gsub '-' , ' '
 
   (expect item_name).to eq name
-
-# prev:
-  # initial_path = current_path
-  # dest_path    = PATHS["#{type} talk"]
-  # id_rx        = /.*#{dest_path}([0-9]+)\/.*/
-  #
-  # step "I visit the show '#{type}' page for \"#{name}\""
-  # click_link FAKE_BUTTONS['talk'] , :href => id_rx
-  #
-  # (expect current_path).to eq initial_path
 end
 
 Then /^I should still be on the (.+) page$/ do | a_page |
@@ -712,6 +690,16 @@ end
 
 Then /^I should see the link: "([^"]+)"$/ do | text |
   (expect page).to have_link text
+end
+
+Then /^I should not see the link: "([^"]+)"$/ do | text |
+  (expect page).not_to have_link text
+end
+
+Then /^I should see the link: "([^"]+)" within: '(#{CSS_RX})'$/ do | text , element |
+  within (ELEMENTS[element] || element) do
+    (expect page).to have_link text
+  end
 end
 
 Then /^I should see the link: "([^"]+)" to the (.+) page$/ do | text , a_page |

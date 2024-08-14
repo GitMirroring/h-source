@@ -17,24 +17,33 @@ Feature: Laptops
   And  I should see the breadcrumbs: "Home » Hardware » notebooks » Insert"
 
 
-  # TODO:
-  # Scenario: Laptop Meta
-  # Scenario: Laptop Talk Meta
+  Scenario: Laptop Meta
+  Given a 'notebook' item exists for "Olimex Teres"
+  When  I visit the show 'notebook' page for "Olimex Teres"
+  And   I should see the title: "Olimex Teres"
+  And   I should see the breadcrumbs: "Home » Hardware » notebooks » Olimex Teres"
+
+
+  Scenario: Laptop Talk Meta
+  Given a 'notebook' item exists for "Olimex Teres"
+  When  I visit the 'notebook' talk page for "Olimex Teres"
+  Then  I should see the title: "Talk"
+  And   I should see the breadcrumbs: "Home » Hardware » notebooks » Olimex Teres » Talk"
 
 
   Scenario: View Laptops Index
   When I visit the notebooks page
   And  I should see the text: "List of notebooks"
   And  I should see the text: "No notebooks found"
-  And  I should see the text: "The contents of this page are in the Public Domain"
+  And  I should see the text: "All hardware information is published under the CC0 1.0 Universal license"
 
 
   Scenario: View Add Laptop
   When I visit the add notebook page
   Then I should see the text: "Insert - Notebook"
-  And  I should see the text: "Any text submitted by you will be put in the Public Domain"
+  And  I should see the text: "Any data submitted by you will be published under the CC0 1.0 Universal license"
   And  I should see the text: "Your contribution won't be published"
-  And  I should see the text: "The contents of this page are in the Public Domain"
+  And  I should see the text: "All hardware information is published under the CC0 1.0 Universal license"
 
 
   Scenario: Device Description Preview
@@ -59,13 +68,11 @@ Feature: Laptops
   When  I fill in the 'model' box with: "Olimex Teres"
   And   I click the "Save" button
   Then  I should be on the show 'notebook' page for "Olimex Teres"
-  And   I should see the title: "Olimex Teres"
-  And   I should see the breadcrumbs: "Home » Hardware » notebooks » Olimex Teres"
   But   I should not see the text: "The model name was not specified"
   And   I should not see the text: "The device page has to be approved"
   And   I should see the text: "model: Olimex Teres"
   And   I should see the text: "tested on: Other"
-  And   I should see the text: "The contents of this page are in the Public Domain"
+  And   I should see the text: "All hardware information is published under the CC0 1.0 Universal license"
 
 
   Scenario: Add a Laptop with Complete Parameters
@@ -91,8 +98,6 @@ Feature: Laptops
   And   I fill in the 'description' box with: "this is the Olimex Teres"
   And   I click the "Save" button
   Then  I should be on the show 'notebook' page for "Olimex Teres"
-  And   I should see the title: "Olimex Teres"
-  And   I should see the breadcrumbs: "Home » Hardware » notebooks » Olimex Teres"
   And   I should see the link: "talk messages: 0"
   And   I should see the button: "back"
   And   I should see the button: "edit"
@@ -122,8 +127,6 @@ Feature: Laptops
   And   I fill in the 'model' box with: "PinebookPro"
   And   I click the "Save" button
   Then  I should be on the show 'notebook' page for "PinebookPro"
-  And   I should see the title: "PinebookPro"
-  And   I should see the breadcrumbs: "Home » Hardware » notebooks » PinebookPro"
   And   I should see the text: "The device page has to be approved"
 
 
@@ -133,8 +136,6 @@ Feature: Laptops
   When  I visit the show 'notebook' page for "Olimex Teres"
   And   I click the "talk" button
   Then  I should be on the 'notebook' talk page for "Olimex Teres"
-  And   I should see the title: "Talk"
-  And   I should see the breadcrumbs: "Home » Hardware » notebooks » Olimex Teres » Talk"
   And   I should see the button: "back"
   And   I should see the text: "Talk - Notebook Olimex Teres"
   And   I should see the text: "Add a message"
@@ -162,7 +163,5 @@ Feature: Laptops
   When  I visit the show 'notebook' page for "Olimex Teres"
   And   I click the "talk" button
   Then  I should be on the 'notebook' talk page for "Olimex Teres"
-  And   I should see the title: "Talk"
-  And   I should see the breadcrumbs: "Home » Hardware » notebooks » Olimex Teres » Talk"
   And   I should see the text: "Talk - Notebook Olimex Teres"
   And   I should see the text: "You have to login in order to add a message"

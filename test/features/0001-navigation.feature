@@ -129,10 +129,10 @@ Feature: Navigation
 
   Scenario: Navigate to Issue
   Given a user: "htest-user" is registered
-  And   an 'issue' item exists for "A Ticket"
+  And   an 'issue' item exists for "Testing Ticket"
   When  I visit the issues page
-  And   I click on "A Ticket"
-  Then  I should be on the show 'issue' page for "A Ticket"
+  And   I click on "Testing Ticket"
+  Then  I should be on the show 'issue' page for "Testing Ticket"
 
 
   Scenario: Navigate to Search

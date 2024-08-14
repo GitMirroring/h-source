@@ -38,7 +38,7 @@ Feature: Profile
   And   I should see the text: "I'm from..."
   And   I should see the text: "My birthdate"
   And   I should see the text: "My favourite distribution"
-  And   I should see the text: "Free software projects I'm working on"
+  And   I should see the text: "Projects I'm working on"
   And   I should see the text: "Would you like to publish your e-mail address?"
   And   I should see the text: "Would you like to receive mail notifications?"
   And   I should see the text: "Your description"
@@ -65,7 +65,7 @@ Feature: Profile
   And   I should see the text: "I'm from: Boston"
   And   I should see the text: "Birthdate: September 17, 1991"
   And   I should see the text: "My favourite distribution: Parabola"
-  And   I should see the text: "Free software projects I'm working on:"
+  And   I should see the text: "Projects I'm working on:"
   And   I should see the text: "My description: Ima nother Penguin"
 
 
@@ -91,5 +91,5 @@ Feature: Profile
   And  I should see the text: "I'm from: Boston"
   And  I should see the text: "Birthdate: September 17, 1991"
   And  I should see the text: "My favourite distribution: Parabola"
-  And  I should see the text: "Free software projects I'm working on: h-source"
+  And  I should see the text: "Projects I'm working on: h-source"
   And  I should see the text: "My description: Ima Penguin"

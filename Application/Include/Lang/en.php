@@ -105,7 +105,7 @@
   /*0100*/"I'm from" => "" ,
   /*0101*/"Birthdate" => "" ,
   /*0102*/"My favourite distribution" => "" ,
-  /*0103*/"Free software projects I'm working on" => "" ,
+  /*0103*/"Projects I'm working on" => "" ,
   /*0104*/"My description" => "" ,
   /*0105*/"Contributions" => "" ,
   /*0106*/"contributions of" => "" ,
@@ -144,7 +144,7 @@
   /*0139*/"watch all modifications" => "" ,
   /*0140*/"the title" => "" ,
   /*0141*/"the text of the wiki page" => "" ,
-  /*0142*/"the wiki page has not been found" => "" ,
+  /*0142*/"The wiki page has not been found." => "" ,
   /*0143*/"Page not-found" => "" ,
   /*0144*/"Insert" => "" ,
   /*0145*/"Update" => "" ,
@@ -416,5 +416,5 @@
   /*0411*/"talk messages (wiki) submitted by" => "" ,
   /*0412*/"All hardware information is published under the CC0 license. Anyone is free to copy, modify, publish, use, sell, or distribute the data for any purpose." => "" ,
   /*0413*/"Any data submitted by you will be published under the CC0 license, so that it may be freely shared. Do not submit anything if you can not or will not comply with this requirement." => "" ,
-
+  /*0414*/"Member of" => "Member of" ,
 ) ; ?>

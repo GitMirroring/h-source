@@ -145,7 +145,7 @@
 				<?php } ?>
 
 				<?php foreach ($table as $page) { ?>
-				<div class="wiki_page_title">
+				<div id="wiki-article-title">
 					<?php echo $page[$tableName]['title']?>
 					<?php if ( strcmp($this->action,'page') === 0 ) { ?>
 						<?php if ($isBlocked) { ?>
@@ -153,7 +153,7 @@
 						<?php } ?>
 					<?php } ?>
 				</div>
-				<div class="wiki_page_content">
+				<div id="wiki-article-body">
 					<?php echo decodeWikiText($page[$tableName]['page']);?>
 				</div>
 				<?php } ?>
